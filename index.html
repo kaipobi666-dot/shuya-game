@@ -14,8 +14,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"/>
 <title>遊戲舒壓 App</title>
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6187255672771396" crossorigin="anonymous"></script>
+<!-- Google AdSense（網頁版專用，發佈商 ca-pub-6187255672771396）
+     App 版（Capacitor 原生環境）不載入 AdSense，改用 Google AdMob
+     （@capacitor-community/admob 插件，於打包階段接橫幅／插頁／獎勵廣告）。 -->
+<script>
+window.IS_NATIVE=(function(){
+  try{ return !!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform()); }
+  catch(e){ return false; }
+})();
+if(!window.IS_NATIVE){
+  var adsenseScript=document.createElement('script');
+  adsenseScript.async=true;
+  adsenseScript.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6187255672771396';
+  adsenseScript.crossOrigin='anonymous';
+  document.head.appendChild(adsenseScript);
+}
+</script>
 <style>
   button,[role="button"]{min-height:2.25rem}
   :root{
@@ -703,6 +717,50 @@
     .modal h2{font-size:22px}
   }
   @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  /* ===== v2.4: privacy policy as its own full page (#privacy), native shell, pro terms ===== */
+  .privacy-page{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none}
+  .privacy-page.show{display:block}
+  .privacy-inner{max-width:720px;margin:0 auto;padding:20px 16px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .privacy-card{background:var(--card-grad);border:1px solid var(--line);border-radius:24px;box-shadow:var(--raise);padding:24px 22px}
+  .privacy-card h1{margin:4px 0 6px;font-size:27px;font-weight:900;letter-spacing:.02em;line-height:1.3}
+  .privacy-card .privacy{font-size:14.5px}
+  .privacy-card .privacy ul{margin:4px 0;padding-left:20px}
+  .privacy-card .privacy li{margin:3px 0;line-height:1.8}
+  .privacy-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .privacy-actions .btn{flex:1 1 170px}
+  .privacy-url{background:var(--card2);border:1px dashed var(--gold);border-radius:14px;padding:11px 13px;font-size:13px;font-weight:800;word-break:break-all;line-height:1.6}
+  .pro-note{font-size:12.5px;line-height:1.75;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0 0;color:var(--ink2)}
+  body.native .ad-banner,body.native .native-ad,body.native .bottom-ad,body.native .interstitial{display:none!important}
+  body.native .wrap{padding-bottom:150px}
+  @media (max-width:480px){.privacy-card{padding:20px 17px}.privacy-card h1{font-size:24px}}
+  /* ===== v2.4.1 空白舞台修復 =====
+     未填滿的 AdSense 版位在真機上會被撐成一大塊空白（底部固定版位尤其會
+     把工具列往上推、蓋住整個遊戲畫面）。修法：版位預設收起、高度封頂，
+     只有真的有廣告填入（JS 加上 .ad-on）才展開到固定高度，空白永遠不佔版面。 */
+  .ad-banner,.native-ad,.bottom-ad,.interstitial{height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;border:none!important;overflow:hidden!important}
+  .ad-banner.ad-on{height:66px!important;max-height:66px!important;padding:8px 12px!important;margin-top:10px!important;border:1px solid var(--ad-line)!important}
+  .native-ad.ad-on{height:132px!important;max-height:132px!important;padding:12px!important;margin-top:12px!important;border:1px solid var(--ad-line)!important}
+  .bottom-ad.ad-on{height:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;max-height:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;padding:6px 12px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;border-top:1px solid var(--line)!important}
+  .interstitial.ad-on{height:270px!important;max-height:270px!important;padding:14px!important;margin:14px 0!important;border:1.5px solid var(--ad-line)!important}
+  ins.adsbygoogle{max-width:100%!important;overflow:hidden!important}
+  .ad-banner ins.adsbygoogle,.bottom-ad ins.adsbygoogle{height:50px!important;max-height:50px!important}
+  .native-ad ins.adsbygoogle{height:108px!important;max-height:108px!important}
+  .interstitial ins.adsbygoogle{height:240px!important;max-height:240px!important}
+  ins.adsbygoogle iframe{max-width:100%!important;max-height:100%!important}
+  /* 底部固定區：工具列貼齊底部安全區，廣告未填入時不留空白條 */
+  .bottom-stack{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body.bottom-ad-on .bottom-stack{padding-bottom:0}
+  .bottom-stack>*{flex:none}
+  .wrap{padding-bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sound-btn{bottom:calc(134px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.bottom-ad-on .sound-btn{bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(144px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.bottom-ad-on .toast{bottom:calc(208px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media (max-width:480px){
+    .wrap{padding-bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .sound-btn{bottom:calc(134px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body.bottom-ad-on .sound-btn{bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
 </style>
 </head>
 <body>
@@ -738,23 +796,6 @@
     <button class="level-btn" id="levelBtn">第 1 關 <span class="stars" id="levelStars"></span> ▾</button>
   </div>
 
-  <!-- Game tabs (per zone) -->
-  <nav class="tabs c4" id="tabs"></nav>
-
-  <!-- Actions -->
-  <div class="action-row">
-    <button class="act" id="dailyBtn"><span class="dot"></span><span class="ic">📅</span>每日任務</button>
-    <button class="act" id="collectionBtn"><span class="ic">🏆</span>收藏圖鑑</button>
-    <button class="act" id="shareBtn"><span class="ic">📤</span>分享成績</button>
-    <button class="act pro" id="proBtn"><span class="ic">👑</span>Pro 訂閱</button>
-  </div>
-  <div class="fun-row">
-    <button class="fun hot" id="wheelBtn"><span class="ic">🎡</span>幸運轉盤<small>免費轉一次</small></button>
-    <button class="fun" id="friendBtn"><span class="ic">⚔️</span>好友挑戰<small>挑戰碼對決</small></button>
-    <button class="fun" id="eventBtn"><span class="ic">🎉</span>限時活動<small>今日限定獎勵</small></button>
-    <button class="fun" id="noAdsBtn"><span class="ic">🚫</span>去廣告<small>Pro 試用</small></button>
-  </div>
-
   <!-- Game card -->
   <section class="card" id="play">
     <div class="card-head">
@@ -773,6 +814,24 @@
     </div>
   </section>
 
+
+  <!-- Game tabs (per zone) -->
+  <nav class="tabs c4" id="tabs"></nav>
+
+  <!-- Actions -->
+  <div class="action-row">
+    <button class="act" id="dailyBtn"><span class="dot"></span><span class="ic">📅</span>每日任務</button>
+    <button class="act" id="collectionBtn"><span class="ic">🏆</span>收藏圖鑑</button>
+    <button class="act" id="shareBtn"><span class="ic">📤</span>分享成績</button>
+    <button class="act pro" id="proBtn"><span class="ic">👑</span>Pro 訂閱</button>
+  </div>
+  <div class="fun-row">
+    <button class="fun hot" id="wheelBtn"><span class="ic">🎡</span>幸運轉盤<small>免費轉一次</small></button>
+    <button class="fun" id="friendBtn"><span class="ic">⚔️</span>好友挑戰<small>挑戰碼對決</small></button>
+    <button class="fun" id="eventBtn"><span class="ic">🎉</span>限時活動<small>今日限定獎勵</small></button>
+    <button class="fun" id="noAdsBtn"><span class="ic">🚫</span>去廣告<small>Pro 試用</small></button>
+  </div>
+
   <!-- You vs Muse -->
   <section class="vs-card">
     <h3>⚔️ 你 vs Muse 跨主題對決</h3>
@@ -788,20 +847,20 @@
     <ins class="adsbygoogle ad-fill" style="display:block" data-ad-client="ca-pub-6187255672771396" data-ad-format="fluid" data-ad-layout-key="-gw-3+1f-3d+2z" data-full-width-responsive="true"></ins>
   </div>
 
-  <div class="store-card">
+  <div class="store-card" id="storeCard">
     <b>📱 手機 App 版籌備中</b><br/>
-    iOS App Store 與 Google Play 雙平台版本正在準備上架，訂閱與獎勵廣告將在 App 版開放。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
+    iOS App Store 與 Google Play 雙平台版本正在準備上架，正式訂閱與真實獎勵廣告將在 App 版開放。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
   </div>
 
-  <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠看廣告賺。<br/>
-  <button id="privacyBtn">隱私權政策</button> · 廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</p>
+  <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
+  遊戲舒壓 v2.4 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
 <div class="bottom-stack">
   <div class="tool-dock" id="toolDock">
     <div class="tool-dock-inner">
-      <div class="tool-dock-head"><span>🛠️ 選工具 · 點一下切換</span><span class="cur" id="toolCurrent"></span><button class="ad-coin-btn" id="adCoinBtn">🎬 看廣告 +40 幣</button></div>
+      <div class="tool-dock-head"><span>🛠️ 選工具 · 點一下切換</span><span class="cur" id="toolCurrent"></span><button class="ad-coin-btn" id="adCoinBtn">🎬 看贊助訊息 +40 幣</button></div>
       <div class="tools" id="toolBar" role="group" aria-label="切換工具"></div>
     </div>
   </div>
@@ -827,7 +886,7 @@
     <div class="interstitial">
       <ins class="adsbygoogle ad-fill" id="interstitialAd" style="display:block" data-ad-client="ca-pub-6187255672771396" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
     </div>
-    <button class="btn gold" id="doubleBtn" style="width:100%;margin-bottom:8px">🎬 看獎勵廣告，本關金幣 x2</button>
+    <button class="btn gold" id="doubleBtn" style="width:100%;margin-bottom:8px">🎬 看贊助訊息，本關金幣 x2</button>
     <button class="btn primary" id="nextBtn" style="width:100%">▶ 下一關</button>
     <button class="btn ghost" id="replayBtn" style="width:100%;margin-top:8px">重玩這一關</button>
   </div>
@@ -844,8 +903,8 @@
       <div><b id="failToolTitle">卡關了？解鎖工具幫你過關</b><p id="failToolText"></p></div>
     </div>
     <button class="btn gold" id="failToolCoinBtn" style="width:100%;margin-bottom:8px;display:none">🪙 解鎖工具並重玩本關</button>
-    <button class="btn primary" id="failToolAdBtn" style="width:100%;margin-bottom:8px;display:none">🎬 看獎勵廣告試用工具並重玩</button>
-    <button class="btn gold" id="reviveBtn" style="width:100%">🎬 看獎勵廣告續命 +15 秒</button>
+    <button class="btn primary" id="failToolAdBtn" style="width:100%;margin-bottom:8px;display:none">🎬 看贊助訊息試用工具並重玩</button>
+    <button class="btn gold" id="reviveBtn" style="width:100%">🎬 看贊助訊息續命 +15 秒</button>
     <button class="btn primary" id="failRetryBtn" style="width:100%;margin-top:8px">💥 全部爆開，重玩本關</button>
     <button class="btn ghost" id="failZenBtn" style="width:100%;margin-top:8px">🧘 改玩禪定模式放鬆</button>
   </div>
@@ -929,16 +988,16 @@
     <ul class="benefits">
       <li>🛠️ 挑戰模式全部工具立即解鎖（粉刺棒／熱敷／棉片）</li>
       <li>🚫 移除所有廣告版位</li>
-      <li>🎨 更多皮膚與玩具造型</li>
-      <li>🎁 每日寶箱獎勵 x2、登入獎勵 x2</li>
     </ul>
     <div class="plans">
       <div class="plan"><small>月訂閱</small><b>NT$90</b><small>每月自動續訂</small></div>
       <div class="plan best"><small>年訂閱 · 省 36%</small><b>NT$690</b><small>每年自動續訂</small></div>
     </div>
-    <p>App 版（iOS / Android）上架後於 App 內訂閱。網頁版現在可以免費試用 Pro 工具，或用舒壓幣逐一解鎖。</p>
-    <button class="btn gold" id="proTrialBtn" style="width:100%">免費試用 Pro 工具（本次開啟）</button>
-    <button class="btn primary" id="noAdsTrialBtn" style="width:100%;margin-top:8px">🚫 去廣告試用（本次開啟）</button>
+    <p>正式訂閱將於 App 版（iOS / Android）上架後，在 App Store / Google Play 內購買；網頁版不處理付款，僅提供本次開啟的限定試用，或用舒壓幣逐一解鎖工具。</p>
+    <button class="btn gold" id="proTrialBtn" style="width:100%">免費試用 Pro 工具 — 網頁版限定試用（本次開啟）</button>
+    <button class="btn primary" id="proStoreBtn" style="width:100%;margin-top:8px">👑 正式訂閱（App 版）</button>
+    <button class="btn ghost" id="noAdsTrialBtn" style="width:100%;margin-top:8px">🚫 去廣告試用（網頁版限定・本次開啟）</button>
+    <p class="pro-note" id="proStoreNote">正式訂閱價格：NT$90／月、NT$690／年，自動續訂；可隨時在 App Store / Google Play 設定取消，App 內提供恢復購買。</p>
     <button class="btn ghost" data-close="proOverlay" style="width:100%;margin-top:8px">之後再說</button>
   </div>
 </div>
@@ -951,8 +1010,8 @@
     <h2 id="toolLockTitle">工具未解鎖</h2>
     <p id="toolLockDesc"></p>
     <button class="btn gold" id="toolCoinBtn" style="width:100%">🪙 用舒壓幣購買</button>
-    <button class="btn primary" id="toolAdCoinBtn" style="width:100%;margin-top:8px">🎬 看廣告賺 40 幣</button>
-    <button class="btn ghost" id="toolAdBtn" style="width:100%;margin-top:8px">🎬 看獎勵廣告，提前試用</button>
+    <button class="btn primary" id="toolAdCoinBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息賺 40 幣</button>
+    <button class="btn ghost" id="toolAdBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息，提前試用</button>
     <button class="btn ghost" id="toolProBtn" style="width:100%;margin-top:8px">👑 訂閱 Pro 全部解鎖</button>
   </div>
 </div>
@@ -960,14 +1019,14 @@
 <!-- Rewarded sponsor -->
 <div class="overlay" id="rewardOverlay">
   <div class="modal">
-    <span class="ad-tag">獎勵廣告</span>
+    <span class="ad-tag" id="rewardTag">贊助訊息（網頁版）</span>
     <div class="sponsor">
       <div class="sic" id="sponsorIcon">🎁</div>
       <b id="sponsorTitle"></b>
       <p id="sponsorText"></p>
     </div>
     <div class="reward-bar"><i id="rewardFill"></i></div>
-    <p id="rewardHint">廣告播放中，結束後領取獎勵…</p>
+    <p id="rewardHint">贊助訊息播放中，結束後領取獎勵。App 版將播放真實獎勵廣告。</p>
     <button class="btn gold" id="rewardClaimBtn" style="width:100%" disabled>領取獎勵</button>
   </div>
 </div>
@@ -977,11 +1036,11 @@
   <div class="modal">
     <button class="close-x" data-close="wheelOverlay">✕</button>
     <h2>🎡 幸運轉盤</h2>
-    <p id="wheelHint">每天免費轉一次，獎勵直接入帳；看廣告或用金幣可以再轉。</p>
+    <p id="wheelHint">每天免費轉一次，獎勵直接入帳；看贊助訊息或用金幣可以再轉。</p>
     <div class="wheel-wrap"><div class="wheel-pin">🔻</div><div class="wheel" id="wheelDisc"></div><div class="wheel-hub">🎁</div></div>
     <p id="wheelResult" style="font-weight:900;color:var(--accent);min-height:22px"></p>
     <button class="btn gold" id="wheelSpinBtn" style="width:100%">🎡 免費轉一次</button>
-    <button class="btn primary" id="wheelAdBtn" style="width:100%;margin-top:8px">🎬 看廣告再轉一次</button>
+    <button class="btn primary" id="wheelAdBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息再轉一次</button>
     <button class="btn ghost" id="wheelCoinBtn" style="width:100%;margin-top:8px">🪙 用 20 幣轉一次</button>
   </div>
 </div>
@@ -1032,34 +1091,58 @@
   </div>
 </div>
 
-<!-- Privacy policy -->
-<div class="overlay" id="privacyOverlay">
-  <div class="modal">
-    <button class="close-x" data-close="privacyOverlay">✕</button>
-    <h2>隱私權政策</h2>
-    <div class="privacy">
-      <p>生效日期：2026 年 12 月 10 日。本政策說明「遊戲舒壓 App」（以下稱本遊戲）如何處理資訊。</p>
-      <h3>我們蒐集的資訊</h3>
-      <p>本遊戲不需要註冊帳號，不蒐集姓名、電子郵件、電話或精確位置。遊戲分數、關卡與收藏進度只保留在你裝置的瀏覽器工作階段中，關閉頁面後即清除，不會傳送到我們的伺服器（本遊戲沒有後端伺服器）。</p>
-      <h3>廣告與 Cookie</h3>
-      <p>本遊戲使用 Google AdSense 顯示廣告。Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。你可以前往 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 廣告設定</a> 停用個人化廣告，或參閱 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告政策</a> 了解詳情。App 版（iOS / Android）將使用 Google AdMob，包含獎勵式廣告，規則相同。</p>
-      <h3>第三方連結</h3>
-      <p>本遊戲內的分享與贊助訊息可能連到第三方網站（例如 LINE、Threads、Instagram），其隱私做法依各該網站政策為準。</p>
-      <h3>兒童隱私</h3>
-      <p>本遊戲不以 13 歲以下兒童為對象，也不會明知而蒐集兒童的個人資訊。</p>
-      <h3>訂閱</h3>
-      <p>App 版的 Pro 訂閱將透過 Apple App Store 或 Google Play 處理付款，我們不會接觸你的付款資訊。</p>
-      <h3>聯絡我們</h3>
-      <p>對本政策有任何疑問，請來信：<a href="mailto:torotyas@gmail.com">torotyas@gmail.com</a></p>
-      <h3>政策變更</h3>
-      <p>本政策如有變更，將更新本頁的生效日期。</p>
+<!-- Privacy policy: independent full page, opened via #privacy -->
+<section class="privacy-page" id="privacyPage" aria-label="隱私權政策">
+  <div class="privacy-inner">
+    <div class="privacy-card">
+      <div class="privacy-actions" style="margin-top:0">
+        <button class="btn ghost" id="privacyBackBtn">← 返回遊戲</button>
+        <button class="btn gold" id="privacyCopyBtn">📋 複製隱私權連結</button>
+      </div>
+      <h1>隱私權政策</h1>
+      <div class="privacy">
+        <p>生效日期：2026 年 12 月 10 日（v2.4 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <h3>不需註冊帳號</h3>
+        <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
+        <h3>遊戲進度只存在你的裝置上</h3>
+        <p>遊戲分數、關卡星星、收藏、成就、對決與排行榜進度、金幣與每日任務狀態，只儲存在你裝置本機的 localStorage 裡，不會傳送到伺服器；本遊戲沒有後端伺服器。清除瀏覽器網站資料或移除 App，就會一併刪除這些本機進度。</p>
+        <h3>廣告（網頁版 AdSense／App 版 AdMob）</h3>
+        <p>網頁版使用 Google AdSense 顯示廣告；Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。</p>
+        <p>App 版（iOS / Android）將使用 Google AdMob 顯示廣告，包含橫幅、插頁與獎勵廣告。Google / AdMob 可能蒐集裝置識別碼、廣告 ID、概略位置等資訊，用於投放與衡量廣告。</p>
+        <p>你可以前往 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 廣告設定</a> 管理或停用個人化廣告，或參閱 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告政策</a> 了解 Google 如何使用廣告相關資訊。網頁版的「贊助訊息」是本遊戲自己的訊息，不是 Google 廣告。</p>
+        <h3>訂閱與內購（App 版）</h3>
+        <p>App 版的 Pro 訂閱與內購由 Apple App Store 或 Google Play 處理付款，本遊戲不經手、也不儲存你的信用卡或付款資料。訂閱會自動續訂，可隨時在 App Store / Google Play 的訂閱設定取消；App 內提供「恢復購買」功能。網頁版不提供正式訂閱購買，僅提供本次開啟的限定試用。</p>
+        <h3>第三方連結</h3>
+        <p>本遊戲內的分享與贊助訊息可能連到第三方網站（例如 LINE、Threads、Instagram），其隱私做法依各該網站的政策為準。</p>
+        <h3>兒童隱私</h3>
+        <p>本遊戲不以 13 歲以下兒童為對象，也不會明知而蒐集兒童的個人資訊。</p>
+        <h3>聯絡我們</h3>
+        <p>對本政策有任何疑問，請來信：<a href="mailto:torotyas@gmail.com">torotyas@gmail.com</a></p>
+        <h3>政策變更</h3>
+        <p>本政策如有變更，將更新本頁內容與生效日期。</p>
+      </div>
+      <div class="privacy-actions">
+        <button class="btn gold" id="privacyCopyBtn2">📋 複製隱私權連結</button>
+        <button class="btn ghost" id="privacyBackBtn2">← 返回遊戲</button>
+      </div>
+      <div class="privacy-url" id="privacyUrlText">https://kaipobi666-dot.github.io/shuya-game/#privacy</div>
     </div>
   </div>
-</div>
+</section>
 
 <script>
+/* ================= Platform ================= */
+/* Native only when Capacitor is present and reports a native platform;
+   without Capacitor this is always the web version (never throws). */
+var IS_NATIVE=!!window.IS_NATIVE;
+if(IS_NATIVE)document.body.classList.add('native');
+function rewardWord(){ return IS_NATIVE?'獎勵廣告':'贊助訊息'; }
+
 /* ================= State & data ================= */
 var score=0, combo=0, relief=0, coins=0, soundOn=true;
+var streak=1, lastLoginDate='', dailyComboMax=0;
+var LOGIN_REWARDS=[30,40,50,60,80,100,150];
+function loginRewardToday(){ return LOGIN_REWARDS[(Math.max(1,streak)-1)%7]; }
 var zone='spa', current='pimple', mode='free', level=1, maxLevelReached=30;
 var total=0, cleared=0, levelGain=0, levelCoins=0, doubled=false, revived=false;
 var stars={}, proTrial=false, selectedTool='finger', trialTools={};
@@ -1128,7 +1211,7 @@ var ACHIEVEMENTS=[
   {id:'a15',icon:'💅',name:'美甲達人',desc:'修好 20 片指甲',check:function(){return stats.nails>=20}},
   {id:'a16',icon:'🎡',name:'幸運兒',desc:'轉動幸運轉盤 3 次',check:function(){return stats.wheelSpins>=3}},
   {id:'a17',icon:'🛠️',name:'工具收藏家',desc:'用金幣購買 1 件工具',check:function(){return stats.toolsBought>=1}},
-  {id:'a18',icon:'🎬',name:'廣告達人',desc:'看廣告賺金幣 3 次',check:function(){return stats.adCoins>=3}},
+  {id:'a18',icon:'🎬',name:'獎勵達人',desc:'看贊助訊息／獎勵廣告賺金幣 3 次',check:function(){return stats.adCoins>=3}},
   {id:'a19',icon:'⚔️',name:'好友剋星',desc:'贏下一次好友挑戰',check:function(){return stats.friendWins>=1}},
   {id:'a20',icon:'🎉',name:'活動玩家',desc:'領取一次限時活動獎勵',check:function(){return stats.eventClaims>=1}}
 ];
@@ -1236,6 +1319,7 @@ function refreshStats(){
 }
 function addScore(base,x,y){
   combo++; if(combo>stats.comboMax)stats.comboMax=combo;
+  if(combo>dailyComboMax)dailyComboMax=combo;
   var mult=combo>=10?3:(combo>=5?2:1); var pts=base*mult;
   score+=pts; levelGain+=pts;
   relief=Math.min(100,relief+2);
@@ -1247,12 +1331,14 @@ function addScore(base,x,y){
   comboDecayId=setTimeout(function(){ combo=0; refreshStats(); },5000);
   if(x!==undefined){ var s=document.createElement('span'); s.className='combo-pop'; s.style.left=x+'px'; s.style.top=y+'px'; s.textContent='+'+pts+(mult>1?' x'+mult:''); stage.appendChild(s); setTimeout(function(){s.remove()},720); }
   if(typeof checkFriendChallenge==='function')checkFriendChallenge();
+  saveGame();
   return pts;
 }
 function addCoins(n,quiet){
   coins+=n; if(n>0){ vs.you+=n; }
   refreshStats(); refreshVs();
   if(!quiet&&n>0) sndCoin();
+  saveGame();
 }
 function refreshVs(){
   $('vsYou').textContent=Math.min(vs.you,vs.target);
@@ -1261,8 +1347,8 @@ function refreshVs(){
   $('vsClaudeBar').style.width=Math.min(100,vs.Muse/vs.target*100)+'%';
   $('vsWins').textContent='勝場 — 你 '+vs.youWins+'：'+vs.claudeWins+' Muse';
   if($('leaderOverlay').classList.contains('show')) renderLeaderboard();
-  if(vs.you>=vs.target){ vs.youWins++; stats.vsWins++; vs.you=0; vs.Muse=0; showToast('⚔️ 你贏下對決！獎勵 100 幣'); coins+=100; refreshStats(); refreshVs(); checkAchievements(); }
-  else if(vs.Muse>=vs.target){ vs.claudeWins++; vs.you=0; vs.Muse=0; showToast('🤖 Muse 先集滿 300 幣，這局他贏了，再來！'); refreshVs(); }
+  if(vs.you>=vs.target){ vs.youWins++; stats.vsWins++; vs.you=0; vs.Muse=0; showToast('⚔️ 你贏下對決！獎勵 100 幣'); coins+=100; refreshStats(); refreshVs(); checkAchievements(); saveGame(); }
+  else if(vs.Muse>=vs.target){ vs.claudeWins++; vs.you=0; vs.Muse=0; showToast('🤖 Muse 先集滿 300 幣，這局他贏了，再來！'); refreshVs(); saveGame(); }
 }
 function claudeProgress(){ /* rival earns as you play, across all zones */
   var r=Math.random();
@@ -1270,9 +1356,11 @@ function claudeProgress(){ /* rival earns as you play, across all zones */
   refreshVs();
 }
 function checkAchievements(){
+  var changed=false;
   ACHIEVEMENTS.forEach(function(a){
-    if(!earnedAch[a.id]&&a.check()){ earnedAch[a.id]=true; showToast('🏅 成就解鎖：'+a.name); }
+    if(!earnedAch[a.id]&&a.check()){ earnedAch[a.id]=true; changed=true; showToast('🏅 成就解鎖：'+a.name); }
   });
+  if(changed)saveGame();
 }
 /* ================= Personal best + leaderboard ================= */
 function renderBestInto(listId,noteId){
@@ -1428,23 +1516,26 @@ function ensureUsableTool(){
   if(t&&!toolUsable(t)){
     var best=TOOLS.filter(function(x){return toolUsable(x)}).pop();
     selectedTool=best?best.id:'finger';
+    saveGame();
   }
 }
 function toolPower(){ var t=toolById(selectedTool); return (t&&toolUsable(t))?t.power:0; }
 var AD_COIN_REWARD=40;
 function watchAdForCoins(returnToTool){
-  openRewarded(function(){
+  showRewardedAd(function(){
     coins+=AD_COIN_REWARD; stats.adCoins++;
-    refreshStats(); sndCoin(); renderTools(); checkAchievements();
-    showToast('🎬 看廣告獎勵 +'+AD_COIN_REWARD+' 舒壓幣（共 '+coins+' 幣）');
+    refreshStats(); sndCoin(); renderTools(); checkAchievements(); saveGame();
+    showToast('🎬 '+rewardWord()+'獎勵 +'+AD_COIN_REWARD+' 舒壓幣（共 '+coins+' 幣）');
+    if(returnToTool&&pendingTool) openToolLock(pendingTool);
+  },function(){
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
   });
 }
 function buyTool(t){
-  if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); return true; }
-  if(coins<t.cost){ showToast('舒壓幣不夠（還差 '+(t.cost-coins)+' 幣）— 看廣告可以賺 40 幣'); return false; }
+  if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); return true; }
+  if(coins<t.cost){ showToast('舒壓幣不夠（還差 '+(t.cost-coins)+' 幣）— 看'+rewardWord()+'可以賺 40 幣'); return false; }
   coins-=t.cost; unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
-  refreshStats(); renderTools(); checkAchievements();
+  refreshStats(); renderTools(); checkAchievements(); saveGame();
   showToast('🛠️ 已購買「'+t.name+'」並換上，挑戰模式也能用了！');
   return true;
 }
@@ -1468,7 +1559,7 @@ function renderTools(){
     b.innerHTML='<span class="tic">'+t.icon+'</span><span>'+t.name+'</span><span class="pwr">'+sub+'</span>'+
       (usable?'':'<span class="lock">🔒</span>');
     b.addEventListener('click',function(){
-      if(toolUsable(t)){ selectedTool=t.id; vib(8); renderTools(); showToast(t.icon+' 已換上'+t.name+'：'+t.desc); }
+      if(toolUsable(t)){ selectedTool=t.id; vib(8); renderTools(); saveGame(); showToast(t.icon+' 已換上'+t.name+'：'+t.desc); }
       else openToolLock(t);
     });
     bar.appendChild(b);
@@ -1480,7 +1571,7 @@ function openToolLock(t){
   pendingTool=t;
   $('toolLockIcon').textContent=t.icon;
   $('toolLockTitle').textContent=t.name+' 未解鎖';
-  $('toolLockDesc').textContent=t.desc+' 自由玩與禪定模式可直接使用；挑戰模式用金幣購買後永久擁有、卡關幫你過關（通過第 '+t.unlockLevel+' 關也會免費解鎖）。金幣不夠就看廣告賺：';
+  $('toolLockDesc').textContent=t.desc+' 自由玩與禪定模式可直接使用；挑戰模式用金幣購買後永久擁有、卡關幫你過關（通過第 '+t.unlockLevel+' 關也會免費解鎖）。金幣不夠就看'+rewardWord()+'賺：';
   $('toolCoinBtn').disabled=coins<t.cost;
   $('toolCoinBtn').textContent=coins<t.cost
     ? '🪙 金幣不夠購買（'+t.cost+' 幣，你有 '+coins+'，還差 '+(t.cost-coins)+'）'
@@ -1498,7 +1589,8 @@ $('toolAdCoinBtn').addEventListener('click',function(){
 $('toolAdBtn').addEventListener('click',function(){
   if(!pendingTool)return;
   var t=pendingTool; closeOverlay('toolOverlay');
-  openRewarded(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); showToast('🛠️ '+t.name+' 試用中（本次開啟有效）'); });
+  showRewardedAd(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); saveGame(); showToast('🛠️ '+t.name+' 試用中（本次開啟有效）'); },
+    function(){ openToolLock(t); });
 });
 $('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay'); openOverlay('proOverlay'); });
 
@@ -1581,7 +1673,7 @@ function winLevel(){
   var bonus=15+(starCount*5)+(isDaily?50:0);
   levelCoins=bonus; doubled=false;
   $('doubleBtn').disabled=false;
-  $('doubleBtn').textContent='🎬 看獎勵廣告，本關金幣 x2（+'+bonus+' 幣）';
+  $('doubleBtn').textContent='🎬 看'+rewardWord()+'，本關金幣 x2（+'+bonus+' 幣）';
   addCoins(bonus,true);
   var newUnlocks=[];
   if(!isDaily){
@@ -1606,7 +1698,7 @@ function winLevel(){
     $('cliffText').textContent='通過第 '+nx.level+' 關，免費解鎖'+nx.item.name.replace(/「.*」/,'「???」')+' — 卡關的話失敗畫面也能直接解鎖幫你過關。';
   }else $('cliffBox').style.display='none';
   $('nextBtn').textContent=isDaily?'▶ 回到闖關':(level>=30?'▶ 再次挑戰第 30 關':'▶ 下一關（第 '+(level+1)+' 關）');
-  refreshLevelBtn(); renderTools(); checkAchievements(); refreshDailyDot(); refreshBestLabel();
+  refreshLevelBtn(); renderTools(); checkAchievements(); refreshDailyDot(); refreshBestLabel(); saveGame();
   openOverlay('overlay');
   requestInterstitialAd();
   dailyOverride=null;
@@ -1634,7 +1726,7 @@ function onTimeout(){
   var remain=total-cleared;
   $('failText').textContent='還剩 '+remain+' 個沒清完 — 再不續命，它們就要全部爆開了！本關已得 '+levelGain+' 分。';
   $('reviveBtn').disabled=revived;
-  $('reviveBtn').textContent=revived?'🎬 本關已續命過一次':'🎬 看獎勵廣告續命 +15 秒';
+  $('reviveBtn').textContent=revived?'🎬 本關已續命過一次':'🎬 看'+rewardWord()+'續命 +15 秒';
   /* Tools are not a gate to play — they are the help a stuck player unlocks to pass. */
   failTool=recommendedTool();
   $('failToolBox').style.display='flex';
@@ -1642,14 +1734,14 @@ function onTimeout(){
     failToolCost=Math.ceil(failTool.cost/2);
     $('failToolIcon').textContent=failTool.icon;
     $('failToolTitle').textContent='卡關了？解鎖「'+failTool.name+'」幫你過關';
-    $('failToolText').textContent=failTool.desc+' 失敗專屬半價 '+failToolCost+' 幣，或看獎勵廣告試用；解鎖後自動換上工具重玩本關。';
+    $('failToolText').textContent=failTool.desc+' 失敗專屬半價 '+failToolCost+' 幣，或看'+rewardWord()+'試用；解鎖後自動換上工具重玩本關。';
     $('failToolCoinBtn').style.display='block';
     $('failToolCoinBtn').disabled=coins<failToolCost;
     $('failToolCoinBtn').textContent=coins<failToolCost
       ? '🪙 舒壓幣不夠（半價 '+failToolCost+'，你有 '+coins+'）'
       : '🪙 半價 '+failToolCost+' 幣解鎖「'+failTool.name+'」並重玩';
     $('failToolAdBtn').style.display='block';
-    $('failToolAdBtn').textContent='🎬 看獎勵廣告試用「'+failTool.name+'」並重玩';
+    $('failToolAdBtn').textContent='🎬 看'+rewardWord()+'試用「'+failTool.name+'」並重玩';
   }else{
     failToolCost=0;
     $('failToolIcon').textContent='🩹';
@@ -1664,22 +1756,22 @@ function onTimeout(){
 }
 $('failToolCoinBtn').addEventListener('click',function(){
   if(!failTool){
-    selectedTool='pad'; closeOverlay('failOverlay'); loadGame(current);
+    selectedTool='pad'; saveGame(); closeOverlay('failOverlay'); loadGame(current);
     showToast('🩹 已換上棉片，範圍清除輕鬆過關！');
     return;
   }
-  if(coins<failToolCost){ showToast('舒壓幣不夠，可以看獎勵廣告試用工具'); return; }
+  if(coins<failToolCost){ showToast('舒壓幣不夠，可以看'+rewardWord()+'試用工具'); return; }
   coins-=failToolCost; unlockedTools[failTool.id]=true; selectedTool=failTool.id;
-  refreshStats(); closeOverlay('failOverlay'); loadGame(current);
+  refreshStats(); saveGame(); closeOverlay('failOverlay'); loadGame(current);
   showToast(failTool.icon+' 已解鎖「'+failTool.name+'」並換上，這次輕鬆過關！');
 });
 $('failToolAdBtn').addEventListener('click',function(){
   if(!failTool)return;
   var t=failTool; closeOverlay('failOverlay');
-  openRewarded(function(){
-    trialTools[t.id]=true; selectedTool=t.id; loadGame(current);
+  showRewardedAd(function(){
+    trialTools[t.id]=true; selectedTool=t.id; saveGame(); loadGame(current);
     showToast(t.icon+' 「'+t.name+'」試用中並已換上，這次輕鬆過關！');
-  });
+  },function(){ openOverlay('failOverlay'); });
 });
 function burstRemaining(){
   var items=stage.querySelectorAll('.pimple:not(.popping),.bh:not(.out),.hair:not(.plucked),.tartar,.fx-target:not(.done)');
@@ -1699,13 +1791,13 @@ function burstRemaining(){
 $('reviveBtn').addEventListener('click',function(){
   if(revived)return;
   closeOverlay('failOverlay');
-  openRewarded(function(){
+  showRewardedAd(function(){
     revived=true; timeLeft=15; timeTotal=Math.max(timeTotal,15);
     $('timerBar').classList.add('show'); renderTimer();
     stopTimer();
     timerId=setInterval(function(){ timeLeft=Math.max(0,timeLeft-.25); renderTimer(); if(timeLeft<=0){stopTimer(); onTimeout();} },250);
     showToast('❤️ 續命成功！+15 秒，快清完！');
-  });
+  },function(){ openOverlay('failOverlay'); });
 });
 $('failRetryBtn').addEventListener('click',function(){
   closeOverlay('failOverlay'); burstRemaining();
@@ -1724,7 +1816,7 @@ $('nextBtn').addEventListener('click',function(){
 $('replayBtn').addEventListener('click',function(){ closeOverlay('overlay'); loadGame(current); });
 $('doubleBtn').addEventListener('click',function(){
   if(doubled)return;
-  openRewarded(function(){
+  showRewardedAd(function(){
     doubled=true; addCoins(levelCoins);
     $('doubleBtn').disabled=true; $('doubleBtn').textContent='✅ 已領取雙倍金幣 +'+levelCoins+' 幣';
     showToast('🪙 雙倍獎勵入帳 +'+levelCoins+' 幣');
@@ -2451,7 +2543,7 @@ $('resetBtn').addEventListener('click',function(){
   loadGame(current); showToast('換好了 — 全新一輪，繼續舒壓');
 });
 $('hintBtn').addEventListener('click',function(){ showToast(GAMES[current].hint); });
-$('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; if(soundOn)sndPop(false); showToast(soundOn?'音效開':'音效關'); });
+$('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; saveGame(); if(soundOn)sndPop(false); showToast(soundOn?'音效開':'音效關'); });
 stage.addEventListener('pointerdown',function(e){
   ac();
   if(zone==='spa'&&e.target===stage){
@@ -2498,7 +2590,7 @@ function renderCollection(){
       d.innerHTML='<span class="ic">'+t.icon+'</span><b>'+t.name+'</b><small>'+(owned?t.desc:(t.desc+'<br/>🪙 '+t.cost+' 幣購買 · 自由玩／禪定直接可用'))+'</small>';
       if(usable&&selectedTool!==t.id){
         var btn=document.createElement('button'); btn.textContent='使用';
-        btn.addEventListener('click',function(){ selectedTool=t.id; renderTools(); renderCollection(); });
+        btn.addEventListener('click',function(){ selectedTool=t.id; renderTools(); renderCollection(); saveGame(); });
         d.appendChild(btn);
       }
       if(!owned&&t.cost>0){
@@ -2516,7 +2608,7 @@ function renderCollection(){
       d.innerHTML='<div class="skin-swatch" style="background:radial-gradient(circle at 36% 30%,'+s.c1+','+s.c2+' 60%,'+s.c3+')"></div><b>'+s.name+'</b><small>'+(has?'舒壓館皮膚':('通過第 '+s.unlockLevel+' 關解鎖'))+'</small>';
       if(has&&selectedSkin!==s.id){
         var btn=document.createElement('button'); btn.textContent='換上';
-        btn.addEventListener('click',function(){ selectedSkin=s.id; if(zone==='spa'&&current!=='tartar')loadGame(current); renderCollection(); showToast('🎨 換上皮膚：'+s.name); });
+        btn.addEventListener('click',function(){ selectedSkin=s.id; saveGame(); if(zone==='spa'&&current!=='tartar')loadGame(current); renderCollection(); showToast('🎨 換上皮膚：'+s.name); });
         d.appendChild(btn);
       }
       grid.appendChild(d);
@@ -2531,6 +2623,7 @@ function renderCollection(){
         var btn=document.createElement('button'); btn.textContent='使用';
         btn.addEventListener('click',function(){
           if(s.kind==='spin')selectedSpin=s.id; else selectedSlime=s.id;
+          saveGame();
           if(zone==='toy')loadGame(current);
           renderCollection(); showToast(s.icon+' 換上造型：'+s.name);
         });
@@ -2567,7 +2660,7 @@ var TASK_POOL=[
   {icon:'🫧',name:'捏破 80 顆泡泡',target:80,reward:25,get:function(){return stats.bubbles}},
   {icon:'🌀',name:'陀螺累計轉 60 圈',target:60,reward:25,get:function(){return Math.floor(stats.spinnerTurns)}},
   {icon:'🟢',name:'戳史萊姆 20 下',target:20,reward:20,get:function(){return stats.slimePokes}},
-  {icon:'🔥',name:'達成 12 連擊',target:12,reward:35,get:function(){return stats.comboMax}},
+  {icon:'🔥',name:'達成 12 連擊',target:12,reward:35,get:function(){return dailyComboMax}},
   {icon:'🍑',name:'捏紓壓球 15 下',target:15,reward:20,get:function(){return stats.squishes}},
   {icon:'⌨️',name:'按鍵盤按 40 下',target:40,reward:20,get:function(){return stats.keyPresses}},
   {icon:'🎛️',name:'撥開關 18 次',target:18,reward:20,get:function(){return stats.switchFlips}},
@@ -2578,6 +2671,11 @@ var TASK_POOL=[
   {icon:'💅',name:'修好 12 片指甲',target:12,reward:30,get:function(){return stats.nails}}
 ];
 var dailyTasks=[];
+var dailyTaskBase={}; /* cumulative-stat value at start of today, per task name */
+function dailyTaskProgress(t){
+  var base=Number(dailyTaskBase[t.name])||0;
+  return Math.max(0,t.get()-base);
+}
 (function(){
   var start=dayOfYear()%TASK_POOL.length;
   for(var i=0;i<3;i++){
@@ -2596,19 +2694,20 @@ function dailyChallengeDef(){
 function renderDaily(){
   var n=new Date();
   $('dailyDate').textContent=(n.getMonth()+1)+' 月 '+n.getDate()+' 日 · 完成任務賺舒壓幣，解鎖工具更快！';
+  $('dailyDate').textContent+=' · 連續登入第 '+streak+' 天';
   var sr=$('streakRow'); sr.innerHTML='';
-  var rewards=[30,40,50,60,80,100,150];
+  var streakIdx=(Math.max(1,streak)-1)%7;
   for(var i=0;i<7;i++){
     var d=document.createElement('div');
-    d.className=(i===0?(loginClaimed?'claimed':'today'):'');
-    d.innerHTML='第 '+(i+1)+' 天<small>'+(i===0&&loginClaimed?'已領取':'🪙 '+rewards[i])+'</small>';
+    d.className=(i===streakIdx?(loginClaimed?'today claimed':'today'):'');
+    d.innerHTML='第 '+(i+1)+' 天<small>'+(i===streakIdx&&loginClaimed?'已領取':'🪙 '+LOGIN_REWARDS[i])+'</small>';
     sr.appendChild(d);
   }
   $('loginClaimBtn').disabled=loginClaimed;
-  $('loginClaimBtn').textContent=loginClaimed?'✅ 今日登入獎勵已領取':'🎁 領取今日登入獎勵 +30 幣';
+  $('loginClaimBtn').textContent=loginClaimed?'✅ 今日登入獎勵已領取':'🎁 領取今日登入獎勵 +'+loginRewardToday()+' 幣（連續第 '+streak+' 天）';
   var tl=$('taskList'); tl.innerHTML='';
   dailyTasks.forEach(function(t){
-    var cur=Math.min(t.get(),t.target), done=cur>=t.target;
+    var cur=Math.min(dailyTaskProgress(t),t.target), done=cur>=t.target;
     var div=document.createElement('div'); div.className='task';
     div.innerHTML='<span class="tic">'+t.icon+'</span><div class="tinfo"><b>'+t.name+'</b><small>'+cur+' / '+t.target+' · 獎勵 '+t.reward+' 幣</small><div class="tbar"><i style="width:'+Math.round(cur/t.target*100)+'%"></i></div></div>';
     var btn=document.createElement('button');
@@ -2630,13 +2729,15 @@ function renderDaily(){
   $('chestBtn').textContent=chestClaimed?'🎁 每日寶箱已開啟，明天再來':'🎁 開啟每日寶箱';
 }
 function refreshDailyDot(){
-  var any=!loginClaimed||!chestClaimed||dailyTasks.some(function(t){return !t.claimed&&t.get()>=t.target});
+  var any=!loginClaimed||!chestClaimed||dailyTasks.some(function(t){return !t.claimed&&dailyTaskProgress(t)>=t.target});
   $('dailyBtn').classList.toggle('has-dot',any);
 }
 $('dailyBtn').addEventListener('click',function(){ renderDaily(); openOverlay('dailyOverlay'); });
 $('loginClaimBtn').addEventListener('click',function(){
-  if(loginClaimed)return; loginClaimed=true; addCoins(30); renderDaily(); refreshDailyDot();
-  showToast('🎁 登入獎勵 +30 幣，明天回來領更多！');
+  if(loginClaimed)return;
+  var amt=loginRewardToday();
+  loginClaimed=true; addCoins(amt); renderDaily(); refreshDailyDot();
+  showToast('🎁 連續登入第 '+streak+' 天，獎勵 +'+amt+' 幣，明天回來領更多！');
 });
 $('chestBtn').addEventListener('click',function(){
   if(chestClaimed)return; chestClaimed=true; stats.chestOpened++;
@@ -2658,31 +2759,47 @@ $('dailyChallengeBtn').addEventListener('click',function(){
   showToast('🏆 今日挑戰開始：'+dc.time+' 秒清完！');
 });
 
-/* ================= Rewarded sponsor flow ================= */
+/* ================= Rewarded flow =================
+   Web: an honestly labelled sponsor message （贊助訊息（網頁版）), not a real ad.
+   Native (App): real rewarded ads via AdMob, wired at packaging time. */
 var SPONSORS=[
   {icon:'🎟️',title:'Muse 邀請碼 4GKOGR',text:'加入 Muse 後 48 小時內在設定兌換邀請碼，雙方各得 10 億代幣。'},
   {icon:'✍️',title:'代做服務 @bot_ai_no.1',text:'文案、簡報、Excel、履歷、翻譯 — IG 私訊 bot_ai_no.1，快速交件。'}
 ];
 var rewardCallback=null, rewardTimer=null, sponsorIdx=0;
-function openRewarded(cb){
+function showRewardedAd(cb,onUnavailable){
+  if(IS_NATIVE){
+    /* TODO（打包階段接 AdMob 獎勵廣告）：
+       使用 @capacitor-community/admob 插件，例如：
+         var AdMob=window.Capacitor.Plugins.AdMob;
+         await AdMob.prepareRewardVideoAd({adId:'<AdMob 獎勵廣告版位 ID>'});
+         var reward=await AdMob.showRewardVideoAd();
+         if(reward) cb();
+       在插件與版位 ID 接通之前，不發放任何獎勵。 */
+    showToast('獎勵廣告將於 App 版接通 AdMob 後開放');
+    if(onUnavailable)onUnavailable();
+    return;
+  }
   rewardCallback=cb;
   var s=SPONSORS[sponsorIdx%SPONSORS.length]; sponsorIdx++;
+  $('rewardTag').textContent='贊助訊息（網頁版）';
   $('sponsorIcon').textContent=s.icon;
   $('sponsorTitle').textContent=s.title;
   $('sponsorText').textContent=s.text;
   $('rewardClaimBtn').disabled=true;
   $('rewardClaimBtn').textContent='領取獎勵';
   $('rewardFill').style.width='0%';
+  $('rewardHint').textContent='贊助訊息播放中…App 版將播放真實獎勵廣告。';
   openOverlay('rewardOverlay');
   var elapsed=0;
   clearInterval(rewardTimer);
   rewardTimer=setInterval(function(){
     elapsed+=200;
     $('rewardFill').style.width=Math.min(100,elapsed/5000*100)+'%';
-    $('rewardHint').textContent='廣告播放中…還剩 '+Math.ceil((5000-elapsed)/1000)+' 秒（App 版將播放真實獎勵廣告）';
+    $('rewardHint').textContent='贊助訊息（網頁版）播放中…還剩 '+Math.ceil((5000-elapsed)/1000)+' 秒。App 版將播放真實獎勵廣告。';
     if(elapsed>=5000){
       clearInterval(rewardTimer);
-      $('rewardHint').textContent='廣告結束，獎勵準備好了！';
+      $('rewardHint').textContent='贊助訊息結束，獎勵準備好了！';
       $('rewardClaimBtn').disabled=false;
     }
   },200);
@@ -2696,11 +2813,18 @@ $('rewardClaimBtn').addEventListener('click',function(){
 $('proBtn').addEventListener('click',function(){ openOverlay('proOverlay'); });
 $('proTrialBtn').addEventListener('click',function(){
   proTrial=true; applyNoAds(); renderTools(); closeOverlay('proOverlay');
-  showToast('👑 Pro 試用中：全部工具解鎖＋去廣告（本次開啟）');
+  showToast('👑 網頁版限定試用中：全部工具解鎖＋去廣告（本次開啟）');
 });
 $('noAdsTrialBtn').addEventListener('click',function(){
   applyNoAds(); closeOverlay('proOverlay');
-  showToast('🚫 去廣告試用中（本次開啟），舒壓不中斷！');
+  showToast('🚫 去廣告網頁版限定試用中（本次開啟），舒壓不中斷！');
+});
+$('proStoreBtn').addEventListener('click',function(){
+  /* No fake purchase flow: formal subscription is sold in the stores. */
+  $('proStoreNote').textContent=IS_NATIVE
+    ? '正式訂閱將於 App 版接通 App Store / Google Play 內購後開放：NT$90／月、NT$690／年，自動續訂，可隨時在商店設定取消，App 內提供恢復購買。'
+    : '正式訂閱（App 版）：NT$90／月或 NT$690／年，將於 App 版上架後在 App Store / Google Play 內購買。訂閱自動續訂，可隨時在商店設定取消，App 內提供恢復購買。網頁版目前不提供正式訂閱購買，請先使用網頁版限定試用（本次開啟）。';
+  $('proStoreNote').scrollIntoView({block:'nearest'});
 });
 $('noAdsBtn').addEventListener('click',function(){ openOverlay('proOverlay'); });
 function shareText(){
@@ -2719,7 +2843,39 @@ $('shareBtn').addEventListener('click',function(){
     openOverlay('shareOverlay');
   }
 });
-$('privacyBtn').addEventListener('click',function(){ openOverlay('privacyOverlay'); });
+var PRIVACY_URL='https://kaipobi666-dot.github.io/shuya-game/#privacy';
+function openPrivacy(){ var pg=$('privacyPage'); pg.classList.add('show'); pg.scrollTop=0; }
+function closePrivacy(){ $('privacyPage').classList.remove('show'); }
+function syncPrivacyRoute(){ if(location.hash==='#privacy')openPrivacy(); else closePrivacy(); }
+$('privacyBtn').addEventListener('click',function(){
+  if(location.hash!=='#privacy')location.hash='privacy';
+  openPrivacy();
+});
+function leavePrivacy(){
+  closePrivacy();
+  try{ history.replaceState(null,'',location.pathname+location.search); }
+  catch(e){ location.hash=''; }
+}
+$('privacyBackBtn').addEventListener('click',leavePrivacy);
+$('privacyBackBtn2').addEventListener('click',leavePrivacy);
+window.addEventListener('hashchange',syncPrivacyRoute);
+function copyPrivacyLink(){
+  function done(){ showToast('📋 隱私權連結已複製'); }
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=PRIVACY_URL; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    ta.remove();
+    if(ok)done(); else showToast('請長按複製連結：'+PRIVACY_URL);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(PRIVACY_URL).then(done).catch(fallback);
+  }else fallback();
+}
+$('privacyCopyBtn').addEventListener('click',copyPrivacyLink);
+$('privacyCopyBtn2').addEventListener('click',copyPrivacyLink);
 
 
 /* ================= Fun hub: wheel / friend / event / league / share gift / no-ads ================= */
@@ -2777,7 +2933,7 @@ function spinWheel(){
     }else{
       coins+=pr.coins; msg='🎉 抽中 +'+pr.coins+' 舒壓幣！';
     }
-    refreshStats(); sndWin(); checkAchievements();
+    refreshStats(); sndWin(); checkAchievements(); saveGame();
     $('wheelResult').textContent=msg+'（共 '+coins+' 幣）';
     showToast(msg);
     renderWheel();
@@ -2786,16 +2942,17 @@ function spinWheel(){
 $('wheelBtn').addEventListener('click',function(){ renderWheel(); openOverlay('wheelOverlay'); });
 $('wheelSpinBtn').addEventListener('click',function(){
   if(wheelFreeUsed||wheelSpinning)return;
-  wheelFreeUsed=true; spinWheel();
+  wheelFreeUsed=true; saveGame(); spinWheel();
 });
 $('wheelAdBtn').addEventListener('click',function(){
   if(wheelSpinning)return;
   closeOverlay('wheelOverlay');
-  openRewarded(function(){ renderWheel(); openOverlay('wheelOverlay'); spinWheel(); });
+  showRewardedAd(function(){ renderWheel(); openOverlay('wheelOverlay'); spinWheel(); },
+    function(){ renderWheel(); openOverlay('wheelOverlay'); });
 });
 $('wheelCoinBtn').addEventListener('click',function(){
   if(wheelSpinning||coins<20)return;
-  coins-=20; refreshStats(); spinWheel();
+  coins-=20; refreshStats(); saveGame(); spinWheel();
 });
 /* --- friend challenge codes --- */
 var friendChallenge=null;
@@ -2840,7 +2997,7 @@ function checkFriendChallenge(){
   if(!friendChallenge)return;
   if(score-friendChallenge.start>=friendChallenge.target){
     friendChallenge=null; stats.friendWins++;
-    coins+=60; refreshStats(); sndWin(); checkAchievements();
+    coins+=60; refreshStats(); sndWin(); checkAchievements(); saveGame();
     showToast('🏆 你贏了好友挑戰！獎勵 +60 幣');
   }
 }
@@ -2881,7 +3038,7 @@ $('eventClaimBtn').addEventListener('click',function(){
   var ev=currentEvent();
   if(eventClaimed||totalClears()-eventBase<ev.target)return;
   eventClaimed=true; stats.eventClaims++;
-  coins+=ev.reward; refreshStats(); sndWin(); checkAchievements(); renderEvent();
+  coins+=ev.reward; refreshStats(); sndWin(); checkAchievements(); renderEvent(); saveGame();
   showToast('🎉 活動獎勵入帳 +'+ev.reward+' 幣！');
 });
 $('eventGoBtn').addEventListener('click',function(){
@@ -2912,7 +3069,7 @@ function renderLeague(){
   if(canClaim){
     $('leagueClaimBtn').addEventListener('click',function(){
       claimedLeague[cur.name]=true; coins+=cur.reward;
-      refreshStats(); sndWin(); renderLeague();
+      refreshStats(); sndWin(); renderLeague(); saveGame();
       showToast('🏅 聯賽獎勵入帳 +'+cur.reward+' 幣！');
     });
   }
@@ -2922,7 +3079,7 @@ var shareClicked=false, shareGiftClaimed=false;
 function grantShareGift(){
   if(shareGiftClaimed){ showToast('🎁 分享禮包已經領過了'); return; }
   shareGiftClaimed=true; stats.shares++;
-  coins+=30; refreshStats(); sndCoin();
+  coins+=30; refreshStats(); sndCoin(); saveGame();
   var b=$('shareGiftBtn');
   if(b){ b.disabled=true; b.textContent='✅ 分享禮包已領取 +30 幣'; }
   showToast('🎁 分享禮包入帳 +30 幣，謝謝你分享！');
@@ -2940,12 +3097,201 @@ $('shareGiftBtn').addEventListener('click',function(){
   else showToast('先點一個分享按鈕，再回來領禮包');
 });
 
+
+/* ================= Persistence (localStorage, this device only) =================
+   Saved: coins/score/relief/stats/stars/maxLevelReached, unlocked tools/skins/
+   toys, selected skin/spin/slime/tool, vs progress, bestChallenge, earnedAch,
+   claimedLeague, daily state (login/chest/daily challenge/task claims by name/
+   event), shareGiftClaimed, soundOn, streak + lastLoginDate.
+   NOT saved: proTrial, trialTools, noAds, combo, in-level progress, timers,
+   dailyOverride. A corrupt save falls back to defaults instead of crashing. */
+var SAVE_KEY='shuya_save_v1';
+var saveReady=false;
+function dateStr(d){
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function todayStr(){ return dateStr(new Date()); }
+function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return dateStr(d); }
+function saveNum(v,fb){ v=Number(v); return (isFinite(v)&&v>=0)?v:fb; }
+function isObj(v){ return !!v&&typeof v==='object'&&!Array.isArray(v); }
+function boolMap(v){
+  var o={};
+  if(isObj(v))Object.keys(v).forEach(function(k){ if(v[k])o[k]=true; });
+  return o;
+}
+function mergeBoolMap(defaults,v){
+  var o={};
+  Object.keys(defaults).forEach(function(k){ o[k]=!!defaults[k]; });
+  if(isObj(v))Object.keys(v).forEach(function(k){ if(typeof v[k]==='boolean')o[k]=v[k]; });
+  return o;
+}
+function saveGame(){
+  if(!saveReady)return;
+  try{
+    var taskClaimed={};
+    dailyTasks.forEach(function(t){ if(t.claimed)taskClaimed[t.name]=true; });
+    var data={
+      version:1,
+      savedDate:todayStr(),
+      coins:coins, score:score, relief:relief, stats:stats,
+      stars:stars, maxLevelReached:maxLevelReached,
+      unlockedTools:unlockedTools, unlockedSkins:unlockedSkins, unlockedToys:unlockedToys,
+      selectedSkin:selectedSkin, selectedSpin:selectedSpin, selectedSlime:selectedSlime,
+      selectedTool:selectedTool,
+      vs:vs, bestChallenge:bestChallenge,
+      earnedAch:earnedAch, claimedLeague:claimedLeague,
+      loginClaimed:loginClaimed, chestClaimed:chestClaimed,
+      dailyChallengeDone:dailyChallengeDone,
+      dailyTaskClaimed:taskClaimed, dailyTaskBase:dailyTaskBase,
+      dailyComboMax:dailyComboMax, wheelFreeUsed:wheelFreeUsed,
+      eventClaimed:eventClaimed, eventBase:eventBase,
+      shareGiftClaimed:shareGiftClaimed,
+      soundOn:soundOn, streak:streak, lastLoginDate:lastLoginDate
+    };
+    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+  }catch(e){ /* storage unavailable (private mode / sandbox): keep playing in-memory */ }
+}
+function loadSave(){
+  var data=null;
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(raw)data=JSON.parse(raw);
+  }catch(e){ data=null; }
+  if(!isObj(data))data=null;
+  var today=todayStr(), yesterday=yesterdayStr();
+  if(data){
+    coins=Math.floor(saveNum(data.coins,0));
+    score=Math.floor(saveNum(data.score,0));
+    relief=Math.min(100,Math.floor(saveNum(data.relief,0)));
+    if(isObj(data.stats)){
+      Object.keys(stats).forEach(function(k){ stats[k]=saveNum(data.stats[k],stats[k]); });
+    }
+    stars={};
+    if(isObj(data.stars)){
+      Object.keys(data.stars).forEach(function(k){
+        var lv=parseInt(k,10), st=Math.floor(saveNum(data.stars[k],0));
+        if(lv>=1&&lv<=30&&st>=1)stars[lv]=Math.min(3,st);
+      });
+    }
+    maxLevelReached=Math.max(1,Math.min(30,Math.floor(saveNum(data.maxLevelReached,30))||30));
+    unlockedTools=mergeBoolMap(unlockedTools,data.unlockedTools);
+    unlockedSkins=mergeBoolMap(unlockedSkins,data.unlockedSkins);
+    unlockedToys=mergeBoolMap(unlockedToys,data.unlockedToys);
+    if(SKINS.some(function(x){return x.id===data.selectedSkin}))selectedSkin=data.selectedSkin;
+    if(TOY_SKINS.some(function(x){return x.id===data.selectedSpin&&x.kind==='spin'}))selectedSpin=data.selectedSpin;
+    if(TOY_SKINS.some(function(x){return x.id===data.selectedSlime&&x.kind==='slime'}))selectedSlime=data.selectedSlime;
+    if(TOOLS.some(function(x){return x.id===data.selectedTool}))selectedTool=data.selectedTool;
+    if(isObj(data.vs)){
+      vs.you=Math.floor(saveNum(data.vs.you,0));
+      vs.Muse=Math.floor(saveNum(data.vs.Muse,0));
+      vs.youWins=Math.floor(saveNum(data.vs.youWins,0));
+      vs.claudeWins=Math.floor(saveNum(data.vs.claudeWins,0));
+      vs.target=300;
+    }
+    bestChallenge={};
+    if(isObj(data.bestChallenge)){
+      Object.keys(data.bestChallenge).forEach(function(k){
+        if(GAMES[k])bestChallenge[k]=Math.floor(saveNum(data.bestChallenge[k],0));
+      });
+    }
+    earnedAch=boolMap(data.earnedAch);
+    claimedLeague=boolMap(data.claimedLeague);
+    shareGiftClaimed=!!data.shareGiftClaimed;
+    if(typeof data.soundOn==='boolean')soundOn=data.soundOn;
+  }
+  /* Consecutive-login streak */
+  var prevLogin=(data&&typeof data.lastLoginDate==='string')?data.lastLoginDate:'';
+  var prevStreak=data?Math.max(1,Math.floor(saveNum(data.streak,1))||1):1;
+  if(!data)streak=1;
+  else if(prevLogin===today)streak=prevStreak;
+  else if(prevLogin===yesterday)streak=prevStreak+1;
+  else streak=1;
+  lastLoginDate=today;
+  /* Daily reset when the save is not from today */
+  var savedDate=(data&&typeof data.savedDate==='string')?data.savedDate:'';
+  if(!data||savedDate!==today){
+    loginClaimed=false; chestClaimed=false; dailyChallengeDone=false;
+    dailyComboMax=0; wheelFreeUsed=false;
+    dailyTaskBase={};
+    dailyTasks.forEach(function(t){ t.claimed=false; dailyTaskBase[t.name]=t.get(); });
+    eventClaimed=false; eventBase=totalClears();
+  }else{
+    loginClaimed=!!data.loginClaimed;
+    chestClaimed=!!data.chestClaimed;
+    dailyChallengeDone=!!data.dailyChallengeDone;
+    dailyComboMax=Math.floor(saveNum(data.dailyComboMax,0));
+    wheelFreeUsed=!!data.wheelFreeUsed;
+    var claimedByName=isObj(data.dailyTaskClaimed)?data.dailyTaskClaimed:{};
+    dailyTaskBase={};
+    dailyTasks.forEach(function(t){
+      t.claimed=!!claimedByName[t.name];
+      dailyTaskBase[t.name]=(isObj(data.dailyTaskBase)&&isFinite(Number(data.dailyTaskBase[t.name])))
+        ? Number(data.dailyTaskBase[t.name]) : t.get();
+    });
+    eventClaimed=!!data.eventClaimed;
+    eventBase=saveNum(data.eventBase,totalClears());
+  }
+  saveReady=true;
+  saveGame(); /* persist streak/date/daily reset right away */
+}
+window.addEventListener('beforeunload',saveGame);
+window.addEventListener('pagehide',saveGame);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')saveGame();
+});
+
+/* ================= Platform labels ================= */
+function applyPlatformLabels(){
+  if(!IS_NATIVE)return; /* web labels already say 贊助訊息 */
+  $('adCoinBtn').textContent='🎬 看獎勵廣告 +40 幣';
+  $('doubleBtn').textContent='🎬 看獎勵廣告，本關金幣 x2';
+  $('failToolAdBtn').textContent='🎬 看獎勵廣告試用工具並重玩';
+  $('reviveBtn').textContent='🎬 看獎勵廣告續命 +15 秒';
+  $('toolAdCoinBtn').textContent='🎬 看獎勵廣告賺 40 幣';
+  $('toolAdBtn').textContent='🎬 看獎勵廣告，提前試用';
+  $('wheelAdBtn').textContent='🎬 看獎勵廣告再轉一次';
+  $('wheelHint').textContent='每天免費轉一次，獎勵直接入帳；看獎勵廣告或用金幣可以再轉。';
+  $('rewardTag').textContent='獎勵廣告';
+  $('footRewardWord').textContent='看獎勵廣告';
+  $('footAdNote').textContent='App 版廣告由 Google AdMob 提供';
+  $('proTrialBtn').textContent='免費試用 Pro 工具（本次開啟）';
+  $('noAdsTrialBtn').textContent='🚫 去廣告試用（本次開啟）';
+  $('storeCard').innerHTML='<b>📱 遊戲舒壓 App 版</b><br/>正式訂閱由 App Store / Google Play 處理，獎勵廣告由 Google AdMob 提供；遊戲進度保存在這台裝置上。';
+}
+
 /* ================= Init ================= */
+loadSave();
+applyPlatformLabels();
+$('soundBtn').textContent=soundOn?'🔊':'🔇';
 refreshStats(); refreshVs(); refreshLevelBtn(); refreshDailyDot(); renderLeague();
 loadGame('pimple');
+syncPrivacyRoute();
 
-/* ================= AdSense: request every ad unit on the page ================= */
+/* ================= AdSense: request every ad unit on the page (web only) =================
+   Native App 版不請求 AdSense；橫幅／插頁改用 AdMob（@capacitor-community/admob，
+   打包階段接，版位在原生環境以 CSS 隱藏）。
+   版位預設收起（見 v2.4.1 CSS）：只有廣告真的填入才展開到封頂高度，
+   未填滿／被擋／審查中都不會留下一大塊空白蓋住遊戲畫面。 */
+function watchAdSlots(){
+  document.querySelectorAll('ins.adsbygoogle').forEach(function(el){
+    var box=el.closest('.ad-banner,.native-ad,.bottom-ad,.interstitial');
+    if(!box)return;
+    function sync(){
+      var status=el.getAttribute('data-ad-status');
+      var frame=el.querySelector('iframe');
+      var filled=status==='filled'||(status!=='unfilled'&&!!frame&&frame.offsetHeight>=40);
+      box.classList.toggle('ad-on',filled);
+      if(box.classList.contains('bottom-ad'))document.body.classList.toggle('bottom-ad-on',filled);
+    }
+    sync();
+    try{
+      new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['data-ad-status','style'],childList:true,subtree:true});
+    }catch(e){}
+  });
+}
+watchAdSlots();
 window.addEventListener('load',function(){
+  if(IS_NATIVE)return;
   document.querySelectorAll('ins.adsbygoogle').forEach(function(el){
     if(el.id==='interstitialAd') return; /* requested when the win modal opens, so it has real width */
     try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
@@ -2953,6 +3299,7 @@ window.addEventListener('load',function(){
 });
 var interstitialRequested=false;
 function requestInterstitialAd(){
+  if(IS_NATIVE||noAds)return; /* App 版插頁改用 AdMob，打包階段接 */
   if(interstitialRequested) return; interstitialRequested=true;
   try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
 }
