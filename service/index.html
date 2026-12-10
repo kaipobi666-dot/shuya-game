@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>代做服務 — 履歷・簡報・文案・Excel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+:root{
+--bg:#ffffff; --bg-soft:#f3f5f2; --surface:#ffffff; --surface-2:#eef1ee;
+--ink:#141814; --muted:#5d6a60; --line:#dde2dc;
+--accent:#0c6b4f; --accent-dark:#084c38; --accent-soft:#e6f3ed;
+--amber:#b45309; --amber-soft:#fef3c7;
+--dark:#0f1f19; --dark-ink:#eef6f1; --dark-muted:#9db8a9;
+--radius:18px;
+--shadow:0 12px 32px rgba(12,40,28,.09);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0f1411; --bg-soft:#171e19; --surface:#1a221c; --surface-2:#222b24;
+--ink:#edf2ee; --muted:#9aa89e; --line:#2c362e;
+--accent:#3ec48d; --accent-dark:#3ec48d; --accent-soft:#1d2f26;
+--amber:#fbbf24; --amber-soft:#2e2410;
+--shadow:0 12px 32px rgba(0,0,0,.35);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;text-decoration:none;font-size:18px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;flex:none}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:999px}
+.nav-links a:hover{color:var(--ink);background:var(--bg-soft)}
+.nav-links button.nav-mail{font:inherit;background:none;border:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:999px}
+.nav-links button.nav-mail:hover{color:var(--ink);background:var(--bg-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.15s;line-height:1;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+@media(prefers-color-scheme:dark){.btn-primary{color:#07130d}}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media(max-width:720px){.nav-links a:not(:last-child),.nav-links .nav-mail{display:none}}
+
+/* Hero */
+.hero{padding:52px 0 44px;background:var(--bg);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr.95fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(36px,6vw,58px);line-height:1.12;font-weight:900;margin:14px 0 16px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -12px 0 var(--accent-soft)}
+.hero p.lead{font-size:17px;color:var(--muted);margin:0 0 22px;max-width:520px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line)}
+.pill b{color:var(--accent)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero-note{margin-top:14px;font-size:13px;color:var(--muted)}
+/* mock stack */
+.stack{position:relative;min-height:380px}
+.mock{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+.mock-resume{width:72%;left:0;top:6px;z-index:2}
+.mock-ppt{width:68%;right:0;top:118px;z-index:3}
+.mock-excel{width:62%;left:8%;bottom:0;z-index:1}
+.mock h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.mock.name{font-weight:900;font-size:20px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);margin:7px 0}
+.bar.accent{background:var(--accent);opacity:.85}
+.slide-title{font-weight:900;font-size:18px;line-height:1.3}
+.slide-bars{display:flex;gap:6px;align-items:end;height:52px;margin-top:12px}
+.slide-bars i{flex:1;background:var(--accent);border-radius:6px 6px 0 0;display:block}
+.slide-bars i:nth-child(2){background:#f59e0b}
+.slide-bars i:nth-child(3){background:#334155;opacity:.25}
+table.mini{width:100%;border-collapse:collapse;font-size:12px}
+table.mini td,table.mini th{border:1px solid var(--line);padding:5px 7px;text-align:left}
+table.mini th{background:var(--accent-soft);font-weight:700}
+.price-tag{position:absolute;right:14px;top:14px;background:var(--amber-soft);color:var(--amber);font-weight:900;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--amber) 25%,transparent)}
+@media(max-width:520px){.stack{min-height:420px}.mock-resume{width:88%}.mock-ppt{width:84%}.mock-excel{width:80%}}
+
+/* Sections */
+section{padding:56px 0}
+.section-soft{background:var(--bg-soft)}
+.section-dark{background:var(--dark);color:var(--dark-ink)}
+.section-dark.muted{color:var(--dark-muted)}
+.sec-head{max-width:680px;margin-bottom:28px}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 10px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.section-dark.sec-head p{color:var(--dark-muted)}
+
+/* Services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--accent)}
+.card-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.card h3{margin:2px 0 0;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.card ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px}
+.card ul li{padding:4px 0 4px 20px;position:relative}
+.card ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+.card-foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:900;font-size:20px}
+.price small{font-size:12px;color:var(--muted);font-weight:500}
+.turn{font-size:12px;color:var(--muted);text-align:right;line-height:1.4}
+
+/* Calculator */
+.calc{display:grid;grid-template-columns:1.1fr.9fr;gap:20px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px}
+@media(prefers-color-scheme:dark){.panel{background:#1a221c;border-color:#2c362e}}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:7px;color:var(--dark-muted)}
+@media(prefers-color-scheme:dark){.field label{color:var(--muted)}}
+select,input[type="text"],input[type="date"],textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 13px;font-size:15px;font-family:inherit}
+.section-dark select,.section-dark input,.section-dark textarea{background:#fff;color:#111;border-color:transparent}
+@media(prefers-color-scheme:dark){.section-dark select,.section-dark input,.section-dark textarea{background:#0f1411;color:#edf2ee;border-color:#2c362e}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.chip.active{background:#fff;color:#0f1f19;border-color:#fff}
+@media(prefers-color-scheme:dark){.chip.active{background:var(--accent);color:#07130d;border-color:var(--accent)}}
+input[type="range"]{width:100%;accent-color:var(--accent)}
+.estimate{text-align:left}
+.estimate.big{font-size:42px;font-weight:900;line-height:1;font-family:"Noto Serif TC",serif}
+.estimate.range{color:var(--dark-muted);font-size:14px;margin-top:6px}
+.breakdown{margin-top:18px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:14px}
+.breakdown div{display:flex;justify-content:space-between;padding:5px 0;color:var(--dark-muted)}
+.breakdown div b{color:var(--dark-ink)}
+@media(prefers-color-scheme:dark){.breakdown div{color:var(--muted)}.breakdown div b{color:var(--ink)}}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+/* Examples tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.example{display:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.example.active{display:block}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.ba{grid-template-columns:1fr}}
+.ba-box{border-radius:14px;padding:18px;font-size:14px;line-height:1.7}
+.ba-before{background:var(--bg-soft);color:var(--muted);border:1px dashed var(--line)}
+.ba-after{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.ba-box h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em}
+.ba-after h4{color:var(--accent)}
+
+/* Copy kit */
+.copy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.copy-grid{grid-template-columns:1fr}}
+.copy-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.copy-card h3{margin:0 0 4px;font-size:16px}
+.copy-card.tag{font-size:12px;color:var(--accent);font-weight:700}
+.copy-text{white-space:pre-wrap;background:var(--bg-soft);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.7;margin:14px 0;flex:1;color:var(--ink)}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 4px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--accent);font-weight:400;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq.ans{padding:0 4px 18px;color:var(--muted);font-size:15px;max-width:760px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.form-grid.full{grid-column:1/-1}
+.output{white-space:pre-wrap;background:var(--dark);color:#e8f2ec;border-radius:16px;padding:18px;font-size:14px;line-height:1.75;min-height:140px}
+@media(prefers-color-scheme:dark){.output{background:#000;border:1px solid var(--line)}}
+.notice{border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);background:var(--amber-soft);border-radius:14px;padding:14px 16px;font-size:14px}
+.notice b{color:var(--amber)}
+@media(prefers-color-scheme:dark){.notice{color:#fde68a}}
+
+footer{padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.small-copy{font:inherit;font-size:13px;background:none;border:none;padding:2px 2px;cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:auto}
+.small-copy:hover{color:var(--accent)}
+.nav-mail-link{font-size:14px;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:999px;text-decoration:none}
+.nav-mail-link:hover{color:var(--ink);background:var(--bg-soft)}
+</style>
+</head>
+<body>
+<header class="nav">
+<div class="wrap nav-in">
+<a class="brand" href="#top"><span class="brand-mark">代</span> 代做服務</a>
+<nav class="nav-links">
+<a href="#services">服務項目</a>
+<a href="#calc">快速估價</a>
+<a href="#examples">成品範例</a>
+<a href="#faq">常見問題</a>
+<a href="mailto:daizuo@muse.ai" class="nav-mail-link" title="用郵件 App 寄信到 daizuo@muse.ai（備用）">開郵件 App</a>
+<a href="#order" class="btn btn-primary btn-sm" style="color:#fff">立即詢問 →</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="hero-badges">
+<span class="pill"><b>NT$300 起</b> 依複雜度報價</span>
+<span class="pill">最快 <b>24 小時</b> 交件</span>
+<span class="pill">免費修改 <b>1 次</b></span>
+</div>
+<h1>你沒時間做的<br>文件，<em>交給我來做。</em></h1>
+<p class="lead">履歷、簡報、文案、Excel、翻譯 — 你只要說要什麼、什麼時候要，我負責做到能直接交出去的水準。交件前先確認方向，不用怕做錯重來。</p>
+<div class="hero-ctas">
+<a href="#calc" class="btn btn-primary">30 秒快速估價</a>
+<a href="#services" class="btn btn-ghost">看全部服務</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px">
+<a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdzo86IBA8S0aFENAF5jMwYiPs55x9WI8tf2a35LqvW-ChAqQ/viewform" target="_blank" rel="noopener" title="代做服務詢問">填寫詢問表單</a>
+<span style="font-size:14px;color:var(--muted)">不想寫信也可以填表單，填完我會用 Email 回覆。</span>
+</div>
+<p class="hero-note">✓ 先報價、確認才開始 &nbsp;·&nbsp; ✓ 中途給你看進度 &nbsp;·&nbsp; ✓ 資料不外流、不留存</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="font-size:14px;font-weight:700">聯絡我（一點就連到）：</span>
+<a class="btn btn-primary btn-sm" href="https://ig.me/m/bot_ai_no.1" target="_blank" rel="noopener">IG 私訊 @bot_ai_no.1</a>
+<a class="btn btn-ghost btn-sm" href="https://www.threads.net/@bot_ai_no.1" target="_blank" rel="noopener">Threads 私訊</a>
+<a class="btn btn-primary btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSdzo86IBA8S0aFENAF5jMwYiPs55x9WI8tf2a35LqvW-ChAqQ/viewform" target="_blank" rel="noopener">寫信給我</a>
+<a class="btn btn-ghost btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=daizuo@muse.ai" target="_blank" rel="noopener">用 Gmail 寫信</a>
+</div>
+<p style="margin:6px 0 0;font-size:13px;color:var(--muted)"><a href="mailto:daizuo@muse.ai" class="small-copy">開郵件 App</a>（備用） · 或 <button type="button" class="small-copy copy-email">複製 Email：daizuo@muse.ai</button> 貼到你的郵件 App 使用</p>
+<p style="margin:8px 0 0;font-size:14px">IG：<a href="https://www.instagram.com/bot_ai_no.1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@bot_ai_no.1</a>（點了看 IG 主頁）</p>
+</div>
+<div class="stack" aria-hidden="true">
+<div class="mock mock-resume">
+<span class="price-tag">履歷 NT$800 起</span>
+<h4>RESUME — 版面示意</h4>
+<div class="name">範例履歷 · 行銷企劃</div>
+<div class="bar accent" style="width:88%"></div>
+<div class="bar" style="width:92%"></div>
+<div class="bar" style="width:64%"></div>
+<div style="font-size:12px;color:var(--muted);margin-top:8px">✦ 示意寫法：把「負責社群」改成帶成果的句子，數字一律以你的實際資料為準，不捏造</div>
+</div>
+<div class="mock mock-ppt">
+<h4>PRESENTATION — 簡報美化示意</h4>
+<div class="slide-title">一頁只講一件事<br>結論先行，圖表輔助</div>
+<div class="slide-bars"><i style="height:28px"></i><i style="height:42px"></i><i style="height:52px"></i><i style="height:38px"></i></div>
+</div>
+<div class="mock mock-excel">
+<h4>EXCEL — 整理格式示意</h4>
+<table class="mini"><tr><th>月份</th><th>訂單</th><th>營收</th></tr><tr><td>範例</td><td>整理後</td><td>自動加總</td></tr><tr><td>範例</td><td>去重完成</td><td>圖表呈現</td></tr></table>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section-soft">
+<div class="wrap">
+<div class="sec-head">
+<h2>十種最常被委託的事</h2>
+<p>每一項都標了起價和大約交期。實際價格看份量和急迫程度，用下方估價器馬上算，或直接填詢問單，我回你確定報價。新增四項 AI 服務：用 AI 幫你做宣傳圖、短影片、配樂和旁白。</p>
+</div>
+<div class="grid" id="serviceGrid"></div>
+<div class="notice" style="margin-top:18px"><b>不接的類型：</b> 代寫學校作業、考試作答、學位論文、造假證明文件。這類我會直接婉拒，其他工作文件、求職、商業用途都歡迎詢問。</div>
+</div>
+</section>
+
+<!-- CALC -->
+<section id="calc" class="section-dark">
+<div class="wrap">
+<div class="sec-head">
+<h2>快速估價器</h2>
+<p>選一選就知道大概多少。這是估算區間，正式報價會在看過你的原始檔案後確認，不會事後加價。</p>
+</div>
+<div class="calc">
+<div class="panel">
+<div class="field">
+<label>服務項目</label>
+<select id="calcService"></select>
+</div>
+<div class="field">
+<label>份量：<span id="qtyLabel"></span></label>
+<input type="range" id="calcQty" min="1" max="50" value="1">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--dark-muted)"><span id="qtyMin"></span><span id="qtyMax"></span></div>
+</div>
+<div class="field">
+<label>複雜程度</label>
+<div class="chips" id="complexChips">
+<button class="chip active" data-mult="1">標準 · 照範本做</button>
+<button class="chip" data-mult="1.3">進階 · 需要設計感</button>
+<button class="chip" data-mult="1.6">高度客製 · 從零發想</button>
+</div>
+</div>
+<div class="field" style="margin-bottom:0">
+<label>交期</label>
+<div class="chips" id="urgencyChips">
+<button class="chip active" data-mult="1" data-mode="general">一般 · 依項目交期</button>
+<button class="chip" data-mult="1.5" data-mode="urgent">急件 · 24 小時</button>
+<button class="chip" data-mult="2" data-mode="rush">特急 · 12 小時</button>
+</div>
+</div>
+</div>
+<div class="panel estimate">
+<div style="font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--dark-muted)">預估價格</div>
+<div class="big" id="estPrice">NT$ 800</div>
+<div class="range" id="estRange">區間 NT$ 800 – 960 · 預計交期 24–48 小時</div>
+<div class="breakdown" id="breakdown"></div>
+<a href="#order" class="btn btn-primary" style="width:100%;margin-top:18px;background:#fff;color:#0f1f19">用這個估價去詢問 →</a>
+<p style="font-size:12px;color:var(--dark-muted);margin:10px 0 0">按下後把估價帶進詢問單，不用重填。</p>
+<div style="margin-top:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:13.5px;line-height:1.7;color:var(--dark-muted)"><b style="color:var(--dark-ink)">付款方式：</b>先免費報價，確認價格與交期才開始。NT$1,000 以下交件後付清；NT$1,000 以上先付一半訂金、交件付尾款。轉帳 / Line Pay 皆可，確認時一起談定。</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section>
+<div class="wrap">
+<div class="sec-head"><h2>流程只有四步</h2><p>你花的時間大概 5 分鐘，剩下的我來。</p></div>
+<div class="steps">
+<div class="step"><div class="step-num">1</div><h3>說需求</h3><p>填下方詢問單，或把原始檔案和想要的樣子丟給我。沒有範本也沒關係，形容就好。</p></div>
+<div class="step"><div class="step-num">2</div><h3>確認報價與方向</h3><p>我回確定價格、交期和做法大綱。你點頭才開始，這步不收費。</p></div>
+<div class="step"><div class="step-num">3</div><h3>中途確認</h3><p>做到一半先給你看版面和方向，偏了馬上調，不等做完才發現不對。</p></div>
+<div class="step"><div class="step-num">4</div><h3>交件 + 修改</h3><p>交付可編輯原檔（Word / PPT / Excel），附一次免費小修改，7 天內提出都可以。</p></div>
+</div>
+</div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="examples" class="section-soft">
+<div class="wrap">
+<div class="sec-head"><h2>改之前 vs 改之後</h2><p>以下是改寫手法的示意範例，非真實客戶成果。範例中的數字位置會以你的實際資料填入，絕不捏造成績。</p></div>
+<div class="tabs">
+<button class="tab active" data-tab="ex-resume">履歷</button>
+<button class="tab" data-tab="ex-copy">商品文案</button>
+<button class="tab" data-tab="ex-ppt">簡報標題</button>
+</div>
+<div class="example active" id="ex-resume">
+<div class="ba">
+<div class="ba-box ba-before"><h4>BEFORE · 原稿</h4>負責公司社群經營，撰寫貼文，處理客服訊息，協助行銷活動，工作認真負責，學習能力強。</div>
+<div class="ba-box ba-after"><h4>AFTER · 優化後</h4><b>社群經營｜用成果說話（示意寫法）</b><br>主責 IG / FB 雙平台，貼文節奏與題材寫清楚；粉絲成長、互動率、回覆時間等數字，改以你提供的實際數據填入 — 例如「粉絲成長 +○○%（填實際數字）」，不替你編數字。</div>
+</div>
+</div>
+<div class="example" id="ex-copy">
+<div class="ba">
+<div class="ba-box ba-before"><h4>BEFORE · 原稿</h4>本產品採用優質材料製作，品質很好，價格實惠，歡迎大家購買，買過的人都說好。</div>
+<div class="ba-box ba-after"><h4>AFTER · 優化後</h4><b>洗 30 次也不變形的一件。</b><br>用加厚磅數棉混紡，領口雙車線固定 — 不是「品質很好」這種空話，是你每一次丟進洗衣機都會想起來的差別。首批 200 件，售完等補貨。</div>
+</div>
+</div>
+<div class="example" id="ex-ppt">
+<div class="ba">
+<div class="ba-box ba-before"><h4>BEFORE · 原稿</h4>標題：第三季業務報告<br>內文：本季業績有所成長，各項指標大致符合預期，下一季將持續努力提升。</div>
+<div class="ba-box ba-after"><h4>AFTER · 優化後</h4><b>標題：先講結論 — 本季成長從哪來（示意寫法）</b><br>一頁只講一件事：成長來源、新客與回購的拆分、下一季要複製的動作。成長幅度以簡報裡的實際數據為準，主管 30 秒就抓到重點。</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COPY KIT -->
+<section>
+<div class="wrap">
+<div class="sec-head">
+<h2>要貼出去接案？文案都寫好了</h2>
+<p>把下面任一段複製，貼到你常用的社團、社群或限時動態就能開始收詢問。不用改字，價格和服務都對得上這一頁。</p>
+</div>
+<div class="copy-grid">
+<div class="copy-card">
+<span class="tag">適合 FB 社團 · 接案社團</span>
+<h3>完整版</h3>
+<div class="copy-text" id="copy1">文件、簡報、文案，快速交件
+
+履歷優化 NT$800 起
+簡報製作/美化 NT$1,200 起
+文案撰寫 NT$300 起
+Excel 資料整理 NT$600 起
+中英翻譯 NT$800 起
+
+✓ 交件前先確認方向，中途給看進度
+✓ 一般 2–3 天交件，急件 24 小時可談
+✓ 交可編輯原檔，含一次免費修改
+
+有需要直接 Email 聯絡 daizuo@muse.ai，或 IG 私訊 @bot_ai_no.1：寫上你要做的東西 + 希望交期，我先免費報價，確認才開始。</div>
+<button class="btn btn-primary copy-btn" data-target="copy1">複製這段</button>
+</div>
+<div class="copy-card">
+<span class="tag">適合 IG · Threads</span>
+<h3>社群版</h3>
+<div class="copy-text" id="copy2">沒時間做履歷/簡報/文案的，看這邊 👀
+
+我接代做：
+履歷優化・簡報美化・商品文案
+Excel 整理・中英翻譯
+300 元起，先報價才開始做
+
+趕時間的可以急件，最快 24h
+想要的直接私訊這個帳號，或 Email 到 daizuo@muse.ai，寫上「項目+交期」
+我回你價格，不用先付錢才知道多少</div>
+<button class="btn btn-primary copy-btn" data-target="copy2">複製這段</button>
+</div>
+<div class="copy-card">
+<span class="tag">適合 LINE · 限時動態</span>
+<h3>簡短版</h3>
+<div class="copy-text" id="copy3">履歷 / 簡報 / 文案 / Excel / 翻譯
+NT$300 起 · 最快 24 小時交件
+先免費報價，確認方向才開始
+Email 到 daizuo@muse.ai，或 IG 私訊 @bot_ai_no.1，寫上項目和交期即可</div>
+<button class="btn btn-primary copy-btn" data-target="copy3">複製這段</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="section-soft">
+<div class="wrap">
+<div class="sec-head"><h2>填詢問單，我來報價</h2><p>最快的方式：點「寫信給我」開啟詢問表單，填完送出就寄到我這裡；或用 Gmail 一鍵寫信（收件人已填好）。也可以點上方「填寫詢問表單」或下方 IG 私訊按鈕，一點就連到我，不用先付錢。付款：NT$1,000 以下交件後付清，以上先付一半訂金、交件付尾款（轉帳 / Line Pay 皆可）。</p></div>
+<div style="background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:16px;padding:18px 20px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+<div style="flex:1;min-width:240px">
+<div style="font-weight:900;font-size:17px;margin-bottom:4px">代做服務詢問</div>
+<div style="font-size:14px;color:var(--muted)">不想寫信也可以填表單，填完我會用 Email 回覆。</div>
+</div>
+<a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdzo86IBA8S0aFENAF5jMwYiPs55x9WI8tf2a35LqvW-ChAqQ/viewform" target="_blank" rel="noopener" title="代做服務詢問" style="flex:none">填寫詢問表單</a>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="order-grid">
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px">
+<div class="form-grid">
+<div class="field" style="margin:0"><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px">服務項目</label><select id="fService"></select></div>
+<div class="field" style="margin:0"><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px">希望交期</label><input type="date" id="fDate"></div>
+<div class="full field" style="margin:0"><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px">你的需求（越具體越好）</label><textarea id="fDetail" rows="4" placeholder="例：我要投行銷企劃的履歷，現在有一份舊版，想強調社群成績，下週三前要…"></textarea></div>
+<div class="field" style="margin:0"><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px">預算範圍（選填）</label><select id="fBudget"><option>先報價再說</option><option>NT$ 500 以內</option><option>NT$ 500 – 1,500</option><option>NT$ 1,500 – 3,000</option><option>NT$ 3,000 以上</option></select></div>
+<div class="field" style="margin:0"><label style="display:block;font-weight:700;font-size:13px;margin-bottom:6px">怎麼稱呼你（選填）</label><input type="text" id="fName" placeholder="例：小林"></div>
+</div>
+<button class="btn btn-primary" id="genBtn" style="width:100%;margin-top:16px">產生詢問訊息 ↓</button>
+</div>
+<div>
+<div class="output" id="output">你的詢問訊息會出現在這裡。
+
+先選左邊的項目、寫下需求，按「產生詢問訊息」，這裡就會整理成可以直接傳送的完整文字。</div>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
+<a class="btn btn-primary" href="https://ig.me/m/bot_ai_no.1" target="_blank" rel="noopener">IG 私訊 @bot_ai_no.1（一點就開）</a>
+<a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdzo86IBA8S0aFENAF5jMwYiPs55x9WI8tf2a35LqvW-ChAqQ/viewform" target="_blank" rel="noopener" style="background:var(--accent-dark)">寫信給我</a>
+<a class="btn btn-ghost" id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=daizuo@muse.ai" target="_blank" rel="noopener">用 Gmail 寫信</a>
+<a class="btn btn-ghost" href="https://www.threads.net/@bot_ai_no.1" target="_blank" rel="noopener">Threads 私訊</a>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:10px"><button type="button" id="copyOutput" class="small-copy">複製上面整理好的訊息文字</button> · <a href="mailto:daizuo@muse.ai" class="small-copy">開郵件 App</a>（備用） · <button type="button" class="small-copy copy-email">複製 Email：daizuo@muse.ai</button>（備用，貼到郵件 App 使用）</p>
+<p style="font-size:13px;color:var(--muted);margin-top:8px">小提醒：原始檔案（舊履歷、原始數據）等確認報價後再傳就好，詢問階段不用先給。IG 私訊開啟後，把上面整理好的訊息貼上送出即可；「寫信給我」會開啟詢問表單，填完送出就寄到我這裡；「用 Gmail 寫信」會開啟 Gmail 寫信，收件人、主旨與內文都已帶入。</p>
+</div>
+</div>
+</div>
+</section>
+<style>@media(max-width:760px){.order-grid{grid-template-columns:1fr!important}}</style>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="wrap" style="max-width:820px">
+<div class="sec-head"><h2>常見問題</h2></div>
+<div class="faq">
+<details><summary>要先付錢嗎？怎麼付？</summary><div class="ans">先免費報價，確認價格和交期才開始。金額 NT$1,000 以下交件後付清；以上先付一半訂金、交件付尾款。付款方式在確認時一起談（轉帳 / Line Pay 皆可）。</div></details>
+<details><summary>做完不喜歡怎麼辦？</summary><div class="ans">流程裡有「中途確認」，方向偏了在做完前就會發現。每件含一次免費小修改（改文字、換配色、調版面）；如果中途確認時覺得完全不對，可以直接喊停，不收製作費。</div></details>
+<details><summary>我的資料會不會外流？</summary><div class="ans">不會。檔案只用在這次製作，交件後 7 天刪除原始檔。你也可以先把姓名、電話等敏感欄位遮掉再給我，最後自己填回去。</div></details>
+<details><summary>真的趕，明天早上就要，能做嗎？</summary><div class="ans">選估價器的「特急」看價格，履歷和文案這類短件通常可以 12 小時內；簡報和報告要看頁數。先填詢問單註明死線，我回你能不能接，接不了會直接說，不會硬接誤事。</div></details>
+<details><summary>可以長期配合嗎？例如每週固定文案</summary><div class="ans">可以。長期配合（每月 4 件以上）有包月價，大約單件價的 8 折，適合店家社群文案、固定報表整理。詢問時註明「想談包月」就好。</div></details>
+<details><summary>學生作業、論文可以代寫嗎？</summary><div class="ans">不行，這類我一律婉拒。可以幫的是履歷、自傳、讀書計畫的潤稿和排版 — 內容是你的，我幫你表達得更好。</div></details>
+</div>
+<div style="text-align:center;margin-top:36px">
+<h3 style="font-family:'Noto Serif TC',serif;font-size:24px;margin:0 0 8px">先拿到一個報價，再決定也不遲。</h3>
+<p style="color:var(--muted);margin:0 0 16px">報價免費、不用先付錢，5 分鐘填完。</p>
+<a href="#order" class="btn btn-primary">填詢問單 →</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<span><b style="color:var(--ink)">代做服務</b> · 履歷 / 簡報 / 文案 / Excel / 翻譯</span>
+<span>IG：<a href="https://www.instagram.com/bot_ai_no.1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@bot_ai_no.1</a></span>
+<span>聯絡：<a href="https://ig.me/m/bot_ai_no.1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">IG 私訊 @bot_ai_no.1</a> · <a href="https://www.threads.net/@bot_ai_no.1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Threads</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdzo86IBA8S0aFENAF5jMwYiPs55x9WI8tf2a35LqvW-ChAqQ/viewform" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">寫信給我</a> · <a href="https://mail.google.com/mail/?view=cm&fs=1&to=daizuo@muse.ai" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">用 Gmail 寫信</a> · <a href="mailto:daizuo@muse.ai" class="small-copy">開郵件 App</a>（備用） <button type="button" class="small-copy copy-email">(複製 Email)</button></span>
+<span>NT$300 起 · 先報價後製作 · 含一次免費修改</span>
+</div>
+</footer>
+
+<div class="toast" id="toast">已複製 ✓</div>
+
+<script>
+var SERVICES=[
+{id:'resume',name:'履歷與自傳優化',price:800,unit:'份',qtyLabel:'1 份',minLabel:'1 份',maxLabel:'多份/雙語',baseQty:1,perUnit:0,desc:'把流水帳改成有數字、有成果的履歷',turn:'24–48 小時',includes:['ATS 關鍵字優化','成果量化改寫','版面美化（含 PDF + 可編輯檔）'],icon:'M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5M10 16h5'},
+{id:'ppt',name:'簡報製作 / 美化',price:1200,unit:'10 頁',qtyLabel:'10 頁',minLabel:'5 頁',maxLabel:'50 頁',baseQty:10,perUnit:110,desc:'內容不變，變得一看就懂、一聽就記得',turn:'2–3 天',includes:['結構與標題重寫','整套視覺設計','講者備註稿'],icon:'M4 5h16v10H4z M12 15v4 M8 21h8'},
+{id:'copy',name:'文案撰寫',price:300,unit:'篇',qtyLabel:'1 篇',minLabel:'1 篇',maxLabel:'20 篇',baseQty:1,perUnit:250,desc:'社群貼文、商品頁、品牌介紹，寫到想買單',turn:'24 小時起',includes:['3 個標題版本挑選','依平台調整語氣','含 CTA 與 Hashtag 建議'],icon:'M5 5h14M5 10h14M5 15h8'},
+{id:'excel',name:'Excel 資料整理',price:600,unit:'組資料',qtyLabel:'1 組資料',minLabel:'1 組',maxLabel:'10 組',baseQty:1,perUnit:450,desc:'雜亂表格變成能直接做決策的報表',turn:'24–48 小時',includes:['資料清洗與去重','樞紐分析 + 圖表','公式自動化'],icon:'M4 4h16v16H4z M4 10h16M10 4v16M16 4v16'},
+{id:'trans',name:'中英翻譯',price:800,unit:'1000 字',qtyLabel:'1000 字',minLabel:'500 字',maxLabel:'20000 字',baseQty:1,perUnit:700,desc:'不是逐字硬翻，是讀起來像原文寫的',turn:'依字數 1–3 天',includes:['商業 / 網站 / 摘要文件','術語統一對照','潤稿級自然語感'],icon:'M4 6h9M8 4v2c0 4-2 7-4 8M6 9c1 2 3 4 6 5M13 20l4-9 4 9M14.5 17h5'},
+{id:'report',name:'報告與文件整理',price:1000,unit:'份',qtyLabel:'1 份',minLabel:'1 份',maxLabel:'5 份',baseQty:1,perUnit:850,desc:'會議紀錄、企劃書、市場整理，交出能用的版本',turn:'2–4 天',includes:['重點摘要 + 結論先行','圖表化呈現','Word 可編輯原檔'],icon:'M6 3h12v18H6z M9 8h6M9 12h6M9 16h4'},
+{id:'aiimg',name:'AI 圖片製作',price:200,unit:'張',qtyLabel:'1 張',minLabel:'1 張',maxLabel:'10 張',baseQty:1,perUnit:150,desc:'用 AI 幫你做宣傳圖：社群貼文圖、商品情境圖、活動主視覺',turn:'24 小時起',includes:['依用途與風格生成','文字與版面後製','高解析成品檔交付'],icon:'M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 4 M9 9h.01'},
+{id:'aivideo',name:'AI 影片製作',price:800,unit:'支',qtyLabel:'1 支',minLabel:'1 支',maxLabel:'10 支',baseQty:1,perUnit:700,desc:'用 AI 幫你做短影片：30 秒內宣傳片、Reels、商品介紹',turn:'24–48 小時',includes:['30 秒內短影片','字幕與節奏剪輯','直式 9:16 交付'],icon:'M4 6h12v12H4z M16 10l4-2v8l-4-2'},
+{id:'music',name:'音樂製作',price:500,unit:'首',qtyLabel:'1 首',minLabel:'1 首',maxLabel:'10 首',baseQty:1,perUnit:400,desc:'用 AI 幫你做配樂：30 秒原創音樂，影片、店面、簡報都適用',turn:'24 小時起',includes:['30 秒原創配樂','依氛圍與用途客製','MP3 / WAV 交付'],icon:'M9 18V6l10-2v11 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M19 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0'},
+{id:'voice',name:'旁白配音',price:300,unit:'分鐘',qtyLabel:'1 分鐘',minLabel:'1 分鐘',maxLabel:'10 分鐘',baseQty:1,perUnit:250,desc:'用 AI 幫你做旁白：中文配音，語速與語氣可指定',turn:'24 小時起',includes:['中文旁白配音','語速與語氣可調整','MP3 / WAV 交付'],icon:'M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3 M6 11a6 6 0 0 0 12 0 M12 17v4'}
+];
+var grid=document.getElementById('serviceGrid');
+SERVICES.forEach(function(s){
+var el=document.createElement('article');el.className='card';
+el.innerHTML='<div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+s.icon+'"/></svg></div>'
++'<h3>'+s.name+'</h3><p>'+s.desc+'</p><ul>'+s.includes.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'
++'<div class="card-foot"><div class="price">NT$ '+s.price.toLocaleString()+' <small>起 / '+s.unit+'</small></div><div class="turn">交期<br>'+s.turn+'</div></div>'
++'<button class="btn btn-ghost btn-sm pick" data-id="'+s.id+'" style="width:100%">用這個估價 →</button>';
+grid.appendChild(el);
+});
+// selects
+var calcService=document.getElementById('calcService'), fService=document.getElementById('fService');
+SERVICES.forEach(function(s){calcService.innerHTML+='<option value="'+s.id+'">'+s.name+'（NT$'+s.price.toLocaleString()+' 起）</option>'; fService.innerHTML+='<option value="'+s.id+'">'+s.name+'</option>';});
+var complexMult=1, urgencyMult=1, urgencyMode='general';
+function svc(){return SERVICES.find(function(s){return s.id===calcService.value})||SERVICES[0]}
+function updateCalc(){
+var s=svc(), q=+document.getElementById('calcQty').value;
+// qty mapping: slider 1..50 -> for ppt pages 5..50, trans words steps, else count
+var qtyDisplay, units;
+if(s.id==='ppt'){units=Math.max(5,q); qtyDisplay=units+' 頁'; document.getElementById('qtyLabel').textContent=qtyDisplay; document.getElementById('qtyMin').textContent='5 頁'; document.getElementById('qtyMax').textContent='50 頁';}
+else if(s.id==='trans'){units=q; qtyDisplay=(q*500).toLocaleString()+' 字'; document.getElementById('qtyLabel').textContent=qtyDisplay; document.getElementById('qtyMin').textContent='500 字'; document.getElementById('qtyMax').textContent='25,000 字';}
+else {units=Math.min(q,10); qtyDisplay=units+' '+s.unit; document.getElementById('qtyLabel').textContent=qtyDisplay; document.getElementById('qtyMin').textContent='1 '+s.unit; document.getElementById('qtyMax').textContent='10 '+s.unit;}
+var base;
+if(s.id==='ppt'){base=1200+Math.max(0,units-10)*110;}
+else if(s.id==='trans'){base=800+Math.max(0,units-2)*350;}
+else {base=s.price+Math.max(0,units-1)*s.perUnit;}
+var total=Math.round(base*complexMult*urgencyMult/10)*10;
+var low=total, high=Math.round(total*1.2/10)*10;
+document.getElementById('estPrice').textContent='NT$ '+total.toLocaleString();
+var days = urgencyMode==='general' ? s.turn : (urgencyMode==='urgent' ? '24 小時' : '12 小時內');
+  document.getElementById('estRange').textContent='區間 NT$ '+low.toLocaleString()+' – '+high.toLocaleString()+' · 預計交期 '+days;
+document.getElementById('breakdown').innerHTML=
+'<div><span>基本費（'+s.name+'）</span><b>NT$ '+base.toLocaleString()+'</b></div>'
++'<div><span>複雜程度</span><b>× '+complexMult.toFixed(1)+'</b></div>'
++'<div><span>交期</span><b>× '+urgencyMult.toFixed(1)+'</b></div>'
++'<div><span>含一次免費修改</span><b>NT$ 0</b></div>';
+window._lastEstimate={service:s.name,total:total,range:low+' – '+high,days:days,qty:qtyDisplay};
+}
+calcService.addEventListener('change',updateCalc);
+document.getElementById('calcQty').addEventListener('input',updateCalc);
+function chipGroup(id,cb){var box=document.getElementById(id);box.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;box.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});b.classList.add('active');cb(b);updateCalc();});}
+chipGroup('complexChips',function(b){complexMult=+b.dataset.mult});
+chipGroup('urgencyChips',function(b){urgencyMult=+b.dataset.mult;urgencyMode=b.dataset.mode||'general'});
+document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){calcService.value=b.dataset.id;fService.value=b.dataset.id;updateCalc();document.getElementById('calc').scrollIntoView({behavior:'smooth'});});});
+updateCalc();
+// tabs
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.example').forEach(function(x){x.classList.remove('active')});t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');});});
+// toast + copy
+var toast=document.getElementById('toast'),toastTimer;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);}
+function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){showToast(msg||'已複製 ✓')}).catch(function(){fallback()});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast(msg||'已複製 ✓')}catch(e){showToast('複製失敗，請長按選取文字')}ta.remove();}}
+document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){copyText(document.getElementById(b.dataset.target).innerText.trim(),'文案已複製，貼出去就能接案 ✓');});});
+document.querySelectorAll('.copy-email').forEach(function(b){b.addEventListener('click',function(){copyText('daizuo@muse.ai','Email 已複製 ✓ 貼到你的郵件 App 收件人，或到 IG 私訊我');});});
+// order generator
+function genMsg(){
+var s=SERVICES.find(function(x){return x.id===fService.value});
+var detail=document.getElementById('fDetail').value.trim()||'（尚未填寫，請補充想要的內容、用途和參考範本）';
+var date=document.getElementById('fDate').value||'不急，依一般交期';
+var budget=document.getElementById('fBudget').value;
+var name=document.getElementById('fName').value.trim();
+var est=window._lastEstimate&&window._lastEstimate.service===s.name?('\n參考估價：NT$ '+window._lastEstimate.total.toLocaleString()+'（區間 '+window._lastEstimate.range+'，'+window._lastEstimate.qty+'）'):'';
+var txt='\n項目：'+s.name+'\n希望交期：'+date+'\n預算：'+budget+est+'\n\n需求說明：\n'+detail+(name?'\n\n稱呼：'+name:'')+'\n\n請回覆確定報價與交期，確認後再開始，謝謝！';
+document.getElementById('output').textContent=txt;
+var gmailLink=document.getElementById('gmailLink');if(gmailLink){gmailLink.href='https://mail.google.com/mail/?view=cm&fs=1&to=daizuo@muse.ai&su='+encodeURIComponent('代做服務詢問 — '+s.name)+'&body='+encodeURIComponent(txt);}
+return txt;
+}
+document.getElementById('genBtn').addEventListener('click',function(){genMsg();showToast('詢問訊息已產生 ✓');document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('copyOutput').addEventListener('click',function(){var t=document.getElementById('output').textContent;if(t.indexOf('會出現在這裡')>-1){t=genMsg();}copyText(t,'詢問訊息已複製 ✓');});
+fService.addEventListener('change',function(){calcService.value=fService.value;updateCalc();});
+var d=new Date();d.setDate(d.getDate()+3);document.getElementById('fDate').value=d.toISOString().slice(0,10);
+genMsg();
+</script>
+</body>
+</html>
