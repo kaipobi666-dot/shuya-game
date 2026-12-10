@@ -1,0 +1,2961 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#FF6B4A"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="遊戲舒壓"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"/>
+<title>遊戲舒壓 App</title>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6187255672771396" crossorigin="anonymous"></script>
+<style>
+  button,[role="button"]{min-height:2.25rem}
+  :root{
+    --bg:#FFF6EC; --card:#FFFFFF; --card2:#FFF0D9; --ink:#2B2118; --muted:#8A7A6B;
+    --line:#F0DFC8; --accent:#FF6B4A; --accent2:#FFB020; --green:#2FBF8F; --pink:#FF8FAB;
+    --skin1:#FFE7C6; --skin:#FFD9B3; --skin2:#FFC48F; --shadow:0 10px 30px rgba(120,60,0,.12);
+    --ad-bg:#FFF3F3; --ad-line:#FFD1D1; --gold:#E9A820;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#171210; --card:#241C18; --card2:#2E231C; --ink:#FFF3E6; --muted:#B8A99A; --line:#3A2E26; --shadow:0 10px 30px rgba(0,0,0,.35); --ad-bg:#2A1E1E; --ad-line:#4A2E2E}
+  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .wrap{max-width:720px;margin:0 auto;padding:14px 14px 96px}
+  .stats{display:flex;gap:8px}
+  .stat{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);min-width:0}
+  .stat b{font-size:19px;display:block;line-height:1.15;white-space:nowrap} .stat span{font-size:10px;color:var(--muted);letter-spacing:.05em}
+  .stat .flame{color:var(--accent)}
+  .combo-title{font-size:10px;font-weight:800;color:var(--gold);display:block;min-height:12px;white-space:nowrap}
+  .ad-banner{margin-top:10px;background:var(--ad-bg);border:1.5px solid var(--ad-line);border-radius:14px;padding:8px 12px;display:flex;align-items:flex-start;gap:10px;min-height:56px;overflow:hidden}
+  .ad-tag{font-size:10px;font-weight:800;letter-spacing:.1em;background:#FF6B4A;color:#fff;padding:3px 6px;border-radius:999px;white-space:nowrap}
+  .ad-fill{flex:1;min-width:0;min-height:50px}
+  .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .zone{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:10px 4px;cursor:pointer;text-align:center;font-weight:900;font-size:15px;color:var(--ink)}
+  .zone small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px}
+  .zone.active{border-color:var(--accent);background:linear-gradient(180deg,#FFE9DC,#FFF3E4);box-shadow:0 6px 18px rgba(255,107,74,.20)}
+  @media (prefers-color-scheme: dark){.zone.active{background:#33221B}}
+  .mode-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+  .mode-toggle{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px;flex:1}
+  .mode-toggle button{flex:1;border:none;background:transparent;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted);padding:7px 4px}
+  .mode-toggle button.on{background:var(--accent);color:#fff}
+  .mode-toggle button.on.zen{background:var(--green)}
+  .mode-toggle button.on.free{background:#7C5CD6}
+  .level-btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
+  .level-btn .stars{color:var(--gold);letter-spacing:1px}
+  .tabs{display:grid;gap:8px;margin-top:10px}
+  .tabs.c4{grid-template-columns:repeat(4,1fr)} .tabs.c3{grid-template-columns:repeat(3,1fr)} .tabs.c1{grid-template-columns:1fr}
+  .tab{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px 8px;cursor:pointer;text-align:center;color:var(--ink)}
+  .tab.active{border-color:var(--accent);background:#FFF0E8;box-shadow:0 6px 18px rgba(255,107,74,.18)}
+  @media (prefers-color-scheme: dark){.tab.active{background:#33221B}}
+  .tab .ic{font-size:22px;line-height:1;display:block} .tab span{font-size:12px;font-weight:700;display:block;margin-top:4px} .tab small{font-size:10px;color:var(--muted)}
+  .action-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .act{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 2px;cursor:pointer;font-size:12px;font-weight:800;color:var(--ink)}
+  .act .ic{display:block;font-size:17px;line-height:1.1}
+  .act .dot{position:absolute;top:5px;right:7px;width:9px;height:9px;border-radius:50%;background:#E63946;display:none}
+  .act.has-dot .dot{display:block}
+  .act.pro{border-color:var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#7A5200}
+  @media (prefers-color-scheme: dark){.act.pro{background:#33290F;color:#FFD873}}
+  .card{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .card-head{padding:14px 16px 6px}
+  .card-head h2{margin:0;font-size:19px} .card-head p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px 2px}
+  .tool{position:relative;border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:5px}
+  .tool .tic{font-size:16px}
+  .tool.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tool.locked{opacity:.62}
+  .tool .lock{font-size:10px}
+  .tool .pwr{font-size:9px;color:var(--gold)}
+  .progress{height:10px;background:var(--card2);margin:0 16px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px;transition:width .35s}
+  .timerbar{height:8px;background:var(--card2);margin:6px 16px 0;border-radius:999px;overflow:hidden;border:1px solid var(--line);display:none}
+  .timerbar.show{display:block}
+  .timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),#7ED957);border-radius:999px;transition:width .25s linear}
+  .timerbar.danger i{background:linear-gradient(90deg,#E63946,#FF6B4A)}
+  .progress-row{display:flex;justify-content:space-between;padding:6px 16px 0;font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap}
+  .progress-row .time{font-weight:900;color:var(--ink)}
+  .progress-row .time.danger{color:#E63946}
+  .stage{position:relative;margin:12px 16px 16px;border-radius:18px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .skin{min-height:380px;background:
+    radial-gradient(ellipse 90% 55% at 22% 8%, rgba(255,244,224,.85), rgba(255,244,224,0) 60%),
+    radial-gradient(ellipse 70% 45% at 82% 88%, rgba(214,120,70,.28), rgba(214,120,70,0) 65%),
+    radial-gradient(ellipse 55% 40% at 78% 22%, rgba(255,170,140,.30), rgba(255,170,140,0) 70%),
+    radial-gradient(ellipse at 30% 20%, var(--skin1), var(--skin) 55%, var(--skin2));
+    box-shadow:inset 0 0 60px rgba(150,80,30,.18), inset 0 -30px 50px rgba(150,80,30,.12)}
+  .skin::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:
+    radial-gradient(rgba(146,84,38,.20) 1.1px, transparent 1.4px),
+    radial-gradient(rgba(255,255,255,.20) 1px, transparent 1.3px),
+    radial-gradient(rgba(120,60,25,.10) 2px, transparent 2.4px);
+    background-size:13px 13px, 9px 9px, 34px 34px;background-position:0 0, 4px 6px, 11px 3px}
+  .skin::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:
+    repeating-linear-gradient(63deg, rgba(255,255,255,.045) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-38deg, rgba(120,60,20,.05) 0 1px, transparent 1px 9px)}
+  .pore-bg{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(120,62,26,.30) 0 38%, rgba(120,62,26,.10) 62%, transparent 72%);pointer-events:none;z-index:0}
+  .blotch{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(226,110,80,.20), transparent 68%);pointer-events:none;z-index:0}
+  .finger{position:absolute;width:36px;height:48px;z-index:8;pointer-events:none;border-radius:50% 50% 46% 54%/62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 38% 26%, #FFE9D2 0%, #F6C79B 45%, #E2A173 78%, #C9824F 100%);
+    box-shadow:inset 0 -8px 12px rgba(140,80,40,.35), inset 3px 4px 8px rgba(255,240,220,.7), 0 4px 8px rgba(120,60,25,.30)}
+  .finger::before{content:"";position:absolute;left:24%;top:7%;width:52%;height:34%;border-radius:50% 50% 46% 54%/66% 66% 34% 34%;
+    background:radial-gradient(ellipse at 40% 30%, #FFF6EE, #F3D9C8 70%, #E4BCA4);box-shadow:inset 0 -2px 3px rgba(170,110,80,.4)}
+  .finger::after{content:"";position:absolute;left:18%;bottom:16%;width:64%;height:10%;border-radius:50%;background:rgba(150,85,45,.18)}
+  .pimple{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:2;display:grid;place-items:center;filter:drop-shadow(0 5px 6px rgba(150,50,20,.30))}
+  .pimple .halo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(240,90,60,.42) 0 45%, rgba(240,90,60,.16) 68%, transparent 76%);pointer-events:none}
+  .pimple .base{position:relative;border-radius:50% 50% 48% 52%/56% 56% 44% 44%;
+    background:radial-gradient(circle at 34% 26%, #FFC09A 0%, #F68B64 34%, #E85A3C 68%, #C93A26 100%);
+    box-shadow:inset 0 -7px 12px rgba(120,20,8,.45), inset 0 5px 8px rgba(255,220,190,.55), inset -4px -2px 8px rgba(140,30,10,.30);
+    display:grid;place-items:center;transition:transform .09s cubic-bezier(.34,1.56,.64,1)}
+  .pimple .head{position:relative;border-radius:50% 50% 46% 54%/60% 60% 40% 40%;transform:translateY(-16%);
+    background:radial-gradient(circle at 36% 28%, #FFFEEF 0%, #FFF6C4 42%, #F7DE7E 78%, #EBC24E 100%);
+    box-shadow:0 2px 5px rgba(120,60,0,.35), inset 0 -3px 5px rgba(190,140,20,.45), inset 0 2px 3px rgba(255,255,255,.9)}
+  .pimple .head::after{content:"";position:absolute;left:20%;top:12%;width:34%;height:24%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(1px)}
+  .pimple.pressing .base{transform:scale(1.22,.68)}
+  .pimple.pressing .head{transform:translateY(-4%) scale(1.3,.8)}
+  .pimple .need-badge{position:absolute;top:-14px;right:-16px;z-index:3;font-size:13px;background:rgba(43,33,24,.72);border-radius:999px;padding:1px 5px;pointer-events:none}
+  .pimple.golden .base{background:radial-gradient(circle at 34% 26%, #FFE9A8 0%, #F5C542 40%, #E09A12 75%, #B87708 100%);box-shadow:inset 0 -7px 12px rgba(120,70,0,.5), inset 0 5px 8px rgba(255,246,200,.8), 0 0 18px rgba(245,197,66,.75)}
+  .pimple.golden .head{background:radial-gradient(circle at 36% 28%, #FFFFFF 0%, #FFF3B0 45%, #FFD93C 80%, #F0B90B 100%)}
+  .pimple.golden .halo{background:radial-gradient(circle, rgba(245,197,66,.55) 0 45%, rgba(245,197,66,.18) 68%, transparent 76%)}
+  .pimple.popping{pointer-events:none;animation:popOut .5s cubic-bezier(.2,.8,.3,1) forwards}
+  .pimple.popping .base{animation:baseBurst .5s forwards}
+  @keyframes popOut{22%{transform:translate(-50%,-50%) scale(1.28,.82)}55%{transform:translate(-50%,-50%) scale(.92)}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
+  @keyframes baseBurst{40%{transform:scale(1.35,.6);opacity:1}100%{transform:scale(.3);opacity:0}}
+  .ring{position:absolute;border:2px solid rgba(255,240,200,.85);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;animation:ringOut .45s ease-out forwards}
+  @keyframes ringOut{from{width:10px;height:10px;opacity:.9}to{width:74px;height:74px;opacity:0}}
+  .mark{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle, rgba(200,60,40,.5) 0 40%, rgba(217,79,61,.22) 70%, transparent 78%);transform:translate(-50%,-50%);animation:fadeMark 2.6s forwards;pointer-events:none;z-index:1}
+  @keyframes fadeMark{to{opacity:0}}
+  .particle{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%, #FFFDEE, #FFF0A8 60%, #F2CE5F);pointer-events:none;z-index:5;box-shadow:0 1px 3px rgba(160,100,0,.35)}
+  .droplet{position:absolute;border-radius:60% 60% 60% 60%/80% 80% 40% 40%;background:radial-gradient(circle at 35% 25%, #FFFDEE, #FFEF9E 55%, #EFC44E);pointer-events:none;z-index:5;box-shadow:0 1px 2px rgba(160,100,0,.3)}
+  .splat{position:absolute;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;background:radial-gradient(circle, rgba(255,244,180,.75), rgba(250,220,110,.35) 70%, transparent 80%);transform:translate(-50%,-50%);pointer-events:none;z-index:1;animation:fadeMark 1.8s forwards}
+  .bh{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:2;width:38px;height:38px;display:grid;place-items:center}
+  .bh .pore{width:23px;height:23px;border-radius:50%;
+    background:radial-gradient(circle, rgba(90,45,18,.55) 0 30%, rgba(196,124,70,.5) 52%, rgba(255,220,180,.35) 74%, transparent 78%);
+    box-shadow:inset 0 2px 5px rgba(90,40,10,.55), inset 0 -1px 2px rgba(255,235,200,.5), 0 1px 2px rgba(150,80,30,.25);
+    display:grid;place-items:center;transition:transform .12s}
+  .bh .dot{width:10px;height:10px;border-radius:50% 50% 46% 54%/58% 58% 42% 42%;
+    background:radial-gradient(circle at 34% 26%, #8A6B4A 0%, #4A3420 45%, #170E06 100%);
+    box-shadow:0 1px 2px rgba(60,30,5,.6), inset 0 -2px 3px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,230,190,.35);
+    transition:transform .15s}
+  .bh .dot::after{content:"";display:block;width:3px;height:2px;margin:2px 0 0 2px;border-radius:50%;background:rgba(255,240,210,.75)}
+  .bh.deep .pore{width:30px;height:30px;background:radial-gradient(circle, rgba(40,22,14,.85) 0 34%, rgba(120,66,34,.65) 56%, rgba(255,205,160,.35) 76%, transparent 80%);box-shadow:inset 0 3px 7px rgba(30,14,4,.8), 0 1px 3px rgba(120,60,20,.4)}
+  .bh.deep .dot{width:15px;height:15px;background:radial-gradient(circle at 34% 26%, #5A4632 0%, #241608 48%, #050302 100%)}
+  .bh .need-badge{position:absolute;top:-8px;right:-12px;z-index:3;font-size:12px;background:rgba(43,33,24,.72);border-radius:999px;padding:1px 5px;pointer-events:none}
+  .bh.pressing .pore{transform:scale(1.18)}
+  .bh.pressing .dot{transform:scale(1.3) translateY(-2px)}
+  .bh.wobble{animation:wobble .3s}
+  @keyframes wobble{25%{transform:translate(-54%,-50%)}75%{transform:translate(-46%,-50%)}}
+  .bh.out{pointer-events:none} .bh.out .plug{position:absolute;left:50%;top:42%;width:9px;height:22px;margin-left:-4.5px;border-radius:7px 7px 4px 4px;z-index:3;
+    background:linear-gradient(#241708 0 26%, #6E5636 30%, #F3E3BC 52%, #E8D09C 100%);
+    box-shadow:1px 2px 4px rgba(90,50,10,.4), inset -2px 0 3px rgba(120,85,30,.35);
+    animation:plugOut .55s cubic-bezier(.3,.7,.4,1) forwards}
+  .bh.deep.out .plug{height:30px;width:11px;margin-left:-5.5px}
+  @keyframes plugOut{18%{transform:translateY(-7px) rotate(-4deg)}100%{transform:translateY(-38px) rotate(24deg) scale(.92);opacity:0}}
+  .bh.out .pore{background:radial-gradient(circle, rgba(96,48,20,.5) 0 42%, rgba(196,124,70,.35) 66%, transparent 76%)}
+  .hair{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:2;transform-origin:bottom center;transition:transform .12s;filter:drop-shadow(2px 3px 2px rgba(120,60,20,.30))}
+  .hair svg{display:block;overflow:visible}
+  .hair.pressing{transform:translate(-50%,-100%) scaleY(1.22) scaleX(.94)}
+  .hair.plucked{pointer-events:none;animation:pluckFly .6s cubic-bezier(.3,.7,.4,1) forwards}
+  @keyframes pluckFly{35%{transform:translate(-50%,-138%) scaleY(1.3) rotate(7deg)}100%{transform:translate(-36%,-280%) rotate(30deg);opacity:0}}
+  .hole{position:absolute;width:9px;height:6px;border-radius:50%;background:radial-gradient(ellipse, rgba(96,46,16,.65), rgba(140,80,40,.30) 70%, transparent);transform:translate(-50%,-50%);pointer-events:none;box-shadow:inset 0 1px 2px rgba(80,35,8,.6)}
+  .mouth{background:radial-gradient(ellipse 120% 60% at 50% 0%, #A34A56, #7C2E3B 55%, #5E212D);min-height:380px;padding:26px 14px;box-shadow:inset 0 0 46px rgba(40,5,12,.5)}
+  .gum{background:linear-gradient(#F07E8E, #E26074 45%, #CE4A60);border-radius:18px;padding:14px 10px 16px;box-shadow:inset 0 -12px 22px rgba(120,20,40,.4), inset 0 4px 8px rgba(255,200,205,.5), 0 4px 10px rgba(60,5,15,.3)}
+  .teeth{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .tooth{position:relative;border-radius:9px 9px 15px 15px;min-height:104px;overflow:visible;
+    background:linear-gradient(100deg, #FDFCF7 0%, #FFFFFF 30%, #F3EEE1 68%, #E4DCC8 100%);
+    box-shadow:inset 0 -14px 16px rgba(160,140,90,.18), inset 3px 0 6px rgba(255,255,255,.8), inset -3px 0 6px rgba(150,130,90,.15), 0 3px 6px rgba(60,10,15,.28)}
+  .tooth::before{content:"";position:absolute;left:14%;top:6%;width:26%;height:52%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,0));filter:blur(1px);pointer-events:none}
+  .tooth.shine::after{content:"✦";position:absolute;right:5px;top:5px;color:#FFC93C;font-size:14px;text-shadow:0 0 6px rgba(255,200,60,.8);animation:fadeMark 1.6s forwards}
+  .tartar{position:absolute;cursor:pointer;z-index:2;border-radius:46% 54% 60% 40%/50% 45% 55% 50%;
+    background:
+      radial-gradient(circle at 28% 30%, rgba(255,255,255,.5) 0 12%, transparent 30%),
+      radial-gradient(circle at 70% 68%, rgba(146,106,20,.5) 0 16%, transparent 42%),
+      radial-gradient(circle at 38% 32%, #FFEFB4, #EBCB6E 52%, #C49A2E 88%, #A87F22);
+    box-shadow:0 3px 5px rgba(90,60,0,.4), inset 0 -4px 6px rgba(120,85,0,.45), inset 0 2px 3px rgba(255,250,220,.7), inset -2px -1px 4px rgba(110,78,10,.35);
+    transition:transform .1s, opacity .15s}
+  .tartar.hit1{background:
+      radial-gradient(circle at 28% 30%, rgba(255,255,255,.45) 0 12%, transparent 30%),
+      linear-gradient(115deg, transparent 46%, rgba(110,76,14,.55) 48%, transparent 52%),
+      radial-gradient(circle at 70% 68%, rgba(146,106,20,.5) 0 16%, transparent 42%),
+      radial-gradient(circle at 38% 32%, #FFEFB4, #EBCB6E 52%, #C49A2E 88%, #A87F22)}
+  .tartar.hit2{background:
+      radial-gradient(circle at 28% 30%, rgba(255,255,255,.4) 0 12%, transparent 30%),
+      linear-gradient(115deg, transparent 44%, rgba(110,76,14,.6) 47%, transparent 51%),
+      linear-gradient(28deg, transparent 55%, rgba(110,76,14,.5) 58%, transparent 62%),
+      radial-gradient(circle at 70% 68%, rgba(146,106,20,.55) 0 16%, transparent 42%),
+      radial-gradient(circle at 38% 32%, #FFEFB4, #E3C464 52%, #B8901F 88%, #96741B)}
+  .tartar:active{transform:scale(.9) rotate(-4deg)}
+  .chip{position:absolute;background:linear-gradient(135deg,#F2D67C,#C49A2E);border-radius:2px;pointer-events:none;z-index:6;box-shadow:0 1px 2px rgba(90,60,0,.4)}
+  /* bubble wrap zone */
+  .bubbles{min-height:380px;padding:14px;background:linear-gradient(160deg,#DFF3FF,#BFE6FA 55%,#A5D8F5);box-shadow:inset 0 0 40px rgba(40,110,170,.25)}
+  .bubble-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+  .bubble{aspect-ratio:1;border-radius:50%;cursor:pointer;position:relative;
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.98) 0 14%, rgba(255,255,255,.35) 34%, rgba(140,200,240,.25) 62%, rgba(90,160,220,.45) 100%);
+    box-shadow:inset 0 -4px 7px rgba(70,140,200,.35), inset 0 3px 5px rgba(255,255,255,.8), 0 2px 4px rgba(60,120,180,.30);
+    transition:transform .08s}
+  .bubble:active{transform:scale(.88)}
+  .bubble.popped{background:radial-gradient(circle at 50% 50%, rgba(120,175,220,.55), rgba(150,200,238,.35) 70%);box-shadow:inset 0 3px 7px rgba(60,120,180,.45);transform:scale(.94)}
+  /* toy zone */
+  .toy-stage{min-height:380px;background:linear-gradient(165deg,#FFF3E0,#FFE3C2 60%,#FFD9AE);box-shadow:inset 0 0 40px rgba(170,100,30,.18);display:grid;place-items:center;padding:20px}
+  @media (prefers-color-scheme: dark){.toy-stage{background:linear-gradient(165deg,#2E231C,#241C18)}}
+  .spinner-wrap{position:relative;width:min(66vw,280px);aspect-ratio:1;cursor:grab;touch-action:none}
+  .spinner-wrap:active{cursor:grabbing}
+  .spinner-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(120,60,0,.30))}
+  .toy-readout{margin-top:14px;font-weight:900;font-size:15px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px}
+  .slime{position:relative;width:min(58vw,240px);aspect-ratio:1.15;cursor:pointer;touch-action:none;
+    border-radius:48% 52% 55% 45%/58% 60% 40% 42%;
+    box-shadow:inset 0 -22px 34px rgba(0,0,0,.18), inset 0 14px 24px rgba(255,255,255,.45), 0 14px 24px rgba(90,60,20,.25)}
+  .slime::before{content:"";position:absolute;left:16%;top:10%;width:34%;height:22%;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(2px)}
+  .slime::after{content:"";position:absolute;right:18%;bottom:16%;width:12%;height:9%;border-radius:50%;background:rgba(255,255,255,.5)}
+  .slime.wobble{animation:slimeWobble .7s cubic-bezier(.3,1.6,.4,1)}
+  @keyframes slimeWobble{20%{transform:scale(1.18,.78)}45%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.94)}100%{transform:scale(1,1)}}
+  .popit{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;width:min(84vw,340px);padding:16px;border-radius:26px;background:linear-gradient(160deg,#FFD93C,#FFB020);box-shadow:inset 0 -8px 16px rgba(160,100,0,.35), 0 10px 20px rgba(150,90,0,.25)}
+  .popit-b{aspect-ratio:1;border-radius:50%;cursor:pointer;position:relative;transition:transform .07s;
+    box-shadow:inset 0 -5px 8px rgba(0,0,0,.22), inset 0 4px 6px rgba(255,255,255,.55), 0 3px 5px rgba(120,70,0,.30)}
+  .popit-b::before{content:"";position:absolute;left:22%;top:14%;width:34%;height:24%;border-radius:50%;background:rgba(255,255,255,.65);filter:blur(1px)}
+  .popit-b.in{transform:scale(.86);box-shadow:inset 0 6px 10px rgba(0,0,0,.35), inset 0 -2px 4px rgba(255,255,255,.35)}
+  .popit-b.in::before{opacity:.25}
+  .squish{position:relative;width:min(56vw,220px);aspect-ratio:1;cursor:pointer;touch-action:none;border-radius:50%;
+    background:radial-gradient(circle at 34% 26%, #FFE3EE 0%, #FFB3C9 38%, #FF8FAB 72%, #F26D8D 100%);
+    box-shadow:inset 0 -20px 32px rgba(160,40,80,.28), inset 0 14px 24px rgba(255,255,255,.55), 0 14px 24px rgba(150,60,90,.28);
+    display:grid;place-items:center;transition:transform .12s}
+  .squish-face{font-size:52px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(160,40,80,.25))}
+  .squish.wobble{animation:slimeWobble .65s cubic-bezier(.3,1.6,.4,1)}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:min(86vw,350px);padding:16px;border-radius:24px;background:linear-gradient(160deg,#3A3348,#2A2438);box-shadow:inset 0 -8px 16px rgba(0,0,0,.4), 0 10px 20px rgba(60,40,90,.30)}
+  .keycap{height:56px;border:none;border-radius:13px;cursor:pointer;font-weight:900;font-size:17px;color:#4A3550;
+    box-shadow:0 6px 0 rgba(0,0,0,.35), inset 0 3px 5px rgba(255,255,255,.75);transition:transform .05s, box-shadow .05s;touch-action:manipulation}
+  .keycap.down{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35), inset 0 3px 6px rgba(0,0,0,.18)}
+  .switch-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(84vw,330px);padding:20px 16px;border-radius:26px;background:linear-gradient(160deg,#FFE9C9,#FFD9AE);box-shadow:inset 0 -8px 16px rgba(170,100,30,.30), 0 10px 20px rgba(150,90,0,.25)}
+  @media (prefers-color-scheme: dark){.switch-panel{background:linear-gradient(160deg,#3A2C20,#2E231C)}}
+  .fswitch{display:grid;justify-items:center;gap:7px;cursor:pointer;background:none;border:none;padding:2px}
+  .fswitch .track{position:relative;width:38px;height:66px;border-radius:999px;background:rgba(90,60,30,.22);box-shadow:inset 0 3px 7px rgba(90,50,10,.35);transition:background .15s}
+  .fswitch .knob{position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF,#E8DCC8 70%,#C9B48F);box-shadow:0 3px 6px rgba(90,50,10,.35);transition:top .14s cubic-bezier(.3,1.4,.4,1)}
+  .fswitch.on .track{background:var(--green)}
+  .fswitch.on .knob{top:32px}
+  .fswitch .lamp{width:11px;height:11px;border-radius:50%;background:rgba(90,60,30,.25);transition:background .15s, box-shadow .15s}
+  .fswitch.on .lamp{background:#FFD93C;box-shadow:0 0 10px rgba(255,201,60,.9)}
+  .spring-wrap{display:grid;justify-items:center;cursor:grab;touch-action:none;padding-top:6px}
+  .spring-wrap:active{cursor:grabbing}
+  .spring-top{width:120px;height:16px;border-radius:999px;background:linear-gradient(180deg,#8A7A6B,#5E5044);box-shadow:0 3px 6px rgba(60,40,20,.35);z-index:2}
+  .spring-coils{display:grid;justify-items:center;transform-origin:top center;margin-top:-4px}
+  .spring-ring{width:150px;height:26px;border-radius:50%;border:9px solid;margin-top:-13px;box-shadow:0 3px 5px rgba(90,50,20,.22), inset 0 2px 3px rgba(255,255,255,.5)}
+  .spring-coils.bounce{animation:springBounce .8s cubic-bezier(.3,1.5,.4,1)}
+  @keyframes springBounce{20%{transform:scaleY(.72)}45%{transform:scaleY(1.14)}70%{transform:scaleY(.93)}100%{transform:scaleY(1)}}
+  /* footer actions */
+  .actions{display:flex;gap:8px;padding:0 16px 16px}
+  .btn{flex:1;border:none;border-radius:999px;padding:12px;font-weight:800;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--accent);color:#fff} .btn.ghost{background:var(--card2);color:var(--ink);border:1.5px solid var(--line)}
+  .btn.gold{background:linear-gradient(180deg,#FFC93C,#F0A81C);color:#5C3D00}
+  .btn:disabled{opacity:.5;cursor:default}
+  .combo-pop{position:absolute;z-index:9;font-weight:900;color:var(--accent);text-shadow:0 2px 0 #fff;pointer-events:none;animation:floatUp .7s forwards;font-size:18px}
+  @keyframes floatUp{to{transform:translateY(-36px);opacity:0}}
+  /* vs board */
+  .vs-card{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+  .vs-card h3{margin:0 0 4px;font-size:15px}
+  .vs-card p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+  .vs-row{display:flex;align-items:center;gap:10px;margin-top:7px;font-size:13px;font-weight:800}
+  .vs-row .who{width:64px;flex:none}
+  .vs-bar{flex:1;height:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .vs-bar i{display:block;height:100%;width:0%;border-radius:999px;transition:width .4s}
+  .vs-bar.you i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .vs-bar.claude i{background:linear-gradient(90deg,#7C5CD6,#4A7DD6)}
+  .vs-row .num{width:74px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+  /* native ad (AdSense) */
+  .native-ad{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:flex-start;overflow:hidden}
+  .bottom-ad{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1.5px solid var(--line);padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;align-items:flex-start;gap:10px;max-height:110px;overflow:hidden}
+  .foot-note{text-align:center;color:var(--muted);font-size:12px;margin:16px 0 0;line-height:1.8}
+  .foot-note button{border:none;background:none;color:var(--accent);font-weight:800;font-size:12px;cursor:pointer;padding:2px 4px;min-height:0}
+  .store-card{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.7}
+  .store-card b{font-size:14px}
+  /* modal / interstitial */
+  .overlay{position:fixed;inset:0;background:rgba(20,10,5,.62);z-index:80;display:none;place-items:center;padding:18px;overflow-y:auto}
+  .overlay.show{display:grid}
+  .modal{background:var(--card);color:var(--ink);border-radius:22px;max-width:440px;width:100%;padding:22px;text-align:center;box-shadow:var(--shadow);max-height:calc(100vh - 36px);overflow-y:auto}
+  .modal h2{margin:6px 0 4px;font-size:22px} .modal p{color:var(--muted);font-size:13px;line-height:1.6}
+  .modal .big{font-size:46px}
+  .modal .close-x{float:right;border:none;background:var(--card2);border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;color:var(--ink)}
+  .win-stars{font-size:34px;letter-spacing:6px;color:var(--gold);min-height:42px}
+  .win-stars .off{color:var(--line)}
+  .interstitial{border:1.5px solid var(--ad-line);background:var(--ad-bg);border-radius:16px;padding:14px;margin:14px 0;text-align:left}
+  .interstitial .ad-fill{min-height:120px}
+  .cliff{margin:12px 0;border:1.5px dashed var(--gold);border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(255,201,60,.14),rgba(255,201,60,.04));text-align:left;display:flex;gap:12px;align-items:center}
+  .cliff .sil{position:relative;width:56px;height:56px;flex:none;border-radius:16px;background:var(--card2);display:grid;place-items:center;font-size:30px;overflow:hidden}
+  .cliff .sil .half{position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,rgba(43,33,24,.82) 54%);display:grid;place-items:center;color:#FFD873;font-weight:900;font-size:22px;padding-left:26px}
+  .cliff b{font-size:14px} .cliff p{margin:2px 0 0;font-size:12px}
+  /* level map */
+  .chapter{margin-top:16px;text-align:left}
+  .chapter h4{margin:0 0 8px;font-size:14px}
+  .lvl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .lvl{border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:8px 2px;cursor:pointer;font-weight:900;font-size:15px;color:var(--ink)}
+  .lvl small{display:block;font-size:10px;color:var(--gold);letter-spacing:1px;min-height:13px}
+  .lvl.cur{border-color:var(--accent);background:#FFF0E8}
+  .lvl.locked{opacity:.45;cursor:default}
+  /* collection */
+  .col-tabs{display:flex;gap:6px;margin:12px 0}
+  .col-tabs button{flex:1;border:1.5px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 2px;font-weight:800;font-size:12px;cursor:pointer;color:var(--ink)}
+  .col-tabs button.on{background:var(--ink);color:var(--bg)}
+  .col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;text-align:center}
+  .col-item{border:1.5px solid var(--line);border-radius:16px;padding:12px 6px;background:var(--card2)}
+  .col-item .ic{font-size:30px;line-height:1.15;display:block}
+  .col-item b{font-size:12px;display:block;margin-top:4px}
+  .col-item small{font-size:10px;color:var(--muted);display:block;line-height:1.4;margin-top:2px}
+  .col-item.locked .ic{filter:grayscale(1) brightness(.45);opacity:.6}
+  .col-item.sel{border-color:var(--green);box-shadow:0 0 0 2px rgba(47,191,143,.35)}
+  .col-item button{margin-top:7px;border:none;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;background:var(--green);color:#fff;cursor:pointer;min-height:0}
+  .skin-swatch{width:38px;height:38px;border-radius:50%;margin:0 auto;box-shadow:inset 0 -6px 10px rgba(140,80,40,.35), inset 3px 4px 8px rgba(255,255,255,.6)}
+  /* daily */
+  .streak{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+  .streak div{border:1.5px solid var(--line);border-radius:12px;padding:8px 2px;font-size:11px;font-weight:800;background:var(--card2)}
+  .streak div small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+  .streak div.today{border-color:var(--accent);background:#FFF0E8}
+  .streak div.claimed{opacity:.55}
+  .task{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-align:left;background:var(--card2)}
+  .task .tic{font-size:22px}
+  .task .tinfo{flex:1;min-width:0}
+  .task b{font-size:13px;display:block}
+  .task small{font-size:11px;color:var(--muted)}
+  .task .tbar{height:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:5px}
+  .task .tbar i{display:block;height:100%;background:var(--green);width:0%}
+  .task button{border:none;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;background:var(--accent);color:#fff;cursor:pointer;flex:none}
+  .task button:disabled{background:var(--line);color:var(--muted)}
+  .chest-btn{width:100%;margin-top:14px;border:2px solid var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#7A5200;border-radius:16px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}
+  .chest-btn:disabled{opacity:.55}
+  /* personal best + leaderboard */
+  .best-label{margin:6px 16px 0;font-size:12px;color:var(--muted);font-weight:700}
+  .best-label b{color:var(--ink)}
+  .best-box{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card2);text-align:left}
+  .best-box h3{margin:0 0 4px;font-size:14px}
+  .best-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font-size:13px;border-top:1px solid var(--line)}
+  .best-row:first-of-type{border-top:none}
+  .best-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .best-row .none{color:var(--muted);font-weight:700}
+  .best-note{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+  .rank-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 12px;margin-top:8px;text-align:left}
+  .rank-row.first{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,168,32,.30)}
+  .rank-medal{font-size:24px;line-height:1;flex:none}
+  .rank-info{flex:1;min-width:0}
+  .rank-info b{font-size:14px;display:block}
+  .rank-info small{font-size:11px;color:var(--muted)}
+  .rank-num{font-weight:900;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+  .rank-num small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+  /* pro plans */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .plan{border:2px solid var(--line);border-radius:16px;padding:14px 8px;background:var(--card2)}
+  .plan.best{border-color:var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#5C3D00}
+  .plan b{font-size:20px;display:block}
+  .plan small{color:var(--muted);font-size:11px}
+  .plan.best small{color:#8A6A20}
+  .benefits{text-align:left;font-size:13px;line-height:2;margin:0;padding-left:4px;list-style:none}
+  /* rewarded sponsor */
+  .sponsor{border:1.5px solid var(--ad-line);background:var(--ad-bg);border-radius:16px;padding:20px 16px;margin:14px 0}
+  .sponsor .sic{font-size:44px}
+  .sponsor b{font-size:16px;display:block;margin-top:6px}
+  .sponsor p{margin:6px 0 0}
+  .reward-bar{height:8px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+  .reward-bar i{display:block;height:100%;width:0%;background:var(--accent);transition:width .2s linear}
+  /* privacy */
+  .privacy{text-align:left;font-size:13px;line-height:1.85}
+  .privacy h3{margin:16px 0 4px;font-size:15px}
+  .privacy p{color:var(--ink);margin:4px 0}
+  .privacy a{color:var(--accent)}
+  .share-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .share-links a{display:block;text-decoration:none;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;padding:11px 4px;font-weight:800;font-size:13px}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:95;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .sound-btn{position:fixed;right:14px;bottom:92px;z-index:50;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:19px;cursor:pointer;box-shadow:var(--shadow)}
+
+  /* ===== v7 polish: tool dock, tool FX, new games, fun hub ===== */
+  button{-webkit-tap-highlight-color:transparent}
+  button:focus-visible{outline:3px solid rgba(255,107,74,.45);outline-offset:2px}
+  body{background:radial-gradient(900px 520px at 12% -6%,#FFE0BC 0,transparent 60%),radial-gradient(820px 500px at 96% 0%,#FFD3E0 0,transparent 55%),linear-gradient(180deg,#FFF8EE,#FFF1DE 55%,#FFE7CC);background-attachment:fixed}
+  @media (prefers-color-scheme: dark){body{background:radial-gradient(900px 520px at 12% -6%,#3A2418 0,transparent 60%),radial-gradient(820px 500px at 96% 0%,#33202E 0,transparent 55%),linear-gradient(180deg,#1B1410,#171210 55%,#120E0C)}}
+  .wrap{padding:16px 14px 230px}
+  .stats{gap:10px}
+  .stat{border-radius:18px;padding:10px 12px}
+  .stat b{font-size:21px;letter-spacing:.01em}
+  .stat span{white-space:nowrap}
+  .ad-banner{border-radius:16px}
+  .zone{border-radius:20px;padding:12px 4px 10px;font-size:16px;transition:transform .12s,box-shadow .12s,border-color .12s}
+  .zone:active{transform:scale(.97)}
+  .zone.active{background:linear-gradient(160deg,#FFE9DC,#FFD9C4);box-shadow:0 10px 22px rgba(255,107,74,.24)}
+  @media (prefers-color-scheme: dark){.zone.active{background:linear-gradient(160deg,#3D2A1E,#33221B)}}
+  .mode-toggle{padding:4px;box-shadow:var(--shadow)}
+  .mode-toggle button{padding:9px 4px;font-size:14px;transition:background .15s,color .15s}
+  .mode-toggle button.on{box-shadow:0 6px 14px rgba(255,107,74,.30)}
+  .level-btn{padding:9px 16px;font-size:14px;box-shadow:var(--shadow)}
+  .tab{border-radius:18px;padding:9px 3px 8px;transition:transform .12s,box-shadow .12s,border-color .12s}
+  .tab:active{transform:scale(.96)}
+  .tab .ic{font-size:21px}
+  .tab.active{background:linear-gradient(160deg,#FFF0E8,#FFE0D2);box-shadow:0 10px 20px rgba(255,107,74,.20)}
+  @media (prefers-color-scheme: dark){.tab.active{background:linear-gradient(160deg,#3D2A1E,#33221B)}}
+  .act{border-radius:16px;padding:10px 2px;transition:transform .12s}
+  .act:active{transform:scale(.96)}
+  .act .ic{font-size:19px}
+  .fun-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .fun{position:relative;border:1.5px solid var(--line);border-radius:16px;padding:9px 2px;cursor:pointer;font-size:12px;font-weight:900;color:var(--ink);background:linear-gradient(160deg,var(--card),var(--card2));box-shadow:var(--shadow);transition:transform .12s}
+  .fun:active{transform:scale(.95)}
+  .fun .ic{display:block;font-size:19px;line-height:1.15}
+  .fun small{display:block;font-size:9.5px;color:var(--muted);font-weight:800;margin-top:1px}
+  .fun.hot{border-color:var(--gold);background:linear-gradient(160deg,#FFF6DE,#FFE9B8);color:#7A5200}
+  @media (prefers-color-scheme: dark){.fun.hot{background:linear-gradient(160deg,#3A2E12,#2E2410);color:#FFD873}}
+  .card{border-radius:26px;margin-top:14px;box-shadow:0 18px 40px rgba(120,60,0,.14)}
+  .card-head{padding:18px 18px 2px}
+  .card-head h2{font-size:23px;letter-spacing:.02em}
+  .card-head p{line-height:1.65}
+  .progress-row{padding:10px 18px 0;font-weight:700}
+  .progress{height:11px;margin:0 18px}
+  .timerbar{margin:6px 18px 0}
+  .stage-wrap{position:relative}
+  .stage{margin:12px 14px 14px;border-radius:22px;box-shadow:inset 0 0 60px rgba(150,80,30,.16),0 0 0 1.5px var(--line)}
+  .tool-chip{position:absolute;top:22px;left:24px;z-index:10;pointer-events:none;display:none;background:rgba(43,33,24,.80);color:#FFF6EC;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;box-shadow:0 6px 16px rgba(60,30,0,.28)}
+  .tool-chip.show{display:block}
+  .actions{padding:0 14px 16px;gap:10px}
+  .btn{padding:13px;font-size:15px;transition:transform .12s,box-shadow .12s}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(160deg,#FF8A5C,#FF5A5A);box-shadow:0 10px 20px rgba(255,90,80,.30)}
+  .vs-card,.store-card,.native-ad{border-radius:22px}
+  .modal{border-radius:26px}
+  /* fixed bottom stack: tool dock above the ad banner, always reachable while playing */
+  .bottom-stack{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+  .bottom-stack>*{pointer-events:auto;width:100%}
+  .tool-dock{max-width:720px;padding:0 10px 8px;pointer-events:none}
+  .tool-dock-inner{pointer-events:auto;background:rgba(255,251,244,.94);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 16px 36px rgba(120,60,0,.24);padding:8px 8px 9px}
+  @media (prefers-color-scheme: dark){.tool-dock-inner{background:rgba(36,28,24,.95)}}
+  .tool-dock-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px 7px;font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.03em}
+  .tool-dock-head .cur{color:var(--accent);font-size:12px;white-space:nowrap}
+  .ad-coin-btn{border:none;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:900;cursor:pointer;color:#5C3D00;background:linear-gradient(180deg,#FFD93C,#F0A81C);box-shadow:0 6px 14px rgba(240,168,28,.35);white-space:nowrap;min-height:0;transition:transform .12s}
+  .ad-coin-btn:active{transform:scale(.94)}
+  .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0}
+  .tool{flex-direction:column;justify-content:center;gap:1px;padding:7px 2px 6px;border-radius:16px;font-size:11.5px;line-height:1.15;min-height:56px;white-space:nowrap;transition:transform .12s,box-shadow .12s,background .12s}
+  .tool .tic{font-size:21px;line-height:1.1;filter:drop-shadow(0 2px 2px rgba(120,60,0,.25))}
+  .tool .pwr{font-size:8.5px;letter-spacing:.5px;line-height:1.2;min-height:10px;font-weight:900}
+  .tool .price{color:#B87708}
+  .tool.on{background:linear-gradient(160deg,#FF8A5C,#FF5A76);color:#fff;border-color:transparent;box-shadow:0 10px 20px rgba(255,90,100,.40);transform:translateY(-3px)}
+  .tool.on .pwr,.tool.on .price{color:#FFE9A8}
+  .tool:active{transform:scale(.94)}
+  .tool.on:active{transform:translateY(-3px) scale(.94)}
+  .tool.locked{opacity:.82}
+  .tool .lock{position:absolute;top:3px;right:5px;font-size:10px}
+  .tool.nudge{animation:toolNudge .45s ease-in-out 3;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,74,.40)}
+  @keyframes toolNudge{50%{transform:translateY(-6px) scale(1.07)}}
+  .bottom-ad{position:static}
+  .toast{bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sound-btn{bottom:calc(182px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:61}
+  body.no-ads .ad-banner,body.no-ads .native-ad,body.no-ads .bottom-ad,body.no-ads .interstitial{display:none!important}
+  body.no-ads .wrap{padding-bottom:150px}
+  /* tool action FX: each tool looks like itself, not always fingers */
+  .tool-fx{position:absolute;z-index:9;pointer-events:none;width:0;height:0;animation:toolDrop .42s cubic-bezier(.3,.7,.4,1) forwards}
+  .tool-fx.press{animation:toolPress .46s cubic-bezier(.3,.7,.4,1) forwards}
+  @keyframes toolDrop{0%{transform:translateY(-18px) scale(1.07);opacity:0}42%{transform:translateY(0) scale(.98);opacity:1}72%{transform:translateY(-3px) scale(1);opacity:1}100%{transform:translateY(-11px);opacity:0}}
+  @keyframes toolPress{0%{transform:translateY(-20px) scale(1.09) rotate(-3deg);opacity:0}42%{transform:translateY(2px) scale(.96,.90) rotate(0deg);opacity:1}74%{transform:translateY(-2px) scale(1);opacity:1}100%{transform:translateY(-9px);opacity:0}}
+  .tool-fx .prong{position:absolute;left:-3px;top:-66px;width:6px;height:68px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#8E9AA6,#EDF2F5 45%,#A9B6C0 72%,#6E7B86);box-shadow:0 3px 7px rgba(60,40,20,.35);transform-origin:50% 100%}
+  .tool-fx .prong.l{animation:prongL .42s ease-in-out forwards}
+  .tool-fx .prong.r{animation:prongR .42s ease-in-out forwards}
+  @keyframes prongL{0%{transform:rotate(-17deg)}45%{transform:rotate(-4deg)}100%{transform:rotate(-13deg)}}
+  @keyframes prongR{0%{transform:rotate(17deg)}45%{transform:rotate(4deg)}100%{transform:rotate(13deg)}}
+  .tool-fx .shaft{position:absolute;left:-3px;top:-72px;width:6px;height:64px;border-radius:3px;background:linear-gradient(90deg,#7C8894,#F2F6F8 45%,#9AA7B1 72%,#66727D);box-shadow:0 3px 7px rgba(60,40,20,.35);transform:rotate(34deg);transform-origin:50% 100%}
+  .tool-fx .loop{position:absolute;left:-10px;top:-15px;width:20px;height:20px;border:4px solid #C7D2DA;border-radius:50%;box-shadow:0 2px 6px rgba(60,40,20,.35),inset 0 1px 3px rgba(255,255,255,.8)}
+  .tool-fx .cloth{position:absolute;left:-43px;top:-29px;width:86px;height:57px;border-radius:16px;background:repeating-linear-gradient(0deg,#FFF7EA 0 8px,#FFE0BA 8px 16px);border:2px solid #F0C184;box-shadow:inset 0 -11px 17px rgba(200,120,50,.28),inset 0 6px 10px rgba(255,255,255,.75),0 9px 17px rgba(120,60,0,.28)}
+  .tool-fx .cloth::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;background:rgba(200,130,60,.35);border-radius:2px}
+  .tool-fx .steam{position:absolute;top:-60px;width:9px;height:24px;border-left:3.5px solid rgba(255,122,69,.85);border-radius:50%;filter:blur(.6px);animation:steamUp .46s ease-out forwards}
+  @keyframes steamUp{from{transform:translateY(7px);opacity:0}45%{opacity:1}to{transform:translateY(-11px);opacity:0}}
+  .tool-fx .cotton{position:absolute;left:-35px;top:-25px;width:70px;height:50px;border-radius:50%;background:radial-gradient(ellipse at 38% 30%,#FFFFFF,#FFF6EC 55%,#EFDCBE);border:2px dashed #E4C794;box-shadow:inset 0 -9px 15px rgba(180,140,90,.28),0 9px 17px rgba(120,60,0,.26);transform:rotate(-8deg)}
+  /* new spa games */
+  .soap-stage{min-height:380px;background:linear-gradient(165deg,#EAF7FF,#CDEBFF 55%,#A9D9F7);box-shadow:inset 0 0 46px rgba(50,120,180,.22)}
+  .paste-stage{min-height:380px;background:linear-gradient(165deg,#E9FFF4,#C8F5DE 55%,#9FE8C4);box-shadow:inset 0 0 46px rgba(30,150,100,.20)}
+  .ear-stage{min-height:380px;background:radial-gradient(ellipse 80% 70% at 50% 45%,#FFE3C2,#FFCFA3 60%,#F2B183);box-shadow:inset 0 0 56px rgba(150,80,30,.25)}
+  .nail-stage{min-height:380px;background:linear-gradient(165deg,#FFF0F4,#FFD9E4 55%,#FFB9CC);box-shadow:inset 0 0 46px rgba(200,80,120,.20)}
+  .fx-target{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:2;display:grid;place-items:center}
+  .fx-target.done{pointer-events:none}
+  .fx-target.wobble{animation:wobble .3s}
+  .fx-target .need-badge{position:absolute;top:-13px;right:-15px;z-index:3;font-size:12px;background:rgba(43,33,24,.74);border-radius:999px;padding:1px 5px;pointer-events:none}
+  .fx-target.golden{filter:drop-shadow(0 0 12px rgba(245,197,66,.95))}
+  .soap-slice{width:66px;height:46px}
+  .soap-slice .half{position:absolute;top:0;width:50%;height:100%;transition:transform .38s cubic-bezier(.3,.7,.4,1),opacity .38s;box-shadow:inset 0 -8px 13px rgba(70,120,170,.20),inset 0 6px 9px rgba(255,255,255,.8),0 6px 11px rgba(60,110,160,.28)}
+  .soap-slice .half.l{left:0;border-radius:15px 3px 3px 15px}
+  .soap-slice .half.r{right:0;border-radius:3px 15px 15px 3px}
+  .soap-slice.done .half.l{transform:translate(-17px,7px) rotate(-13deg);opacity:0}
+  .soap-slice.done .half.r{transform:translate(17px,7px) rotate(13deg);opacity:0}
+  .paste-dollop{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 20deg,#FFFFFF,#B9F2D2 28%,#FFFFFF 52%,#8FE3B8 76%,#FFFFFF);box-shadow:inset 0 -8px 13px rgba(30,150,100,.28),inset 0 6px 10px rgba(255,255,255,.9),0 6px 11px rgba(30,130,90,.28);transition:transform .3s,opacity .3s}
+  .paste-dollop::after{content:"";position:absolute;left:33%;top:16%;width:34%;height:26%;border-radius:50%;background:rgba(255,255,255,.92);filter:blur(1px)}
+  .paste-dollop.done{transform:translate(-50%,-50%) scale(1.45,.42);opacity:0}
+  .toothbrush{position:absolute;left:7%;right:7%;bottom:26px;height:34px;border-radius:999px;background:linear-gradient(180deg,#7CC7FF,#3E8FE0);box-shadow:inset 0 -8px 13px rgba(20,80,150,.35),0 8px 15px rgba(40,100,170,.28);z-index:1}
+  .toothbrush::before{content:"";position:absolute;left:4%;top:-17px;width:34%;height:20px;border-radius:9px 9px 3px 3px;background:repeating-linear-gradient(90deg,#FFFFFF 0 7px,#D9F2FF 7px 13px);box-shadow:0 3px 7px rgba(40,100,170,.25)}
+  .ear-shape{position:absolute;left:50%;top:50%;width:min(62vw,236px);height:296px;transform:translate(-50%,-50%);border-radius:48% 52% 46% 54%/42% 44% 58% 56%;background:radial-gradient(ellipse at 42% 36%,#FFE9D2,#F7C79B 58%,#E2A173);box-shadow:inset -22px -18px 38px rgba(150,80,35,.32),inset 14px 14px 28px rgba(255,240,220,.65),0 16px 30px rgba(140,75,30,.28);z-index:1}
+  .ear-shape::before{content:"";position:absolute;inset:15% 17%;border-radius:48% 52% 46% 54%/42% 44% 58% 56%;box-shadow:inset 10px 12px 24px rgba(150,80,35,.38),inset -8px -8px 18px rgba(255,240,220,.5)}
+  .ear-shape::after{content:"";position:absolute;left:36%;top:38%;width:30%;height:30%;border-radius:50%;background:radial-gradient(circle,rgba(120,62,26,.42),rgba(160,95,45,.16) 62%,transparent 74%)}
+  .wax{width:34px;height:30px;border-radius:46% 54% 58% 42%/52% 46% 54% 48%;background:radial-gradient(circle at 34% 28%,#F2C063,#C9852B 58%,#8A5410);box-shadow:inset 0 -6px 10px rgba(90,50,5,.45),0 5px 9px rgba(120,70,10,.35);transition:transform .34s,opacity .34s;z-index:3}
+  .wax.done{transform:translate(-50%,-160%) rotate(24deg) scale(.55);opacity:0}
+  .nail-tip{width:46px;height:58px;border-radius:48% 48% 44% 44%/56% 56% 40% 40%;background:linear-gradient(180deg,#FFF7F9 0 30%,#FFC2D1 31% 100%);box-shadow:inset 0 -10px 15px rgba(200,80,120,.28),inset 0 7px 10px rgba(255,255,255,.9),0 7px 12px rgba(190,80,115,.28);transition:transform .3s,opacity .3s}
+  .nail-tip::after{content:"";position:absolute;left:16%;top:8%;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.92);filter:blur(1px)}
+  .nail-tip.done{transform:translate(-50%,-72%) scale(.82,.55) rotate(-7deg);opacity:0}
+  /* wheel / friend / event / league */
+  .wheel-wrap{position:relative;width:min(76vw,300px);aspect-ratio:1;margin:14px auto 6px}
+  .wheel{position:absolute;inset:0;border-radius:50%;border:8px solid var(--card2);box-shadow:0 16px 34px rgba(120,60,0,.26),inset 0 0 0 2px var(--line);transition:transform 3.4s cubic-bezier(.12,.72,.08,1)}
+  .wheel span{position:absolute;left:50%;top:50%;font-size:12px;font-weight:900;color:#4A2E18;transform-origin:0 0;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+  .wheel-pin{position:absolute;left:50%;top:-7px;transform:translateX(-50%);z-index:3;font-size:26px;filter:drop-shadow(0 3px 4px rgba(90,50,0,.35))}
+  .wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:27px;box-shadow:0 8px 18px rgba(120,60,0,.24)}
+  .code-box{background:var(--card2);border:1.5px dashed var(--gold);border-radius:16px;padding:13px;margin:12px 0;font-size:19px;font-weight:900;letter-spacing:.08em;word-break:break-all}
+  .code-input{width:100%;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;padding:13px;font-size:16px;font-weight:800;text-align:center;letter-spacing:.05em;margin:8px 0;box-sizing:border-box}
+  .league-box{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--card2);text-align:left}
+  .league-box h3{margin:0 0 6px;font-size:15px}
+  .league-bar{height:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+  .league-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px;transition:width .4s}
+  .event-hero{font-size:52px;line-height:1.15}
+  .event-count{font-size:22px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+  @media (max-width:480px){
+    .wrap{padding:12px 10px 230px}
+    .stat{padding:9px}
+    .stat b{font-size:18px}
+    .stat span{font-size:9px}
+    .zone{font-size:15px}
+    .zone small{font-size:9.5px}
+    .tab small{font-size:9.5px}
+    .act,.fun{font-size:11.5px}
+    .card-head h2{font-size:21px}
+    .stage{margin:10px 10px 12px}
+    .tool-chip{top:18px;left:18px}
+    .tool{font-size:11px;min-height:54px}
+    .tool .tic{font-size:20px}
+    .tool-dock-head{font-size:10.5px}
+    .ad-coin-btn{padding:6px 9px;font-size:11px}
+  }
+  /* ===== v8 全面美化：質感、文字顏色與大小層次（內容與玩法不變） ===== */
+  :root{
+    --ink:#33241A; --ink2:#5C4A3C; --muted:#7A675A; --line:#EFDCC4;
+    --accent:#EE4B2F; --accent2:#F59E0B; --green:#149E77; --violet:#6D4BD0;
+    --gold:#96690A; --gold-bright:#E9A820;
+    --shadow:0 2px 6px rgba(146,84,32,.07),0 14px 34px rgba(146,84,32,.13);
+    --card-grad:linear-gradient(180deg,#FFFFFF,#FFF9F1);
+    --raise:inset 0 1px 0 rgba(255,255,255,.9),var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#FFF3E6; --ink2:#E4D3C2; --muted:#C2AE9C; --line:#45352A; --gold:#F2C14E;
+      --shadow:0 2px 6px rgba(0,0,0,.30),0 16px 36px rgba(0,0,0,.42);
+      --card-grad:linear-gradient(180deg,#2B211B,#241B16);
+      --raise:inset 0 1px 0 rgba(255,255,255,.07),var(--shadow)}
+  }
+  body{font-family:"Baloo 2","Noto Sans TC",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  button{font-family:inherit}
+  ::selection{background:#FFD9C4;color:#7A2E12}
+
+  /* 數字與標籤層次：標籤小而清楚、數字大而粗 */
+  .stat{background:var(--card-grad);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--raise)}
+  .stat>span{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--muted)}
+  .stat b{font-size:26px;font-weight:800;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+  .stat b span{font-size:inherit;color:inherit}
+  .stat .flame{font-size:19px}
+  .combo-title{font-size:11.5px;font-weight:900;color:var(--gold);min-height:15px}
+
+  /* 廣告標籤 */
+  .ad-banner,.native-ad,.bottom-ad{border:1px solid var(--ad-line)}
+  .ad-tag{background:linear-gradient(135deg,#EE4B2F,#DE3A63);font-size:10.5px;letter-spacing:.12em;padding:4px 8px;box-shadow:0 4px 10px rgba(222,58,99,.30)}
+
+  /* 主題區：選中狀態用飽和漸層＋白字，一眼分明 */
+  .zones{gap:10px;margin-top:16px}
+  .zone{background:var(--card-grad);border:1.5px solid var(--line);border-radius:22px;padding:14px 6px 12px;font-size:17px;font-weight:900;letter-spacing:.02em;color:var(--ink);box-shadow:var(--raise);transition:transform .14s,box-shadow .14s}
+  .zone small{font-size:11px;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+  .zone.active{border-color:transparent;background:linear-gradient(145deg,#F0562F,#DE3A63);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 28px rgba(222,58,99,.34)}
+  .zone.active small{color:rgba(255,255,255,.88)}
+
+  /* 模式切換 */
+  .mode-row{gap:10px;margin-top:12px}
+  .mode-toggle{background:var(--card-grad);border:1px solid var(--line);box-shadow:var(--raise)}
+  .mode-toggle button{font-size:14.5px;font-weight:900;color:var(--muted);padding:10px 4px;border-radius:999px}
+  .mode-toggle button.on{background:linear-gradient(145deg,#F0562F,#DE3A63);color:#fff;box-shadow:0 8px 18px rgba(222,58,99,.34)}
+  .mode-toggle button.on.zen{background:linear-gradient(145deg,#17B98A,#0E8A68);box-shadow:0 8px 18px rgba(20,158,119,.34)}
+  .mode-toggle button.on.free{background:linear-gradient(145deg,#7C5CD6,#5B3BC4);box-shadow:0 8px 18px rgba(109,75,208,.36)}
+  .level-btn{background:var(--card-grad);border:1px solid var(--line);font-size:14.5px;font-weight:900;color:var(--ink);padding:10px 18px;box-shadow:var(--raise)}
+  .level-btn .stars{color:var(--gold-bright)}
+
+  /* 遊戲分頁 */
+  .tabs{gap:10px;margin-top:12px}
+  .tab{background:var(--card-grad);border:1.5px solid var(--line);border-radius:20px;padding:12px 4px 10px;color:var(--ink);box-shadow:var(--raise)}
+  .tab .ic{font-size:25px}
+  .tab span{font-size:14px;font-weight:900;margin-top:5px;letter-spacing:.02em}
+  .tab small{font-size:11px;font-weight:700;color:var(--muted)}
+  .tab.active{border-color:#F0562F;background:linear-gradient(160deg,#FFE7DA,#FFD3BE);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 24px rgba(240,86,47,.26)}
+  .tab.active span{color:#B33A17}
+  .tab.active small{color:#9A5B3D}
+  @media (prefers-color-scheme: dark){
+    .tab.active{background:linear-gradient(160deg,#4A2C1E,#3A241B)}
+    .tab.active span{color:#FFB59A} .tab.active small{color:#D8A98C}
+  }
+
+  /* 功能按鈕列 */
+  .action-row,.fun-row{gap:10px;margin-top:12px}
+  .fun-row{margin-top:10px}
+  .act,.fun{background:var(--card-grad);border:1.5px solid var(--line);border-radius:18px;padding:11px 2px 10px;font-size:13.5px;font-weight:900;color:var(--ink);box-shadow:var(--raise)}
+  .act .ic,.fun .ic{font-size:22px;margin-bottom:2px}
+  .fun small{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px}
+  .act.pro,.fun.hot{border-color:#E9C25E;background:linear-gradient(160deg,#FFF6DE,#FFE3A1);color:#7A5200}
+  .fun.hot small{color:#9A7420}
+  @media (prefers-color-scheme: dark){
+    .act.pro,.fun.hot{background:linear-gradient(160deg,#3D3013,#2E2410);color:#FFD873;border-color:#6B5518}
+    .fun.hot small{color:#D8B45E}
+  }
+
+  /* 遊戲主卡 */
+  .card{background:var(--card-grad);border:1px solid var(--line);border-radius:28px;box-shadow:var(--raise)}
+  .card-head{padding:20px 20px 2px}
+  .card-head h2{font-size:27px;font-weight:900;letter-spacing:.03em;line-height:1.25;color:var(--ink)}
+  .card-head p{font-size:14.5px;font-weight:500;color:var(--ink2);line-height:1.7;margin-top:6px}
+  .progress-row{padding:12px 20px 0;font-size:13px;font-weight:800;color:var(--muted)}
+  .progress-row .time{font-size:15px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+  .progress{height:12px;margin:0 20px;background:var(--card2);border:1px solid var(--line)}
+  .progress i{background:linear-gradient(90deg,#F59E0B,#F0562F 60%,#DE3A63);box-shadow:inset 0 2px 3px rgba(255,255,255,.55)}
+  .timerbar{margin:7px 20px 0;height:9px}
+  .best-label{margin:8px 20px 0;font-size:12.5px;color:var(--muted)}
+  .stage{margin:14px 16px 16px;border-radius:24px;box-shadow:inset 0 0 60px rgba(150,80,30,.16),0 0 0 1px var(--line),0 10px 24px rgba(146,84,32,.14)}
+  .tool-chip{top:24px;left:26px;background:rgba(51,36,26,.86);backdrop-filter:blur(6px);font-size:12.5px;padding:7px 13px}
+  .actions{padding:0 16px 18px;gap:12px}
+  .btn{font-size:15.5px;font-weight:900;letter-spacing:.03em;padding:14px;border-radius:999px}
+  .btn.primary{background:linear-gradient(145deg,#F0562F,#DE3A63);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px rgba(222,58,99,.34)}
+  .btn.ghost{background:var(--card2);border:1.5px solid var(--line);color:var(--ink)}
+  .btn.gold{background:linear-gradient(180deg,#FFD93C,#F0A81C);color:#5C3D00;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px rgba(240,168,28,.32)}
+
+  /* 對決卡與說明卡 */
+  .vs-card,.store-card,.native-ad{background:var(--card-grad);border:1px solid var(--line);border-radius:24px;box-shadow:var(--raise)}
+  .vs-card{padding:18px 20px}
+  .vs-card h3{font-size:17px;font-weight:900;letter-spacing:.02em}
+  .vs-card p{font-size:13px;color:var(--muted);line-height:1.65}
+  .vs-row{font-size:14px}
+  .vs-bar{height:16px}
+  .vs-bar.you i{background:linear-gradient(90deg,#F59E0B,#DE3A63)}
+  .vs-bar.Muse i{background:linear-gradient(90deg,#7C5CD6,#4A7DD6)}
+  .store-card{padding:16px 20px;font-size:13.5px;color:var(--ink2);line-height:1.75}
+  .store-card b{font-size:15px;color:var(--ink)}
+  .foot-note{font-size:12.5px;color:var(--muted);line-height:1.9}
+  .foot-note button{color:var(--accent);font-size:12.5px;font-weight:900}
+
+  /* 底部工具列：毛玻璃＋更清楚的工具名與價格 */
+  .tool-dock-inner{background:rgba(255,251,244,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px rgba(120,60,0,.26)}
+  @media (prefers-color-scheme: dark){.tool-dock-inner{background:rgba(38,29,24,.88)}}
+  .tool-dock-head{font-size:12px;font-weight:900;color:var(--ink2);padding:2px 6px 8px}
+  .tool-dock-head .cur{color:var(--accent);font-size:12.5px}
+  .ad-coin-btn{font-size:12px;padding:7px 12px}
+  .tool{background:var(--card2);border:1.5px solid var(--line);border-radius:18px;font-size:12.5px;font-weight:900;color:var(--ink);min-height:60px;padding:8px 2px 7px}
+  .tool .tic{font-size:23px}
+  .tool .pwr{font-size:9.5px;color:var(--gold)}
+  .tool .price{color:var(--gold)}
+  .tool.on{background:linear-gradient(150deg,#F0562F,#DE3A63);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 22px rgba(222,58,99,.40)}
+  .bottom-ad{background:var(--card-grad);border-top:1px solid var(--line)}
+  .sound-btn{border:1px solid var(--line);background:var(--card-grad);box-shadow:var(--raise)}
+  .toast{background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:800;padding:11px 18px;box-shadow:0 14px 30px rgba(60,30,0,.30)}
+  .combo-pop{font-size:20px;font-weight:900;color:#DE3A63}
+
+  /* 彈窗：標題更大、內文更易讀 */
+  .overlay{background:rgba(38,20,10,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+  .modal{background:var(--card-grad);border:1px solid var(--line);border-radius:28px;padding:26px 24px;box-shadow:0 30px 70px rgba(60,30,0,.34)}
+  .modal h2{font-size:24px;font-weight:900;letter-spacing:.02em;line-height:1.35}
+  .modal p{font-size:14px;color:var(--ink2);line-height:1.75}
+  .modal .big{font-size:52px}
+  .chapter h4,.league-box h3,.best-box h3{font-size:15.5px;font-weight:900}
+  .lvl{font-size:16px;border-radius:16px;padding:10px 2px}
+  .lvl small{font-size:10.5px;color:var(--gold-bright)}
+  .col-item b{font-size:13px} .col-item small{font-size:11px;line-height:1.5}
+  .task b{font-size:14px} .task small{font-size:12px}
+  .rank-info b{font-size:15px} .rank-info small{font-size:12px}
+  .best-row{font-size:14px} .best-note{font-size:12px}
+  .privacy{font-size:14px;line-height:1.9}
+  .privacy h3{font-size:16px;font-weight:900}
+  .code-box{font-size:20px}
+  .event-count{font-size:24px;color:var(--accent)}
+
+  /* 手機寬度：維持可讀字級，不再縮到看不清 */
+  @media (max-width:480px){
+    .wrap{padding:14px 12px 236px}
+    .stat{padding:10px 11px;border-radius:18px}
+    .stat{padding:10px 9px}
+    .stat>span{font-size:9.5px;letter-spacing:0;white-space:nowrap}
+    .stat b{font-size:21px}
+    .zone{font-size:15.5px;padding:12px 3px 11px}
+    .zone small{font-size:9.5px;letter-spacing:0}
+    .tool-dock-head{font-size:11px;gap:6px;flex-wrap:nowrap}
+    .tool-dock-head>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tool-dock-head .cur{font-size:11.5px}
+    .ad-coin-btn{font-size:11px;padding:6px 9px;flex:none}
+    .sound-btn{bottom:calc(218px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mode-toggle button{font-size:13.5px}
+    .level-btn{font-size:13.5px;padding:9px 14px}
+    .tab .ic{font-size:22px}
+    .tab span{font-size:13px}
+    .tab small{font-size:10px}
+    .act,.fun{font-size:12.5px}
+    .act .ic,.fun .ic{font-size:20px}
+    .fun small{font-size:9.5px}
+    .card-head{padding:18px 16px 2px}
+    .card-head h2{font-size:24px}
+    .card-head p{font-size:13.5px}
+    .progress-row{padding:10px 16px 0}
+    .progress{margin:0 16px} .timerbar{margin:7px 16px 0}
+    .stage{margin:12px 12px 14px}
+    .tool-chip{top:20px;left:20px}
+    .tool{font-size:11.5px;min-height:57px}
+    .tool .tic{font-size:21px}
+    .btn{font-size:15px;padding:13px}
+    .modal{padding:22px 18px}
+    .modal h2{font-size:22px}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><span>總分 SCORE</span><b id="score">0</b></div>
+    <div class="stat"><span>連擊 COMBO</span><b><span class="flame">🔥</span> <span id="combo">0</span></b><span class="combo-title" id="comboTitle"></span></div>
+    <div class="stat"><span>舒壓值 RELIEF</span><b id="relief">0%</b></div>
+    <div class="stat"><span>舒壓幣 COINS</span><b>🪙 <span id="coins">0</span></b></div>
+  </div>
+
+  <!-- Top banner — AdSense -->
+  <div class="ad-banner" role="complementary" aria-label="廣告">
+    <span class="ad-tag">廣告 AD</span>
+    <ins class="adsbygoogle ad-fill" style="display:block" data-ad-client="ca-pub-6187255672771396" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  </div>
+
+  <!-- Zones -->
+  <nav class="zones" id="zones">
+    <button class="zone active" data-zone="spa">🧖 舒壓館<small>擠痘・切肥皂・清耳朵・更多</small></button>
+    <button class="zone" data-zone="bubble">🫧 捏泡泡<small>泡泡紙捏好捏滿</small></button>
+    <button class="zone" data-zone="toy">🧸 玩具<small>陀螺・史萊姆・按壓・更多</small></button>
+  </nav>
+
+  <!-- Mode + level -->
+  <div class="mode-row" id="modeRow">
+    <div class="mode-toggle" id="modeToggle">
+      <button data-mode="free" class="free on">🎈 自由玩</button>
+      <button data-mode="zen" class="zen">🧘 禪定</button>
+      <button data-mode="challenge">⏱ 挑戰</button>
+    </div>
+    <button class="level-btn" id="levelBtn">第 1 關 <span class="stars" id="levelStars"></span> ▾</button>
+  </div>
+
+  <!-- Game tabs (per zone) -->
+  <nav class="tabs c4" id="tabs"></nav>
+
+  <!-- Actions -->
+  <div class="action-row">
+    <button class="act" id="dailyBtn"><span class="dot"></span><span class="ic">📅</span>每日任務</button>
+    <button class="act" id="collectionBtn"><span class="ic">🏆</span>收藏圖鑑</button>
+    <button class="act" id="shareBtn"><span class="ic">📤</span>分享成績</button>
+    <button class="act pro" id="proBtn"><span class="ic">👑</span>Pro 訂閱</button>
+  </div>
+  <div class="fun-row">
+    <button class="fun hot" id="wheelBtn"><span class="ic">🎡</span>幸運轉盤<small>免費轉一次</small></button>
+    <button class="fun" id="friendBtn"><span class="ic">⚔️</span>好友挑戰<small>挑戰碼對決</small></button>
+    <button class="fun" id="eventBtn"><span class="ic">🎉</span>限時活動<small>今日限定獎勵</small></button>
+    <button class="fun" id="noAdsBtn"><span class="ic">🚫</span>去廣告<small>Pro 試用</small></button>
+  </div>
+
+  <!-- Game card -->
+  <section class="card" id="play">
+    <div class="card-head">
+      <h2 id="gameTitle">擠痘痘</h2>
+      <p id="gameDesc"></p>
+    </div>
+    <div class="progress-row"><span id="progLabel"></span><span class="time" id="timeLabel"></span><span id="levelLabel"></span></div>
+    <div style="height:6px"></div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
+    <div class="best-label" id="bestLabel" style="display:none"></div>
+    <div class="stage-wrap"><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div></div>
+    <div class="actions">
+      <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
+      <button class="btn primary" id="hintBtn">💡 小提示</button>
+    </div>
+  </section>
+
+  <!-- You vs Muse -->
+  <section class="vs-card">
+    <h3>⚔️ 你 vs Muse 跨主題對決</h3>
+    <p>三個主題區賺到的舒壓幣都算數，先集滿 300 幣贏一局，勝者獎勵 100 幣。</p>
+    <div class="vs-row"><span class="who">🙋 你</span><div class="vs-bar you"><i id="vsYouBar"></i></div><span class="num"><span id="vsYou">0</span> / 300</span></div>
+    <div class="vs-row"><span class="who">🤖 Muse</span><div class="vs-bar Muse"><i id="vsClaudeBar"></i></div><span class="num"><span id="vsClaude">0</span> / 300</span></div>
+    <p style="margin-top:8px" id="vsWins">勝場 — 你 0：0 Muse</p>
+    <button class="btn ghost" id="leaderBtn" style="width:100%;margin-top:10px">🏆 排行榜・聯賽・個人最佳</button>
+  </section>
+
+  <!-- Native / in-feed — AdSense -->
+  <div class="native-ad" role="complementary" aria-label="廣告">
+    <ins class="adsbygoogle ad-fill" style="display:block" data-ad-client="ca-pub-6187255672771396" data-ad-format="fluid" data-ad-layout-key="-gw-3+1f-3d+2z" data-full-width-responsive="true"></ins>
+  </div>
+
+  <div class="store-card">
+    <b>📱 手機 App 版籌備中</b><br/>
+    iOS App Store 與 Google Play 雙平台版本正在準備上架，訂閱與獎勵廣告將在 App 版開放。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
+  </div>
+
+  <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠看廣告賺。<br/>
+  <button id="privacyBtn">隱私權政策</button> · 廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</p>
+</div>
+
+<!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
+<div class="bottom-stack">
+  <div class="tool-dock" id="toolDock">
+    <div class="tool-dock-inner">
+      <div class="tool-dock-head"><span>🛠️ 選工具 · 點一下切換</span><span class="cur" id="toolCurrent"></span><button class="ad-coin-btn" id="adCoinBtn">🎬 看廣告 +40 幣</button></div>
+      <div class="tools" id="toolBar" role="group" aria-label="切換工具"></div>
+    </div>
+  </div>
+  <div class="bottom-ad" role="complementary" aria-label="廣告">
+    <ins class="adsbygoogle ad-fill" style="display:block" data-ad-client="ca-pub-6187255672771396" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  </div>
+</div>
+
+<button class="sound-btn" id="soundBtn" aria-label="音效開關">🔊</button>
+<div class="toast" id="toast"></div>
+
+<!-- Level complete + interstitial -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="big">🎉</div>
+    <div class="win-stars" id="winStars"></div>
+    <h2 id="winTitle">全部清乾淨了！</h2>
+    <p id="winText"></p>
+    <div class="cliff" id="cliffBox" style="display:none">
+      <div class="sil"><span id="cliffIcon">🎁</span><span class="half">?</span></div>
+      <div><b id="cliffTitle">下一關解鎖預告</b><p id="cliffText"></p></div>
+    </div>
+    <div class="interstitial">
+      <ins class="adsbygoogle ad-fill" id="interstitialAd" style="display:block" data-ad-client="ca-pub-6187255672771396" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+    </div>
+    <button class="btn gold" id="doubleBtn" style="width:100%;margin-bottom:8px">🎬 看獎勵廣告，本關金幣 x2</button>
+    <button class="btn primary" id="nextBtn" style="width:100%">▶ 下一關</button>
+    <button class="btn ghost" id="replayBtn" style="width:100%;margin-top:8px">重玩這一關</button>
+  </div>
+</div>
+
+<!-- Timeout fail -->
+<div class="overlay" id="failOverlay">
+  <div class="modal">
+    <div class="big">⏰💥</div>
+    <h2>時間到！</h2>
+    <p id="failText"></p>
+    <div class="cliff" id="failToolBox" style="display:none">
+      <div class="sil"><span id="failToolIcon">🛠️</span></div>
+      <div><b id="failToolTitle">卡關了？解鎖工具幫你過關</b><p id="failToolText"></p></div>
+    </div>
+    <button class="btn gold" id="failToolCoinBtn" style="width:100%;margin-bottom:8px;display:none">🪙 解鎖工具並重玩本關</button>
+    <button class="btn primary" id="failToolAdBtn" style="width:100%;margin-bottom:8px;display:none">🎬 看獎勵廣告試用工具並重玩</button>
+    <button class="btn gold" id="reviveBtn" style="width:100%">🎬 看獎勵廣告續命 +15 秒</button>
+    <button class="btn primary" id="failRetryBtn" style="width:100%;margin-top:8px">💥 全部爆開，重玩本關</button>
+    <button class="btn ghost" id="failZenBtn" style="width:100%;margin-top:8px">🧘 改玩禪定模式放鬆</button>
+  </div>
+</div>
+
+<!-- Level map -->
+<div class="overlay" id="levelOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="levelOverlay">✕</button>
+    <h2>🗺️ 闖關地圖</h2>
+    <p>共 30 關、4 個章節，全部開放、隨便挑著玩，不用一關一關解鎖。挑戰模式拚 3 星；卡關時解鎖工具就能過關。</p>
+    <div id="levelMap"></div>
+  </div>
+</div>
+
+<!-- Collection -->
+<div class="overlay" id="collectionOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="collectionOverlay">✕</button>
+    <h2>🏆 收藏圖鑑</h2>
+    <p id="collectionSummary"></p>
+    <div class="col-tabs" id="colTabs">
+      <button data-col="tools" class="on">🛠️ 工具</button>
+      <button data-col="skins">🎨 皮膚</button>
+      <button data-col="toys">🧸 玩具造型</button>
+      <button data-col="ach">🏅 成就</button>
+    </div>
+    <div class="col-grid" id="colGrid"></div>
+  </div>
+</div>
+
+<!-- Daily -->
+<div class="overlay" id="dailyOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="dailyOverlay">✕</button>
+    <h2>📅 每日任務</h2>
+    <p id="dailyDate"></p>
+    <div class="streak" id="streakRow"></div>
+    <button class="btn gold" id="loginClaimBtn" style="width:100%">🎁 領取今日登入獎勵 +30 幣</button>
+    <div id="taskList"></div>
+    <div class="task" style="margin-top:14px">
+      <span class="tic">🏆</span>
+      <div class="tinfo"><b id="dailyChallengeTitle">今日挑戰</b><small id="dailyChallengeDesc"></small></div>
+      <button id="dailyChallengeBtn">開始</button>
+    </div>
+    <div class="best-box">
+      <h3>⏱ 計時挑戰個人最佳</h3>
+      <div id="dailyBest"></div>
+      <p class="best-note" id="dailyBestNote"></p>
+    </div>
+    <button class="btn ghost" id="dailyLeaderBtn" style="width:100%;margin-top:10px">🏆 查看排行榜（你 vs Muse）</button>
+    <button class="chest-btn" id="chestBtn">🎁 開啟每日寶箱</button>
+  </div>
+</div>
+
+<!-- Leaderboard + personal best -->
+<div class="overlay" id="leaderOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="leaderOverlay">✕</button>
+    <h2>🏆 排行榜與聯賽</h2>
+    <p>你 vs Muse 跨主題總分對決 — 三個主題區賺到的舒壓幣都算數，先集滿 300 幣贏一局。</p>
+    <div id="rankList"></div>
+    <p id="rankGap" style="margin-top:10px"></p>
+    <div class="best-box">
+      <h3>⏱ 計時挑戰個人最佳</h3>
+      <div id="leaderBest"></div>
+      <p class="best-note" id="leaderBestNote"></p>
+    </div>
+    <div class="league-box" id="leagueBox"></div>
+    <button class="btn primary" id="leaderChallengeBtn" style="width:100%;margin-top:14px">⏱ 去挑戰模式刷紀錄</button>
+  </div>
+</div>
+
+<!-- Pro subscription -->
+<div class="overlay" id="proOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="proOverlay">✕</button>
+    <div class="big">👑</div>
+    <h2>舒壓 Pro</h2>
+    <p>訂閱解鎖全部工具＋去廣告，舒壓不中斷。</p>
+    <ul class="benefits">
+      <li>🛠️ 挑戰模式全部工具立即解鎖（粉刺棒／熱敷／棉片）</li>
+      <li>🚫 移除所有廣告版位</li>
+      <li>🎨 更多皮膚與玩具造型</li>
+      <li>🎁 每日寶箱獎勵 x2、登入獎勵 x2</li>
+    </ul>
+    <div class="plans">
+      <div class="plan"><small>月訂閱</small><b>NT$90</b><small>每月自動續訂</small></div>
+      <div class="plan best"><small>年訂閱 · 省 36%</small><b>NT$690</b><small>每年自動續訂</small></div>
+    </div>
+    <p>App 版（iOS / Android）上架後於 App 內訂閱。網頁版現在可以免費試用 Pro 工具，或用舒壓幣逐一解鎖。</p>
+    <button class="btn gold" id="proTrialBtn" style="width:100%">免費試用 Pro 工具（本次開啟）</button>
+    <button class="btn primary" id="noAdsTrialBtn" style="width:100%;margin-top:8px">🚫 去廣告試用（本次開啟）</button>
+    <button class="btn ghost" data-close="proOverlay" style="width:100%;margin-top:8px">之後再說</button>
+  </div>
+</div>
+
+<!-- Locked tool -->
+<div class="overlay" id="toolOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="toolOverlay">✕</button>
+    <div class="big" id="toolLockIcon">🔒</div>
+    <h2 id="toolLockTitle">工具未解鎖</h2>
+    <p id="toolLockDesc"></p>
+    <button class="btn gold" id="toolCoinBtn" style="width:100%">🪙 用舒壓幣購買</button>
+    <button class="btn primary" id="toolAdCoinBtn" style="width:100%;margin-top:8px">🎬 看廣告賺 40 幣</button>
+    <button class="btn ghost" id="toolAdBtn" style="width:100%;margin-top:8px">🎬 看獎勵廣告，提前試用</button>
+    <button class="btn ghost" id="toolProBtn" style="width:100%;margin-top:8px">👑 訂閱 Pro 全部解鎖</button>
+  </div>
+</div>
+
+<!-- Rewarded sponsor -->
+<div class="overlay" id="rewardOverlay">
+  <div class="modal">
+    <span class="ad-tag">獎勵廣告</span>
+    <div class="sponsor">
+      <div class="sic" id="sponsorIcon">🎁</div>
+      <b id="sponsorTitle"></b>
+      <p id="sponsorText"></p>
+    </div>
+    <div class="reward-bar"><i id="rewardFill"></i></div>
+    <p id="rewardHint">廣告播放中，結束後領取獎勵…</p>
+    <button class="btn gold" id="rewardClaimBtn" style="width:100%" disabled>領取獎勵</button>
+  </div>
+</div>
+
+<!-- Lucky wheel -->
+<div class="overlay" id="wheelOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="wheelOverlay">✕</button>
+    <h2>🎡 幸運轉盤</h2>
+    <p id="wheelHint">每天免費轉一次，獎勵直接入帳；看廣告或用金幣可以再轉。</p>
+    <div class="wheel-wrap"><div class="wheel-pin">🔻</div><div class="wheel" id="wheelDisc"></div><div class="wheel-hub">🎁</div></div>
+    <p id="wheelResult" style="font-weight:900;color:var(--accent);min-height:22px"></p>
+    <button class="btn gold" id="wheelSpinBtn" style="width:100%">🎡 免費轉一次</button>
+    <button class="btn primary" id="wheelAdBtn" style="width:100%;margin-top:8px">🎬 看廣告再轉一次</button>
+    <button class="btn ghost" id="wheelCoinBtn" style="width:100%;margin-top:8px">🪙 用 20 幣轉一次</button>
+  </div>
+</div>
+
+<!-- Friend challenge -->
+<div class="overlay" id="friendOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="friendOverlay">✕</button>
+    <h2>⚔️ 好友挑戰</h2>
+    <p>把你的挑戰碼傳給好友，他輸入後要在同一款遊戲、同一關超越你的目標分數；你也可以輸入好友的挑戰碼來挑戰他。</p>
+    <div class="code-box" id="friendCode">—</div>
+    <button class="btn gold" id="friendCopyBtn" style="width:100%">📋 複製挑戰碼</button>
+    <button class="btn ghost" id="friendNewBtn" style="width:100%;margin-top:8px">↺ 用目前分數產生新挑戰碼</button>
+    <input class="code-input" id="friendInput" placeholder="輸入好友挑戰碼 SY-…" autocomplete="off"/>
+    <button class="btn primary" id="friendAcceptBtn" style="width:100%">▶ 接受挑戰</button>
+    <p id="friendStatus" style="font-weight:800"></p>
+  </div>
+</div>
+
+<!-- Limited-time event -->
+<div class="overlay" id="eventOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="eventOverlay">✕</button>
+    <div class="event-hero" id="eventIcon">🎉</div>
+    <h2 id="eventTitle">限時活動</h2>
+    <p id="eventDesc"></p>
+    <div class="league-bar"><i id="eventBar"></i></div>
+    <p id="eventProgress" style="font-weight:900"></p>
+    <p>活動結束倒數 <span class="event-count" id="eventCount">--:--:--</span></p>
+    <button class="btn gold" id="eventClaimBtn" style="width:100%">🎁 領取活動獎勵</button>
+    <button class="btn primary" id="eventGoBtn" style="width:100%;margin-top:8px">▶ 去完成活動</button>
+  </div>
+</div>
+
+<!-- Share fallback -->
+<div class="overlay" id="shareOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="shareOverlay">✕</button>
+    <div class="big">📤</div>
+    <h2>分享你的舒壓成績</h2>
+    <p id="shareText"></p>
+    <button class="btn gold" id="shareGiftBtn" style="width:100%;margin-bottom:10px" disabled>🎁 分享後領禮包 +30 幣</button>
+    <div class="share-links">
+      <a id="shareLine" target="_blank" rel="noopener">LINE</a>
+      <a id="shareThreads" target="_blank" rel="noopener">Threads</a>
+      <a id="shareX" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy policy -->
+<div class="overlay" id="privacyOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="privacyOverlay">✕</button>
+    <h2>隱私權政策</h2>
+    <div class="privacy">
+      <p>生效日期：2026 年 12 月 10 日。本政策說明「遊戲舒壓 App」（以下稱本遊戲）如何處理資訊。</p>
+      <h3>我們蒐集的資訊</h3>
+      <p>本遊戲不需要註冊帳號，不蒐集姓名、電子郵件、電話或精確位置。遊戲分數、關卡與收藏進度只保留在你裝置的瀏覽器工作階段中，關閉頁面後即清除，不會傳送到我們的伺服器（本遊戲沒有後端伺服器）。</p>
+      <h3>廣告與 Cookie</h3>
+      <p>本遊戲使用 Google AdSense 顯示廣告。Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。你可以前往 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 廣告設定</a> 停用個人化廣告，或參閱 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告政策</a> 了解詳情。App 版（iOS / Android）將使用 Google AdMob，包含獎勵式廣告，規則相同。</p>
+      <h3>第三方連結</h3>
+      <p>本遊戲內的分享與贊助訊息可能連到第三方網站（例如 LINE、Threads、Instagram），其隱私做法依各該網站政策為準。</p>
+      <h3>兒童隱私</h3>
+      <p>本遊戲不以 13 歲以下兒童為對象，也不會明知而蒐集兒童的個人資訊。</p>
+      <h3>訂閱</h3>
+      <p>App 版的 Pro 訂閱將透過 Apple App Store 或 Google Play 處理付款，我們不會接觸你的付款資訊。</p>
+      <h3>聯絡我們</h3>
+      <p>對本政策有任何疑問，請來信：<a href="mailto:torotyas@gmail.com">torotyas@gmail.com</a></p>
+      <h3>政策變更</h3>
+      <p>本政策如有變更，將更新本頁的生效日期。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= State & data ================= */
+var score=0, combo=0, relief=0, coins=0, soundOn=true;
+var zone='spa', current='pimple', mode='free', level=1, maxLevelReached=30;
+var total=0, cleared=0, levelGain=0, levelCoins=0, doubled=false, revived=false;
+var stars={}, proTrial=false, selectedTool='finger', trialTools={};
+var unlockedTools={finger:true,tweezer:true};
+var unlockedSkins={peach:true,sakura:true,wheat:true,milktea:true,lavender:true,gold:true,mint:true,berry:true,seasalt:true,grape:true};
+var unlockedToys={spin_red:true,spin_rainbow:true,spin_gold:true,spin_mint:true,spin_star:true,slime_mint:true,slime_berry:true,slime_star:true,slime_gold:true,slime_grape:true};
+var selectedSkin='peach', selectedSpin='spin_red', selectedSlime='slime_mint';
+var stats={pops:0,blackheads:0,plucks:0,tartar:0,bubbles:0,slimePokes:0,spinnerTurns:0,squishes:0,keyPresses:0,switchFlips:0,springPulls:0,comboMax:0,levelsCleared:0,chestOpened:0,vsWins:0,challengeCleared:0,challengeWins:0,soaps:0,pastes:0,wax:0,nails:0,wheelSpins:0,adCoins:0,toolsBought:0,friendWins:0,eventClaims:0,shares:0};
+var vs={you:0,Muse:0,youWins:0,claudeWins:0,target:300};
+var timerId=null, timeLeft=0, timeTotal=0, comboDecayId=null;
+var dailyOverride=null, dailyChallengeDone=false, loginClaimed=false, chestClaimed=false;
+var bestChallenge={}; /* personal best seconds-left per game, this session */
+
+var CHAPTERS=[
+  {name:'第一章 · 臉頰初體驗',from:1,to:8},
+  {name:'第二章 · 鼻頭 T 字區',from:9,to:16},
+  {name:'第三章 · 背部大作戰',from:17,to:24},
+  {name:'第四章 · 終極舒壓館',from:25,to:30}
+];
+var TOOLS=[
+  {id:'finger',icon:'👆',name:'手指',power:0,unlockLevel:0,cost:0,desc:'最原始的舒壓手感，雙指一捏就爆。'},
+  {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
+  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:2,cost:40,desc:'大顆痘痘一壓就爆，黃金痘痘也輕鬆，卡關時最實用。'},
+  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:4,cost:80,desc:'毛孔全開，全部一壓搞定。'},
+  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:7,cost:140,desc:'範圍清除，連旁邊的一起清掉，卡關救星。'}
+];
+var SKINS=[
+  {id:'peach',name:'蜜桃肌',c1:'#FFE7C6',c2:'#FFD9B3',c3:'#FFC48F',unlockLevel:0},
+  {id:'sakura',name:'櫻花粉',c1:'#FFF0F3',c2:'#FFD6DE',c3:'#FFB3C2',unlockLevel:0},
+  {id:'wheat',name:'小麥肌',c1:'#F3D3AC',c2:'#E3B57E',c3:'#C98F52',unlockLevel:0},
+  {id:'milktea',name:'奶茶肌',c1:'#F7E8D5',c2:'#E8CBA8',c3:'#D2A878',unlockLevel:0},
+  {id:'lavender',name:'薰衣草',c1:'#F1E9FF',c2:'#DCCBFF',c3:'#BFA3F2',unlockLevel:0},
+  {id:'gold',name:'黃金肌',c1:'#FFF3C4',c2:'#F7DC7E',c3:'#E9B93C',unlockLevel:0},
+  {id:'mint',name:'薄荷冰',c1:'#E4FFF2',c2:'#B9F0D4',c3:'#7FD8AE',unlockLevel:0},
+  {id:'berry',name:'草莓奶',c1:'#FFF0F4',c2:'#FFC7D6',c3:'#FF93B0',unlockLevel:0},
+  {id:'seasalt',name:'海鹽藍',c1:'#EAF6FF',c2:'#BFE2F7',c3:'#84BFE8',unlockLevel:0},
+  {id:'grape',name:'葡萄紫',c1:'#F4EAFE',c2:'#D8BFF5',c3:'#B18FE0',unlockLevel:0}
+];
+var TOY_SKINS=[
+  {id:'spin_red',kind:'spin',icon:'🌀',name:'經典紅陀螺',color:'#E63946',unlockLevel:0},
+  {id:'spin_rainbow',kind:'spin',icon:'🌈',name:'彩虹陀螺',color:'#7C5CD6',unlockLevel:0},
+  {id:'spin_gold',kind:'spin',icon:'👑',name:'黃金陀螺',color:'#E9A820',unlockLevel:0},
+  {id:'slime_mint',kind:'slime',icon:'🟢',name:'薄荷史萊姆',color:'#5FD68B',unlockLevel:0},
+  {id:'slime_berry',kind:'slime',icon:'🍓',name:'草莓史萊姆',color:'#FF8FAB',unlockLevel:0},
+  {id:'slime_star',kind:'slime',icon:'🌌',name:'星空史萊姆',color:'#5B8DEF',unlockLevel:0},
+  {id:'spin_mint',kind:'spin',icon:'🍃',name:'薄荷陀螺',color:'#2FBF8F',unlockLevel:0},
+  {id:'spin_star',kind:'spin',icon:'⭐',name:'星星陀螺',color:'#FFB020',unlockLevel:0},
+  {id:'slime_gold',kind:'slime',icon:'✨',name:'黃金史萊姆',color:'#E9A820',unlockLevel:0},
+  {id:'slime_grape',kind:'slime',icon:'🍇',name:'葡萄史萊姆',color:'#8B5CF6',unlockLevel:0}
+];
+var ACHIEVEMENTS=[
+  {id:'a1',icon:'👆',name:'初試身手',desc:'擠爆第 1 顆痘痘',check:function(){return stats.pops>=1}},
+  {id:'a2',icon:'💥',name:'擠痘達人',desc:'累計擠爆 50 顆痘痘',check:function(){return stats.pops>=50}},
+  {id:'a3',icon:'🔥',name:'連擊高手',desc:'達成 10 連擊',check:function(){return stats.comboMax>=10}},
+  {id:'a4',icon:'🌋',name:'連擊傳說',desc:'達成 30 連擊',check:function(){return stats.comboMax>=30}},
+  {id:'a5',icon:'🫧',name:'泡泡殺手',desc:'捏破 200 顆泡泡',check:function(){return stats.bubbles>=200}},
+  {id:'a6',icon:'🌱',name:'闖關新手',desc:'通過第 1 關',check:function(){return stats.levelsCleared>=1}},
+  {id:'a7',icon:'🏔️',name:'闖關高手',desc:'通過第 10 關',check:function(){return stats.levelsCleared>=10}},
+  {id:'a8',icon:'👑',name:'舒壓之王',desc:'通過第 30 關',check:function(){return maxLevelReached>=30&&stats.levelsCleared>=30}},
+  {id:'a9',icon:'🎁',name:'寶箱獵人',desc:'開啟每日寶箱',check:function(){return stats.chestOpened>=1}},
+  {id:'a10',icon:'⚔️',name:'擊敗 Muse',desc:'贏下一次跨主題對決',check:function(){return stats.vsWins>=1}},
+  {id:'a11',icon:'🧸',name:'玩具收藏家',desc:'新玩具累計玩 40 下（紓壓球／按鍵盤／開關盒／彩虹彈簧）',check:function(){return stats.squishes+stats.keyPresses+stats.switchFlips+stats.springPulls>=40}},
+  {id:'a12',icon:'🧼',name:'切皂高手',desc:'切開 20 片肥皂',check:function(){return stats.soaps>=20}},
+  {id:'a13',icon:'🪥',name:'牙膏大師',desc:'擠出 20 坨牙膏',check:function(){return stats.pastes>=20}},
+  {id:'a14',icon:'👂',name:'清耳專家',desc:'清出 20 塊耳垢',check:function(){return stats.wax>=20}},
+  {id:'a15',icon:'💅',name:'美甲達人',desc:'修好 20 片指甲',check:function(){return stats.nails>=20}},
+  {id:'a16',icon:'🎡',name:'幸運兒',desc:'轉動幸運轉盤 3 次',check:function(){return stats.wheelSpins>=3}},
+  {id:'a17',icon:'🛠️',name:'工具收藏家',desc:'用金幣購買 1 件工具',check:function(){return stats.toolsBought>=1}},
+  {id:'a18',icon:'🎬',name:'廣告達人',desc:'看廣告賺金幣 3 次',check:function(){return stats.adCoins>=3}},
+  {id:'a19',icon:'⚔️',name:'好友剋星',desc:'贏下一次好友挑戰',check:function(){return stats.friendWins>=1}},
+  {id:'a20',icon:'🎉',name:'活動玩家',desc:'領取一次限時活動獎勵',check:function(){return stats.eventClaims>=1}}
+];
+var earnedAch={};
+var COMBO_TITLES=[[100,'👑 神之手指'],[75,'🌌 巔峰造極'],[50,'✨ 傳說之手'],[35,'🌋 連擊狂人'],[20,'🧘 舒壓大師'],[10,'🎯 擠痘高手'],[5,'🔥 漸入佳境'],[3,'👆 手感來了']];
+
+var ZONES={
+  spa:{games:['pimple','blackhead','hair','tartar','soap','paste','ear','nail']},
+  bubble:{games:['bubble']},
+  toy:{games:['spinner','slime','popit','squish','keys','switches','spring']}
+};
+var GAMES={
+  pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'先擠最大顆的！大痘痘 30 分，黃金痘痘 100 分。',reset:'↺ 換一張臉'},
+  blackhead:{icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'深色粉刺需要鑷子；連續擠中 5 顆以上連擊分數翻倍。',reset:'↺ 換一張臉'},
+  hair:{icon:'〰️',tab:'拔毛',sub:'連根拔起',title:'拔毛',desc:'雜毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'粗毛 20 分、細毛 10 分，全部拔完皮膚超光滑。',reset:'↺ 換一張臉'},
+  tartar:{icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'同一塊結石連刮 3 下就會整塊掉下來。',reset:'↺ 換一排牙'},
+  soap:{icon:'🧼',tab:'切肥皂',sub:'唰唰唰',title:'切肥皂',desc:'一刀一片，肥皂片整齊切開最療癒 — 厚片要多切一下，工具越好切得越俐落，還有黃金肥皂片。',hint:'黃金肥皂片 100 分；棉片可以一次清掉旁邊的。',reset:'↺ 換一塊肥皂'},
+  paste:{icon:'🪥',tab:'擠牙膏',sub:'擠好擠滿',title:'擠牙膏',desc:'把薄荷牙膏一坨一坨擠到牙刷上 — 擠扁的瞬間最舒壓，黃金牙膏坨分數最高。',hint:'連續擠中觸發連擊，5 連擊分數翻倍。',reset:'↺ 換一條牙膏'},
+  ear:{icon:'👂',tab:'清耳朵',sub:'挖好挖滿',title:'清耳朵',desc:'把耳垢一塊一塊挖出來 — 深處的大塊耳垢要用鑷子以上的工具，挖乾淨耳朵超清爽。',hint:'有 🤏 標記的深層耳垢需要鑷子以上的工具。',reset:'↺ 換一隻耳朵'},
+  nail:{icon:'💅',tab:'修指甲',sub:'剪剪剪',title:'修指甲',desc:'指甲一片一片修整齊 — 喀嚓一聲剪掉多餘的指尖，黃金指甲最值分。',hint:'黃金指甲 100 分，連續修中觸發連擊。',reset:'↺ 換一雙手'},
+  bubble:{icon:'🫧',tab:'泡泡紙',sub:'捏好捏滿',title:'捏泡泡紙',desc:'整張泡泡紙隨你捏 — 按住滑過去連環捏破，連擊音階越捏越高，整張捏完換新的一張。',hint:'按住不放滑過去，一次捏破一整排最療癒。',reset:'↺ 換一張泡泡紙'},
+  spinner:{icon:'🌀',tab:'指尖陀螺',sub:'轉到飛起',title:'指尖陀螺',desc:'抓住陀螺用力一甩 — 轉速越快分數越高，累計圈數換舒壓幣。收藏裡可以換陀螺造型。',hint:'快速拖曳放開，陀螺會轉得超快。',reset:'↺ 停下陀螺'},
+  slime:{icon:'🟢',tab:'史萊姆',sub:'戳戳拉拉',title:'史萊姆',desc:'戳它、拉它、捏它 — 軟軟的史萊姆怎麼玩都不會壞，戳出啵啵聲最舒壓。',hint:'按住往外拉再放開，會彈回去晃來晃去。',reset:'↺ 換一坨史萊姆'},
+  popit:{icon:'🔴',tab:'按壓玩具',sub:'啵啵啵',title:'按壓玩具',desc:'彩虹按壓玩具一顆一顆壓下去 — 全部壓完翻面再來一輪，強迫症最愛。',hint:'一排一排壓，全部壓完有獎勵。',reset:'↺ 翻面重來'},
+  squish:{icon:'🍑',tab:'紓壓球',sub:'捏捏捏',title:'紓壓球',desc:'軟軟的紓壓球用力捏下去 — 按住越久捏得越扁，放開彈回來晃呀晃，壓力跟著一起彈走。',hint:'按住不放捏到底，再放開看它彈回來。',reset:'↺ 換一顆球'},
+  keys:{icon:'⌨️',tab:'按鍵盤',sub:'喀噠喀噠',title:'按鍵盤',desc:'機械鍵盤的鍵帽一顆顆按下去 — 喀噠喀噠的聲音最療癒，按住滑過去連環按更過癮。',hint:'按住滑過去，一次按完一整排。',reset:'↺ 換一組鍵帽'},
+  switches:{icon:'🎛️',tab:'開關盒',sub:'開開關關',title:'開關盒',desc:'六個開關撥來撥去，燈一盞盞亮起來 — 全部打開有獎勵，強迫症的快樂就是這麼簡單。',hint:'把六個開關全部打開，領獎勵。',reset:'↺ 全部關掉'},
+  spring:{icon:'🌈',tab:'彩虹彈簧',sub:'拉拉彈彈',title:'彩虹彈簧',desc:'彩虹彈簧往下拉長再放開 — 啵嚶啵嚶彈回去，拉得越長彈得越歡。',hint:'按住往下拉到底，放開聽它啵嚶。',reset:'↺ 收好彈簧'}
+};
+
+
+/* ================= Sound (WebAudio synth, no files) ================= */
+var AC=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function tone(f0,f1,dur,type,vol){
+  if(!soundOn) return; var c=ac(); if(!c)return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(f0,c.currentTime);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),c.currentTime+dur);
+  g.gain.setValueAtTime(vol||.18,c.currentTime); g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+dur);
+}
+function noiseBurst(dur,freq,vol){
+  if(!soundOn) return; var c=ac(); if(!c)return;
+  var len=c.sampleRate*dur, buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  var s=c.createBufferSource(); s.buffer=buf;
+  var f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq||1200; f.Q.value=.8;
+  var g=c.createGain(); g.gain.value=vol||.25;
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start();
+}
+function noiseSweep(dur,f0,f1,vol){
+  if(!soundOn) return; var c=ac(); if(!c)return;
+  var len=c.sampleRate*dur, buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len);
+  var s=c.createBufferSource(); s.buffer=buf;
+  var f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
+  f.frequency.setValueAtTime(f0,c.currentTime); f.frequency.exponentialRampToValueAtTime(Math.max(f1,40),c.currentTime+dur);
+  var g=c.createGain(); g.gain.value=vol||.2;
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start();
+}
+function sndPop(big){ /* wet burst: pressure build, then splat */
+  noiseSweep(.07,900,2400,.10);
+  setTimeout(function(){ noiseBurst(.10, big?620:980, .34); noiseSweep(.16, big?500:760, 160, .22); tone(big?280:400,70,.13,'square',.11); tone(big?140:190,60,.16,'sine',.20); },55);
+  vib(big?[14,26,42]:[10,20,24]);
+}
+function sndPress(){ /* skin creak while squeezing a tough one */
+  noiseSweep(.16,240,620,.16); tone(120,240,.14,'sine',.07); vib(8);
+}
+function sndSqueeze(){ noiseSweep(.20,300,880,.20); noiseBurst(.12,480,.14); tone(170,390,.16,'sine',.10); vib([8,14,18]); }
+function sndPluck(){ tone(760,120,.13,'triangle',.24); noiseBurst(.05,2300,.13); noiseSweep(.09,1400,300,.10); vib([10,24,30]); }
+function sndScrape(){ noiseBurst(.07,2900,.20); setTimeout(function(){noiseBurst(.06,2100,.13)},45); vib(9); }
+function sndChunk(){ noiseBurst(.13,820,.32); tone(480,110,.15,'square',.13); noiseSweep(.12,700,180,.16); vib([16,30,38]); }
+function sndBubble(){ var step=Math.min(combo,24); tone(520+step*36,180,.07,'sine',.20); noiseBurst(.04,2600,.10); vib(6); }
+function sndThock(){ tone(300,90,.09,'sine',.26); noiseBurst(.05,900,.16); vib(10); }
+function sndSlime(){ noiseSweep(.18,700,140,.22); tone(220,70,.16,'sine',.14); vib([6,16,10]); }
+function sndWhoosh(rpm){ noiseSweep(.35,400+Math.min(rpm,900),180,.08); }
+function sndSquish(deep){ noiseSweep(.22,500,120,.20); tone(deep?160:220,60,.18,'sine',.16); vib(deep?[10,20,16]:10); }
+function sndKey(i){ noiseBurst(.045,2400+(i%8)*160,.20); tone(620+(i%8)*70,300,.05,'square',.06); vib(5); }
+function sndSwitch(on){ noiseBurst(.05,on?3000:1900,.24); tone(on?980:640,on?640:420,.06,'square',.09); vib(9); }
+function sndBoing(stretch){ var f=140+Math.min(stretch,1)*160; tone(f,f*2.6,.28,'sine',.18); setTimeout(function(){tone(f*2.2,f*1.2,.22,'sine',.10)},90); vib([8,18,12]); }
+function sndSlice(){ noiseSweep(.13,3200,900,.20); noiseBurst(.05,2600,.10); vib(9); }
+function sndClip(){ noiseBurst(.04,3400,.26); tone(1500,700,.06,'square',.10); vib([7,16,12]); }
+function sndCoin(){ tone(1180,1180,.07,'square',.08); setTimeout(function(){tone(1560,1560,.12,'square',.08)},70); }
+function sndWin(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){tone(f,f,.22,'triangle',.16)},i*110); }); }
+function sndFail(){ [392,330,262].forEach(function(f,i){ setTimeout(function(){tone(f,f*.9,.24,'triangle',.15)},i*150); }); }
+function vib(pat){ if(navigator.vibrate) try{navigator.vibrate(pat)}catch(e){} }
+
+/* ================= Shared UI ================= */
+var stage=document.getElementById('stage');
+function $(id){return document.getElementById(id)}
+function rnd(a,b){ return a+Math.random()*(b-a); }
+function showToast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show')},2200); }
+function openOverlay(id){ $(id).classList.add('show'); }
+function closeOverlay(id){ $(id).classList.remove('show'); }
+document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ closeOverlay(b.dataset.close); }); });
+
+function comboTitleFor(c){ for(var i=0;i<COMBO_TITLES.length;i++){ if(c>=COMBO_TITLES[i][0]) return COMBO_TITLES[i][1]; } return ''; }
+function refreshStats(){
+  $('score').textContent=score.toLocaleString();
+  $('combo').textContent=combo;
+  $('comboTitle').textContent=comboTitleFor(combo);
+  $('relief').textContent=relief+'%';
+  $('coins').textContent=coins.toLocaleString();
+}
+function addScore(base,x,y){
+  combo++; if(combo>stats.comboMax)stats.comboMax=combo;
+  var mult=combo>=10?3:(combo>=5?2:1); var pts=base*mult;
+  score+=pts; levelGain+=pts;
+  relief=Math.min(100,relief+2);
+  if(combo===10||combo===25||combo===50){ var fever=combo===10?5:(combo===25?15:40); coins+=fever; showToast('🔥 '+combo+' 連擊獎勵 +'+fever+' 幣！'); }
+  var title=comboTitleFor(combo);
+  if(title && comboTitleFor(combo-1)!==title && combo>=5) showToast(title+'！'+combo+' 連擊');
+  refreshStats(); checkAchievements();
+  clearTimeout(comboDecayId);
+  comboDecayId=setTimeout(function(){ combo=0; refreshStats(); },5000);
+  if(x!==undefined){ var s=document.createElement('span'); s.className='combo-pop'; s.style.left=x+'px'; s.style.top=y+'px'; s.textContent='+'+pts+(mult>1?' x'+mult:''); stage.appendChild(s); setTimeout(function(){s.remove()},720); }
+  if(typeof checkFriendChallenge==='function')checkFriendChallenge();
+  return pts;
+}
+function addCoins(n,quiet){
+  coins+=n; if(n>0){ vs.you+=n; }
+  refreshStats(); refreshVs();
+  if(!quiet&&n>0) sndCoin();
+}
+function refreshVs(){
+  $('vsYou').textContent=Math.min(vs.you,vs.target);
+  $('vsClaude').textContent=Math.min(vs.Muse,vs.target);
+  $('vsYouBar').style.width=Math.min(100,vs.you/vs.target*100)+'%';
+  $('vsClaudeBar').style.width=Math.min(100,vs.Muse/vs.target*100)+'%';
+  $('vsWins').textContent='勝場 — 你 '+vs.youWins+'：'+vs.claudeWins+' Muse';
+  if($('leaderOverlay').classList.contains('show')) renderLeaderboard();
+  if(vs.you>=vs.target){ vs.youWins++; stats.vsWins++; vs.you=0; vs.Muse=0; showToast('⚔️ 你贏下對決！獎勵 100 幣'); coins+=100; refreshStats(); refreshVs(); checkAchievements(); }
+  else if(vs.Muse>=vs.target){ vs.claudeWins++; vs.you=0; vs.Muse=0; showToast('🤖 Muse 先集滿 300 幣，這局他贏了，再來！'); refreshVs(); }
+}
+function claudeProgress(){ /* rival earns as you play, across all zones */
+  var r=Math.random();
+  if(r<.42) vs.Muse+=1; else if(r<.52) vs.Muse+=2;
+  refreshVs();
+}
+function checkAchievements(){
+  ACHIEVEMENTS.forEach(function(a){
+    if(!earnedAch[a.id]&&a.check()){ earnedAch[a.id]=true; showToast('🏅 成就解鎖：'+a.name); }
+  });
+}
+/* ================= Personal best + leaderboard ================= */
+function renderBestInto(listId,noteId){
+  var list=$(listId); if(!list)return;
+  list.innerHTML='';
+  ZONES.spa.games.forEach(function(key){
+    var best=bestChallenge[key];
+    var row=document.createElement('div'); row.className='best-row';
+    row.innerHTML='<span>'+GAMES[key].icon+' '+GAMES[key].title+'</span>'+
+      (best===undefined?'<span class="none">尚未留下紀錄</span>':'<b>最佳剩餘 '+best+' 秒</b>');
+    list.appendChild(row);
+  });
+  var note=$(noteId);
+  if(note){
+    var done=stats.challengeWins+stats.challengeCleared;
+    note.textContent=done>0
+      ? '已完成計時挑戰 '+done+' 次 · 最高連擊 '+stats.comboMax+' · 目前總分 '+score.toLocaleString()+'。剩餘時間越多，紀錄越好。'
+      : '還沒有紀錄 — 切到挑戰模式（或完成今日挑戰）清完一關，就會留下你的最佳剩餘時間。';
+  }
+}
+function refreshBestLabel(){
+  var el=$('bestLabel'); if(!el)return;
+  var show=zone==='spa'&&(mode==='challenge'||dailyOverride);
+  el.style.display=show?'block':'none';
+  if(!show)return;
+  var best=bestChallenge[current];
+  el.innerHTML=best===undefined
+    ? '⏱ 個人最佳（'+GAMES[current].title+'）：<b>尚未留下紀錄</b>，清完這一關就是你的第一筆'
+    : '⏱ 個人最佳（'+GAMES[current].title+'）：<b>最佳剩餘 '+best+' 秒</b>，拚更快清完刷新紀錄';
+}
+function renderLeaderboard(){
+  var entries=[
+    {who:'🙋 你',coins:vs.you,wins:vs.youWins},
+    {who:'🤖 Muse',coins:vs.Muse,wins:vs.claudeWins}
+  ].sort(function(a,b){ return (b.coins-a.coins)||(b.wins-a.wins); });
+  var tied=entries[0].coins===entries[1].coins&&entries[0].wins===entries[1].wins;
+  var list=$('rankList'); list.innerHTML='';
+  entries.forEach(function(e,i){
+    var rank=tied?1:i+1;
+    var row=document.createElement('div');
+    row.className='rank-row'+(rank===1?' first':'');
+    row.innerHTML='<span class="rank-medal">'+(rank===1?'🥇':'🥈')+'</span>'+
+      '<div class="rank-info"><b>第 '+rank+' 名 · '+e.who+'</b><small>勝場 '+e.wins+' · 距離 300 幣還差 '+Math.max(0,vs.target-e.coins)+' 幣</small></div>'+
+      '<div class="rank-num">'+Math.min(e.coins,vs.target)+'<small>/ '+vs.target+' 幣</small></div>';
+    list.appendChild(row);
+  });
+  var diff=vs.you-vs.Muse;
+  $('rankGap').textContent=diff>0
+    ? '你目前領先 Muse '+diff+' 幣，先集滿 300 幣就贏下這一局（獎勵 100 幣）！'
+    : diff<0
+      ? '你目前落後 Muse '+(-diff)+' 幣 — 去三個主題區賺舒壓幣追回來，先集滿 300 幣贏一局。'
+      : '目前並列！先集滿 300 幣的一方贏下這一局（獎勵 100 幣）。';
+  renderBestInto('leaderBest','leaderBestNote');
+  if(typeof renderLeague==='function')renderLeague();
+}
+function openLeaderboard(){ renderLeaderboard(); openOverlay('leaderOverlay'); }
+$('leaderBtn').addEventListener('click',openLeaderboard);
+$('dailyLeaderBtn').addEventListener('click',openLeaderboard);
+$('leaderChallengeBtn').addEventListener('click',function(){
+  closeOverlay('leaderOverlay'); closeOverlay('dailyOverlay');
+  dailyOverride=null;
+  if(zone!=='spa') setZone('spa');
+  setMode('challenge');
+  $('play').scrollIntoView();
+});
+function burst(x,y,n,color){
+  for(var i=0;i<n;i++){ var p=document.createElement('span'); p.className='particle'; if(color)p.style.background=color;
+    var sz=4+Math.random()*6; p.style.width=sz+'px'; p.style.height=sz+'px';
+    p.style.left=x+'px'; p.style.top=y+'px'; stage.appendChild(p);
+    var a=Math.random()*Math.PI*2, d=22+Math.random()*38;
+    p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d+14)+'px) scale(.4)',opacity:0}],{duration:420+Math.random()*220,easing:'cubic-bezier(.2,.8,.3,1)'});
+    setTimeout(function(el){el.remove()},700,p); }
+}
+function splash(x,y,big){
+  var n=big?9:6;
+  for(var i=0;i<n;i++){ var p=document.createElement('span'); p.className='droplet';
+    var w=4+Math.random()*(big?7:5); p.style.width=w+'px'; p.style.height=(w*1.35)+'px';
+    p.style.left=x+'px'; p.style.top=y+'px'; stage.appendChild(p);
+    var a=-Math.PI/2+(Math.random()-.5)*2.1, v=(big?66:48)+Math.random()*44;
+    var dx=Math.cos(a)*v, dy=Math.sin(a)*v;
+    p.animate([
+      {transform:'translate(-50%,-50%) rotate('+(dx*.6)+'deg) scale(1)',opacity:1},
+      {transform:'translate(calc(-50% + '+(dx*.55)+'px), calc(-50% + '+(dy*.55-12)+'px)) rotate('+(dx*.9)+'deg) scale(1.05,.9)',opacity:1,offset:.45},
+      {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+(dy+34)+'px)) rotate('+(dx*1.2)+'deg) scale(.8)',opacity:0}
+    ],{duration:480+Math.random()*220,easing:'cubic-bezier(.25,.7,.4,1)'});
+    setTimeout(function(el){el.remove()},760,p); }
+  var r=document.createElement('span'); r.className='ring'; r.style.left=x+'px'; r.style.top=y+'px'; stage.appendChild(r);
+  setTimeout(function(){r.remove()},480);
+  for(var j=0;j<(big?3:2);j++){ var s=document.createElement('span'); s.className='splat';
+    var ss=8+Math.random()*14; s.style.width=ss+'px'; s.style.height=(ss*.8)+'px';
+    s.style.left=(x+(Math.random()-.5)*54)+'px'; s.style.top=(y+(Math.random()-.5)*40+8)+'px'; stage.appendChild(s);
+    setTimeout(function(el){el.remove()},1900,s); }
+}
+/* Show the SELECTED tool acting at (x,y) — fingers only when finger is selected.
+   (Bug fix: this used to draw two fingertips no matter which tool was chosen,
+   so switching tools never changed anything on screen.) */
+function showTool(x,y){
+  var t=toolById(selectedTool);
+  var id=(t&&toolUsable(t))?t.id:'finger';
+  if(id==='finger'){ showFingers(x,y); return; }
+  var f=document.createElement('div');
+  f.className='tool-fx'+((id==='towel'||id==='pad')?' press':'');
+  f.style.left=x+'px'; f.style.top=y+'px';
+  if(id==='tweezer') f.innerHTML='<span class="prong l"></span><span class="prong r"></span>';
+  else if(id==='needle') f.innerHTML='<span class="shaft"></span><span class="loop"></span>';
+  else if(id==='towel') f.innerHTML='<span class="steam" style="left:-26px"></span><span class="steam" style="left:-5px;animation-delay:.07s"></span><span class="steam" style="left:16px;animation-delay:.14s"></span><span class="cloth"></span>';
+  else if(id==='pad') f.innerHTML='<span class="cotton"></span>';
+  stage.appendChild(f);
+  setTimeout(function(){f.remove()},480);
+}
+function nudgeTool(id){
+  var b=document.querySelector('#toolBar .tool[data-tool="'+id+'"]');
+  if(!b)return;
+  b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge');
+  setTimeout(function(){b.classList.remove('nudge')},1500);
+}
+/* the player's two fingertips pinching at (x,y) */
+function showFingers(x,y){
+  [-1,1].forEach(function(side){
+    var f=document.createElement('div'); f.className='finger';
+    f.style.left=(x-18)+'px'; f.style.top=(y-30)+'px';
+    stage.appendChild(f);
+    var ang=side*38;
+    f.animate([
+      {transform:'translate('+(side*34)+'px,6px) rotate('+ang+'deg) scale(1)',opacity:0},
+      {transform:'translate('+(side*13)+'px,0) rotate('+(side*24)+'deg) scale(1,.92)',opacity:1,offset:.45},
+      {transform:'translate('+(side*17)+'px,2px) rotate('+(side*28)+'deg) scale(1)',opacity:1,offset:.72},
+      {transform:'translate('+(side*30)+'px,8px) rotate('+ang+'deg) scale(1)',opacity:0}
+    ],{duration:340,easing:'cubic-bezier(.3,.7,.4,1)'});
+    setTimeout(function(){f.remove()},360);
+  });
+}
+function decorateSkin(){
+  for(var i=0;i<26;i++){ var p=document.createElement('span'); p.className='pore-bg';
+    var s=3+Math.random()*6; p.style.width=s+'px'; p.style.height=s+'px';
+    p.style.left=rnd(2,97)+'%'; p.style.top=rnd(2,97)+'%'; stage.appendChild(p); }
+  for(var j=0;j<5;j++){ var b=document.createElement('span'); b.className='blotch';
+    var bs=40+Math.random()*70; b.style.width=bs+'px'; b.style.height=bs+'px';
+    b.style.left=rnd(0,88)+'%'; b.style.top=rnd(0,88)+'%'; stage.appendChild(b); }
+}
+function applySkin(){
+  var s=SKINS.filter(function(x){return x.id===selectedSkin})[0]||SKINS[0];
+  stage.style.setProperty('--skin1',s.c1);
+  stage.style.setProperty('--skin',s.c2);
+  stage.style.setProperty('--skin2',s.c3);
+}
+
+/* ================= Tools ================= */
+function toolById(id){ return TOOLS.filter(function(t){return t.id===id})[0]; }
+function toolUsable(t){ return mode!=='challenge'||proTrial||unlockedTools[t.id]||trialTools[t.id]; }
+function ensureUsableTool(){
+  var t=toolById(selectedTool);
+  if(t&&!toolUsable(t)){
+    var best=TOOLS.filter(function(x){return toolUsable(x)}).pop();
+    selectedTool=best?best.id:'finger';
+  }
+}
+function toolPower(){ var t=toolById(selectedTool); return (t&&toolUsable(t))?t.power:0; }
+var AD_COIN_REWARD=40;
+function watchAdForCoins(returnToTool){
+  openRewarded(function(){
+    coins+=AD_COIN_REWARD; stats.adCoins++;
+    refreshStats(); sndCoin(); renderTools(); checkAchievements();
+    showToast('🎬 看廣告獎勵 +'+AD_COIN_REWARD+' 舒壓幣（共 '+coins+' 幣）');
+    if(returnToTool&&pendingTool) openToolLock(pendingTool);
+  });
+}
+function buyTool(t){
+  if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); return true; }
+  if(coins<t.cost){ showToast('舒壓幣不夠（還差 '+(t.cost-coins)+' 幣）— 看廣告可以賺 40 幣'); return false; }
+  coins-=t.cost; unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
+  refreshStats(); renderTools(); checkAchievements();
+  showToast('🛠️ 已購買「'+t.name+'」並換上，挑戰模式也能用了！');
+  return true;
+}
+function renderTools(){
+  var bar=$('toolBar'); bar.innerHTML='';
+  var dock=$('toolDock'), chip=$('toolChip');
+  if(zone!=='spa'){ dock.style.display='none'; chip.classList.remove('show'); return; }
+  dock.style.display='block';
+  var cur=toolById(selectedTool)||TOOLS[0];
+  $('toolCurrent').textContent='目前：'+cur.icon+' '+cur.name;
+  chip.textContent=cur.icon+' '+cur.name;
+  chip.classList.add('show');
+  TOOLS.forEach(function(t){
+    var b=document.createElement('button');
+    var usable=toolUsable(t), owned=!!unlockedTools[t.id];
+    b.className='tool'+(selectedTool===t.id?' on':'')+(usable?'':' locked');
+    b.dataset.tool=t.id;
+    b.setAttribute('aria-pressed',selectedTool===t.id?'true':'false');
+    b.setAttribute('aria-label','切換工具：'+t.name+(owned?'':('，金幣價 '+t.cost)));
+    var sub=owned?(t.power?'★'.repeat(t.power):'基本'):('<span class="price">🪙'+t.cost+'</span>');
+    b.innerHTML='<span class="tic">'+t.icon+'</span><span>'+t.name+'</span><span class="pwr">'+sub+'</span>'+
+      (usable?'':'<span class="lock">🔒</span>');
+    b.addEventListener('click',function(){
+      if(toolUsable(t)){ selectedTool=t.id; vib(8); renderTools(); showToast(t.icon+' 已換上'+t.name+'：'+t.desc); }
+      else openToolLock(t);
+    });
+    bar.appendChild(b);
+  });
+}
+$('adCoinBtn').addEventListener('click',function(){ watchAdForCoins(false); });
+var pendingTool=null;
+function openToolLock(t){
+  pendingTool=t;
+  $('toolLockIcon').textContent=t.icon;
+  $('toolLockTitle').textContent=t.name+' 未解鎖';
+  $('toolLockDesc').textContent=t.desc+' 自由玩與禪定模式可直接使用；挑戰模式用金幣購買後永久擁有、卡關幫你過關（通過第 '+t.unlockLevel+' 關也會免費解鎖）。金幣不夠就看廣告賺：';
+  $('toolCoinBtn').disabled=coins<t.cost;
+  $('toolCoinBtn').textContent=coins<t.cost
+    ? '🪙 金幣不夠購買（'+t.cost+' 幣，你有 '+coins+'，還差 '+(t.cost-coins)+'）'
+    : '🪙 用 '+t.cost+' 金幣購買「'+t.name+'」（你有 '+coins+'）';
+  openOverlay('toolOverlay');
+}
+$('toolCoinBtn').addEventListener('click',function(){
+  if(!pendingTool)return;
+  if(buyTool(pendingTool)) closeOverlay('toolOverlay');
+});
+$('toolAdCoinBtn').addEventListener('click',function(){
+  closeOverlay('toolOverlay');
+  watchAdForCoins(true);
+});
+$('toolAdBtn').addEventListener('click',function(){
+  if(!pendingTool)return;
+  var t=pendingTool; closeOverlay('toolOverlay');
+  openRewarded(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); showToast('🛠️ '+t.name+' 試用中（本次開啟有效）'); });
+});
+$('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay'); openOverlay('proOverlay'); });
+
+/* ================= Levels, timer, win/fail ================= */
+function chapterOf(lv){ for(var i=0;i<CHAPTERS.length;i++){ if(lv>=CHAPTERS[i].from&&lv<=CHAPTERS[i].to) return CHAPTERS[i]; } return CHAPTERS[3]; }
+function effLevel(){ return dailyOverride?dailyOverride.level:level; }
+function levelTime(tot){ return Math.max(25, Math.round(tot*3.2 - effLevel()*0.8)); }
+function refreshLevelBtn(){
+  $('levelBtn').firstChild.textContent='第 '+level+' 關 ';
+  var st=stars[level]||0;
+  $('levelStars').textContent=st?('★'.repeat(st)+'☆'.repeat(3-st)):'';
+  $('levelLabel').textContent=zone!=='spa'
+    ? (mode==='free'?'🎈 自由玩全開放':'')
+    : chapterOf(level).name.split(' · ')[0]+' · 第 '+level+' 關'+(mode==='free'?' · 🎈 自由玩':'');
+}
+function updateProgress(){
+  $('progBar').style.width=(total?Math.round(cleared/total*100):0)+'%';
+  if(zone==='spa') $('progLabel').textContent='已清除 '+cleared+' / '+total;
+  if(zone==='spa'&&total>0&&cleared>=total){
+    if(mode==='free'&&!dailyOverride) setTimeout(freeComplete,450);
+    else setTimeout(winLevel,450);
+  }
+}
+function freeComplete(){
+  if(mode!=='free'||zone!=='spa'||total<=0||cleared<total) return;
+  var key=current;
+  sndWin(); addCoins(10,true); claudeProgress();
+  showToast('🎈 自由玩清完一輪！+10 幣，換新的一輪繼續玩');
+  cleared=0; /* guard against re-entry while the next round loads */
+  setTimeout(function(){
+    if(mode==='free'&&zone==='spa'&&current===key) loadGame(key);
+  },750);
+}
+function startTimer(secs){
+  stopTimer(); timeTotal=secs; timeLeft=secs;
+  $('timerBar').classList.add('show');
+  renderTimer();
+  timerId=setInterval(function(){
+    timeLeft=Math.max(0,timeLeft-.25); renderTimer();
+    if(timeLeft<=0){ stopTimer(); onTimeout(); }
+  },250);
+}
+function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+function renderTimer(){
+  $('timerFill').style.width=(timeTotal?timeLeft/timeTotal*100:0)+'%';
+  $('timerBar').classList.toggle('danger',timeLeft<=10);
+  var tl=$('timeLabel');
+  tl.textContent='⏱ '+Math.ceil(timeLeft)+' 秒';
+  tl.classList.toggle('danger',timeLeft<=10);
+}
+function hideTimer(){ stopTimer(); $('timerBar').classList.remove('show'); $('timeLabel').textContent=''; }
+
+function unlocksAt(lv){
+  /* Themes, levels, skins and toy styles are all open from the start.
+     Only challenge-assist tools unlock as you progress (earlier than before),
+     and a stuck player can unlock one right after failing instead. */
+  var out=[];
+  TOOLS.forEach(function(t){
+    if(t.unlockLevel===lv&&!unlockedTools[t.id])
+      out.push({icon:t.icon,name:'工具「'+t.name+'」',apply:function(){unlockedTools[t.id]=true}});
+  });
+  return out;
+}
+function nextUnlockAfter(lv){
+  for(var l=lv+1;l<=30;l++){ var u=unlocksAt(l); if(u.length) return {level:l,item:u[0]}; }
+  return null;
+}
+function winLevel(){
+  stopTimer(); sndWin();
+  var isDaily=!!dailyOverride;
+  var starCount=0, isNewBest=false;
+  if(mode==='challenge'||isDaily){
+    var frac=timeTotal?timeLeft/timeTotal:0;
+    starCount=frac>=.4?3:(frac>=.15?2:1);
+    if(!isDaily){ stars[level]=Math.max(stars[level]||0,starCount); stats.challengeWins++; }
+    var prevBest=bestChallenge[current];
+    if(prevBest===undefined||Math.ceil(timeLeft)>prevBest){ bestChallenge[current]=Math.ceil(timeLeft); isNewBest=true; }
+  }
+  $('winStars').innerHTML=starCount?('★'.repeat(starCount)+'<span class="off">'+'☆'.repeat(3-starCount)+'</span>'):'';
+  var bonus=15+(starCount*5)+(isDaily?50:0);
+  levelCoins=bonus; doubled=false;
+  $('doubleBtn').disabled=false;
+  $('doubleBtn').textContent='🎬 看獎勵廣告，本關金幣 x2（+'+bonus+' 幣）';
+  addCoins(bonus,true);
+  var newUnlocks=[];
+  if(!isDaily){
+    stats.levelsCleared++;
+    unlocksAt(level).forEach(function(u){ u.apply(); newUnlocks.push(u); });
+    if(level>=maxLevelReached&&level<30) maxLevelReached=level+1;
+    if(level>=30) maxLevelReached=30;
+  }else{
+    dailyChallengeDone=true; stats.challengeCleared++;
+  }
+  $('winTitle').textContent=isDaily?'今日挑戰完成！':['全部清乾淨了！','乾淨溜溜，超舒壓！','亮晶晶 ✨ 完成！'][level%3];
+  var txt=(isDaily?'今日挑戰':('第 '+level+' 關'))+'共獲得 '+levelGain+' 分、'+bonus+' 舒壓幣，目前總分 '+score.toLocaleString()+'。';
+  if(mode==='challenge'||isDaily) txt+=' 剩餘 '+Math.ceil(timeLeft)+' 秒，個人最佳剩餘 '+(bestChallenge[current]||0)+' 秒。'+(isNewBest?' 🎉 新紀錄！':'');
+  if(newUnlocks.length) txt+=' 🎉 解鎖新工具：'+newUnlocks.map(function(u){return u.name}).join('、')+'，挑戰卡關時用它輕鬆過關！';
+  $('winText').textContent=txt;
+  /* cliffhanger: next unlock half-revealed */
+  var nx=isDaily?null:nextUnlockAfter(level);
+  if(nx&&level<30){
+    $('cliffBox').style.display='flex';
+    $('cliffIcon').textContent=nx.item.icon;
+    $('cliffTitle').textContent='工具解鎖預告';
+    $('cliffText').textContent='通過第 '+nx.level+' 關，免費解鎖'+nx.item.name.replace(/「.*」/,'「???」')+' — 卡關的話失敗畫面也能直接解鎖幫你過關。';
+  }else $('cliffBox').style.display='none';
+  $('nextBtn').textContent=isDaily?'▶ 回到闖關':(level>=30?'▶ 再次挑戰第 30 關':'▶ 下一關（第 '+(level+1)+' 關）');
+  refreshLevelBtn(); renderTools(); checkAchievements(); refreshDailyDot(); refreshBestLabel();
+  openOverlay('overlay');
+  requestInterstitialAd();
+  dailyOverride=null;
+}
+var failTool=null, failToolCost=0;
+function recommendedTool(){
+  var pref={
+    pimple:['needle','towel','pad'],
+    blackhead:['tweezer','needle','towel','pad'],
+    hair:['tweezer','pad','towel','needle'],
+    tartar:['needle','towel','pad'],
+    soap:['needle','towel','pad'],
+    paste:['towel','pad','needle'],
+    ear:['tweezer','needle','pad'],
+    nail:['tweezer','needle','pad']
+  }[current]||['needle','towel','pad'];
+  for(var i=0;i<pref.length;i++){
+    var t=toolById(pref[i]);
+    if(t&&!toolUsable(t)) return t;
+  }
+  return null; /* every tool already usable */
+}
+function onTimeout(){
+  sndFail(); vib([30,60,30]);
+  var remain=total-cleared;
+  $('failText').textContent='還剩 '+remain+' 個沒清完 — 再不續命，它們就要全部爆開了！本關已得 '+levelGain+' 分。';
+  $('reviveBtn').disabled=revived;
+  $('reviveBtn').textContent=revived?'🎬 本關已續命過一次':'🎬 看獎勵廣告續命 +15 秒';
+  /* Tools are not a gate to play — they are the help a stuck player unlocks to pass. */
+  failTool=recommendedTool();
+  $('failToolBox').style.display='flex';
+  if(failTool){
+    failToolCost=Math.ceil(failTool.cost/2);
+    $('failToolIcon').textContent=failTool.icon;
+    $('failToolTitle').textContent='卡關了？解鎖「'+failTool.name+'」幫你過關';
+    $('failToolText').textContent=failTool.desc+' 失敗專屬半價 '+failToolCost+' 幣，或看獎勵廣告試用；解鎖後自動換上工具重玩本關。';
+    $('failToolCoinBtn').style.display='block';
+    $('failToolCoinBtn').disabled=coins<failToolCost;
+    $('failToolCoinBtn').textContent=coins<failToolCost
+      ? '🪙 舒壓幣不夠（半價 '+failToolCost+'，你有 '+coins+'）'
+      : '🪙 半價 '+failToolCost+' 幣解鎖「'+failTool.name+'」並重玩';
+    $('failToolAdBtn').style.display='block';
+    $('failToolAdBtn').textContent='🎬 看獎勵廣告試用「'+failTool.name+'」並重玩';
+  }else{
+    failToolCost=0;
+    $('failToolIcon').textContent='🩹';
+    $('failToolTitle').textContent='你已擁有全部工具';
+    $('failToolText').textContent='換上最強的棉片（範圍清除）重玩本關，連旁邊的一起清掉，輕鬆過關。';
+    $('failToolCoinBtn').style.display='block';
+    $('failToolCoinBtn').disabled=false;
+    $('failToolCoinBtn').textContent='🩹 換棉片重玩本關';
+    $('failToolAdBtn').style.display='none';
+  }
+  openOverlay('failOverlay');
+}
+$('failToolCoinBtn').addEventListener('click',function(){
+  if(!failTool){
+    selectedTool='pad'; closeOverlay('failOverlay'); loadGame(current);
+    showToast('🩹 已換上棉片，範圍清除輕鬆過關！');
+    return;
+  }
+  if(coins<failToolCost){ showToast('舒壓幣不夠，可以看獎勵廣告試用工具'); return; }
+  coins-=failToolCost; unlockedTools[failTool.id]=true; selectedTool=failTool.id;
+  refreshStats(); closeOverlay('failOverlay'); loadGame(current);
+  showToast(failTool.icon+' 已解鎖「'+failTool.name+'」並換上，這次輕鬆過關！');
+});
+$('failToolAdBtn').addEventListener('click',function(){
+  if(!failTool)return;
+  var t=failTool; closeOverlay('failOverlay');
+  openRewarded(function(){
+    trialTools[t.id]=true; selectedTool=t.id; loadGame(current);
+    showToast(t.icon+' 「'+t.name+'」試用中並已換上，這次輕鬆過關！');
+  });
+});
+function burstRemaining(){
+  var items=stage.querySelectorAll('.pimple:not(.popping),.bh:not(.out),.hair:not(.plucked),.tartar,.fx-target:not(.done)');
+  items.forEach(function(el,i){
+    setTimeout(function(){
+      var cx=el.offsetLeft, cy=el.offsetTop;
+      if(el.classList.contains('pimple')){ el.classList.add('popping'); splash(cx,cy,true); sndPop(true); }
+      else if(el.classList.contains('bh')){ el.classList.add('out'); var p=document.createElement('div'); p.className='plug'; el.appendChild(p); var d=el.querySelector('.dot'); if(d)d.style.opacity='0'; sndSqueeze(); }
+      else if(el.classList.contains('hair')){ el.classList.add('plucked'); sndPluck(); }
+      else if(el.classList.contains('fx-target')){ el.classList.add('done'); burst(cx,cy,6); sndPop(false); }
+      else { burst(cx+20,cy+20,5,'#E8C766'); sndChunk(); el.remove(); }
+      setTimeout(function(){ if(el.parentNode)el.remove(); },620);
+    },i*55);
+  });
+  combo=0; refreshStats();
+}
+$('reviveBtn').addEventListener('click',function(){
+  if(revived)return;
+  closeOverlay('failOverlay');
+  openRewarded(function(){
+    revived=true; timeLeft=15; timeTotal=Math.max(timeTotal,15);
+    $('timerBar').classList.add('show'); renderTimer();
+    stopTimer();
+    timerId=setInterval(function(){ timeLeft=Math.max(0,timeLeft-.25); renderTimer(); if(timeLeft<=0){stopTimer(); onTimeout();} },250);
+    showToast('❤️ 續命成功！+15 秒，快清完！');
+  });
+});
+$('failRetryBtn').addEventListener('click',function(){
+  closeOverlay('failOverlay'); burstRemaining();
+  setTimeout(function(){ loadGame(current); },750);
+});
+$('failZenBtn').addEventListener('click',function(){
+  closeOverlay('failOverlay'); burstRemaining();
+  setMode('zen');
+});
+$('nextBtn').addEventListener('click',function(){
+  closeOverlay('overlay');
+  if(level<30) level++;
+  loadGame(current);
+  showToast('第 '+level+' 關 — '+chapterOf(level).name);
+});
+$('replayBtn').addEventListener('click',function(){ closeOverlay('overlay'); loadGame(current); });
+$('doubleBtn').addEventListener('click',function(){
+  if(doubled)return;
+  openRewarded(function(){
+    doubled=true; addCoins(levelCoins);
+    $('doubleBtn').disabled=true; $('doubleBtn').textContent='✅ 已領取雙倍金幣 +'+levelCoins+' 幣';
+    showToast('🪙 雙倍獎勵入帳 +'+levelCoins+' 幣');
+  });
+});
+
+/* ================= Spa zone games ================= */
+function stagePoint(e){
+  var r=stage.getBoundingClientRect();
+  return {x:e.clientX-r.left, y:e.clientY-r.top};
+}
+function areaClear(cx,cy,radius,selector,fn){
+  stage.querySelectorAll(selector).forEach(function(el){
+    var dx=el.offsetLeft-cx, dy=el.offsetTop-cy;
+    if(Math.sqrt(dx*dx+dy*dy)<=radius) fn(el);
+  });
+}
+function buildPimple(){
+  stage.className='stage skin'; stage.innerHTML=''; applySkin();
+  var lv=effLevel();
+  total=dailyOverride?dailyOverride.total:Math.min(26,9+level);
+  cleared=0; levelGain=0; revived=false;
+  decorateSkin();
+  for(var i=0;i<total;i++){
+    var r=Math.random(), size;
+    var bigP=Math.min(.55,.18+lv*.02), medP=.38;
+    if(r<bigP)size=52; else if(r<bigP+medP)size=38; else size=26;
+    var golden=lv>=3&&Math.random()<.05;
+    if(golden)size=52;
+    var pts=golden?100:(size===52?30:(size===38?20:10));
+    var need=golden?3:(size===52?(2+(lv>=10?1:0)):(size===38&&lv>=6?2:1));
+    var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'');
+    el.style.left=rnd(9,91)+'%'; el.style.top=rnd(9,91)+'%';
+    el.innerHTML='<div class="halo" style="width:'+Math.round(size*1.9)+'px;height:'+Math.round(size*1.9)+'px"></div><div class="base" style="width:'+size+'px;height:'+size+'px"><div class="head" style="width:'+Math.round(size*.44)+'px;height:'+Math.round(size*.44)+'px"></div></div>'+
+      (need>1?'<span class="need-badge">💪x'+need+'</span>':'');
+    el._need=need; el._pts=pts; el._golden=golden; el._done=0;
+    (function(el){
+      el.addEventListener('pointerdown',function(e){
+        e.preventDefault(); popPimple(el,e);
+      });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+function popPimple(el,e){
+  if(el.classList.contains('popping')||el.classList.contains('pressing'))return;
+  var cx=el.offsetLeft, cy=el.offsetTop;
+  showTool(cx,cy);
+  var pressesNeeded=Math.max(1,el._need-toolPower());
+  el._done++;
+  el.classList.add('pressing');
+  if(el._done<pressesNeeded){
+    sndPress();
+    var badge=el.querySelector('.need-badge');
+    if(badge)badge.textContent='💪x'+(pressesNeeded-el._done);
+    setTimeout(function(){ el.classList.remove('pressing'); },160);
+    return;
+  }
+  sndPop(el._pts>=30);
+  setTimeout(function(){
+    el.classList.remove('pressing'); el.classList.add('popping');
+    burst(cx,cy,el._golden?16:(el._pts>=30?10:6),el._golden?'#FFD93C':undefined);
+    splash(cx,cy,el._pts>=30);
+    addScore(el._pts,cx,cy-12);
+    stats.pops++; addCoins(el._golden?10:(el._pts>=30?2:1),true); claudeProgress();
+    var m=document.createElement('div'); m.className='mark'; m.style.left=el.style.left; m.style.top=el.style.top; stage.appendChild(m);
+    cleared++; updateProgress(); setTimeout(function(){el.remove()},500);
+    if(toolPower()>=4){ /* cotton pad: area clear */
+      areaClear(cx,cy,95,'.pimple:not(.popping)',function(other){
+        if(other!==el) setTimeout(function(){ other._done=99; popPimple(other); },90);
+      });
+    }
+  },130);
+}
+function buildBlackhead(){
+  stage.className='stage skin'; stage.innerHTML=''; applySkin();
+  var lv=effLevel();
+  total=dailyOverride?dailyOverride.total:Math.min(30,14+level);
+  cleared=0; levelGain=0; revived=false;
+  decorateSkin();
+  var deepP=lv>=2?Math.min(.5,.08+lv*.02):0;
+  for(var i=0;i<total;i++){
+    var deep=Math.random()<deepP;
+    var el=document.createElement('div'); el.className='bh'+(deep?' deep':'');
+    var cx=rnd(22,78), cy=rnd(14,86); if(Math.random()<.5){cx=rnd(38,62);cy=rnd(20,80);}
+    el.style.left=cx+'%'; el.style.top=cy+'%';
+    el.innerHTML='<div class="pore"><div class="dot"></div></div>'+(deep?'<span class="need-badge">🤏</span>':'');
+    el._deep=deep;
+    (function(el){
+      el.addEventListener('pointerdown',function(e){ e.preventDefault(); clearBlackhead(el); });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+function clearBlackhead(el){
+  if(el.classList.contains('out')||el.classList.contains('pressing'))return;
+  var cx=el.offsetLeft, cy=el.offsetTop;
+  showTool(cx,cy);
+  if(el._deep&&toolPower()<1){
+    el.classList.add('wobble'); sndPress();
+    setTimeout(function(){el.classList.remove('wobble')},320);
+    showToast('太深了，手指擠不出來 — 點下方工具欄換🤏鑷子'); nudgeTool('tweezer');
+    return;
+  }
+  el.classList.add('pressing'); sndSqueeze();
+  setTimeout(function(){
+    el.classList.remove('pressing'); el.classList.add('out');
+    var plug=document.createElement('div'); plug.className='plug'; el.appendChild(plug);
+    el.querySelector('.dot').style.opacity='0';
+    burst(cx,cy,el._deep?7:4,'#F7E8C9');
+    addScore(el._deep?20:10,cx,cy-8);
+    stats.blackheads++; addCoins(el._deep?2:1,true); claudeProgress();
+    cleared++; updateProgress(); setTimeout(function(){el.remove()},580);
+    if(toolPower()>=4){
+      areaClear(cx,cy,85,'.bh:not(.out)',function(other){
+        if(other!==el&&(!other._deep||toolPower()>=1)) setTimeout(function(){clearBlackhead(other)},90);
+      });
+    }
+  },120);
+}
+function buildHair(){
+  stage.className='stage skin'; stage.innerHTML=''; applySkin();
+  total=dailyOverride?dailyOverride.total:Math.min(26,11+level);
+  cleared=0; levelGain=0; revived=false;
+  decorateSkin();
+  for(var i=0;i<total;i++){
+    var thick=Math.random()<Math.min(.6,.3+effLevel()*.015), len=rnd(26,52), lean=rnd(-16,16);
+    var el=document.createElement('div'); el.className='hair';
+    var lx=rnd(8,92), ly=rnd(16,94); el.style.left=lx+'%'; el.style.top=ly+'%';
+    var w=thick?4.5:2.2, toneC=['#3A2417','#2A1A10','#4A2E1C'][Math.floor(Math.random()*3)];
+    var d='M15 '+(len+8)+' Q '+(15+lean*.4)+' '+Math.round(len*.5)+' '+(15+lean)+' 4';
+    el.innerHTML='<svg width="30" height="'+Math.round(len+14)+'" viewBox="0 0 30 '+(len+14)+'">'
+      +'<ellipse cx="15" cy="'+(len+9)+'" rx="'+(thick?6.5:4.5)+'" ry="'+(thick?3.4:2.4)+'" fill="rgba(150,85,40,.28)"/>'
+      +'<path d="'+d+'" stroke="'+toneC+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'
+      +'<path d="'+d+'" stroke="rgba(255,225,190,.38)" stroke-width="'+(w*.38)+'" fill="none" stroke-linecap="round" transform="translate(-.8,-.4)"/>'
+      +'<ellipse cx="15" cy="'+(len+8)+'" rx="'+(thick?4.2:2.7)+'" ry="'+(thick?5.8:3.8)+'" fill="#7A5230"/>'
+      +'<ellipse cx="13.8" cy="'+(len+6)+'" rx="'+(thick?1.5:.9)+'" ry="'+(thick?2.2:1.4)+'" fill="rgba(255,230,195,.55)"/>'
+      +'</svg>';
+    el._thick=thick; el._lx=lx; el._ly=ly;
+    (function(el){
+      el.addEventListener('pointerdown',function(e){ e.preventDefault(); pluckHair(el); });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+function pluckHair(el){
+  if(el.classList.contains('plucked')||el.classList.contains('pressing'))return;
+  var cx=el.offsetLeft;
+  showTool(cx,el.offsetTop-6);
+  el.classList.add('pressing'); sndPluck();
+  setTimeout(function(){
+    el.classList.remove('pressing'); el.classList.add('plucked');
+    var hole=document.createElement('div'); hole.className='hole'; hole.style.left=el._lx+'%'; hole.style.top=el._ly+'%'; stage.appendChild(hole);
+    addScore(el._thick?20:10,cx,el.offsetTop-14);
+    stats.plucks++; addCoins(1,true); claudeProgress();
+    cleared++; updateProgress(); setTimeout(function(){el.remove()},620);
+    if(toolPower()>=4){
+      areaClear(cx,el.offsetTop,80,'.hair:not(.plucked)',function(other){
+        if(other!==el) setTimeout(function(){pluckHair(other)},90);
+      });
+    }
+  },110);
+}
+function buildTartar(){
+  stage.className='stage mouth'; stage.innerHTML='';
+  cleared=0; levelGain=0; revived=false;
+  var gum=document.createElement('div'); gum.className='gum';
+  var teeth=document.createElement('div'); teeth.className='teeth'; gum.appendChild(teeth); stage.appendChild(gum);
+  var chunks=0, lv=effLevel();
+  for(var t=0;t<10;t++){
+    var tooth=document.createElement('div'); tooth.className='tooth'; teeth.appendChild(tooth);
+    var n=1+Math.floor(Math.random()*2)+(lv>3&&Math.random()<.5?1:0)+(lv>12&&Math.random()<.4?1:0);
+    if(dailyOverride&&chunks>=dailyOverride.total) n=0;
+    for(var k=0;k<n;k++){
+      if(dailyOverride&&chunks>=dailyOverride.total) break;
+      chunks++;
+      var s=rnd(20,36);
+      var c=document.createElement('div'); c.className='tartar';
+      c.style.width=s+'px'; c.style.height=(s*.78)+'px';
+      c.style.left=rnd(2,58)+'%'; c.style.top=(Math.random()<.6?rnd(58,76):rnd(4,20))+'%';
+      c._hp=3;
+      (function(c,tooth){
+        c.addEventListener('pointerdown',function(e){
+          e.preventDefault();
+          showTool(c.offsetLeft+tooth.offsetLeft+c.offsetWidth/2, tooth.offsetTop+c.offsetTop+6);
+          var dmg=1+Math.min(toolPower(),2); /* better tools scrape faster */
+          c._hp-=dmg; sndScrape();
+          c.classList.add(c._hp===2?'hit1':'hit2');
+          var nChips=c._hp<=0?6:3;
+          for(var j=0;j<nChips;j++){ var ch=document.createElement('span'); ch.className='chip'; var cs=3+Math.random()*(c._hp<=0?7:5); ch.style.width=cs+'px'; ch.style.height=cs+'px'; ch.style.left=(c.offsetLeft+6)+'px'; ch.style.top=(c.offsetTop+4)+'px'; tooth.appendChild(ch);
+            ch.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+rnd(-30,30)+'px,'+rnd(22,52)+'px) rotate('+rnd(90,260)+'deg)',opacity:0}],{duration:520,easing:'cubic-bezier(.3,.6,.4,1)'}); setTimeout(function(el){el.remove()},540,ch); }
+          burst(c.offsetLeft+tooth.offsetLeft+c.offsetWidth/2, tooth.offsetTop+c.offsetTop+4, 3, '#E8C766');
+          if(c._hp<=0){ sndChunk(); vib([14,26,36]); addScore(25,c.offsetLeft+tooth.offsetLeft,tooth.offsetTop+c.offsetTop); c.remove(); cleared++;
+            stats.tartar++; addCoins(2,true); claudeProgress();
+            if(!tooth.querySelector('.tartar')) tooth.classList.add('shine');
+            updateProgress(); }
+          else { c.style.transform='scale('+(0.72+c._hp*0.1)+') rotate('+(c._hp===1?-3:2)+'deg)'; c.style.opacity=0.5+c._hp*0.22; addScore(5,c.offsetLeft+tooth.offsetLeft,tooth.offsetTop+c.offsetTop); }
+        });
+      })(c,tooth);
+      tooth.appendChild(c);
+    }
+  }
+  total=chunks; updateProgress();
+}
+
+
+/* ===== New spa games: soap / toothpaste / ear / nail =====
+   Same loop as the original four: total+cleared drive progress, combo and
+   golden targets score big, the selected tool is drawn acting on the target,
+   and the cotton pad (power 4) area-clears neighbours. */
+function clearFxTarget(el,statKey,basePts,coinN,snd){
+  if(el.classList.contains('done'))return;
+  var cx=el.offsetLeft, cy=el.offsetTop;
+  showTool(cx,cy);
+  el.classList.add('done');
+  if(snd)snd();
+  burst(cx,cy,el._golden?14:6,el._golden?'#FFD93C':undefined);
+  addScore(el._golden?100:basePts,cx,cy-12);
+  stats[statKey]++; addCoins(el._golden?5:coinN,true); claudeProgress();
+  cleared++; updateProgress();
+  setTimeout(function(){ if(el.parentNode)el.remove(); },460);
+  if(toolPower()>=4){
+    areaClear(cx,cy,92,'.fx-target:not(.done)',function(other){
+      setTimeout(function(){ if(other._clear)other._clear(); },90);
+    });
+  }
+}
+function fxGridPos(i,count,cols,topPct,bottomPct){
+  var rows=Math.ceil(count/cols), col=i%cols, row=Math.floor(i/cols);
+  var x=cols===1?50:(13+col*(74/(cols-1)));
+  var y=rows===1?50:(topPct+row*((bottomPct-topPct)/Math.max(1,rows-1)));
+  return {x:x+(Math.random()*4-2),y:y+(Math.random()*3-1.5)};
+}
+function buildSoap(){
+  stage.className='stage soap-stage'; stage.innerHTML=''; stage.style.background='';
+  total=dailyOverride?dailyOverride.total:Math.min(20,11+level);
+  cleared=0; levelGain=0; revived=false;
+  var cols=['#FFD6E8','#BFE7FF','#D8F5C8','#FFF0B8','#E4D8FF','#FFDFC4'];
+  var goldenAt=Math.floor(Math.random()*total);
+  for(var i=0;i<total;i++){
+    var golden=i===goldenAt, thick=!golden&&effLevel()>=3&&Math.random()<.3;
+    var el=document.createElement('div');
+    el.className='fx-target soap-slice'+(golden?' golden':'');
+    var pos=fxGridPos(i,total,4,14,86);
+    el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
+    var c=golden?'#FFD93C':cols[i%cols.length];
+    el.innerHTML='<span class="half l" style="background:linear-gradient(160deg,#FFFFFF,'+c+' 55%)"></span><span class="half r" style="background:linear-gradient(200deg,#FFFFFF,'+c+' 55%)"></span>'+
+      (thick?'<span class="need-badge">💪x2</span>':'');
+    el._golden=golden; el._need=thick?2:1; el._done=0;
+    (function(el){
+      el._clear=function(){ clearFxTarget(el,'soaps',15,1,sndSlice); };
+      el.addEventListener('pointerdown',function(e){
+        e.preventDefault();
+        if(el.classList.contains('done'))return;
+        var need=Math.max(1,el._need-toolPower());
+        el._done++;
+        if(el._done<need){
+          showTool(el.offsetLeft,el.offsetTop); sndPress();
+          el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
+          var badge=el.querySelector('.need-badge'); if(badge)badge.textContent='💪x'+(need-el._done);
+          return;
+        }
+        el._clear();
+      });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+function buildPaste(){
+  stage.className='stage paste-stage'; stage.innerHTML=''; stage.style.background='';
+  total=dailyOverride?dailyOverride.total:Math.min(22,12+level);
+  cleared=0; levelGain=0; revived=false;
+  var brush=document.createElement('div'); brush.className='toothbrush'; stage.appendChild(brush);
+  var goldenAt=Math.floor(Math.random()*total);
+  for(var i=0;i<total;i++){
+    var golden=i===goldenAt;
+    var el=document.createElement('div');
+    el.className='fx-target paste-dollop'+(golden?' golden':'');
+    var pos=fxGridPos(i,total,5,15,72);
+    el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
+    if(golden)el.style.background='conic-gradient(from 20deg,#FFF6C4,#FFD93C 30%,#FFF6C4 55%,#F0A81C 78%,#FFF6C4)';
+    el._golden=golden;
+    (function(el){
+      el._clear=function(){ clearFxTarget(el,'pastes',12,1,function(){sndSquish(false)}); };
+      el.addEventListener('pointerdown',function(e){ e.preventDefault(); el._clear(); });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+function buildEar(){
+  stage.className='stage ear-stage'; stage.innerHTML=''; stage.style.background='';
+  total=dailyOverride?dailyOverride.total:Math.min(20,11+level);
+  cleared=0; levelGain=0; revived=false;
+  var ear=document.createElement('div'); ear.className='ear-shape'; stage.appendChild(ear);
+  var goldenAt=Math.floor(Math.random()*total);
+  for(var i=0;i<total;i++){
+    var golden=i===goldenAt, deep=!golden&&effLevel()>=2&&Math.random()<.35;
+    var el=document.createElement('div');
+    el.className='fx-target wax'+(golden?' golden':'');
+    var a=Math.random()*Math.PI*2, r=.25+Math.random()*.75;
+    el.style.left=(50+Math.cos(a)*25*r)+'%';
+    el.style.top=(50+Math.sin(a)*33*r)+'%';
+    if(golden)el.style.background='radial-gradient(circle at 34% 28%,#FFF3B0,#FFD93C 55%,#E09A12)';
+    if(deep)el.innerHTML='<span class="need-badge">🤏</span>';
+    el._golden=golden; el._deep=deep;
+    (function(el){
+      el._clear=function(){
+        if(el._deep&&toolPower()<1){
+          showTool(el.offsetLeft,el.offsetTop); sndPress();
+          el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
+          showToast('太深了，手指挖不到 — 點下方工具欄換🤏鑷子'); nudgeTool('tweezer');
+          return;
+        }
+        clearFxTarget(el,'wax',el._deep?20:12,1,sndSqueeze);
+      };
+      el.addEventListener('pointerdown',function(e){ e.preventDefault(); el._clear(); });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+function buildNail(){
+  stage.className='stage nail-stage'; stage.innerHTML=''; stage.style.background='';
+  total=dailyOverride?dailyOverride.total:Math.min(22,12+level);
+  cleared=0; levelGain=0; revived=false;
+  var goldenAt=Math.floor(Math.random()*total);
+  for(var i=0;i<total;i++){
+    var golden=i===goldenAt;
+    var el=document.createElement('div');
+    el.className='fx-target nail-tip'+(golden?' golden':'');
+    var pos=fxGridPos(i,total,5,16,84);
+    el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
+    if(golden)el.style.background='linear-gradient(180deg,#FFFBEA 0 30%,#FFD93C 31% 100%)';
+    el._golden=golden;
+    (function(el){
+      el._clear=function(){ clearFxTarget(el,'nails',12,1,sndClip); };
+      el.addEventListener('pointerdown',function(e){ e.preventDefault(); el._clear(); });
+    })(el);
+    stage.appendChild(el);
+  }
+  updateProgress();
+}
+
+/* ================= Bubble zone ================= */
+var bubbleSheet=0, bubblePopped=0, bubbleTotal=96;
+function buildBubble(){
+  stage.className='stage bubbles'; stage.innerHTML='';
+  bubblePopped=0; total=bubbleTotal; cleared=0;
+  var hues=[205,320,150,35,265,0];
+  var hue=hues[bubbleSheet%hues.length];
+  stage.style.background='linear-gradient(160deg,hsl('+hue+',85%,90%),hsl('+hue+',75%,78%) 55%,hsl('+hue+',70%,68%))';
+  var grid=document.createElement('div'); grid.className='bubble-grid'; stage.appendChild(grid);
+  for(var i=0;i<bubbleTotal;i++){
+    var b=document.createElement('div'); b.className='bubble';
+    b.style.background='radial-gradient(circle at 32% 28%, rgba(255,255,255,.98) 0 14%, rgba(255,255,255,.35) 34%, hsla('+hue+',80%,70%,.30) 62%, hsla('+hue+',70%,55%,.50) 100%)';
+    (function(b){
+      var pop=function(e){
+        if(b.classList.contains('popped'))return;
+        b.classList.add('popped'); sndBubble();
+        addScore(2); stats.bubbles++; bubblePopped++; cleared=bubblePopped;
+        if(bubblePopped%10===0){ addCoins(1,true); claudeProgress(); }
+        $('progLabel').textContent='已捏破 '+bubblePopped+' / '+bubbleTotal+'（第 '+(bubbleSheet+1)+' 張）';
+        $('progBar').style.width=Math.round(bubblePopped/bubbleTotal*100)+'%';
+        if(bubblePopped>=bubbleTotal){
+          bubbleSheet++; addCoins(10); sndWin();
+          showToast('🫧 整張捏完！+10 幣，換新的一張');
+          setTimeout(buildBubble,650);
+        }
+      };
+      b.addEventListener('pointerdown',function(e){ e.preventDefault(); pop(e); });
+      b.addEventListener('pointerenter',function(e){ if(e.buttons>0) pop(e); });
+    })(b);
+    grid.appendChild(b);
+  }
+  $('progLabel').textContent='已捏破 0 / '+bubbleTotal+'（第 '+(bubbleSheet+1)+' 張）';
+  $('progBar').style.width='0%';
+}
+
+/* ================= Toy zone ================= */
+var spinState={angle:0,vel:0,raf:null,lastAngle:null,dragging:false,turns:0,lastMilestone:0,whooshAt:0};
+function toySkin(id){ return TOY_SKINS.filter(function(s){return s.id===id})[0]; }
+function buildSpinner(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=0; cleared=0;
+  var skin=toySkin(selectedSpin)||TOY_SKINS[0];
+  var wrap=document.createElement('div'); wrap.className='spinner-wrap';
+  var lobes='';
+  for(var i=0;i<3;i++){
+    var a=i*120*Math.PI/180, cx=100+Math.cos(a)*58, cy=100+Math.sin(a)*58;
+    lobes+='<circle cx="'+cx+'" cy="'+cy+'" r="42" fill="'+skin.color+'"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="42" fill="url(#spinShade)"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="#3A3A42"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="url(#spinShade)"/>'
+      +'<circle cx="'+(cx-6)+'" cy="'+(cy-6)+'" r="5" fill="rgba(255,255,255,.55)"/>';
+  }
+  wrap.innerHTML='<svg class="spinner-svg" viewBox="0 0 200 200"><defs>'
+    +'<radialGradient id="spinShade" cx="35%" cy="30%"><stop offset="0%" stop-color="rgba(255,255,255,.55)"/><stop offset="55%" stop-color="rgba(255,255,255,0)"/><stop offset="100%" stop-color="rgba(0,0,0,.28)"/></radialGradient></defs>'
+    +'<g id="spinRotor">'+lobes
+    +'<circle cx="100" cy="100" r="30" fill="'+skin.color+'"/><circle cx="100" cy="100" r="30" fill="url(#spinShade)"/>'
+    +'<circle cx="100" cy="100" r="15" fill="#E8E8EE"/><circle cx="100" cy="100" r="15" fill="url(#spinShade)"/>'
+    +'<circle cx="95" cy="95" r="4" fill="rgba(255,255,255,.8)"/></g></svg>';
+  stage.appendChild(wrap);
+  var readout=document.createElement('div'); readout.className='toy-readout'; readout.id='spinReadout';
+  readout.textContent='抓住陀螺用力一甩！';
+  stage.appendChild(readout);
+  $('progLabel').textContent='累計圈數 '+Math.floor(stats.spinnerTurns)+' 圈';
+  $('progBar').style.width='0%';
+  var rotor=wrap.querySelector('#spinRotor');
+  spinState.vel=0; spinState.dragging=false;
+  function pointerAngle(e){
+    var r=wrap.getBoundingClientRect();
+    return Math.atan2(e.clientY-(r.top+r.height/2), e.clientX-(r.left+r.width/2))*180/Math.PI;
+  }
+  wrap.addEventListener('pointerdown',function(e){
+    e.preventDefault(); wrap.setPointerCapture(e.pointerId);
+    spinState.dragging=true; spinState.lastAngle=pointerAngle(e); spinState.vel=0;
+  });
+  wrap.addEventListener('pointermove',function(e){
+    if(!spinState.dragging)return;
+    var a=pointerAngle(e), d=a-spinState.lastAngle;
+    if(d>180)d-=360; if(d<-180)d+=360;
+    spinState.angle+=d; spinState.vel=d; spinState.lastAngle=a;
+  });
+  function release(){ spinState.dragging=false; if(Math.abs(spinState.vel)>2) sndWhoosh(Math.abs(spinState.vel)*10); }
+  wrap.addEventListener('pointerup',release);
+  wrap.addEventListener('pointercancel',release);
+  if(spinState.raf)cancelAnimationFrame(spinState.raf);
+  var lastT=performance.now();
+  function frame(t){
+    if(current!=='spinner'){ spinState.raf=null; return; }
+    var dt=Math.min(50,t-lastT); lastT=t;
+    if(!spinState.dragging){
+      spinState.angle+=spinState.vel*(dt/16.7);
+      spinState.vel*=Math.pow(.992,dt/16.7);
+      if(Math.abs(spinState.vel)<.02)spinState.vel=0;
+    }
+    var turnsDelta=Math.abs(spinState.vel)*(dt/16.7)/360;
+    if(turnsDelta>0){
+      stats.spinnerTurns+=turnsDelta;
+      var milestone=Math.floor(stats.spinnerTurns/50);
+      if(milestone>spinState.lastMilestone){ spinState.lastMilestone=milestone; addCoins(5,true); claudeProgress(); showToast('🌀 累計 '+milestone*50+' 圈！+5 幣'); }
+    }
+    rotor.setAttribute('transform','rotate('+(spinState.angle%360)+' 100 100)');
+    var rpm=Math.round(Math.abs(spinState.vel)*10);
+    readout.textContent=rpm>5?('轉速 '+rpm+' RPM · 累計 '+Math.floor(stats.spinnerTurns)+' 圈'):'抓住陀螺用力一甩！';
+    $('progLabel').textContent='累計圈數 '+Math.floor(stats.spinnerTurns)+' 圈';
+    $('progBar').style.width=Math.min(100,rpm/9)+'%';
+    if(rpm>350&&t-spinState.whooshAt>900){ spinState.whooshAt=t; sndWhoosh(rpm); }
+    spinState.raf=requestAnimationFrame(frame);
+  }
+  spinState.raf=requestAnimationFrame(frame);
+}
+function buildSlime(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=0; cleared=0;
+  var skin=toySkin(selectedSlime)||TOY_SKINS[3];
+  var slime=document.createElement('div'); slime.className='slime';
+  slime.style.background='radial-gradient(ellipse at 36% 28%, rgba(255,255,255,.85) 0%, '+skin.color+' 45%, '+skin.color+' 100%)';
+  stage.appendChild(slime);
+  var readout=document.createElement('div'); readout.className='toy-readout';
+  readout.textContent='戳戳看！已戳 '+stats.slimePokes+' 下';
+  stage.appendChild(readout);
+  $('progLabel').textContent='史萊姆戳戳樂';
+  $('progBar').style.width='0%';
+  var startX=0,startY=0,dragging=false;
+  slime.addEventListener('pointerdown',function(e){
+    e.preventDefault(); slime.setPointerCapture(e.pointerId);
+    dragging=true; startX=e.clientX; startY=e.clientY;
+    slime.classList.remove('wobble');
+    slime.style.transform='scale(1.14,.8)';
+    sndSlime(); vib(10);
+  });
+  slime.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    var dx=(e.clientX-startX)*.45, dy=(e.clientY-startY)*.45;
+    var stretch=1+Math.min(.45,Math.sqrt(dx*dx+dy*dy)/220);
+    slime.style.transform='translate('+dx+'px,'+dy+'px) scale('+stretch+','+(2-stretch)*.92+')';
+  });
+  function release(){
+    if(!dragging)return; dragging=false;
+    slime.style.transform='';
+    slime.classList.remove('wobble'); void slime.offsetWidth; slime.classList.add('wobble');
+    sndSlime();
+    stats.slimePokes++; addScore(1);
+    if(stats.slimePokes%15===0){ addCoins(2,true); claudeProgress(); showToast('🟢 史萊姆超滿足！+2 幣'); }
+    readout.textContent='戳戳看！已戳 '+stats.slimePokes+' 下';
+    $('progBar').style.width=(stats.slimePokes%15)/15*100+'%';
+  }
+  slime.addEventListener('pointerup',release);
+  slime.addEventListener('pointercancel',release);
+}
+var popitCount=0;
+function buildPopit(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=36; cleared=0; popitCount=0;
+  var colors=['#FF5A5A','#FF9F2E','#FFD93C','#5FD68B','#4A9DFF','#9B6BFF'];
+  var board=document.createElement('div'); board.className='popit';
+  for(var i=0;i<36;i++){
+    var b=document.createElement('div'); b.className='popit-b';
+    b.style.background='radial-gradient(circle at 36% 30%, rgba(255,255,255,.75), '+colors[Math.floor(i/6)]+' 62%)';
+    (function(b){
+      b.addEventListener('pointerdown',function(e){
+        e.preventDefault();
+        var goingIn=!b.classList.contains('in');
+        b.classList.toggle('in'); sndThock();
+        if(goingIn){
+          popitCount++; addScore(2);
+          if(popitCount>=36){
+            addCoins(5); sndWin(); claudeProgress();
+            showToast('🔴 全部壓完！+5 幣，翻面再來一輪');
+            setTimeout(buildPopit,700);
+          }
+        }else popitCount--;
+        $('progLabel').textContent='已壓下 '+popitCount+' / 36';
+        $('progBar').style.width=Math.round(popitCount/36*100)+'%';
+      });
+    })(b);
+    board.appendChild(b);
+  }
+  stage.appendChild(board);
+  $('progLabel').textContent='已壓下 0 / 36';
+  $('progBar').style.width='0%';
+}
+
+function buildSquish(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=0; cleared=0;
+  var ball=document.createElement('div'); ball.className='squish';
+  ball.innerHTML='<span class="squish-face">😌</span>';
+  stage.appendChild(ball);
+  var readout=document.createElement('div'); readout.className='toy-readout';
+  readout.textContent='按住捏下去！已捏 '+stats.squishes+' 下';
+  stage.appendChild(readout);
+  $('progLabel').textContent='紓壓球捏捏樂';
+  $('progBar').style.width=(stats.squishes%15)/15*100+'%';
+  var downAt=0, holding=false;
+  ball.addEventListener('pointerdown',function(e){
+    e.preventDefault(); ball.setPointerCapture(e.pointerId);
+    holding=true; downAt=performance.now();
+    ball.classList.remove('wobble');
+    ball.style.transform='scale(1.18,.72)';
+    ball.querySelector('.squish-face').textContent='😖';
+    sndSquish(false); vib(10);
+  });
+  function release(){
+    if(!holding)return; holding=false;
+    var deep=performance.now()-downAt>450;
+    ball.style.transform='';
+    ball.classList.remove('wobble'); void ball.offsetWidth; ball.classList.add('wobble');
+    ball.querySelector('.squish-face').textContent='😌';
+    sndSquish(deep);
+    stats.squishes++; addScore(deep?3:1);
+    if(stats.squishes%15===0){ addCoins(2,true); claudeProgress(); showToast('🍑 紓壓球超滿足！+2 幣'); }
+    readout.textContent='按住捏下去！已捏 '+stats.squishes+' 下';
+    $('progBar').style.width=(stats.squishes%15)/15*100+'%';
+  }
+  ball.addEventListener('pointerup',release);
+  ball.addEventListener('pointercancel',release);
+}
+function buildKeys(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=0; cleared=0;
+  var labels=['Q','W','E','R','A','S','D','F','Z','X','C','V','♥','★','♪','☺'];
+  var colors=['#FFD6DE','#FFE3B3','#FFF3B0','#CDEAC0','#BDE0FE','#DCCBFF','#FFD6DE','#FFE3B3','#CDEAC0','#BDE0FE','#DCCBFF','#FFF3B0','#FFD6DE','#BDE0FE','#CDEAC0','#FFE3B3'];
+  var board=document.createElement('div'); board.className='keys';
+  labels.forEach(function(label,i){
+    var k=document.createElement('button'); k.className='keycap'; k.textContent=label;
+    k.style.background='linear-gradient(180deg,#FFFFFF,'+colors[i]+')';
+    var press=function(){
+      if(k.classList.contains('down'))return;
+      k.classList.add('down'); sndKey(i);
+      stats.keyPresses++; addScore(1);
+      if(stats.keyPresses%25===0){ addCoins(3,true); claudeProgress(); showToast('⌨️ 喀噠喀噠超療癒！+3 幣'); }
+      readout.textContent='喀噠喀噠！已按 '+stats.keyPresses+' 下';
+      $('progBar').style.width=(stats.keyPresses%25)/25*100+'%';
+      setTimeout(function(){ k.classList.remove('down'); },130);
+    };
+    k.addEventListener('pointerdown',function(e){ e.preventDefault(); press(); });
+    k.addEventListener('pointerenter',function(e){ if(e.buttons>0) press(); });
+    board.appendChild(k);
+  });
+  stage.appendChild(board);
+  var readout=document.createElement('div'); readout.className='toy-readout';
+  readout.textContent='喀噠喀噠！已按 '+stats.keyPresses+' 下';
+  stage.appendChild(readout);
+  $('progLabel').textContent='按鍵盤喀噠樂';
+  $('progBar').style.width=(stats.keyPresses%25)/25*100+'%';
+}
+function buildSwitches(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=0; cleared=0;
+  var panel=document.createElement('div'); panel.className='switch-panel';
+  var onCount=0;
+  for(var i=0;i<6;i++){
+    (function(){
+      var sw=document.createElement('button'); sw.className='fswitch';
+      sw.setAttribute('aria-label','開關');
+      sw.innerHTML='<span class="lamp"></span><span class="track"><span class="knob"></span></span>';
+      sw.addEventListener('pointerdown',function(e){
+        e.preventDefault();
+        var on=!sw.classList.contains('on');
+        sw.classList.toggle('on',on); sndSwitch(on);
+        onCount+=on?1:-1;
+        stats.switchFlips++; addScore(1);
+        readout.textContent='已打開 '+onCount+' / 6 個開關';
+        $('progBar').style.width=Math.round(onCount/6*100)+'%';
+        if(onCount>=6){
+          addCoins(5); sndWin(); claudeProgress();
+          showToast('🎛️ 全部打開！+5 幣，全部關掉再來一輪');
+          setTimeout(buildSwitches,800);
+        }
+      });
+      panel.appendChild(sw);
+    })();
+  }
+  stage.appendChild(panel);
+  var readout=document.createElement('div'); readout.className='toy-readout';
+  readout.textContent='已打開 0 / 6 個開關';
+  stage.appendChild(readout);
+  $('progLabel').textContent='開關盒撥撥樂';
+  $('progBar').style.width='0%';
+}
+function buildSpring(){
+  stage.className='stage toy-stage'; stage.innerHTML='';
+  total=0; cleared=0;
+  var wrap=document.createElement('div'); wrap.className='spring-wrap';
+  var top=document.createElement('div'); top.className='spring-top'; wrap.appendChild(top);
+  var coils=document.createElement('div'); coils.className='spring-coils';
+  var colors=['#FF5A5A','#FF9F2E','#FFD93C','#5FD68B','#4A9DFF','#9B6BFF','#FF5A5A','#FF9F2E','#FFD93C','#5FD68B'];
+  colors.forEach(function(c){
+    var ring=document.createElement('div'); ring.className='spring-ring';
+    ring.style.borderColor=c; coils.appendChild(ring);
+  });
+  wrap.appendChild(coils);
+  stage.appendChild(wrap);
+  var readout=document.createElement('div'); readout.className='toy-readout';
+  readout.textContent='按住往下拉！已拉 '+stats.springPulls+' 次';
+  stage.appendChild(readout);
+  $('progLabel').textContent='彩虹彈簧拉拉樂';
+  $('progBar').style.width=(stats.springPulls%10)/10*100+'%';
+  var startY=0, dragging=false, stretch=0;
+  wrap.addEventListener('pointerdown',function(e){
+    e.preventDefault(); wrap.setPointerCapture(e.pointerId);
+    dragging=true; startY=e.clientY; stretch=0;
+    coils.classList.remove('bounce');
+  });
+  wrap.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    stretch=Math.max(0,Math.min(1,(e.clientY-startY)/170));
+    coils.style.transform='scaleY('+(1+stretch*.85)+')';
+  });
+  function release(){
+    if(!dragging)return; dragging=false;
+    coils.style.transform='';
+    coils.classList.remove('bounce'); void coils.offsetWidth; coils.classList.add('bounce');
+    sndBoing(stretch);
+    stats.springPulls++; addScore(stretch>.6?3:1);
+    if(stats.springPulls%10===0){ addCoins(3,true); claudeProgress(); showToast('🌈 啵嚶啵嚶！+3 幣'); }
+    readout.textContent='按住往下拉！已拉 '+stats.springPulls+' 次';
+    $('progBar').style.width=(stats.springPulls%10)/10*100+'%';
+    stretch=0;
+  }
+  wrap.addEventListener('pointerup',release);
+  wrap.addEventListener('pointercancel',release);
+}
+
+/* ================= Navigation: zones, modes, games ================= */
+var BUILDERS={pimple:buildPimple,blackhead:buildBlackhead,hair:buildHair,tartar:buildTartar,soap:buildSoap,paste:buildPaste,ear:buildEar,nail:buildNail,bubble:buildBubble,spinner:buildSpinner,slime:buildSlime,popit:buildPopit,squish:buildSquish,keys:buildKeys,switches:buildSwitches,spring:buildSpring};
+function renderTabs(){
+  var tabs=$('tabs'); tabs.innerHTML='';
+  var games=ZONES[zone].games;
+  tabs.className='tabs c'+Math.min(games.length,4);
+  games.forEach(function(key){
+    var g=GAMES[key];
+    var b=document.createElement('button');
+    b.className='tab'+(key===current?' active':'');
+    b.innerHTML='<span class="ic">'+g.icon+'</span><span>'+g.tab+'</span><small>'+g.sub+'</small>';
+    b.addEventListener('click',function(){ dailyOverride=null; loadGame(key); });
+    tabs.appendChild(b);
+  });
+}
+function loadGame(key){
+  current=key; combo=0; refreshStats();
+  $('gameTitle').textContent=GAMES[key].title;
+  $('gameDesc').textContent=GAMES[key].desc;
+  $('resetBtn').textContent=GAMES[key].reset;
+  renderTabs(); renderTools(); refreshLevelBtn(); refreshBestLabel();
+  BUILDERS[key]();
+  if(zone==='spa'&&(mode==='challenge'||dailyOverride)){
+    startTimer(dailyOverride?dailyOverride.time:levelTime(total));
+  }else hideTimer();
+}
+function setZone(z){
+  zone=z; dailyOverride=null;
+  document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone===z); });
+  $('modeRow').style.display='flex'; /* free play covers all three zones */
+  loadGame(ZONES[z].games[0]);
+}
+document.querySelectorAll('.zone').forEach(function(b){
+  b.addEventListener('click',function(){ setZone(b.dataset.zone); });
+});
+function setMode(m){
+  mode=m;
+  if(m!=='challenge') dailyOverride=null;
+  ensureUsableTool();
+  document.querySelectorAll('#modeToggle button').forEach(function(b){ b.classList.toggle('on',b.dataset.mode===m); });
+  if(zone==='spa') loadGame(current); else refreshLevelBtn();
+  showToast(m==='free'
+    ? '🎈 自由玩：全部關卡與工具直接可用，點下方工具欄切換！'
+    : m==='zen'
+      ? '🧘 禪定模式：無計時、無失敗，純放鬆'
+      : '⏱ 挑戰模式：計時拚星星，卡關可解鎖工具幫你過關！');
+}
+document.querySelectorAll('#modeToggle button').forEach(function(b){
+  b.addEventListener('click',function(){ setMode(b.dataset.mode); });
+});
+$('resetBtn').addEventListener('click',function(){
+  if(current==='spinner'){ spinState.vel=0; showToast('陀螺停下來了'); return; }
+  loadGame(current); showToast('換好了 — 全新一輪，繼續舒壓');
+});
+$('hintBtn').addEventListener('click',function(){ showToast(GAMES[current].hint); });
+$('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; if(soundOn)sndPop(false); showToast(soundOn?'音效開':'音效關'); });
+stage.addEventListener('pointerdown',function(e){
+  ac();
+  if(zone==='spa'&&e.target===stage){
+    var p=stagePoint(e); showTool(p.x,p.y);
+  }
+});
+
+/* ================= Level map ================= */
+function renderLevelMap(){
+  var map=$('levelMap'); map.innerHTML='';
+  CHAPTERS.forEach(function(ch){
+    var div=document.createElement('div'); div.className='chapter';
+    div.innerHTML='<h4>'+ch.name+'</h4>';
+    var grid=document.createElement('div'); grid.className='lvl-grid';
+    for(var lv=ch.from;lv<=ch.to;lv++){
+      (function(lv){
+        var b=document.createElement('button');
+        var st=stars[lv]||0;
+        b.className='lvl'+(lv===level?' cur':'');
+        b.innerHTML=lv+'<small>'+(st?'★'.repeat(st)+'☆'.repeat(3-st):'')+'</small>';
+        b.addEventListener('click',function(){
+          level=lv; dailyOverride=null; closeOverlay('levelOverlay');
+          if(zone!=='spa') setZone('spa'); else loadGame(current);
+          showToast('第 '+lv+' 關 — '+chapterOf(lv).name);
+        });
+        grid.appendChild(b);
+      })(lv);
+    }
+    div.appendChild(grid); map.appendChild(div);
+  });
+}
+$('levelBtn').addEventListener('click',function(){ renderLevelMap(); openOverlay('levelOverlay'); });
+
+/* ================= Collection ================= */
+var colTab='tools';
+function renderCollection(){
+  var grid=$('colGrid'); grid.innerHTML='';
+  var owned=0, all=0;
+  if(colTab==='tools'){
+    TOOLS.forEach(function(t){
+      all++; var usable=toolUsable(t); if(usable)owned++;
+      var d=document.createElement('div'); d.className='col-item'+(usable?'':' locked')+(selectedTool===t.id?' sel':'');
+      var owned=!!unlockedTools[t.id];
+      d.innerHTML='<span class="ic">'+t.icon+'</span><b>'+t.name+'</b><small>'+(owned?t.desc:(t.desc+'<br/>🪙 '+t.cost+' 幣購買 · 自由玩／禪定直接可用'))+'</small>';
+      if(usable&&selectedTool!==t.id){
+        var btn=document.createElement('button'); btn.textContent='使用';
+        btn.addEventListener('click',function(){ selectedTool=t.id; renderTools(); renderCollection(); });
+        d.appendChild(btn);
+      }
+      if(!owned&&t.cost>0){
+        var buy=document.createElement('button'); buy.textContent='🪙 '+t.cost+' 購買';
+        buy.style.background='linear-gradient(180deg,#FFC93C,#F0A81C)'; buy.style.color='#5C3D00'; buy.style.marginLeft='5px';
+        (function(t){ buy.addEventListener('click',function(){ if(buyTool(t)) renderCollection(); }); })(t);
+        d.appendChild(buy);
+      }
+      grid.appendChild(d);
+    });
+  }else if(colTab==='skins'){
+    SKINS.forEach(function(s){
+      all++; var has=unlockedSkins[s.id]; if(has)owned++;
+      var d=document.createElement('div'); d.className='col-item'+(has?'':' locked')+(selectedSkin===s.id?' sel':'');
+      d.innerHTML='<div class="skin-swatch" style="background:radial-gradient(circle at 36% 30%,'+s.c1+','+s.c2+' 60%,'+s.c3+')"></div><b>'+s.name+'</b><small>'+(has?'舒壓館皮膚':('通過第 '+s.unlockLevel+' 關解鎖'))+'</small>';
+      if(has&&selectedSkin!==s.id){
+        var btn=document.createElement('button'); btn.textContent='換上';
+        btn.addEventListener('click',function(){ selectedSkin=s.id; if(zone==='spa'&&current!=='tartar')loadGame(current); renderCollection(); showToast('🎨 換上皮膚：'+s.name); });
+        d.appendChild(btn);
+      }
+      grid.appendChild(d);
+    });
+  }else if(colTab==='toys'){
+    TOY_SKINS.forEach(function(s){
+      all++; var has=unlockedToys[s.id]; if(has)owned++;
+      var sel=(s.kind==='spin'&&selectedSpin===s.id)||(s.kind==='slime'&&selectedSlime===s.id);
+      var d=document.createElement('div'); d.className='col-item'+(has?'':' locked')+(sel?' sel':'');
+      d.innerHTML='<span class="ic">'+s.icon+'</span><b>'+s.name+'</b><small>'+(has?'玩具造型':('通過第 '+s.unlockLevel+' 關解鎖'))+'</small>';
+      if(has&&!sel){
+        var btn=document.createElement('button'); btn.textContent='使用';
+        btn.addEventListener('click',function(){
+          if(s.kind==='spin')selectedSpin=s.id; else selectedSlime=s.id;
+          if(zone==='toy')loadGame(current);
+          renderCollection(); showToast(s.icon+' 換上造型：'+s.name);
+        });
+        d.appendChild(btn);
+      }
+      grid.appendChild(d);
+    });
+  }else{
+    ACHIEVEMENTS.forEach(function(a){
+      all++; var has=earnedAch[a.id]; if(has)owned++;
+      var d=document.createElement('div'); d.className='col-item'+(has?'':' locked');
+      d.innerHTML='<span class="ic">'+a.icon+'</span><b>'+a.name+'</b><small>'+a.desc+'</small>';
+      grid.appendChild(d);
+    });
+  }
+  $('collectionSummary').textContent='已收集 '+owned+' / '+all+' — 主題、關卡、皮膚與玩具造型全部開放；工具在自由玩與禪定直接可用，挑戰卡關時可解鎖幫忙過關。';
+}
+document.querySelectorAll('#colTabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    colTab=b.dataset.col;
+    document.querySelectorAll('#colTabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    renderCollection();
+  });
+});
+$('collectionBtn').addEventListener('click',function(){ renderCollection(); openOverlay('collectionOverlay'); });
+
+/* ================= Daily: tasks, streak, chest, challenge ================= */
+function dayOfYear(){ var n=new Date(); return Math.floor((n-new Date(n.getFullYear(),0,0))/86400000); }
+var TASK_POOL=[
+  {icon:'🫧',name:'擠爆 15 顆痘痘',target:15,reward:30,get:function(){return stats.pops}},
+  {icon:'🕳️',name:'清掉 12 顆粉刺',target:12,reward:30,get:function(){return stats.blackheads}},
+  {icon:'〰️',name:'拔掉 12 根毛',target:12,reward:25,get:function(){return stats.plucks}},
+  {icon:'🦷',name:'刮掉 6 塊牙結石',target:6,reward:30,get:function(){return stats.tartar}},
+  {icon:'🫧',name:'捏破 80 顆泡泡',target:80,reward:25,get:function(){return stats.bubbles}},
+  {icon:'🌀',name:'陀螺累計轉 60 圈',target:60,reward:25,get:function(){return Math.floor(stats.spinnerTurns)}},
+  {icon:'🟢',name:'戳史萊姆 20 下',target:20,reward:20,get:function(){return stats.slimePokes}},
+  {icon:'🔥',name:'達成 12 連擊',target:12,reward:35,get:function(){return stats.comboMax}},
+  {icon:'🍑',name:'捏紓壓球 15 下',target:15,reward:20,get:function(){return stats.squishes}},
+  {icon:'⌨️',name:'按鍵盤按 40 下',target:40,reward:20,get:function(){return stats.keyPresses}},
+  {icon:'🎛️',name:'撥開關 18 次',target:18,reward:20,get:function(){return stats.switchFlips}},
+  {icon:'🌈',name:'拉彩虹彈簧 12 次',target:12,reward:20,get:function(){return stats.springPulls}},
+  {icon:'🧼',name:'切開 12 片肥皂',target:12,reward:30,get:function(){return stats.soaps}},
+  {icon:'🪥',name:'擠出 12 坨牙膏',target:12,reward:30,get:function(){return stats.pastes}},
+  {icon:'👂',name:'清出 10 塊耳垢',target:10,reward:30,get:function(){return stats.wax}},
+  {icon:'💅',name:'修好 12 片指甲',target:12,reward:30,get:function(){return stats.nails}}
+];
+var dailyTasks=[];
+(function(){
+  var start=dayOfYear()%TASK_POOL.length;
+  for(var i=0;i<3;i++){
+    var t=TASK_POOL[(start+i*3)%TASK_POOL.length];
+    dailyTasks.push({icon:t.icon,name:t.name,target:t.target,reward:t.reward,get:t.get,claimed:false});
+  }
+})();
+function dailyChallengeDef(){
+  var games=['pimple','blackhead','hair','tartar','soap','paste','ear','nail'];
+  var g=games[dayOfYear()%games.length];
+  var lv=4+(dayOfYear()%8);
+  var tot=g==='pimple'?Math.min(26,9+lv):g==='blackhead'?Math.min(30,14+lv):g==='hair'?Math.min(26,11+lv):g==='tartar'?14:Math.min(20,11+lv);
+  var time=Math.max(25,Math.round((tot*3.2-lv*0.8)*0.9));
+  return {game:g,level:lv,total:tot,time:time};
+}
+function renderDaily(){
+  var n=new Date();
+  $('dailyDate').textContent=(n.getMonth()+1)+' 月 '+n.getDate()+' 日 · 完成任務賺舒壓幣，解鎖工具更快！';
+  var sr=$('streakRow'); sr.innerHTML='';
+  var rewards=[30,40,50,60,80,100,150];
+  for(var i=0;i<7;i++){
+    var d=document.createElement('div');
+    d.className=(i===0?(loginClaimed?'claimed':'today'):'');
+    d.innerHTML='第 '+(i+1)+' 天<small>'+(i===0&&loginClaimed?'已領取':'🪙 '+rewards[i])+'</small>';
+    sr.appendChild(d);
+  }
+  $('loginClaimBtn').disabled=loginClaimed;
+  $('loginClaimBtn').textContent=loginClaimed?'✅ 今日登入獎勵已領取':'🎁 領取今日登入獎勵 +30 幣';
+  var tl=$('taskList'); tl.innerHTML='';
+  dailyTasks.forEach(function(t){
+    var cur=Math.min(t.get(),t.target), done=cur>=t.target;
+    var div=document.createElement('div'); div.className='task';
+    div.innerHTML='<span class="tic">'+t.icon+'</span><div class="tinfo"><b>'+t.name+'</b><small>'+cur+' / '+t.target+' · 獎勵 '+t.reward+' 幣</small><div class="tbar"><i style="width:'+Math.round(cur/t.target*100)+'%"></i></div></div>';
+    var btn=document.createElement('button');
+    btn.textContent=t.claimed?'已領取':(done?'領取':'進行中');
+    btn.disabled=t.claimed||!done;
+    btn.addEventListener('click',function(){
+      t.claimed=true; addCoins(t.reward); renderDaily(); refreshDailyDot();
+      showToast('📅 任務完成 +'+t.reward+' 幣');
+    });
+    div.appendChild(btn); tl.appendChild(div);
+  });
+  var dc=dailyChallengeDef();
+  $('dailyChallengeTitle').textContent='今日挑戰：'+GAMES[dc.game].title;
+  $('dailyChallengeDesc').textContent='難度約第 '+dc.level+' 關，'+dc.time+' 秒內清完 '+dc.total+' 個，獎勵 +50 幣'+(dailyChallengeDone?'（已完成）':'');
+  $('dailyChallengeBtn').disabled=dailyChallengeDone;
+  $('dailyChallengeBtn').textContent=dailyChallengeDone?'已完成':'開始';
+  renderBestInto('dailyBest','dailyBestNote');
+  $('chestBtn').disabled=chestClaimed;
+  $('chestBtn').textContent=chestClaimed?'🎁 每日寶箱已開啟，明天再來':'🎁 開啟每日寶箱';
+}
+function refreshDailyDot(){
+  var any=!loginClaimed||!chestClaimed||dailyTasks.some(function(t){return !t.claimed&&t.get()>=t.target});
+  $('dailyBtn').classList.toggle('has-dot',any);
+}
+$('dailyBtn').addEventListener('click',function(){ renderDaily(); openOverlay('dailyOverlay'); });
+$('loginClaimBtn').addEventListener('click',function(){
+  if(loginClaimed)return; loginClaimed=true; addCoins(30); renderDaily(); refreshDailyDot();
+  showToast('🎁 登入獎勵 +30 幣，明天回來領更多！');
+});
+$('chestBtn').addEventListener('click',function(){
+  if(chestClaimed)return; chestClaimed=true; stats.chestOpened++;
+  var prize=20+Math.floor(Math.random()*61);
+  addCoins(prize); sndWin(); renderDaily(); refreshDailyDot(); checkAchievements();
+  showToast('🎁 寶箱開出 '+prize+' 舒壓幣！');
+});
+$('dailyChallengeBtn').addEventListener('click',function(){
+  if(dailyChallengeDone)return;
+  var dc=dailyChallengeDef();
+  closeOverlay('dailyOverlay');
+  zone='spa';
+  document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); });
+  $('modeRow').style.display='flex';
+  mode='challenge';
+  document.querySelectorAll('#modeToggle button').forEach(function(b){ b.classList.toggle('on',b.dataset.mode==='challenge'); });
+  dailyOverride=dc;
+  loadGame(dc.game);
+  showToast('🏆 今日挑戰開始：'+dc.time+' 秒清完！');
+});
+
+/* ================= Rewarded sponsor flow ================= */
+var SPONSORS=[
+  {icon:'🎟️',title:'Muse 邀請碼 4GKOGR',text:'加入 Muse 後 48 小時內在設定兌換邀請碼，雙方各得 10 億代幣。'},
+  {icon:'✍️',title:'代做服務 @bot_ai_no.1',text:'文案、簡報、Excel、履歷、翻譯 — IG 私訊 bot_ai_no.1，快速交件。'}
+];
+var rewardCallback=null, rewardTimer=null, sponsorIdx=0;
+function openRewarded(cb){
+  rewardCallback=cb;
+  var s=SPONSORS[sponsorIdx%SPONSORS.length]; sponsorIdx++;
+  $('sponsorIcon').textContent=s.icon;
+  $('sponsorTitle').textContent=s.title;
+  $('sponsorText').textContent=s.text;
+  $('rewardClaimBtn').disabled=true;
+  $('rewardClaimBtn').textContent='領取獎勵';
+  $('rewardFill').style.width='0%';
+  openOverlay('rewardOverlay');
+  var elapsed=0;
+  clearInterval(rewardTimer);
+  rewardTimer=setInterval(function(){
+    elapsed+=200;
+    $('rewardFill').style.width=Math.min(100,elapsed/5000*100)+'%';
+    $('rewardHint').textContent='廣告播放中…還剩 '+Math.ceil((5000-elapsed)/1000)+' 秒（App 版將播放真實獎勵廣告）';
+    if(elapsed>=5000){
+      clearInterval(rewardTimer);
+      $('rewardHint').textContent='廣告結束，獎勵準備好了！';
+      $('rewardClaimBtn').disabled=false;
+    }
+  },200);
+}
+$('rewardClaimBtn').addEventListener('click',function(){
+  closeOverlay('rewardOverlay');
+  if(rewardCallback){ var cb=rewardCallback; rewardCallback=null; cb(); }
+});
+
+/* ================= Pro, share, privacy ================= */
+$('proBtn').addEventListener('click',function(){ openOverlay('proOverlay'); });
+$('proTrialBtn').addEventListener('click',function(){
+  proTrial=true; applyNoAds(); renderTools(); closeOverlay('proOverlay');
+  showToast('👑 Pro 試用中：全部工具解鎖＋去廣告（本次開啟）');
+});
+$('noAdsTrialBtn').addEventListener('click',function(){
+  applyNoAds(); closeOverlay('proOverlay');
+  showToast('🚫 去廣告試用中（本次開啟），舒壓不中斷！');
+});
+$('noAdsBtn').addEventListener('click',function(){ openOverlay('proOverlay'); });
+function shareText(){
+  return '我在「遊戲舒壓」闖到第 '+level+' 關，拿到 '+score.toLocaleString()+' 分、舒壓值 '+relief+'%，連擊 '+stats.comboMax+' 次！擠痘痘、捏泡泡、玩玩具，超舒壓 👆';
+}
+$('shareBtn').addEventListener('click',function(){
+  var text=shareText();
+  if(navigator.share){
+    navigator.share({title:'遊戲舒壓 App',text:text}).then(function(){ grantShareGift(); }).catch(function(){});
+  }else{
+    $('shareText').textContent=text;
+    var enc=encodeURIComponent(text);
+    $('shareLine').href='https://line.me/R/msg/text/?'+enc;
+    $('shareThreads').href='https://www.threads.net/intent/post?text='+enc;
+    $('shareX').href='https://twitter.com/intent/tweet?text='+enc;
+    openOverlay('shareOverlay');
+  }
+});
+$('privacyBtn').addEventListener('click',function(){ openOverlay('privacyOverlay'); });
+
+
+/* ================= Fun hub: wheel / friend / event / league / share gift / no-ads ================= */
+var noAds=false;
+function applyNoAds(){ noAds=true; document.body.classList.add('no-ads'); }
+function goSpaGame(key){
+  zone='spa'; dailyOverride=null;
+  document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); });
+  $('modeRow').style.display='flex';
+  loadGame(key);
+}
+/* --- lucky wheel --- */
+var WHEEL_PRIZES=[
+  {label:'🪙 10',coins:10,w:22},{label:'🪙 20',coins:20,w:18},
+  {label:'🛠️ 工具試用',tool:true,w:10},{label:'🪙 5',coins:5,w:22},
+  {label:'🪙 50',coins:50,w:6},{label:'🪙 15',coins:15,w:14},
+  {label:'🎁 100',coins:100,w:2},{label:'🪙 30',coins:30,w:6}
+];
+var wheelFreeUsed=false, wheelSpinning=false, wheelRotation=0;
+(function buildWheel(){
+  var disc=$('wheelDisc'), colors=['#FFE3C2','#FFD1DC','#CDEBFF','#D8F5C8','#FFF0B8','#E4D8FF','#FFE9A8','#C8F5DE'];
+  var grad=colors.map(function(c,i){ return c+' '+(i*45)+'deg '+((i+1)*45)+'deg'; }).join(',');
+  disc.style.background='conic-gradient(from 67.5deg,'+grad+')';
+  WHEEL_PRIZES.forEach(function(pr,i){
+    var sp=document.createElement('span');
+    sp.textContent=pr.label;
+    sp.style.transform='rotate('+(i*45)+'deg) translate(72px,-50%)';
+    disc.appendChild(sp);
+  });
+})();
+function renderWheel(){
+  $('wheelSpinBtn').disabled=wheelFreeUsed||wheelSpinning;
+  $('wheelSpinBtn').textContent=wheelFreeUsed?'🎡 今日免費次數已用完':'🎡 免費轉一次';
+  $('wheelAdBtn').disabled=wheelSpinning;
+  $('wheelCoinBtn').disabled=wheelSpinning||coins<20;
+  $('wheelCoinBtn').textContent='🪙 用 20 幣轉一次（你有 '+coins+'）';
+}
+function spinWheel(){
+  if(wheelSpinning)return;
+  wheelSpinning=true; renderWheel();
+  $('wheelResult').textContent='轉盤轉動中…';
+  var roll=Math.random()*100, idx=0, acc=0;
+  for(var i=0;i<WHEEL_PRIZES.length;i++){ acc+=WHEEL_PRIZES[i].w; if(roll<acc){ idx=i; break; } }
+  var base=Math.ceil(wheelRotation/360)*360;
+  wheelRotation=base+1800+((270-idx*45+360)%360); /* winning label lands under the top pin */
+  $('wheelDisc').style.transform='rotate('+wheelRotation+'deg)';
+  sndWhoosh(700);
+  setTimeout(function(){
+    wheelSpinning=false; stats.wheelSpins++;
+    var pr=WHEEL_PRIZES[idx], msg;
+    if(pr.tool){
+      var locked=TOOLS.filter(function(t){return !unlockedTools[t.id]&&!trialTools[t.id]})[0];
+      if(locked){ trialTools[locked.id]=true; selectedTool=locked.id; renderTools(); msg='🛠️ 抽中工具試用：「'+locked.name+'」已換上！'; }
+      else { coins+=40; msg='🛠️ 工具都齊了，改領 +40 幣！'; }
+    }else{
+      coins+=pr.coins; msg='🎉 抽中 +'+pr.coins+' 舒壓幣！';
+    }
+    refreshStats(); sndWin(); checkAchievements();
+    $('wheelResult').textContent=msg+'（共 '+coins+' 幣）';
+    showToast(msg);
+    renderWheel();
+  },3500);
+}
+$('wheelBtn').addEventListener('click',function(){ renderWheel(); openOverlay('wheelOverlay'); });
+$('wheelSpinBtn').addEventListener('click',function(){
+  if(wheelFreeUsed||wheelSpinning)return;
+  wheelFreeUsed=true; spinWheel();
+});
+$('wheelAdBtn').addEventListener('click',function(){
+  if(wheelSpinning)return;
+  closeOverlay('wheelOverlay');
+  openRewarded(function(){ renderWheel(); openOverlay('wheelOverlay'); spinWheel(); });
+});
+$('wheelCoinBtn').addEventListener('click',function(){
+  if(wheelSpinning||coins<20)return;
+  coins-=20; refreshStats(); spinWheel();
+});
+/* --- friend challenge codes --- */
+var friendChallenge=null;
+function friendCheck(idx,lv,target){ return (idx*7+lv*13+target)%97; }
+function makeFriendCode(){
+  var games=ZONES.spa.games;
+  var key=zone==='spa'?current:'pimple';
+  var idx=games.indexOf(key);
+  var target=Math.max(300,Math.round(score/100)*100);
+  var code='SY-'+idx+'-'+level+'-'+target+'-'+('0'+friendCheck(idx,level,target)).slice(-2);
+  $('friendCode').textContent=code;
+  $('friendStatus').textContent='挑戰內容：'+GAMES[key].title+' · 第 '+level+' 關 · 一輪賺到 '+target+' 分';
+  return code;
+}
+$('friendBtn').addEventListener('click',function(){ makeFriendCode(); openOverlay('friendOverlay'); });
+$('friendNewBtn').addEventListener('click',function(){ makeFriendCode(); showToast('⚔️ 已產生新挑戰碼'); });
+$('friendCopyBtn').addEventListener('click',function(){
+  var code=$('friendCode').textContent;
+  function done(){ showToast('📋 挑戰碼已複製，傳給好友吧！'); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done).catch(function(){ showToast('長按複製挑戰碼：'+code); });
+  }else showToast('長按複製挑戰碼：'+code);
+});
+$('friendAcceptBtn').addEventListener('click',function(){
+  var raw=$('friendInput').value.trim().toUpperCase();
+  var m=raw.match(/^SY-(\d+)-(\d+)-(\d+)-(\d{2})$/);
+  var games=ZONES.spa.games;
+  if(!m||+m[1]>=games.length||friendCheck(+m[1],+m[2],+m[3])!==+m[4]){
+    $('friendStatus').textContent='⚠️ 挑戰碼不正確，請檢查後再輸入。';
+    return;
+  }
+  var key=games[+m[1]];
+  level=Math.max(1,Math.min(30,+m[2]));
+  mode='free';
+  document.querySelectorAll('#modeToggle button').forEach(function(b){ b.classList.toggle('on',b.dataset.mode==='free'); });
+  friendChallenge={target:+m[3],start:score,game:key};
+  closeOverlay('friendOverlay');
+  goSpaGame(key);
+  showToast('⚔️ 好友挑戰開始：'+GAMES[key].title+' 一輪賺到 '+friendChallenge.target+' 分贏 +60 幣！');
+});
+function checkFriendChallenge(){
+  if(!friendChallenge)return;
+  if(score-friendChallenge.start>=friendChallenge.target){
+    friendChallenge=null; stats.friendWins++;
+    coins+=60; refreshStats(); sndWin(); checkAchievements();
+    showToast('🏆 你贏了好友挑戰！獎勵 +60 幣');
+  }
+}
+/* --- limited-time event (rotates daily, counts from page open) --- */
+function totalClears(){ return stats.pops+stats.blackheads+stats.plucks+stats.tartar+stats.soaps+stats.pastes+stats.wax+stats.nails+stats.bubbles; }
+var EVENT_DEFS=[
+  {icon:'🧼',title:'切皂大作戰',desc:'活動期間累計清除 40 個目標，領 80 幣。',target:40,reward:80,game:'soap'},
+  {icon:'👂',title:'清耳嘉年華',desc:'活動期間累計清除 35 個目標，領 70 幣。',target:35,reward:70,game:'ear'},
+  {icon:'🫧',title:'黃金擠痘日',desc:'活動期間累計清除 45 個目標，領 90 幣。',target:45,reward:90,game:'pimple'},
+  {icon:'💅',title:'美甲派對',desc:'活動期間累計清除 35 個目標，領 70 幣。',target:35,reward:70,game:'nail'}
+];
+var eventClaimed=false, eventBase=0, eventTimer=null;
+function currentEvent(){ return EVENT_DEFS[dayOfYear()%EVENT_DEFS.length]; }
+function renderEvent(){
+  var ev=currentEvent();
+  var prog=Math.min(ev.target,totalClears()-eventBase);
+  $('eventIcon').textContent=ev.icon;
+  $('eventTitle').textContent='限時活動：'+ev.title;
+  $('eventDesc').textContent=ev.desc+'（所有舒壓館玩法都算數）';
+  $('eventBar').style.width=Math.round(prog/ev.target*100)+'%';
+  $('eventProgress').textContent='進度 '+prog+' / '+ev.target+(eventClaimed?' · 已領取':(prog>=ev.target?' · 可以領獎了！':''));
+  $('eventClaimBtn').disabled=eventClaimed||prog<ev.target;
+  $('eventClaimBtn').textContent=eventClaimed?'✅ 活動獎勵已領取':'🎁 領取活動獎勵 +'+ev.reward+' 幣';
+  var now=new Date(), end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  var sec=Math.max(0,Math.floor((end-now)/1000));
+  var hh=('0'+Math.floor(sec/3600)).slice(-2), mm=('0'+Math.floor(sec%3600/60)).slice(-2), ss=('0'+sec%60).slice(-2);
+  $('eventCount').textContent=hh+':'+mm+':'+ss;
+}
+$('eventBtn').addEventListener('click',function(){
+  renderEvent(); openOverlay('eventOverlay');
+  clearInterval(eventTimer);
+  eventTimer=setInterval(function(){
+    if(!$('eventOverlay').classList.contains('show')){ clearInterval(eventTimer); return; }
+    renderEvent();
+  },1000);
+});
+$('eventClaimBtn').addEventListener('click',function(){
+  var ev=currentEvent();
+  if(eventClaimed||totalClears()-eventBase<ev.target)return;
+  eventClaimed=true; stats.eventClaims++;
+  coins+=ev.reward; refreshStats(); sndWin(); checkAchievements(); renderEvent();
+  showToast('🎉 活動獎勵入帳 +'+ev.reward+' 幣！');
+});
+$('eventGoBtn').addEventListener('click',function(){
+  closeOverlay('eventOverlay');
+  goSpaGame(currentEvent().game);
+});
+/* --- league tiers by total score --- */
+var LEAGUES=[
+  {name:'🥉 青銅聯賽',score:0,reward:0},
+  {name:'🥈 白銀聯賽',score:1000,reward:30},
+  {name:'🥇 黃金聯賽',score:3000,reward:60},
+  {name:'💎 鑽石聯賽',score:7000,reward:120},
+  {name:'👑 王者聯賽',score:15000,reward:250}
+];
+var claimedLeague={};
+function renderLeague(){
+  var box=$('leagueBox'); if(!box)return;
+  var cur=LEAGUES[0], next=null;
+  LEAGUES.forEach(function(l){ if(score>=l.score)cur=l; });
+  for(var i=0;i<LEAGUES.length;i++){ if(score<LEAGUES[i].score){ next=LEAGUES[i]; break; } }
+  var pct=next?Math.round((score-cur.score)/(next.score-cur.score)*100):100;
+  var canClaim=cur.reward>0&&!claimedLeague[cur.name];
+  box.innerHTML='<h3>🏅 聯賽：'+cur.name+'</h3>'+
+    '<div>總分 '+score.toLocaleString()+(next?(' · 距離 '+next.name+' 還差 '+(next.score-score).toLocaleString()+' 分'):' · 已達最高聯賽！')+'</div>'+
+    '<div class="league-bar"><i style="width:'+pct+'%"></i></div>'+
+    LEAGUES.map(function(l){ return '<div style="font-size:12px;color:'+(score>=l.score?'var(--ink)':'var(--muted)')+'">'+l.name+' · '+l.score.toLocaleString()+' 分'+(l.reward?(' · 獎勵 '+l.reward+' 幣'+(claimedLeague[l.name]?'（已領）':'')):'')+'</div>'; }).join('')+
+    (canClaim?'<button class="btn gold" id="leagueClaimBtn" style="width:100%;margin-top:10px">🎁 領取 '+cur.name+' 獎勵 +'+cur.reward+' 幣</button>':'');
+  if(canClaim){
+    $('leagueClaimBtn').addEventListener('click',function(){
+      claimedLeague[cur.name]=true; coins+=cur.reward;
+      refreshStats(); sndWin(); renderLeague();
+      showToast('🏅 聯賽獎勵入帳 +'+cur.reward+' 幣！');
+    });
+  }
+}
+/* --- share gift --- */
+var shareClicked=false, shareGiftClaimed=false;
+function grantShareGift(){
+  if(shareGiftClaimed){ showToast('🎁 分享禮包已經領過了'); return; }
+  shareGiftClaimed=true; stats.shares++;
+  coins+=30; refreshStats(); sndCoin();
+  var b=$('shareGiftBtn');
+  if(b){ b.disabled=true; b.textContent='✅ 分享禮包已領取 +30 幣'; }
+  showToast('🎁 分享禮包入帳 +30 幣，謝謝你分享！');
+}
+['shareLine','shareThreads','shareX'].forEach(function(id){
+  var a=$(id); if(!a)return;
+  a.addEventListener('click',function(){
+    shareClicked=true;
+    var b=$('shareGiftBtn');
+    if(b&&!shareGiftClaimed){ b.disabled=false; b.textContent='🎁 領取分享禮包 +30 幣'; }
+  });
+});
+$('shareGiftBtn').addEventListener('click',function(){
+  if(shareClicked)grantShareGift();
+  else showToast('先點一個分享按鈕，再回來領禮包');
+});
+
+/* ================= Init ================= */
+refreshStats(); refreshVs(); refreshLevelBtn(); refreshDailyDot(); renderLeague();
+loadGame('pimple');
+
+/* ================= AdSense: request every ad unit on the page ================= */
+window.addEventListener('load',function(){
+  document.querySelectorAll('ins.adsbygoogle').forEach(function(el){
+    if(el.id==='interstitialAd') return; /* requested when the win modal opens, so it has real width */
+    try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
+  });
+});
+var interstitialRequested=false;
+function requestInterstitialAd(){
+  if(interstitialRequested) return; interstitialRequested=true;
+  try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
+}
+</script>
+</body>
+</html>
