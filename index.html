@@ -112,6 +112,48 @@ if(!window.IS_NATIVE){
   .skin::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:
     repeating-linear-gradient(63deg, rgba(255,255,255,.045) 0 2px, transparent 2px 7px),
     repeating-linear-gradient(-38deg, rgba(120,60,20,.05) 0 1px, transparent 1px 9px)}
+  /* ===== v2.5：舞台寫實 3D 臉（只用 CSS 漸層，無外部圖片；跟著 --skin 換膚色） ===== */
+  .face3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:92%;aspect-ratio:4/5;max-width:88%;z-index:0;pointer-events:none;
+    border-radius:50% 50% 47% 53%/56% 56% 44% 44%;
+    background:
+      radial-gradient(ellipse 36% 15% at 50% 9%, rgba(255,246,230,.8), rgba(255,246,230,0) 70%),
+      radial-gradient(ellipse 26% 11% at 50% 52%, rgba(255,235,210,.5), rgba(255,235,210,0) 70%),
+      radial-gradient(ellipse 15% 8% at 23% 56%, rgba(255,190,170,.32), rgba(255,190,170,0) 70%),
+      radial-gradient(ellipse 15% 8% at 77% 56%, rgba(255,190,170,.32), rgba(255,190,170,0) 70%),
+      radial-gradient(ellipse 62% 32% at 50% 102%, rgba(120,55,20,.30), rgba(120,55,20,0) 70%),
+      radial-gradient(ellipse 22% 30% at 4% 30%, rgba(120,55,20,.20), rgba(120,55,20,0) 70%),
+      radial-gradient(ellipse 22% 30% at 96% 30%, rgba(120,55,20,.20), rgba(120,55,20,0) 70%),
+      radial-gradient(ellipse at 50% 42%, var(--skin1), var(--skin) 55%, var(--skin2));
+    box-shadow:inset 0 -18px 34px rgba(120,55,20,.22), inset 0 12px 26px rgba(255,245,230,.35), inset -14px 0 26px rgba(120,55,20,.14), inset 14px 0 26px rgba(255,245,230,.12), 0 10px 22px rgba(120,55,20,.18);
+    -webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 84%, transparent 99%);mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 84%, transparent 99%)}
+  .face3d .eye{position:absolute;top:29%;width:18%;height:8%;border-radius:50%;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 46%, #241610 0 9px, #5A3A22 10px, #8A5A30 13px, rgba(138,90,48,0) 15px),
+      radial-gradient(ellipse 100% 100% at 50% 50%, #FFFDF8 0 76%, #E6D5C2 100%);
+    box-shadow:inset 0 3px 5px rgba(90,40,15,.55), inset 0 -2px 3px rgba(255,255,255,.7), 0 1px 2px rgba(120,60,25,.35)}
+  .face3d .eye::after{content:"";position:absolute;left:58%;top:20%;width:20%;height:30%;border-radius:50%;background:rgba(255,255,255,.95)}
+  .face3d .eye.l{left:23%}
+  .face3d .eye.r{right:23%}
+  .face3d .lid{position:absolute;top:26.2%;width:20%;height:2.2%;border-radius:50%;background:linear-gradient(180deg, rgba(120,60,25,.34), rgba(120,60,25,0))}
+  .face3d .lid.l{left:22%;transform:rotate(-4deg)}
+  .face3d .lid.r{right:22%;transform:rotate(4deg)}
+  .face3d .brow{position:absolute;top:21.5%;width:21%;height:2.8%;border-radius:50%;background:linear-gradient(180deg,#4A2E1C,#2B1B11);box-shadow:0 1px 2px rgba(120,60,25,.3)}
+  .face3d .brow.l{left:21%;transform:rotate(-6deg)}
+  .face3d .brow.r{right:21%;transform:rotate(6deg)}
+  .face3d .nose{position:absolute;left:50%;top:38%;width:13%;height:24%;transform:translateX(-50%);border-radius:50%;
+    background:
+      radial-gradient(ellipse 46% 26% at 50% 92%, rgba(120,55,20,.32), rgba(120,55,20,0) 72%),
+      radial-gradient(ellipse 30% 60% at 50% 42%, rgba(255,246,228,.7), rgba(255,246,228,0) 72%),
+      linear-gradient(90deg, rgba(120,55,20,0), rgba(120,55,20,.18) 20%, rgba(120,55,20,0) 50%, rgba(120,55,20,.18) 80%, rgba(120,55,20,0))}
+  .face3d .nose::before{content:"";position:absolute;left:14%;bottom:3%;width:24%;height:13%;border-radius:50%;background:rgba(90,40,18,.55);filter:blur(1px)}
+  .face3d .nose::after{content:"";position:absolute;right:14%;bottom:3%;width:24%;height:13%;border-radius:50%;background:rgba(90,40,18,.55);filter:blur(1px)}
+  .face3d .lips{position:absolute;left:50%;top:70%;width:30%;height:7.5%;transform:translateX(-50%);border-radius:50%;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 80%, rgba(255,205,195,.85), rgba(255,205,195,0) 75%),
+      linear-gradient(180deg,#A34A44 0 46%, #C96A5E 46% 58%, #E08A76 58% 100%);
+    box-shadow:inset 0 -3px 5px rgba(90,20,15,.4), inset 0 2px 3px rgba(255,255,255,.35), 0 3px 5px rgba(120,55,20,.25)}
+  .face3d .lips::before{content:"";position:absolute;left:8%;right:8%;top:44%;height:2px;background:rgba(90,25,18,.55);border-radius:2px}
+  .face3d .lips::after{content:"";position:absolute;left:30%;top:60%;width:40%;height:26%;border-radius:50%;background:rgba(255,225,210,.5);filter:blur(1px)}
   .pore-bg{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(120,62,26,.30) 0 38%, rgba(120,62,26,.10) 62%, transparent 72%);pointer-events:none;z-index:0}
   .blotch{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(226,110,80,.20), transparent 68%);pointer-events:none;z-index:0}
   .finger{position:absolute;width:36px;height:48px;z-index:8;pointer-events:none;border-radius:50% 50% 46% 54%/62% 62% 38% 38%;
@@ -864,7 +906,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v2.4 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v2.5 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1112,7 +1154,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 10 日（v2.4 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v2.5 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1507,16 +1549,52 @@ function showFingers(x,y){
 function decorateSkin(){
   for(var i=0;i<26;i++){ var p=document.createElement('span'); p.className='pore-bg';
     var s=3+Math.random()*6; p.style.width=s+'px'; p.style.height=s+'px';
-    p.style.left=rnd(2,97)+'%'; p.style.top=rnd(2,97)+'%'; stage.appendChild(p); }
+    var fp=facePoint(.05,.95,.05,.95); p.style.left=fp.x+'%'; p.style.top=fp.y+'%'; stage.appendChild(p); }
   for(var j=0;j<5;j++){ var b=document.createElement('span'); b.className='blotch';
     var bs=40+Math.random()*70; b.style.width=bs+'px'; b.style.height=bs+'px';
-    b.style.left=rnd(0,88)+'%'; b.style.top=rnd(0,88)+'%'; stage.appendChild(b); }
+    var fp2=facePoint(.08,.92,.08,.92); b.style.left=fp2.x+'%'; b.style.top=fp2.y+'%'; stage.appendChild(b); }
 }
 function applySkin(){
   var s=SKINS.filter(function(x){return x.id===selectedSkin})[0]||SKINS[0];
   stage.style.setProperty('--skin1',s.c1);
   stage.style.setProperty('--skin',s.c2);
   stage.style.setProperty('--skin2',s.c3);
+}
+
+/* ===== v2.5：寫實 3D 臉 —— 臉部容器與臉區落點（痘痘／粉刺／毛髮／毛孔都收斂到臉上） ===== */
+function buildFace(){
+  var f=document.createElement('div'); f.className='face3d';
+  f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
+    +'<span class="lid l"></span><span class="lid r"></span>'
+    +'<span class="eye l"></span><span class="eye r"></span>'
+    +'<span class="nose"></span><span class="lips"></span>';
+  stage.appendChild(f);
+  return f;
+}
+function faceBox(){
+  var f=stage.querySelector('.face3d');
+  if(!f) return null;
+  var sr=stage.getBoundingClientRect(), fr=f.getBoundingClientRect();
+  if(!fr.width||!fr.height) return null;
+  return {x:fr.left-sr.left, y:fr.top-sr.top, w:fr.width, h:fr.height, sw:sr.width, sh:sr.height};
+}
+/* 在臉容器內按相對座標取一點，回傳舞台百分比；沒臉時退回舊的整舞台隨機 */
+function facePoint(fx0,fx1,fy0,fy1){
+  var b=faceBox();
+  if(!b) return {x:rnd(9,91), y:rnd(9,91)};
+  var px=b.x+rnd(fx0,fx1)*b.w, py=b.y+rnd(fy0,fy1)*b.h;
+  return {x:px/b.sw*100, y:py/b.sh*100};
+}
+var FACE_ZONES={
+  forehead:[.24,.76,.05,.19], nose:[.43,.57,.40,.58],
+  cheekL:[.06,.32,.40,.62], cheekR:[.68,.94,.40,.62], chin:[.36,.64,.76,.90],
+  jawL:[.10,.30,.60,.82], jawR:[.70,.90,.60,.82]
+};
+function faceZonePoint(weighted){
+  var tot=0; weighted.forEach(function(w){tot+=w[1]});
+  var r=Math.random()*tot, z=FACE_ZONES[weighted[weighted.length-1][0]];
+  for(var i=0;i<weighted.length;i++){ r-=weighted[i][1]; if(r<=0){ z=FACE_ZONES[weighted[i][0]]; break; } }
+  return facePoint(z[0],z[1],z[2],z[3]);
 }
 
 /* ================= Tools ================= */
@@ -1850,7 +1928,7 @@ function buildPimple(){
   var lv=effLevel();
   total=dailyOverride?dailyOverride.total:Math.min(26,9+level);
   cleared=0; levelGain=0; revived=false;
-  decorateSkin();
+  buildFace(); decorateSkin();
   for(var i=0;i<total;i++){
     var r=Math.random(), size;
     var bigP=Math.min(.55,.18+lv*.02), medP=.38;
@@ -1860,7 +1938,8 @@ function buildPimple(){
     var pts=golden?100:(size===52?30:(size===38?20:10));
     var need=golden?3:(size===52?(2+(lv>=10?1:0)):(size===38&&lv>=6?2:1));
     var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'');
-    el.style.left=rnd(9,91)+'%'; el.style.top=rnd(9,91)+'%';
+    var fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]]);
+    el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
     el.innerHTML='<div class="halo" style="width:'+Math.round(size*1.9)+'px;height:'+Math.round(size*1.9)+'px"></div><div class="base" style="width:'+size+'px;height:'+size+'px"><div class="head" style="width:'+Math.round(size*.44)+'px;height:'+Math.round(size*.44)+'px"></div></div>'+
       (need>1?'<span class="need-badge">💪x'+need+'</span>':'');
     el._need=need; el._pts=pts; el._golden=golden; el._done=0;
@@ -1908,12 +1987,13 @@ function buildBlackhead(){
   var lv=effLevel();
   total=dailyOverride?dailyOverride.total:Math.min(30,14+level);
   cleared=0; levelGain=0; revived=false;
-  decorateSkin();
+  buildFace(); decorateSkin();
   var deepP=lv>=2?Math.min(.5,.08+lv*.02):0;
   for(var i=0;i<total;i++){
     var deep=Math.random()<deepP;
     var el=document.createElement('div'); el.className='bh'+(deep?' deep':'');
-    var cx=rnd(22,78), cy=rnd(14,86); if(Math.random()<.5){cx=rnd(38,62);cy=rnd(20,80);}
+    var fp=faceZonePoint([['nose',.45],['cheekL',.15],['cheekR',.15],['forehead',.15],['chin',.10]]);
+    var cx=fp.x, cy=fp.y;
     el.style.left=cx+'%'; el.style.top=cy+'%';
     el.innerHTML='<div class="pore"><div class="dot"></div></div>'+(deep?'<span class="need-badge">🤏</span>':'');
     el._deep=deep;
@@ -1954,11 +2034,12 @@ function buildHair(){
   stage.className='stage skin'; stage.innerHTML=''; applySkin();
   total=dailyOverride?dailyOverride.total:Math.min(26,11+level);
   cleared=0; levelGain=0; revived=false;
-  decorateSkin();
+  buildFace(); decorateSkin();
   for(var i=0;i<total;i++){
     var thick=Math.random()<Math.min(.6,.3+effLevel()*.015), len=rnd(26,52), lean=rnd(-16,16);
     var el=document.createElement('div'); el.className='hair';
-    var lx=rnd(8,92), ly=rnd(16,94); el.style.left=lx+'%'; el.style.top=ly+'%';
+    var fp=faceZonePoint([['forehead',.20],['cheekL',.25],['cheekR',.25],['chin',.15],['jawL',.075],['jawR',.075]]);
+    var lx=fp.x, ly=fp.y; el.style.left=lx+'%'; el.style.top=ly+'%';
     var w=thick?4.5:2.2, toneC=['#3A2417','#2A1A10','#4A2E1C'][Math.floor(Math.random()*3)];
     var d='M15 '+(len+8)+' Q '+(15+lean*.4)+' '+Math.round(len*.5)+' '+(15+lean)+' 4';
     el.innerHTML='<svg width="30" height="'+Math.round(len+14)+'" viewBox="0 0 30 '+(len+14)+'">'
