@@ -97,7 +97,8 @@ if(!window.IS_NATIVE){
   .progress-row{display:flex;justify-content:space-between;padding:6px 16px 0;font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap}
   .progress-row .time{font-weight:900;color:var(--ink)}
   .progress-row .time.danger{color:#E63946}
-  .stage{position:relative;margin:12px 16px 16px;border-radius:18px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .stage{position:relative;margin:12px 16px 16px;border-radius:18px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .22s ease}
+  .stage.zoom{transform:scale(1.035)}
   .skin{min-height:380px;background:
     radial-gradient(ellipse 90% 55% at 22% 8%, rgba(255,244,224,.85), rgba(255,244,224,0) 60%),
     radial-gradient(ellipse 70% 45% at 82% 88%, rgba(214,120,70,.28), rgba(214,120,70,0) 65%),
@@ -121,10 +122,11 @@ if(!window.IS_NATIVE){
       radial-gradient(ellipse 15% 8% at 23% 56%, rgba(255,190,170,.32), rgba(255,190,170,0) 70%),
       radial-gradient(ellipse 15% 8% at 77% 56%, rgba(255,190,170,.32), rgba(255,190,170,0) 70%),
       radial-gradient(ellipse 62% 32% at 50% 102%, rgba(120,55,20,.30), rgba(120,55,20,0) 70%),
+      radial-gradient(ellipse 40% 12% at 50% 97%, rgba(120,55,20,.28), rgba(120,55,20,0) 70%),
       radial-gradient(ellipse 22% 30% at 4% 30%, rgba(120,55,20,.20), rgba(120,55,20,0) 70%),
       radial-gradient(ellipse 22% 30% at 96% 30%, rgba(120,55,20,.20), rgba(120,55,20,0) 70%),
       radial-gradient(ellipse at 50% 42%, var(--skin1), var(--skin) 55%, var(--skin2));
-    box-shadow:inset 0 -18px 34px rgba(120,55,20,.22), inset 0 12px 26px rgba(255,245,230,.35), inset -14px 0 26px rgba(120,55,20,.14), inset 14px 0 26px rgba(255,245,230,.12), 0 10px 22px rgba(120,55,20,.18);
+    box-shadow:inset 0 -22px 38px rgba(120,55,20,.28), inset 0 12px 26px rgba(255,245,230,.35), inset -14px 0 26px rgba(120,55,20,.14), inset 14px 0 26px rgba(255,245,230,.12), 0 10px 22px rgba(120,55,20,.18);
     -webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 84%, transparent 99%);mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 84%, transparent 99%)}
   .face3d .eye{position:absolute;top:29%;width:18%;height:8%;border-radius:50%;overflow:hidden;
     background:
@@ -137,9 +139,15 @@ if(!window.IS_NATIVE){
   .face3d .lid{position:absolute;top:26.2%;width:20%;height:2.2%;border-radius:50%;background:linear-gradient(180deg, rgba(120,60,25,.34), rgba(120,60,25,0))}
   .face3d .lid.l{left:22%;transform:rotate(-4deg)}
   .face3d .lid.r{right:22%;transform:rotate(4deg)}
-  .face3d .brow{position:absolute;top:21.5%;width:21%;height:2.8%;border-radius:50%;background:linear-gradient(180deg,#4A2E1C,#2B1B11);box-shadow:0 1px 2px rgba(120,60,25,.3)}
-  .face3d .brow.l{left:21%;transform:rotate(-6deg)}
-  .face3d .brow.r{right:21%;transform:rotate(6deg)}
+  .face3d .brow{position:absolute;top:21%;width:22%;height:3.6%;border-radius:50%;background:linear-gradient(180deg,#3A2415,#21150C);box-shadow:0 1px 2px rgba(120,60,25,.3)}
+  .face3d .brow.l{left:20%;transform:rotate(-3deg)}
+  .face3d .brow.r{right:20%;transform:rotate(3deg)}
+  .face3d .stubble{position:absolute;left:10%;right:10%;top:56%;bottom:0;border-radius:0 0 50% 50%/0 0 42% 42%;background-image:radial-gradient(rgba(60,40,20,.6) 1px, transparent 1.6px);background-size:6px 6px;opacity:.6;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 62%, #000 55%, transparent 96%);mask-image:radial-gradient(ellipse 72% 62% at 50% 62%, #000 55%, transparent 96%)}
+  .face3d .eye,.face3d .brow,.face3d .lips{transition:all .15s ease}
+  .face3d.pain .eye{height:3.2%;top:31.5%}
+  .face3d.pain .brow.l{transform:rotate(9deg)}
+  .face3d.pain .brow.r{transform:rotate(-9deg)}
+  .face3d.pain .lips{height:10%;width:34%;background:linear-gradient(180deg,#5A2018 0 30%, #8A3D36 30% 60%, #C07A68 100%)}
   .face3d .nose{position:absolute;left:50%;top:38%;width:13%;height:24%;transform:translateX(-50%);border-radius:50%;
     background:
       radial-gradient(ellipse 46% 26% at 50% 92%, rgba(120,55,20,.32), rgba(120,55,20,0) 72%),
@@ -147,19 +155,14 @@ if(!window.IS_NATIVE){
       linear-gradient(90deg, rgba(120,55,20,0), rgba(120,55,20,.18) 20%, rgba(120,55,20,0) 50%, rgba(120,55,20,.18) 80%, rgba(120,55,20,0))}
   .face3d .nose::before{content:"";position:absolute;left:14%;bottom:3%;width:24%;height:13%;border-radius:50%;background:rgba(90,40,18,.55);filter:blur(1px)}
   .face3d .nose::after{content:"";position:absolute;right:14%;bottom:3%;width:24%;height:13%;border-radius:50%;background:rgba(90,40,18,.55);filter:blur(1px)}
-  .face3d .lips{position:absolute;left:50%;top:70%;width:30%;height:7.5%;transform:translateX(-50%);border-radius:50%;
+  .face3d .lips{position:absolute;left:50%;top:70%;width:28%;height:6%;transform:translateX(-50%);border-radius:50%;
     background:
-      radial-gradient(ellipse 60% 55% at 50% 80%, rgba(255,205,195,.85), rgba(255,205,195,0) 75%),
-      linear-gradient(180deg,#A34A44 0 46%, #C96A5E 46% 58%, #E08A76 58% 100%);
+      radial-gradient(ellipse 60% 55% at 50% 80%, rgba(255,205,195,.7), rgba(255,205,195,0) 75%),
+      linear-gradient(180deg,#8A3D36 0 46%, #A85448 46% 58%, #C07A68 58% 100%);
     box-shadow:inset 0 -3px 5px rgba(90,20,15,.4), inset 0 2px 3px rgba(255,255,255,.35), 0 3px 5px rgba(120,55,20,.25)}
   .face3d .lips::before{content:"";position:absolute;left:8%;right:8%;top:44%;height:2px;background:rgba(90,25,18,.55);border-radius:2px}
   .face3d .lips::after{content:"";position:absolute;left:30%;top:60%;width:40%;height:26%;border-radius:50%;background:rgba(255,225,210,.5);filter:blur(1px)}
-  /* 真人照片臉：預設蜜桃肌用照片，五官用照片本身的，CSS 五官隱藏；其他膚色仍用 CSS 3D 臉 */
-  .face3d.photo{background:url(face.jpg) center/cover}
-  .face3d.photo .brow,.face3d.photo .lid,.face3d.photo .eye,.face3d.photo .nose,.face3d.photo .lips{display:none}
-  /* 真人照片臉時，舞台的毛孔點陣與斜紋要淡掉，不然照片周圍看起來像髒牆紙 */
-  .stage.photo-face::before{opacity:.25}
-  .stage.photo-face::after{opacity:.3}
+  /* v2.7：虛擬人物——臉與痘痘由同一套 CSS 漸層畫出，共用光源與膚色，痘痘是長在皮膚裡的，不是後製貼上去的 */
   .pore-bg{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(120,62,26,.30) 0 38%, rgba(120,62,26,.10) 62%, transparent 72%);pointer-events:none;z-index:0}
   .blotch{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(226,110,80,.20), transparent 68%);pointer-events:none;z-index:0}
   .finger{position:absolute;width:36px;height:48px;z-index:8;pointer-events:none;border-radius:50% 50% 46% 54%/62% 62% 38% 38%;
@@ -169,18 +172,20 @@ if(!window.IS_NATIVE){
     background:radial-gradient(ellipse at 40% 30%, #FFF6EE, #F3D9C8 70%, #E4BCA4);box-shadow:inset 0 -2px 3px rgba(170,110,80,.4)}
   .finger::after{content:"";position:absolute;left:18%;bottom:16%;width:64%;height:10%;border-radius:50%;background:rgba(150,85,45,.18)}
   .pimple{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:2;display:grid;place-items:center;filter:drop-shadow(0 5px 6px rgba(150,50,20,.30))}
-  .pimple .halo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(240,90,60,.42) 0 45%, rgba(240,90,60,.16) 68%, transparent 76%);pointer-events:none}
+  .pimple .halo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(120,45,18,.5) 0 42%, rgba(190,70,35,.22) 62%, transparent 76%);pointer-events:none}
   .pimple .base{position:relative;border-radius:50% 50% 48% 52%/56% 56% 44% 44%;
-    background:radial-gradient(circle at 34% 26%, #FFC09A 0%, #F68B64 34%, #E85A3C 68%, #C93A26 100%);
+    background:radial-gradient(circle at 34% 26%, #FFC09A 0%, #F68B64 34%, #E85A3C 68%, #C93A26 88%, rgba(255,220,190,.30) 100%);
     box-shadow:inset 0 -7px 12px rgba(120,20,8,.45), inset 0 5px 8px rgba(255,220,190,.55), inset -4px -2px 8px rgba(140,30,10,.30);
     display:grid;place-items:center;transition:transform .09s cubic-bezier(.34,1.56,.64,1)}
   .pimple .head{position:relative;border-radius:50% 50% 46% 54%/60% 60% 40% 40%;transform:translateY(-16%);
     background:radial-gradient(circle at 36% 28%, #FFFBE0 0%, #F9E95C 42%, #D9C400 78%, #A8A800 100%);
     box-shadow:0 2px 5px rgba(120,60,0,.35), inset 0 -3px 5px rgba(140,110,0,.5), inset 0 2px 3px rgba(255,255,255,.9)}
   .pimple.gross .head{background:radial-gradient(circle at 36% 28%, #F4FFC4 0%, #D8E64A 42%, #9DB31F 78%, #6E7F12 100%)}
-  .pimple.gross .base{background:radial-gradient(circle at 34% 26%, #FFB08A 0%, #E85A3C 34%, #C22E1E 68%, #8F1A12 100%)}
+  .pimple.gross .base{background:radial-gradient(circle at 34% 26%, #FFB08A 0%, #E85A3C 34%, #C22E1E 68%, #8F1A12 88%, rgba(255,220,190,.30) 100%)}
   .pimple .head::after{content:"";position:absolute;left:20%;top:12%;width:34%;height:24%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(1px)}
   .pimple.pressing .base{transform:scale(1.22,.68)}
+  .pimple.shrink1{transform:translate(-50%,-50%) scale(.9)}
+  .pimple.shrink2{transform:translate(-50%,-50%) scale(.8)}
   .pimple.pressing .head{transform:translateY(-4%) scale(1.3,.8)}
   .pimple .need-badge{position:absolute;top:-14px;right:-16px;z-index:3;font-size:13px;background:rgba(43,33,24,.72);border-radius:999px;padding:1px 5px;pointer-events:none}
   .pimple.golden .base{background:radial-gradient(circle at 34% 26%, #FFE9A8 0%, #F5C542 40%, #E09A12 75%, #B87708 100%);box-shadow:inset 0 -7px 12px rgba(120,70,0,.5), inset 0 5px 8px rgba(255,246,200,.8), 0 0 18px rgba(245,197,66,.75)}
@@ -198,6 +203,12 @@ if(!window.IS_NATIVE){
   .droplet{position:absolute;border-radius:60% 60% 60% 60%/80% 80% 40% 40%;background:radial-gradient(circle at 35% 25%, #FFFDEE, #F0E36A 55%, #C2AE1E);pointer-events:none;z-index:5;box-shadow:0 1px 2px rgba(160,100,0,.3)}
   .splat{position:absolute;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;background:radial-gradient(circle, rgba(226,208,80,.8), rgba(190,170,40,.4) 70%, transparent 80%);transform:translate(-50%,-50%);pointer-events:none;z-index:1;animation:fadeMark 1.8s forwards}
   .grime{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(110,95,40,.30), rgba(90,80,30,.14) 60%, transparent 75%);pointer-events:none;z-index:0}
+  .dent{position:absolute;width:70px;height:70px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:3;background:radial-gradient(circle, rgba(110,45,18,.38) 0 28%, rgba(255,232,205,.30) 52%, rgba(110,45,18,.16) 72%, transparent 80%);animation:dentIn .16s ease-out}
+  @keyframes dentIn{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+  .pus-drip{position:absolute;width:9px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform:translate(-50%,-50%);pointer-events:none;z-index:3;background:radial-gradient(circle at 35% 30%, #FFFDEE, #E8D44D 60%, #C9B82A);animation:dripFall 1.2s ease-in forwards}
+  @keyframes dripFall{0%{transform:translate(-50%,-50%) translateY(0) scaleY(.6);opacity:1}60%{transform:translate(-50%,-50%) translateY(34px) scaleY(1.25);opacity:.95}100%{transform:translate(-50%,-50%) translateY(52px) scaleY(1.4);opacity:0}}
+  .hole{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1;background:radial-gradient(circle, rgba(90,25,12,.85) 0 30%, rgba(160,50,30,.55) 55%, rgba(200,80,50,.25) 75%, transparent 80%);animation:holeHeal 6s forwards}
+  @keyframes holeHeal{0%{transform:translate(-50%,-50%) scale(1);opacity:1}70%{transform:translate(-50%,-50%) scale(.45);opacity:.9}100%{transform:translate(-50%,-50%) scale(.3);opacity:0}}
   .bh{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:2;width:38px;height:38px;display:grid;place-items:center}
   .bh .pore{width:23px;height:23px;border-radius:50%;
     background:radial-gradient(circle, rgba(90,45,18,.55) 0 30%, rgba(196,124,70,.5) 52%, rgba(255,220,180,.35) 74%, transparent 78%);
@@ -915,7 +926,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v2.6.2 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v2.7 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1163,7 +1174,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v2.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v2.7 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1572,17 +1583,15 @@ function applySkin(){
   stage.style.setProperty('--skin1',s.c1);
   stage.style.setProperty('--skin',s.c2);
   stage.style.setProperty('--skin2',s.c3);
-  var f=stage.querySelector('.face3d');
-  if(f) f.classList.toggle('photo', s.id==='peach');
-  stage.classList.toggle('photo-face', s.id==='peach');
 }
 
 /* ===== v2.5：寫實 3D 臉 —— 臉部容器與臉區落點（痘痘／粉刺／毛髮／毛孔都收斂到臉上） ===== */
 function buildFace(){
-  var f=document.createElement('div'); f.className='face3d'+(selectedSkin==='peach'?' photo':'');
+  var f=document.createElement('div'); f.className='face3d';
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
     +'<span class="eye l"></span><span class="eye r"></span>'
+    +'<span class="stubble"></span>'
     +'<span class="nose"></span><span class="lips"></span>';
   stage.appendChild(f);
   return f;
@@ -1992,14 +2001,49 @@ function buildPimple(){
   }
   updateProgress();
 }
+/* 擠壓時皮膚凹下去：指尖壓進皮膚的凹痕（暗圈＋受壓皮膚的亮邊），450ms 後自動消失 */
+function showDent(x,y){
+  var d=document.createElement('div'); d.className='dent';
+  d.style.left=x+'px'; d.style.top=y+'px'; stage.appendChild(d);
+  setTimeout(function(){ d.remove(); },450);
+  return d;
+}
+/* 擠爆後膿從洞口流下來 */
+function pusDrip(x,y){
+  var d=document.createElement('div'); d.className='pus-drip';
+  d.style.left=x+'%'; d.style.top=y+'%'; stage.appendChild(d);
+  setTimeout(function(){ d.remove(); },1300);
+}
+/* 臉痛的表情：眼睛瞇起、眉頭緊皺、嘴張開，900ms 後放鬆 */
+var painTimer=null;
+function grimace(){
+  var f=stage.querySelector('.face3d');
+  if(!f) return;
+  f.classList.add('pain');
+  if(painTimer) clearTimeout(painTimer);
+  painTimer=setTimeout(function(){ f.classList.remove('pain'); },900);
+}
+/* 推進鏡頭：爆開瞬間舞台微微放大，像鏡頭推近皮膚 */
+function camPush(){
+  stage.classList.add('zoom');
+  setTimeout(function(){ stage.classList.remove('zoom'); },350);
+}
+/* 痛叫：隨機一句真人男聲（啊！／哎喲！／痛啊！），跟著音效開關 */
+var CRY_FILES=['cry1.mp3','cry2.mp3','cry3.mp3'];
+function playCry(){
+  if(!soundOn) return;
+  var a=new Audio(CRY_FILES[Math.floor(Math.random()*CRY_FILES.length)]);
+  a.volume=.85; a.play().catch(function(){});
+}
 function popPimple(el,e){
   if(el.classList.contains('popping')||el.classList.contains('pressing'))return;
   var cx=el.offsetLeft, cy=el.offsetTop;
-  showTool(cx,cy);
+  showTool(cx,cy); showDent(cx,cy);
   var pressesNeeded=Math.max(1,el._need-toolPower());
   el._done++;
   el.classList.add('pressing');
   if(el._done<pressesNeeded){
+    el.classList.add(el._done===1?'shrink1':'shrink2');
     sndPress();
     var badge=el.querySelector('.need-badge');
     if(badge)badge.textContent='💪x'+(pressesNeeded-el._done);
@@ -2011,6 +2055,14 @@ function popPimple(el,e){
     el.classList.remove('pressing'); el.classList.add('popping');
     burst(cx,cy,el._golden?18:(el._pts>=30?14:9),el._golden?'#FFD93C':'#D8C93A');
     splash(cx,cy,el._pts>=30);
+    var hole=document.createElement('div'); hole.className='hole';
+    var hb=el.querySelector('.base'); var hw=hb?hb.offsetWidth:26;
+    hole.style.width=hw*.75+'px'; hole.style.height=hw*.75+'px';
+    hole.style.left=el.style.left; hole.style.top=el.style.top; stage.appendChild(hole);
+    setTimeout(function(){hole.remove()},6100);
+    pusDrip(parseFloat(el.style.left)-2.5, parseFloat(el.style.top));
+    pusDrip(parseFloat(el.style.left)+2.5, parseFloat(el.style.top));
+    grimace(); camPush(); playCry();
     addScore(el._pts,cx,cy-12);
     stats.pops++; addCoins(el._golden?10:(el._pts>=30?2:1),true); claudeProgress();
     var m=document.createElement('div'); m.className='mark'; m.style.left=el.style.left; m.style.top=el.style.top; stage.appendChild(m);
@@ -2047,7 +2099,7 @@ function buildBlackhead(){
 function clearBlackhead(el){
   if(el.classList.contains('out')||el.classList.contains('pressing'))return;
   var cx=el.offsetLeft, cy=el.offsetTop;
-  showTool(cx,cy);
+  showTool(cx,cy); showDent(cx,cy);
   if(el._deep&&toolPower()<1){
     el.classList.add('wobble'); sndPress();
     setTimeout(function(){el.classList.remove('wobble')},320);
@@ -2060,6 +2112,7 @@ function clearBlackhead(el){
     var plug=document.createElement('div'); plug.className='plug'; el.appendChild(plug);
     el.querySelector('.dot').style.opacity='0';
     burst(cx,cy,el._deep?7:4,'#F7E8C9');
+    grimace(); camPush();
     addScore(el._deep?20:10,cx,cy-8);
     stats.blackheads++; addCoins(el._deep?2:1,true); claudeProgress();
     cleared++; updateProgress(); setTimeout(function(){el.remove()},580);
