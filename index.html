@@ -154,6 +154,9 @@ if(!window.IS_NATIVE){
     box-shadow:inset 0 -3px 5px rgba(90,20,15,.4), inset 0 2px 3px rgba(255,255,255,.35), 0 3px 5px rgba(120,55,20,.25)}
   .face3d .lips::before{content:"";position:absolute;left:8%;right:8%;top:44%;height:2px;background:rgba(90,25,18,.55);border-radius:2px}
   .face3d .lips::after{content:"";position:absolute;left:30%;top:60%;width:40%;height:26%;border-radius:50%;background:rgba(255,225,210,.5);filter:blur(1px)}
+  /* 真人照片臉：預設蜜桃肌用照片，五官用照片本身的，CSS 五官隱藏；其他膚色仍用 CSS 3D 臉 */
+  .face3d.photo{background:url(face.jpg) center/cover}
+  .face3d.photo .brow,.face3d.photo .lid,.face3d.photo .eye,.face3d.photo .nose,.face3d.photo .lips{display:none}
   .pore-bg{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(120,62,26,.30) 0 38%, rgba(120,62,26,.10) 62%, transparent 72%);pointer-events:none;z-index:0}
   .blotch{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(226,110,80,.20), transparent 68%);pointer-events:none;z-index:0}
   .finger{position:absolute;width:36px;height:48px;z-index:8;pointer-events:none;border-radius:50% 50% 46% 54%/62% 62% 38% 38%;
@@ -909,7 +912,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v2.5.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v2.6 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1157,7 +1160,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v2.5 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v2.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1566,11 +1569,13 @@ function applySkin(){
   stage.style.setProperty('--skin1',s.c1);
   stage.style.setProperty('--skin',s.c2);
   stage.style.setProperty('--skin2',s.c3);
+  var f=stage.querySelector('.face3d');
+  if(f) f.classList.toggle('photo', s.id==='peach');
 }
 
 /* ===== v2.5：寫實 3D 臉 —— 臉部容器與臉區落點（痘痘／粉刺／毛髮／毛孔都收斂到臉上） ===== */
 function buildFace(){
-  var f=document.createElement('div'); f.className='face3d';
+  var f=document.createElement('div'); f.className='face3d'+(selectedSkin==='peach'?' photo':'');
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
     +'<span class="eye l"></span><span class="eye r"></span>'
@@ -1594,7 +1599,7 @@ function facePoint(fx0,fx1,fy0,fy1){
 }
 var FACE_ZONES={
   forehead:[.24,.76,.05,.19], nose:[.43,.57,.40,.58],
-  cheekL:[.06,.32,.40,.62], cheekR:[.68,.94,.40,.62], chin:[.36,.64,.76,.90],
+  cheekL:[.06,.32,.46,.62], cheekR:[.68,.94,.46,.62], chin:[.36,.64,.78,.90],
   jawL:[.10,.30,.60,.82], jawR:[.70,.90,.60,.82]
 };
 function faceZonePoint(weighted){
