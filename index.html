@@ -162,7 +162,11 @@ if(!window.IS_NATIVE){
     box-shadow:inset 0 -3px 5px rgba(90,20,15,.4), inset 0 2px 3px rgba(255,255,255,.35), 0 3px 5px rgba(120,55,20,.25)}
   .face3d .lips::before{content:"";position:absolute;left:8%;right:8%;top:44%;height:2px;background:rgba(90,25,18,.55);border-radius:2px}
   .face3d .lips::after{content:"";position:absolute;left:30%;top:60%;width:40%;height:26%;border-radius:50%;background:rgba(255,225,210,.5);filter:blur(1px)}
-  /* v2.7：虛擬人物——臉與痘痘由同一套 CSS 漸層畫出，共用光源與膚色，痘痘是長在皮膚裡的，不是後製貼上去的 */
+  /* v2.8：虛擬人物——3D 渲染大叔（face.jpg，蜜桃肌專用），臉填滿整個舞台，沒有前後背景不符的問題；其他膚色仍用 CSS 臉 */
+  .face3d.photo{background:url(face.jpg) center/cover;-webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 92%, transparent 99%);mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 92%, transparent 99%)}
+  .face3d.photo .brow,.face3d.photo .lid,.face3d.photo .eye,.face3d.photo .nose,.face3d.photo .lips,.face3d.photo .stubble{display:none}
+  .stage.photo-face::before{opacity:.25}
+  .stage.photo-face::after{opacity:.3}
   .pore-bg{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(120,62,26,.30) 0 38%, rgba(120,62,26,.10) 62%, transparent 72%);pointer-events:none;z-index:0}
   .blotch{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(226,110,80,.20), transparent 68%);pointer-events:none;z-index:0}
   .finger{position:absolute;width:36px;height:48px;z-index:8;pointer-events:none;border-radius:50% 50% 46% 54%/62% 62% 38% 38%;
@@ -926,7 +930,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v2.7 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v2.8 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1174,7 +1178,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v2.7 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v2.8 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1583,11 +1587,14 @@ function applySkin(){
   stage.style.setProperty('--skin1',s.c1);
   stage.style.setProperty('--skin',s.c2);
   stage.style.setProperty('--skin2',s.c3);
+  var f=stage.querySelector('.face3d');
+  if(f) f.classList.toggle('photo', s.id==='peach');
+  stage.classList.toggle('photo-face', s.id==='peach');
 }
 
-/* ===== v2.5：寫實 3D 臉 —— 臉部容器與臉區落點（痘痘／粉刺／毛髮／毛孔都收斂到臉上） ===== */
+/* ===== v2.8：虛擬人物臉 —— 臉部容器與臉區落點（痘痘／粉刺／毛髮／毛孔都收斂到臉上） ===== */
 function buildFace(){
-  var f=document.createElement('div'); f.className='face3d';
+  var f=document.createElement('div'); f.className='face3d'+(selectedSkin==='peach'?' photo':'');
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
     +'<span class="eye l"></span><span class="eye r"></span>'
@@ -1611,18 +1618,18 @@ function facePoint(fx0,fx1,fy0,fy1){
   return {x:px/b.sw*100, y:py/b.sh*100};
 }
 var FACE_ZONES={
-  forehead:[.30,.70,.12,.20], nose:[.44,.56,.43,.57],
-  cheekL:[.24,.34,.48,.60], cheekR:[.66,.76,.48,.60], chin:[.43,.57,.78,.88],
+  forehead:[.30,.70,.12,.20], nose:[.44,.56,.38,.50],
+  cheekL:[.16,.30,.45,.60], cheekR:[.70,.84,.45,.60], chin:[.43,.57,.78,.88],
   jawL:[.24,.32,.64,.80], jawR:[.68,.76,.64,.80]
 };
-/* 真人照片臉的皮膚範圍（實測地標：眼 y.40、鼻尖 y.53、嘴 y.68、下巴 y.96、臉頰邊 x.12/.88）：
-   超橢圓近似臉輪廓＋排除眼睛／嘴巴；所有落點的中心都必須通過這關，痘痘才不會長到頭髮、眼睛、背景上 */
+/* v2.8 3D 渲染大叔的皮膚範圍（實測地標：眼 y.287、鼻尖 y.45、嘴 y.64、下巴 y.99、臉頰邊 x.015/.985）：
+   臉填滿整個框，超橢圓更寬（rx .46／ry .49），＋排除眼睛／嘴巴；所有落點的中心都必須通過這關，痘痘才不會長到頭髮、眼睛、背景上 */
 function skinOK(fx,fy){
-  if(fy<.10) return false;
-  var dx=(fx-.5)/.38, dy=(fy-.515)/.445;
+  if(fy<.04) return false;
+  var dx=(fx-.5)/.46, dy=(fy-.50)/.49;
   if(Math.pow(Math.abs(dx),2.5)+Math.pow(Math.abs(dy),2.5)>1) return false;
-  if(fy>.36&&fy<.46&&((fx>.27&&fx<.42)||(fx>.58&&fx<.73))) return false;
-  if(fy>.64&&fy<.72&&fx>.40&&fx<.60) return false;
+  if(fy>.22&&fy<.34&&((fx>.20&&fx<.40)||(fx>.60&&fx<.80))) return false;
+  if(fy>.58&&fy<.70&&fx>.36&&fx<.64) return false;
   return true;
 }
 function skinFacePoint(fx0,fx1,fy0,fy1,opt){
@@ -2014,14 +2021,16 @@ function pusDrip(x,y){
   d.style.left=x+'%'; d.style.top=y+'%'; stage.appendChild(d);
   setTimeout(function(){ d.remove(); },1300);
 }
-/* 臉痛的表情：眼睛瞇起、眉頭緊皺、嘴張開，900ms 後放鬆 */
+/* 臉痛的表情：CSS 臉用 .pain（眼睛瞇起、眉頭緊皺、嘴張開）；3D 渲染臉換成痛的表情圖（face-pain.jpg），900ms 後換回來 */
 var painTimer=null;
+var _painImg=new Image(); _painImg.src='face-pain.jpg';
 function grimace(){
   var f=stage.querySelector('.face3d');
   if(!f) return;
   f.classList.add('pain');
+  if(f.classList.contains('photo')) f.style.backgroundImage='url(face-pain.jpg)';
   if(painTimer) clearTimeout(painTimer);
-  painTimer=setTimeout(function(){ f.classList.remove('pain'); },900);
+  painTimer=setTimeout(function(){ f.classList.remove('pain'); f.style.backgroundImage=''; },900);
 }
 /* 推進鏡頭：爆開瞬間舞台微微放大，像鏡頭推近皮膚 */
 function camPush(){
