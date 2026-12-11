@@ -747,6 +747,17 @@ if(!window.IS_NATIVE){
   .native-ad ins.adsbygoogle{height:108px!important;max-height:108px!important}
   .interstitial ins.adsbygoogle{height:240px!important;max-height:240px!important}
   ins.adsbygoogle iframe{max-width:100%!important;max-height:100%!important}
+  /* ===== v2.4.2 空白真正元兇修復 =====
+     真機實測：AdSense 處理 full-width-responsive 版位時，會把
+     「height:auto !important; max-height:none !important」行內樣式寫到 ins
+     本人與整條祖先鏈（版位外框、.wrap、.bottom-stack 全中）。行內 !important
+     優先級高於樣式表 !important，v2.4.1 的高度封頂因此全被蓋掉——版位即使
+     unfilled（無廣告）也被撐成約 399px：頂部版位把舞台推到第一屏外，底部
+     版位把 .bottom-stack 撐到 534px、工具列被頂到畫面中間，下方一大塊空白。
+     修法在 watchAdSlots()：用 MutationObserver 守住 ins 與祖先鏈的 style，
+     Google 一寫入行內 height/min-height/max-height 就立刻清掉（本站程式從不
+     寫這些行內樣式，清掉不會誤傷）；狀態為 filled（真廣告）時不清，尊重
+     Google 給的尺寸。版位外框的封頂＋overflow:hidden 因此隨時有效。 */
   /* 底部固定區：工具列貼齊底部安全區，廣告未填入時不留空白條 */
   .bottom-stack{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   body.bottom-ad-on .bottom-stack{padding-bottom:0}
@@ -3276,17 +3287,42 @@ function watchAdSlots(){
   document.querySelectorAll('ins.adsbygoogle').forEach(function(el){
     var box=el.closest('.ad-banner,.native-ad,.bottom-ad,.interstitial');
     if(!box)return;
+    var seenAt=Date.now();
+    /* v2.4.2：Google 會把 height:auto !important 等行內樣式寫到 ins 與整條
+       祖先鏈（外框、.wrap、.bottom-stack），蓋掉樣式表的高度封頂，把未填滿
+       的版位撐成約 399px 空白。這裡守住整條鏈：只要不是真廣告（filled），
+       一發現行內 height/min-height/max-height 就清掉，讓封頂隨時有效。
+       本站程式從不對這些元素寫行內高度，清掉不會誤傷自己的樣式。 */
+    var chain=[]; var node=el;
+    while(node&&node!==document.body){ chain.push(node); node=node.parentElement; }
+    function stripSizing(){
+      if(el.getAttribute('data-ad-status')==='filled')return;
+      chain.forEach(function(n){
+        var st=n.style; if(!st)return;
+        if(st.getPropertyValue('height'))st.removeProperty('height');
+        if(st.getPropertyValue('min-height'))st.removeProperty('min-height');
+        if(st.getPropertyValue('max-height'))st.removeProperty('max-height');
+      });
+    }
     function sync(){
+      stripSizing();
       var status=el.getAttribute('data-ad-status');
       var frame=el.querySelector('iframe');
-      var filled=status==='filled'||(status!=='unfilled'&&!!frame&&frame.offsetHeight>=40);
+      /* 載入中 status 未定、iframe 已被 Google 撐高，不算 filled；等 3 秒
+         仍未定狀態才用 iframe 高度兜底，避免空白版位被誤判而展開。 */
+      var filled=status==='filled'||(status===null&&Date.now()-seenAt>3000&&!!frame&&frame.offsetHeight>=40);
       box.classList.toggle('ad-on',filled);
       if(box.classList.contains('bottom-ad'))document.body.classList.toggle('bottom-ad-on',filled);
     }
     sync();
     try{
       new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['data-ad-status','style'],childList:true,subtree:true});
+      chain.forEach(function(n){
+        if(n===el)return;
+        new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['style']});
+      });
     }catch(e){}
+    setTimeout(sync,3200);
   });
 }
 watchAdSlots();
