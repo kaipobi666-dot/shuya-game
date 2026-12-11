@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/* 準備 Capacitor 的 www/ 資產：
+   1. 複製遊戲最新版 index.html（來源：repo 根目錄的 index.html，預設 ../index.html）
+   2. 複製 AdMob 插件 JS、admob-bridge.js、store-bridge.js 到 www/
+   3. 在 www/index.html 的 </body> 前注入兩個 bridge script 標籤
+   用法：node scripts/prepare-www.js [來源 index.html 路徑]
+   失敗時以非零結束（CI 會直接失敗，不會靜悄悄編出舊版）。 */
+const fs = require('fs');
+const path = require('path');
+
+const projectDir = path.resolve(__dirname, '..');
+const srcIndex = path.resolve(process.argv[2] || path.join(projectDir, '..', 'index.html'));
+const wwwDir = path.join(projectDir, 'www');
+
+function fail(msg) { console.error('[prepare-www] 失敗：' + msg); process.exit(1); }
+
+if (!fs.existsSync(srcIndex)) fail('找不到遊戲 index.html：' + srcIndex);
+
+const html = fs.readFileSync(srcIndex, 'utf8');
+// 防呆：確認是 v2.4+ 的遊戲（有存檔與隱私頁），避免誤拿舊版或別的檔案
+if (!html.includes('shuya_save_v1') || !html.includes('#privacy')) {
+  fail('來源 index.html 不含 shuya_save_v1 / #privacy，看起來不是最新版遊戲，停止。');
+}
+if (!html.includes('</body>')) fail('來源 index.html 沒有 </body>，無法注入 bridge。');
+
+// 清掉舊的 www/，避免殘留舊檔
+fs.rmSync(wwwDir, { recursive: true, force: true });
+fs.mkdirSync(wwwDir, { recursive: true });
+
+const injected = html.replace(
+  '</body>',
+  '\n<!-- App 打包注入：AdMob / 商店接線（網頁版 index.html 沒有這段） -->\n'
+  + '<script src="admob-bridge.js"></script>\n'
+  + '<script src="store-bridge.js"></script>\n</body>'
+);
+fs.writeFileSync(path.join(wwwDir, 'index.html'), injected, 'utf8');
+
+// AdMob 插件 JS（UMD，會在 window.Capacitor.Plugins 註冊 AdMob）
+const pluginJs = path.join(projectDir, 'node_modules', '@capacitor-community', 'admob', 'dist', 'plugin.js');
+if (!fs.existsSync(pluginJs)) fail('找不到 AdMob 插件 JS：' + pluginJs);
+const pluginCode = fs.readFileSync(pluginJs, 'utf8');
+if (!pluginCode.includes("registerPlugin('AdMob'")) fail('AdMob 插件 JS 未包含 registerPlugin(\'AdMob\'），版本可能不符。');
+fs.copyFileSync(pluginJs, path.join(wwwDir, 'admob-plugin.js'));
+
+for (const f of ['admob-bridge.js', 'store-bridge.js']) {
+  const src = path.join(projectDir, 'src', f);
+  if (!fs.existsSync(src)) fail('找不到 ' + src);
+  fs.copyFileSync(src, path.join(wwwDir, f));
+}
+
+const out = fs.statSync(path.join(wwwDir, 'index.html'));
+console.log('[prepare-www] 完成：www/index.html ' + out.size + ' bytes（來源 ' + srcIndex + '）');
+console.log('[prepare-www] 已複製 admob-plugin.js / admob-bridge.js / store-bridge.js，已注入 bridge script。');

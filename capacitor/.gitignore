@@ -1,0 +1,6 @@
+# Capacitor 專案：產出物不上 repo（雲端編譯時重新產生）
+node_modules/
+android/
+www/
+*.log
+.DS_Store
