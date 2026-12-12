@@ -1508,8 +1508,19 @@ if(!window.IS_NATIVE){
   .wax2.golden{background:radial-gradient(ellipse 72% 62% at 40% 34%,#D9AC4E 0%,#B07E24 52%,#7E5710 100%)}
   .nail-cover{-webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 44%,#000 58%,transparent 96%);mask-image:radial-gradient(ellipse 72% 66% at 50% 44%,#000 58%,transparent 96%)}
   .nail-short .finger-dome{-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 42%,#000 62%,transparent 97%);mask-image:radial-gradient(ellipse 74% 72% at 50% 42%,#000 62%,transparent 97%)}
-  /* Pro 訂閱 UI 全部隱藏（IAP 未實作，程式保留、UI 不可見不可點） */
-  #proBtn,#noAdsBtn,#proOverlay,#toolProBtn,.pro-restore-btn{display:none!important}
+  /* v5.7 商店：永久去廣告買斷＋金幣包（無訂閱） */
+  .shop-noads{border:2px solid var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#5C3D00;border-radius:18px;padding:16px 14px;margin:14px 0 10px;text-align:center}
+  .shop-noads .tag{display:inline-block;background:#E8483F;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+  .shop-noads b{font-size:19px;display:block}
+  .shop-noads .price{font-size:26px;font-weight:900;color:#C7331F}
+  .shop-noads .was{font-size:14px;color:#8A6A20;text-decoration:line-through;margin-left:6px}
+  .shop-coins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+  .shop-pack{border:2px solid var(--line);border-radius:16px;padding:14px 6px;background:var(--card2);text-align:center;cursor:pointer;font:inherit;color:inherit}
+  .shop-pack:active{transform:scale(.97)}
+  .shop-pack .amt{font-size:20px;font-weight:900;display:block}
+  .shop-pack .per{font-size:11px;opacity:.75;display:block;margin:2px 0 6px}
+  .shop-pack .pr{font-weight:900;color:var(--accent)}
+  .shop-pack.best{border-color:var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#5C3D00}
   .action-row{grid-template-columns:repeat(3,1fr)}
   .fun-row{grid-template-columns:repeat(3,1fr)}
   /* 橫幅不重疊：bridge banner 在畫面底部時，整個 bottom-stack 上移預留高度，導覽不被遮 */
@@ -1609,13 +1620,13 @@ if(!window.IS_NATIVE){
     <button class="act" id="dailyBtn"><span class="dot"></span><span class="ic">📅</span>每日任務</button>
     <button class="act" id="collectionBtn"><span class="ic">🏆</span>收藏圖鑑</button>
     <button class="act" id="shareBtn"><span class="ic">📤</span>分享成績</button>
-    <button class="act pro" id="proBtn"><span class="ic">👑</span>Pro 訂閱</button>
+    <button class="act pro" id="proBtn"><span class="ic">🛒</span>商店</button>
   </div>
   <div class="fun-row">
     <button class="fun hot" id="wheelBtn"><span class="ic">🎡</span>幸運轉盤<small>免費轉一次</small></button>
     <button class="fun" id="friendBtn"><span class="ic">⚔️</span>好友挑戰<small>挑戰碼對決</small></button>
     <button class="fun" id="eventBtn"><span class="ic">🎉</span>限時活動<small>今日限定獎勵</small></button>
-    <button class="fun" id="noAdsBtn"><span class="ic">🚫</span>去廣告<small>Pro 試用</small></button>
+    <button class="fun" id="noAdsBtn"><span class="ic">🚫</span>永久去廣告<small>首週特價 NT$90</small></button>
   </div>
 
   <!-- You vs Muse -->
@@ -1635,11 +1646,11 @@ if(!window.IS_NATIVE){
 
   <div class="store-card" id="storeCard">
     <b>📱 手機 App 版籌備中</b><br/>
-    iOS App Store 與 Google Play 雙平台版本正在準備上架，正式訂閱與真實獎勵廣告將在 App 版開放。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
+    iOS App Store 與 Google Play 雙平台版本正在準備上架，永久去廣告與金幣包將在 App 版開放購買。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.6 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.7 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1767,26 +1778,27 @@ if(!window.IS_NATIVE){
   </div>
 </div>
 
-<!-- Pro subscription -->
+<!-- Shop: permanent no-ads + coin packs (no subscription) -->
 <div class="overlay" id="proOverlay">
   <div class="modal">
     <button class="close-x" data-close="proOverlay">✕</button>
-    <div class="big">👑</div>
-    <h2>舒壓 Pro</h2>
-    <p>訂閱解鎖全部工具＋去廣告，舒壓不中斷。</p>
-    <ul class="benefits">
-      <li>🛠️ 挑戰模式全部工具立即解鎖（粉刺棒／熱敷／棉片）</li>
-      <li>🚫 移除所有廣告版位</li>
-    </ul>
-    <div class="plans">
-      <div class="plan"><small>月訂閱</small><b>NT$90</b><small>每月自動續訂</small></div>
-      <div class="plan best"><small>年訂閱 · 省 36%</small><b>NT$690</b><small>每年自動續訂</small></div>
+    <div class="big">🛒</div>
+    <h2>舒壓商店</h2>
+    <p>一次買斷、永久有效，沒有訂閱、不用每月付費。</p>
+    <div class="shop-noads">
+      <span class="tag">🎉 首週特價</span>
+      <b>🚫 永久去廣告</b>
+      <span class="price">NT$90</span><span class="was">原價 NT$150</span>
+      <p style="margin:6px 0 10px;font-size:13px">移除橫幅與過關插頁廣告，舒壓不中斷。獎勵廣告保留，想賺金幣時自己決定看不看。</p>
+      <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$90</button>
     </div>
-    <p>正式訂閱將於 App 版（iOS / Android）上架後，在 App Store / Google Play 內購買；網頁版不處理付款，僅提供本次開啟的限定試用，或用舒壓幣逐一解鎖工具。</p>
-    <button class="btn gold" id="proTrialBtn" style="width:100%">免費試用 Pro 工具 — 網頁版限定試用（本次開啟）</button>
-    <button class="btn primary" id="proStoreBtn" style="width:100%;margin-top:8px">👑 正式訂閱（App 版）</button>
-    <button class="btn ghost" id="noAdsTrialBtn" style="width:100%;margin-top:8px">🚫 去廣告試用（網頁版限定・本次開啟）</button>
-    <p class="pro-note" id="proStoreNote">正式訂閱價格：NT$90／月、NT$690／年，自動續訂；可隨時在 App Store / Google Play 設定取消，App 內提供恢復購買。</p>
+    <div class="shop-coins">
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">🪙 500</span><span class="per">小試身手</span><span class="pr">NT$30</span></button>
+      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">🪙 1,800</span><span class="per">最受歡迎</span><span class="pr">NT$90</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">🪙 4,000</span><span class="per">最划算</span><span class="pr">NT$170</span></button>
+    </div>
+    <p class="pro-note" id="shopNote">金幣可用來解鎖工具與轉盤。購買由 App Store / Google Play 處理，本遊戲不經手付款資料；換手機或重裝後可用下方「恢復購買」拿回永久去廣告。</p>
+    <button class="btn ghost" id="restoreBtn" style="width:100%;margin-top:8px">↩️ 恢復購買</button>
     <button class="btn ghost" data-close="proOverlay" style="width:100%;margin-top:8px">之後再說</button>
   </div>
 </div>
@@ -1801,7 +1813,7 @@ if(!window.IS_NATIVE){
     <button class="btn gold" id="toolCoinBtn" style="width:100%">🪙 用舒壓幣購買</button>
     <button class="btn primary" id="toolAdCoinBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息賺 15 幣</button>
     <button class="btn ghost" id="toolAdBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息，提前試用</button>
-    <button class="btn ghost" id="toolProBtn" style="width:100%;margin-top:8px">👑 訂閱 Pro 全部解鎖</button>
+    <button class="btn ghost" id="toolProBtn" style="width:100%;margin-top:8px">🛒 去商店買金幣解鎖</button>
   </div>
 </div>
 
@@ -1891,7 +1903,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v5.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v5.7 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1900,8 +1912,8 @@ if(!window.IS_NATIVE){
         <p>網頁版使用 Google AdSense 顯示廣告；Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。</p>
         <p>App 版（iOS / Android）將使用 Google AdMob 顯示廣告，包含橫幅、插頁與獎勵廣告。Google / AdMob 可能蒐集裝置識別碼、廣告 ID、概略位置等資訊，用於投放與衡量廣告。</p>
         <p>你可以前往 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 廣告設定</a> 管理或停用個人化廣告，或參閱 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告政策</a> 了解 Google 如何使用廣告相關資訊。網頁版的「贊助訊息」是本遊戲自己的訊息，不是 Google 廣告。</p>
-        <h3>訂閱與內購（App 版）</h3>
-        <p>App 版的 Pro 訂閱與內購由 Apple App Store 或 Google Play 處理付款，本遊戲不經手、也不儲存你的信用卡或付款資料。訂閱會自動續訂，可隨時在 App Store / Google Play 的訂閱設定取消；App 內提供「恢復購買」功能。網頁版不提供正式訂閱購買，僅提供本次開啟的限定試用。</p>
+        <h3>內購（App 版）</h3>
+        <p>App 版提供一次性內購：永久去廣告與金幣包，沒有訂閱、不會自動續訂。付款由 Apple App Store 或 Google Play 處理，本遊戲不經手、也不儲存你的信用卡或付款資料。App 內提供「恢復購買」功能，可拿回已購買的永久去廣告。網頁版不提供購買。</p>
         <h3>第三方連結</h3>
         <p>本遊戲內的分享與贊助訊息可能連到第三方網站（例如 LINE、Threads、Instagram），其隱私做法依各該網站的政策為準。</p>
         <h3>兒童隱私</h3>
@@ -4537,24 +4549,29 @@ $('rewardClaimBtn').addEventListener('click',function(){
   if(rewardCallback){ var cb=rewardCallback; rewardCallback=null; cb(); }
 });
 
-/* ================= Pro, share, privacy ================= */
-$('proBtn').addEventListener('click',function(){ openOverlay('proOverlay'); });
-$('proTrialBtn').addEventListener('click',function(){
-  proTrial=true; applyNoAds(); renderTools(); closeOverlay('proOverlay');
-  showToast('👑 網頁版限定試用中：全部工具解鎖＋去廣告（本次開啟）');
+/* ================= Shop (no-ads buyout + coin packs), share, privacy ================= */
+$('proBtn').addEventListener('click',function(){ renderShopState(); openOverlay('proOverlay'); });
+$('noAdsBtn').addEventListener('click',function(){ renderShopState(); openOverlay('proOverlay'); });
+function shopPurchase(productId){
+  if(!IS_NATIVE){ showToast('🛒 請在 App 內購買（iOS / Android 版）'); return; }
+  if(window.ShuyaStore&&typeof window.ShuyaStore.purchase==='function'){ window.ShuyaStore.purchase(productId); }
+  else showToast('商店載入中，請稍後再試');
+}
+$('buyNoAdsBtn').addEventListener('click',function(){ shopPurchase('org.eu.daizuo.shuya.noads'); });
+document.querySelectorAll('.shop-pack').forEach(function(b){
+  b.addEventListener('click',function(){ shopPurchase(b.dataset.product); });
 });
-$('noAdsTrialBtn').addEventListener('click',function(){
-  applyNoAds(); closeOverlay('proOverlay');
-  showToast('🚫 去廣告網頁版限定試用中（本次開啟），舒壓不中斷！');
+$('restoreBtn').addEventListener('click',function(){
+  if(!IS_NATIVE){ showToast('↩️ 請在 App 內恢復購買（iOS / Android 版）'); return; }
+  if(window.ShuyaStore&&typeof window.ShuyaStore.restorePurchases==='function'){ window.ShuyaStore.restorePurchases(); }
+  else showToast('商店載入中，請稍後再試');
 });
-$('proStoreBtn').addEventListener('click',function(){
-  /* No fake purchase flow: formal subscription is sold in the stores. */
-  $('proStoreNote').textContent=IS_NATIVE
-    ? '正式訂閱將於 App 版接通 App Store / Google Play 內購後開放：NT$90／月、NT$690／年，自動續訂，可隨時在商店設定取消，App 內提供恢復購買。'
-    : '正式訂閱（App 版）：NT$90／月或 NT$690／年，將於 App 版上架後在 App Store / Google Play 內購買。訂閱自動續訂，可隨時在商店設定取消，App 內提供恢復購買。網頁版目前不提供正式訂閱購買，請先使用網頁版限定試用（本次開啟）。';
-  $('proStoreNote').scrollIntoView({block:'nearest'});
-});
-$('noAdsBtn').addEventListener('click',function(){ openOverlay('proOverlay'); });
+function renderShopState(){
+  var owned=false;
+  try{ owned=localStorage.getItem('noAdsOwned')==='1'; }catch(e){}
+  var b=$('buyNoAdsBtn');
+  if(b){ b.disabled=owned; b.textContent=owned?'✅ 已購買永久去廣告':'永久去廣告 — NT$90'; }
+}
 function shareText(){
   return '我在「遊戲舒壓」闖到第 '+level+' 關，拿到 '+score.toLocaleString()+' 分、舒壓值 '+relief+'%，連擊 '+stats.comboMax+' 次！擠痘痘、捏泡泡、玩玩具，超舒壓 👆';
 }
@@ -4609,6 +4626,18 @@ $('privacyCopyBtn2').addEventListener('click',copyPrivacyLink);
 /* ================= Fun hub: wheel / friend / event / league / share gift / no-ads ================= */
 var noAds=false;
 function applyNoAds(){ noAds=true; document.body.classList.add('no-ads'); }
+/* v5.7 內購入帳（store-bridge.js 購買/恢復成功後呼叫） */
+window.__grantNoAds=function(){
+  try{ localStorage.setItem('noAdsOwned','1'); }catch(e){}
+  applyNoAds(); renderShopState();
+  if(window.ShuyaAdMob&&typeof window.ShuyaAdMob.setNoAds==='function')window.ShuyaAdMob.setNoAds(true);
+  showToast('🚫 永久去廣告已生效，舒壓不中斷！');
+};
+window.__grantCoins=function(n){
+  n=Math.floor(Number(n)||0); if(n<=0)return;
+  addCoins(n); showToast('🪙 +'+n.toLocaleString()+' 金幣入帳！');
+};
+try{ if(localStorage.getItem('noAdsOwned')==='1')applyNoAds(); }catch(e){}
 function goSpaGame(key){
   zone='spa'; dailyOverride=null;
   document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); });
@@ -4982,8 +5011,7 @@ function applyPlatformLabels(){
   $('rewardTag').textContent='獎勵廣告';
   $('footRewardWord').textContent='看獎勵廣告';
   $('footAdNote').textContent='App 版廣告由 Google AdMob 提供';
-  $('proTrialBtn').textContent='免費試用 Pro 工具（本次開啟）';
-  $('noAdsTrialBtn').textContent='🚫 去廣告試用（本次開啟）';
+  renderShopState();
   $('storeCard').innerHTML='<b>📱 遊戲舒壓 App 版</b><br/>獎勵廣告由 Google AdMob 提供；遊戲進度保存在這台裝置上。';
 }
 
@@ -5056,6 +5084,7 @@ var interstitialRequested=false;
    bridge 介面名稱未定，依序安全檢查 typeof，任一存在才呼叫。 */
 var _settlementsSinceAd=0, _lastInterstitialAt=0;
 function maybeShowBridgeInterstitial(){
+  if(noAds)return false; /* 已買永久去廣告：插頁停播（獎勵廣告保留自願看） */
   _settlementsSinceAd++;
   var now=Date.now();
   var cooled=_lastInterstitialAt>0&&(now-_lastInterstitialAt)>=180000;

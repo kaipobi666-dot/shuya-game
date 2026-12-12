@@ -67,7 +67,20 @@
     consentStatus: null,
     interstitialReady: false,
     bannerMargin: null, // 實際送出的 margin（dp/pt），除錯用
+    noAds: false, // 已買永久去廣告：停橫幅/插頁，獎勵廣告保留自願看
     AdMob: null
+  };
+  try { ShuyaAdMob.noAds = localStorage.getItem('noAdsOwned') === '1'; } catch (e) { /* 忽略 */ }
+  /* 購買/恢復永久去廣告後由遊戲本體呼叫：立刻收橫幅、停插頁。 */
+  ShuyaAdMob.setNoAds = function (v) {
+    ShuyaAdMob.noAds = !!v;
+    if (ShuyaAdMob.noAds) {
+      ShuyaAdMob.interstitialReady = false;
+      setBannerSpacerHeight(0);
+      if (ShuyaAdMob.AdMob && typeof ShuyaAdMob.AdMob.hideBanner === 'function') {
+        ShuyaAdMob.AdMob.hideBanner().catch(function () {});
+      }
+    }
   };
   window.ShuyaAdMob = ShuyaAdMob;
 
@@ -193,6 +206,7 @@
   }
 
   function showBanner(AdMob) {
+    if (ShuyaAdMob.noAds) return Promise.resolve(); // 已買永久去廣告
     var margin = measureNavHeight();
     ShuyaAdMob.bannerMargin = margin;
     ensureBannerSpacer();
@@ -219,6 +233,7 @@
   var interstitialLoading = false;
 
   function prepareInterstitial(AdMob) {
+    if (ShuyaAdMob.noAds) return Promise.resolve(); // 已買永久去廣告
     if (interstitialLoading || ShuyaAdMob.interstitialReady) return Promise.resolve();
     interstitialLoading = true;
     return AdMob.prepareInterstitial({ adId: CONFIG.interstitialAdId })
@@ -242,6 +257,7 @@
       }).catch(function () {});
     }
     window.showInterstitialIfReady = function () {
+      if (ShuyaAdMob.noAds) return false; // 已買永久去廣告
       if (!ShuyaAdMob.ready || !ShuyaAdMob.interstitialReady) {
         prepareInterstitial(AdMob); // 順手補預載，下次結算就有得播
         return false;

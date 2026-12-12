@@ -31,6 +31,8 @@ const injected = html.replace(
   '</body>',
   '\n<!-- App 打包注入：AdMob / 商店接線（網頁版 index.html 沒有這段） -->\n'
   + '<script src="admob-bridge.js"></script>\n'
+  + '<script src="purchase-marker.js"></script>\n'
+  + '<script src="purchase-plugin.js"></script>\n'
   + '<script src="store-bridge.js"></script>\n</body>'
 );
 fs.writeFileSync(path.join(wwwDir, 'index.html'), injected, 'utf8');
@@ -42,6 +44,19 @@ const pluginCode = fs.readFileSync(pluginJs, 'utf8');
 if (!pluginCode.includes("registerPlugin('AdMob'")) fail('AdMob 插件 JS 未包含 registerPlugin(\'AdMob\'），版本可能不符。');
 fs.copyFileSync(pluginJs, path.join(wwwDir, 'admob-plugin.js'));
 
+// 內購插件 JS：marker 設定 window.CdvPurchaseCapacitor，store.js 提供 CdvPurchase 全域
+const purchaseDir = path.join(projectDir, 'node_modules', 'capacitor-plugin-cdv-purchase', 'www');
+const purchaseMarker = path.join(purchaseDir, 'capacitor-plugin.js');
+const purchasePlugin = path.join(purchaseDir, 'store.js');
+if (!fs.existsSync(purchaseMarker) || !fs.existsSync(purchasePlugin)) {
+  fail('找不到內購插件 JS：' + purchaseDir + '（先 npm install）');
+}
+if (!fs.readFileSync(purchasePlugin, 'utf8').includes('CdvPurchase')) {
+  fail('內購插件 JS 未包含 CdvPurchase，版本可能不符。');
+}
+fs.copyFileSync(purchaseMarker, path.join(wwwDir, 'purchase-marker.js'));
+fs.copyFileSync(purchasePlugin, path.join(wwwDir, 'purchase-plugin.js'));
+
 for (const f of ['admob-bridge.js', 'store-bridge.js']) {
   const src = path.join(projectDir, 'src', f);
   if (!fs.existsSync(src)) fail('找不到 ' + src);
@@ -50,4 +65,4 @@ for (const f of ['admob-bridge.js', 'store-bridge.js']) {
 
 const out = fs.statSync(path.join(wwwDir, 'index.html'));
 console.log('[prepare-www] 完成：www/index.html ' + out.size + ' bytes（來源 ' + srcIndex + '）');
-console.log('[prepare-www] 已複製 admob-plugin.js / admob-bridge.js / store-bridge.js，已注入 bridge script。');
+console.log('[prepare-www] 已複製 admob-plugin.js / purchase-marker.js / purchase-plugin.js / admob-bridge.js / store-bridge.js，已注入 bridge script。');

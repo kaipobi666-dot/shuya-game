@@ -14,6 +14,7 @@
     "@capacitor/android": "9.1.1",
     "@capacitor/cli": "9.1.1",
     "@capacitor/core": "9.1.1",
-    "@capacitor/ios": "^9.1.1"
+    "@capacitor/ios": "^9.1.1",
+    "capacitor-plugin-cdv-purchase": "^13.20.1"
   }
 }
