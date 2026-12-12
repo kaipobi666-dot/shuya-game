@@ -1908,7 +1908,7 @@ if(!window.IS_NATIVE){
     </div>
     <div id="vipPanel" style="background:linear-gradient(135deg,rgba(255,214,64,.22),rgba(255,150,60,.14));border:1.5px solid rgba(240,168,28,.55);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55"></div>
     <div class="ad-vs-cash" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:12px;line-height:1.5">
-      <div style="background:rgba(120,180,255,.14);border-radius:12px;padding:8px"><b>🎬 免費慢慢玩</b><br/>看廣告 +15 金幣＋VIP 點數<br/>每日階梯：第1支金幣・第3支雙倍卡<br/>第5支炸彈+賺錢・第10支賺錢</div>
+      <div style="background:rgba(120,180,255,.14);border-radius:12px;padding:8px"><b>🎬 免費慢慢玩</b><br/>看廣告 +15 金幣起＋VIP 點數（每日全額 10 支，之後減半還能看）<br/>每日階梯：第1支金幣・第3支雙倍卡<br/>第5支炸彈+賺錢・第10支賺錢</div>
       <div style="background:rgba(255,200,60,.18);border-radius:12px;padding:8px"><b>💵 儲值立刻爽</b><br/>賺錢買頂級棉片・限定外觀<br/>儲值累積 VIP、權益全開<br/>永久去廣告、不中斷</div>
     </div>
     <div id="coinShopPanel">
@@ -2073,7 +2073,13 @@ if(!window.IS_NATIVE){
 var IS_NATIVE=!!window.IS_NATIVE;
 if(IS_NATIVE)document.body.classList.add('native');
 function rewardWord(){ return IS_NATIVE?'獎勵廣告':'贊助訊息'; }
-function adCoinReward(){ return 15+Math.min(25,Math.floor(level/10)*5); } /* v5.14 廣告獎勵隨進度成長，後期不貶值 */
+function adCoinRewardBase(){ return 15+Math.min(25,Math.floor(level/10)*5); } /* v5.14 廣告獎勵隨進度成長，後期不貶值 */
+/* v5.16 廣告軟上限：全額額度內全額，之後減半還能看（續命/試用不被硬擋），2 倍額度才硬停防刷 */
+function adFullQuota(){ return vipInfo().cap; }
+function adHardCap(){ return adFullQuota()*2; }
+function adInHalfZone(){ return adToday>=adFullQuota(); }
+function adCoinReward(){ return adInHalfZone()?Math.ceil(adCoinRewardBase()/2):adCoinRewardBase(); }
+var lastAdCoinAt=0, AD_COIN_COOLDOWN=60000; /* 純賺金幣廣告冷卻 60 秒，續命/試用/雙倍等救場不冷卻 */
 
 /* ================= State & data ================= */
 var score=0, combo=0, relief=0, coins=0, cash=0, soundOn=true;
@@ -2295,7 +2301,14 @@ function refreshStats(){
   $('relief').textContent=relief+'%';
   $('coins').textContent=coins.toLocaleString();
   var cashEl=$('cash'); if(cashEl)cashEl.textContent=cash.toLocaleString();
-  var ab=$('adCoinBtn'); if(ab)ab.textContent=adToday>=adCap()?'🎬 今日廣告已滿，明天再來':('🎬 看'+rewardWord()+' +'+adCoinReward()+' 金幣（今日剩 '+(adCap()-adToday)+' 次）');
+  var ab=$('adCoinBtn');
+  if(ab){
+    var cdLeft=Math.ceil((lastAdCoinAt+AD_COIN_COOLDOWN-Date.now())/1000);
+    ab.textContent=adToday>=adHardCap()?'🎬 今日廣告已滿，明天再來'
+      :(cdLeft>0&&lastAdCoinAt?('🎬 冷卻中 '+cdLeft+' 秒（先玩一關）')
+      :(adInHalfZone()?('🎬 看'+rewardWord()+' +'+adCoinReward()+' 金幣（減半區，剩 '+(adHardCap()-adToday)+' 次）')
+      :('🎬 看'+rewardWord()+' +'+adCoinReward()+' 金幣（全額剩 '+(adFullQuota()-adToday)+' 次）')));
+  }
   var db=$('doubleBadge'); if(db)db.classList.toggle('on',coinDoubleActive());
   if(typeof refreshBombBtn==='function')refreshBombBtn();
 }
@@ -2326,12 +2339,12 @@ function earnCoins(n){ if(n<=0)return n; var m=(coinDoubleActive()?2:1)*(1+vipIn
 /* v5.12 VIP 累積：看廣告 +10 點、儲值每 10 賺錢 +1 點、去廣告 +150 點 */
 /* v5.13 真實世界邏輯：基礎療程免費完整、加購付費、療程卡包套、儲值贈額、VIP 累積折扣(最高8折) */
 var VIP_LEVELS=[
- {lv:0,need:0,cap:10,bonus:0,disc:0,perk:'基礎療程全免費・看廣告或儲值累積 VIP 點數升級'},
- {lv:1,need:100,cap:12,bonus:.05,disc:.05,perk:'加購 95 折・廣告上限 12 次/日・金幣 +5%'},
- {lv:2,need:300,cap:14,bonus:.10,disc:.10,perk:'加購 9 折・廣告上限 14 次・金幣 +10%・送櫻花舞台🌸'},
- {lv:3,need:700,cap:16,bonus:.15,disc:.15,perk:'加購 85 折・廣告上限 16 次・金幣 +15%・送貓耳造型🐱'},
- {lv:4,need:1500,cap:18,bonus:.20,disc:.18,perk:'加購 82 折・廣告上限 18 次・金幣 +20%・送銀河舞台🌌＋阿嬤客人👵'},
- {lv:5,need:3000,cap:20,bonus:.30,disc:.20,perk:'加購 8 折・廣告上限 20 次・金幣 +30%・送鑽石工具💎'}
+ {lv:0,need:0,cap:10,bonus:0,disc:0,perk:'基礎療程全免費・廣告全額 10 支/日（之後減半）・看廣告或儲值累積 VIP 點數升級'},
+ {lv:1,need:100,cap:12,bonus:.05,disc:.05,perk:'加購 95 折・廣告全額 12 支/日・金幣 +5%'},
+ {lv:2,need:300,cap:14,bonus:.10,disc:.10,perk:'加購 9 折・廣告全額 14 支・金幣 +10%・送櫻花舞台🌸'},
+ {lv:3,need:700,cap:16,bonus:.15,disc:.15,perk:'加購 85 折・廣告全額 16 支・金幣 +15%・送貓耳造型🐱'},
+ {lv:4,need:1500,cap:18,bonus:.20,disc:.18,perk:'加購 82 折・廣告全額 18 支・金幣 +20%・送銀河舞台🌌＋阿嬤客人👵'},
+ {lv:5,need:3000,cap:20,bonus:.30,disc:.20,perk:'加購 8 折・廣告全額 20 支・金幣 +30%・送鑽石工具💎'}
 ];
 /* 包套/療程卡/每日加購已是組合價，不再疊 VIP 折扣（同真實美容院） */
 function vipPrice(item){ if(['month','daily','bundle'].indexOf(item.kind)>=0)return item.price; return Math.round(item.price*(1-vipInfo().disc)); }
@@ -2701,10 +2714,14 @@ function ensureUsableTool(){
 function toolPower(){ var t=toolById(selectedTool); return (t&&toolUsable(t))?t.power:0; }
 var AD_COIN_REWARD=15;
 function watchAdForCoins(returnToTool){
+  var cdLeft=Math.ceil((lastAdCoinAt+AD_COIN_COOLDOWN-Date.now())/1000);
+  if(lastAdCoinAt&&cdLeft>0){ showToast('🎬 賺金幣廣告冷卻中，還剩 '+cdLeft+' 秒 — 先玩一關再回來（續命/試用不受冷卻限制）'); if(returnToTool&&pendingTool)openToolLock(pendingTool); return; }
+  var amt=adCoinReward(); /* 先鎖定本支獎勵，領獎後 adToday 已遞增不可重算 */
   showRewardedAd(function(){
-    coins+=earnCoins(adCoinReward()); stats.adCoins++;
+    lastAdCoinAt=Date.now(); setTimeout(refreshStats,AD_COIN_COOLDOWN+500);
+    coins+=earnCoins(amt); stats.adCoins++;
     refreshStats(); sndCoin(); renderTools(); checkAchievements(); saveGame();
-    showToast('🎬 '+rewardWord()+'獎勵 +'+adCoinReward()+' 金幣（共 '+coins+' 幣）');
+    showToast('🎬 '+rewardWord()+'獎勵 +'+amt+' 金幣（共 '+coins+' 幣）');
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
   },function(){
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
@@ -2722,11 +2739,11 @@ function toolEffortText(t){
   }
   var short2=Math.max(0,t.cost-cash-coins);
   if(short2<=0)return '🪙 金幣＋賺錢已足夠，立刻可買！';
-  var perAd=adCoinReward(), ads=Math.ceil(short2/perAd);
-  var adDays=Math.max(1,Math.ceil(ads/Math.max(1,adCap())));
+  var perAd=adCoinRewardBase(), ads=Math.ceil(short2/perAd);
+  var adDays=Math.max(1,Math.ceil(ads/(adFullQuota()*1.5))); /* 每日全額額度＋減半區約等於 1.5 倍全額支數 */
   var levels=Math.ceil(short2/45); /* 每關約 45 金幣（目標+過關獎勵） */
   var pack2=short2<=500?'NT$30（500 賺錢，首儲雙倍 1,000）':(short2<=1800?'NT$90（1,800 賺錢，首儲雙倍 3,600）':'NT$180（4,000 賺錢）');
-  return '🎬 免費路線：還差 '+short2+'，約看 '+ads+' 支廣告（每支 +'+perAd+' 金幣、每日上限 '+adCap()+' 支，約 '+adDays+' 天）或玩約 '+levels+' 關；💵 儲值 '+pack2+' 立刻買。';
+  return '🎬 免費路線：還差 '+short2+'，約看 '+ads+' 支全額廣告（每支 +'+perAd+' 金幣、每日全額 '+adFullQuota()+' 支之後減半還能看，約 '+adDays+' 天）或玩約 '+levels+' 關；💵 儲值 '+pack2+' 立刻買。';
 }
 function buyTool(t){
   if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); return true; }
@@ -4892,13 +4909,14 @@ var SPONSORS=[
 ];
 var rewardCallback=null, rewardTimer=null, sponsorIdx=0;
 window.__adCapGate=function(){
-  if(adToday>=adCap()){ showToast('🎬 今日廣告獎勵已達上限（'+adCap()+'/'+adCap()+'），明天再來 — 升 VIP 可提高上限，或買💵賺錢立刻爽'); return false; }
+  if(adToday>=adHardCap()){ showToast('🎬 今日廣告已看滿 '+adHardCap()+' 支（全額 '+adFullQuota()+'＋減半 '+adFullQuota()+'），明天再來 — 升 VIP 提高額度，或買💵賺錢立刻爽'); return false; }
   return true;
 };
 /* v5.12 每日看廣告階梯獎勵＋VIP 點數 */
 window.__adRewardDone=function(){
   adToday++;
-  addVipPoints(10,'ad');
+  addVipPoints(adToday<=adFullQuota()?10:5,'ad'); /* 減半區 VIP 點數也減半 */
+  if(adToday===adFullQuota())setTimeout(function(){ showToast('🎬 今日全額廣告額度用完！之後獎勵減半還能再看 '+adFullQuota()+' 支，續命/試用照常 — 升 VIP 全額額度更高'); },600);
   if(adToday===1){ addCoins(10,true,true); showToast('🎬 今日第 1 支廣告獎勵：+10 金幣（VIP +10 點）'); }
   else if(adToday===3){ coinShop.doubleUntil=Math.max(coinShop.doubleUntil,Date.now())+30*60000; showToast('🎬 今日第 3 支廣告獎勵：雙倍金幣卡 30 分鐘！'); }
   else if(adToday===5){ coinShop.bombs++; cash+=10; showToast('🎬 今日第 5 支廣告獎勵：清屏炸彈 x1＋10 💵賺錢！'); }
@@ -5247,7 +5265,7 @@ function renderVipPanel(){
     +(next?('下一級 VIP'+next.lv+'（'+next.need+' 點）：'+next.perk+'<br/>'):'')
     +(next&&next.need-coinShop.vipPoints<=100?('<b style="color:#c0392b">🔥 只差 '+(next.need-coinShop.vipPoints)+' 點升 VIP'+next.lv+'！看 '+(Math.ceil((next.need-coinShop.vipPoints)/10))+' 支廣告或儲值 '+(Math.ceil((next.need-coinShop.vipPoints)*10))+' 賺錢就升級</b><br/>'):'')
     +'累積方式：看廣告 +10 點/支、儲值每 10 賺錢 +1 點、永久去廣告 +150 點（同美容院累積消費升 VIP，最高加購 8 折；療程卡/禮包為包套價不疊折）<br/>'
-    +'🎬 今日已看 '+adToday+'/'+adCap()+' 支　每日階梯獎勵：'+ladder;
+    +'🎬 今日已看 '+adToday+'/'+adHardCap()+' 支（全額 '+adFullQuota()+' 支，之後減半還能看，賺金幣廣告冷卻 60 秒）　每日階梯獎勵：'+ladder;
 }
 function renderShopState(){
   renderVipPanel();
@@ -5590,7 +5608,7 @@ function saveGame(){
       loginClaimed:loginClaimed, chestClaimed:chestClaimed,
       dailyChallengeDone:dailyChallengeDone,
       dailyTaskClaimed:taskClaimed, dailyTaskBase:dailyTaskBase,
-      dailyComboMax:dailyComboMax, wheelFreeUsed:wheelFreeUsed, adToday:adToday,
+      dailyComboMax:dailyComboMax, wheelFreeUsed:wheelFreeUsed, adToday:adToday, lastAdCoinAt:lastAdCoinAt,
       eventClaimed:eventClaimed, eventBase:eventBase,
       shareGiftClaimed:shareGiftClaimed,
       soundOn:soundOn, streak:streak, lastLoginDate:lastLoginDate
@@ -5687,6 +5705,7 @@ function loadSave(){
     dailyComboMax=Math.floor(saveNum(data.dailyComboMax,0));
     wheelFreeUsed=!!data.wheelFreeUsed;
     adToday=Math.max(0,Math.floor(saveNum(data.adToday,0)));
+    lastAdCoinAt=Math.max(0,saveNum(data.lastAdCoinAt,0));
     var claimedByName=isObj(data.dailyTaskClaimed)?data.dailyTaskClaimed:{};
     dailyTaskBase={};
     dailyTasks.forEach(function(t){
