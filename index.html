@@ -3192,9 +3192,33 @@ function camPush(){
 /* 痛叫：隨機一句真人男聲（啊！／哎喲！／痛啊！），跟著音效開關 */
 var CRY_FILES=['cry1.mp3','cry2.mp3','cry3.mp3'];
 function playCry(){
-  if(!soundOn||!_curFace.cry) return;
-  var a=new Audio(CRY_FILES[Math.floor(Math.random()*CRY_FILES.length)]);
-  a.volume=.85; a.play().catch(function(){});
+  if(!soundOn) return;
+  if(_curFace.cry){ /* 大叔：真人男聲 mp3 */
+    var a=new Audio(CRY_FILES[Math.floor(Math.random()*CRY_FILES.length)]);
+    a.volume=.85; a.play().catch(function(){});
+    return;
+  }
+  /* v5.23 小美/阿嬤：合成女聲痛叫（之前 cry:false 直接沒聲音） */
+  var c=ac(); if(!c) return;
+  var grandma=_curFace.name==='阿嬤';
+  var base=grandma?520:760, peak=base*(1.35+Math.random()*.25);
+  var t=c.currentTime;
+  var o=c.createOscillator(); o.type='sawtooth';
+  o.frequency.setValueAtTime(base*.8,t);
+  o.frequency.exponentialRampToValueAtTime(peak,t+.09);
+  o.frequency.exponentialRampToValueAtTime(base*.72,t+.34);
+  var vib2=c.createOscillator(); vib2.frequency.value=26;
+  var vibG=c.createGain(); vibG.gain.value=base*.05;
+  vib2.connect(vibG); vibG.connect(o.frequency);
+  var f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.4;
+  f.frequency.setValueAtTime(grandma?900:1300,t);
+  f.frequency.exponentialRampToValueAtTime(grandma?650:900,t+.34);
+  var g=c.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.20,t+.05);
+  g.gain.exponentialRampToValueAtTime(.001,t+.38);
+  o.connect(f); f.connect(g); g.connect(c.destination);
+  o.start(t); vib2.start(t); o.stop(t+.42); vib2.stop(t+.42);
 }
 /* 眨眼：3D 臉每 2.6–6 秒自然眨一次（換 face-blink.jpg 150ms），痛的時候不眨 */
 var _blinkImg=new Image(); _blinkImg.src='face-blink.jpg';
