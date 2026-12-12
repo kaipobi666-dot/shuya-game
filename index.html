@@ -1673,6 +1673,7 @@ if(!window.IS_NATIVE){
   .nail-cover{-webkit-mask-image:radial-gradient(ellipse 80% 62% at 50% 58%,#000 52%,transparent 94%);mask-image:radial-gradient(ellipse 80% 62% at 50% 58%,#000 52%,transparent 94%)}
   .nail-short .finger-dome{filter:saturate(.88)}
   .nail-short .short-nail{opacity:.94;filter:saturate(.82)}
+#gestureBadge{position:absolute;left:10px;bottom:10px;z-index:30;background:rgba(43,33,24,.82);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
 </style>
 </head>
 <body>
@@ -2200,22 +2201,22 @@ var ZONES={
   toy:{games:['spinner','slime','popit','squish','keys','switches','spring']}
 };
 var GAMES={
-  pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'像真人擠痘痘：兩根手指慢慢施壓，看皮膚變紅腫起、膿慢慢流出來，最後爆開流血。雙指捏擠更快。',reset:'↺ 換一張臉'},
-  blackhead:{icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'兩指按住粉刺兩側慢慢推，粉刺栓會一點點被擠長出來。深色粉刺需要鑷子。',reset:'↺ 換一張臉'},
-  hair:{icon:'〰️',tab:'拔腋毛',sub:'連根拔起',title:'拔腋毛',desc:'腋下的毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'捏住毛往外慢慢拖拉，感受阻力，皮膚被拉起、毛根拉出才算拔掉。粗毛要拉更遠。',reset:'↺ 換一邊腋下'},
-  tartar:{icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'像洗牙：長按水柱沖洗軟化結石，再拖曳挑除，髒污一塊塊掉下來。',reset:'↺ 換一排牙'},
-  soap:{icon:'🧼',tab:'切肥皂',sub:'唰唰唰',title:'切肥皂',desc:'一刀一片，肥皂片整齊切開最療癒 — 厚片要多切一下，工具越好切得越俐落，還有黃金肥皂片。',hint:'按住肥皂片來回拖切，刀口慢慢深入，切開最療癒。',reset:'↺ 換一塊肥皂'},
-  paste:{icon:'🪥',tab:'擠牙膏',sub:'擠好擠滿',title:'擠牙膏',desc:'按住牙膏管慢慢擠，薄荷牙膏一節一節擠到牙刷上，擠滿整排最舒壓。',hint:'按住管身慢慢擠，沿著管身拖曳滾壓擠得更快。',reset:'↺ 換一條牙膏'},
-  ear:{icon:'👂',tab:'清耳朵',sub:'挖好挖滿',title:'清耳朵',desc:'把耳垢一塊一塊挖出來 — 深處的大塊耳垢要用鑷子以上的工具，挖乾淨耳朵超清爽。',hint:'按住耳垢往外拖挖，慢慢掏出來。深層耳垢需要鑷子。',reset:'↺ 換一隻耳朵'},
-  nail:{icon:'💅',tab:'修指甲',sub:'剪剪剪',title:'修指甲',desc:'指甲一片一片修整齊 — 喀嚓一聲剪掉多餘的指尖，黃金指甲最值分。',hint:'按住指甲慢慢壓剪，裂紋擴散後喀嚓斷開、指甲變短。',reset:'↺ 換一雙手'},
-  bubble:{icon:'🫧',tab:'泡泡紙',sub:'捏好捏滿',title:'捏泡泡紙',desc:'整張泡泡紙隨你捏 — 按住滑過去連環捏破，連擊音階越捏越高，整張捏完換新的一張。',hint:'按住不放滑過去，一次捏破一整排最療癒。',reset:'↺ 換一張泡泡紙'},
-  spinner:{icon:'🌀',tab:'指尖陀螺',sub:'轉到飛起',title:'指尖陀螺',desc:'抓住陀螺用力一甩 — 轉速越快分數越高，累計圈數換金幣。收藏裡可以換陀螺造型。',hint:'快速拖曳放開，陀螺會轉得超快。',reset:'↺ 停下陀螺'},
-  slime:{icon:'🟢',tab:'史萊姆',sub:'戳戳拉拉',title:'史萊姆',desc:'戳它、拉它、捏它 — 軟軟的史萊姆怎麼玩都不會壞，戳出啵啵聲最舒壓。',hint:'按住往外拉再放開，會彈回去晃來晃去。',reset:'↺ 換一坨史萊姆'},
-  popit:{icon:'🔴',tab:'按壓玩具',sub:'啵啵啵',title:'按壓玩具',desc:'彩虹按壓玩具一顆一顆壓下去 — 全部壓完翻面再來一輪，強迫症最愛。',hint:'一排一排壓，全部壓完有獎勵。',reset:'↺ 翻面重來'},
-  squish:{icon:'🍑',tab:'紓壓球',sub:'捏捏捏',title:'紓壓球',desc:'軟軟的紓壓球用力捏下去 — 按住越久捏得越扁，放開彈回來晃呀晃，壓力跟著一起彈走。',hint:'按住不放捏到底，再放開看它彈回來。',reset:'↺ 換一顆球'},
-  keys:{icon:'⌨️',tab:'按鍵盤',sub:'喀噠喀噠',title:'按鍵盤',desc:'機械鍵盤的鍵帽一顆顆按下去 — 喀噠喀噠的聲音最療癒，按住滑過去連環按更過癮。',hint:'按住滑過去，一次按完一整排。',reset:'↺ 換一組鍵帽'},
-  switches:{icon:'🎛️',tab:'開關盒',sub:'開開關關',title:'開關盒',desc:'六個開關撥來撥去，燈一盞盞亮起來 — 全部打開有獎勵，強迫症的快樂就是這麼簡單。',hint:'把六個開關全部打開，領獎勵。',reset:'↺ 全部關掉'},
-  spring:{icon:'🌈',tab:'彩虹彈簧',sub:'拉拉彈彈',title:'彩虹彈簧',desc:'彩虹彈簧往下拉長再放開 — 啵嚶啵嚶彈回去，拉得越長彈得越歡。',hint:'按住往下拉到底，放開聽它啵嚶。',reset:'↺ 收好彈簧'}
+  pimple:{gesture:'👆 長按擠壓',icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'像真人擠痘痘：兩根手指慢慢施壓，看皮膚變紅腫起、膿慢慢流出來，最後爆開流血。雙指捏擠更快。',reset:'↺ 換一張臉'},
+  blackhead:{gesture:'👆 長按推擠',icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'兩指按住粉刺兩側慢慢推，粉刺栓會一點點被擠長出來。深色粉刺需要鑷子。',reset:'↺ 換一張臉'},
+  hair:{gesture:'↔️ 拖曳拉拔',icon:'〰️',tab:'拔腋毛',sub:'連根拔起',title:'拔腋毛',desc:'腋下的毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'捏住毛往外慢慢拖拉，感受阻力，皮膚被拉起、毛根拉出才算拔掉。粗毛要拉更遠。',reset:'↺ 換一邊腋下'},
+  tartar:{gesture:'👆 長按沖洗＋拖曳挑除',icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'像洗牙：長按水柱沖洗軟化結石，再拖曳挑除，髒污一塊塊掉下來。',reset:'↺ 換一排牙'},
+  soap:{gesture:'↔️ 來回拖切',icon:'🧼',tab:'切肥皂',sub:'唰唰唰',title:'切肥皂',desc:'一刀一片，肥皂片整齊切開最療癒 — 厚片要多切一下，工具越好切得越俐落，還有黃金肥皂片。',hint:'按住肥皂片來回拖切，刀口慢慢深入，切開最療癒。',reset:'↺ 換一塊肥皂'},
+  paste:{gesture:'👆 長按擠壓',icon:'🪥',tab:'擠牙膏',sub:'擠好擠滿',title:'擠牙膏',desc:'按住牙膏管慢慢擠，薄荷牙膏一節一節擠到牙刷上，擠滿整排最舒壓。',hint:'按住管身慢慢擠，沿著管身拖曳滾壓擠得更快。',reset:'↺ 換一條牙膏'},
+  ear:{gesture:'↔️ 拖曳挖出',icon:'👂',tab:'清耳朵',sub:'挖好挖滿',title:'清耳朵',desc:'把耳垢一塊一塊挖出來 — 深處的大塊耳垢要用鑷子以上的工具，挖乾淨耳朵超清爽。',hint:'按住耳垢往外拖挖，慢慢掏出來。深層耳垢需要鑷子。',reset:'↺ 換一隻耳朵'},
+  nail:{gesture:'👆 長按壓剪',icon:'💅',tab:'修指甲',sub:'剪剪剪',title:'修指甲',desc:'指甲一片一片修整齊 — 喀嚓一聲剪掉多餘的指尖，黃金指甲最值分。',hint:'按住指甲慢慢壓剪，裂紋擴散後喀嚓斷開、指甲變短。',reset:'↺ 換一雙手'},
+  bubble:{gesture:'👆 點擊／滑過捏破',icon:'🫧',tab:'泡泡紙',sub:'捏好捏滿',title:'捏泡泡紙',desc:'整張泡泡紙隨你捏 — 按住滑過去連環捏破，連擊音階越捏越高，整張捏完換新的一張。',hint:'按住不放滑過去，一次捏破一整排最療癒。',reset:'↺ 換一張泡泡紙'},
+  spinner:{gesture:'↔️ 快速甩動',icon:'🌀',tab:'指尖陀螺',sub:'轉到飛起',title:'指尖陀螺',desc:'抓住陀螺用力一甩 — 轉速越快分數越高，累計圈數換金幣。收藏裡可以換陀螺造型。',hint:'快速拖曳放開，陀螺會轉得超快。',reset:'↺ 停下陀螺'},
+  slime:{gesture:'↔️ 拉開放手',icon:'🟢',tab:'史萊姆',sub:'戳戳拉拉',title:'史萊姆',desc:'戳它、拉它、捏它 — 軟軟的史萊姆怎麼玩都不會壞，戳出啵啵聲最舒壓。',hint:'按住往外拉再放開，會彈回去晃來晃去。',reset:'↺ 換一坨史萊姆'},
+  popit:{gesture:'👆 點擊按壓',icon:'🔴',tab:'按壓玩具',sub:'啵啵啵',title:'按壓玩具',desc:'彩虹按壓玩具一顆一顆壓下去 — 全部壓完翻面再來一輪，強迫症最愛。',hint:'一排一排壓，全部壓完有獎勵。',reset:'↺ 翻面重來'},
+  squish:{gesture:'👆 長按捏扁',icon:'🍑',tab:'紓壓球',sub:'捏捏捏',title:'紓壓球',desc:'軟軟的紓壓球用力捏下去 — 按住越久捏得越扁，放開彈回來晃呀晃，壓力跟著一起彈走。',hint:'按住不放捏到底，再放開看它彈回來。',reset:'↺ 換一顆球'},
+  keys:{gesture:'👆 點擊／滑過連按',icon:'⌨️',tab:'按鍵盤',sub:'喀噠喀噠',title:'按鍵盤',desc:'機械鍵盤的鍵帽一顆顆按下去 — 喀噠喀噠的聲音最療癒，按住滑過去連環按更過癮。',hint:'按住滑過去，一次按完一整排。',reset:'↺ 換一組鍵帽'},
+  switches:{gesture:'👆 點擊撥開關',icon:'🎛️',tab:'開關盒',sub:'開開關關',title:'開關盒',desc:'六個開關撥來撥去，燈一盞盞亮起來 — 全部打開有獎勵，強迫症的快樂就是這麼簡單。',hint:'把六個開關全部打開，領獎勵。',reset:'↺ 全部關掉'},
+  spring:{gesture:'↕️ 下拉放開',icon:'🌈',tab:'彩虹彈簧',sub:'拉拉彈彈',title:'彩虹彈簧',desc:'彩虹彈簧往下拉長再放開 — 啵嚶啵嚶彈回去，拉得越長彈得越歡。',hint:'按住往下拉到底，放開聽它啵嚶。',reset:'↺ 收好彈簧'}
 };
 
 
@@ -4633,6 +4634,7 @@ function loadGame(key,opts){
   _pendingBuild=null;
   stage.style.background='';
   BUILDERS[key]();
+  var gb=document.createElement('div');gb.id='gestureBadge';gb.textContent=GAMES[key].gesture||'';stage.appendChild(gb);
   applyCoinCosmetics();
   _beforeSnapshot=[...stage.querySelectorAll('.pimple')].map(function(el){
     return {x:parseFloat(el.style.left),y:parseFloat(el.style.top)};
