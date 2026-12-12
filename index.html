@@ -255,6 +255,14 @@ if(!window.IS_NATIVE){
   .daily-pick .dp-txt{flex:1;text-align:left}
   .daily-pick .dp-txt b{display:block;font-size:15px;white-space:nowrap}
   .daily-pick .dp-txt small{color:#7A5A3A;font-weight:700}
+  .mode-cards{display:grid;gap:10px;margin-top:12px}
+  .mode-card{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:#fff;border:2px solid #2B2118;border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 #2B2118;cursor:pointer;font:inherit;color:inherit}
+  .mode-card:active{transform:translateY(2px);box-shadow:0 1px 0 #2B2118}
+  .mode-card .mc-ic{font-size:30px;line-height:1}
+  .mode-card b{display:block;font-size:15px}
+  .mode-card small{color:#7A5A3A;font-weight:700;line-height:1.45}
+  .mode-card .mc-go{margin-left:auto;font-weight:900;color:#FF5A3C;white-space:nowrap}
+  .mode-progress{margin-top:12px;background:linear-gradient(135deg,#E8F6FF,#FFF3D6);border:2px solid #2B2118;border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 #2B2118;font-weight:800;font-size:13.5px;line-height:1.6}
   .daily-pick button{background:#FF7A59;color:#fff;border:2px solid #2B2118;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #2B2118;white-space:nowrap}
   .col-bar{height:12px;background:rgba(0,0,0,.1);border-radius:999px;overflow:hidden;margin:8px 0}
   .col-bar i{display:block;height:100%;background:linear-gradient(90deg,#F5C542,#FF8A5C);border-radius:999px;transition:width .4s}
@@ -1564,8 +1572,8 @@ if(!window.IS_NATIVE){
   .shop-pack .per{font-size:11px;opacity:.75;display:block;margin:2px 0 6px}
   .shop-pack .pr{font-weight:900;color:var(--accent)}
   .shop-pack.best{border-color:var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#5C3D00}
-  .action-row{grid-template-columns:repeat(3,1fr)}
-  .fun-row{grid-template-columns:repeat(3,1fr)}
+  .action-row{grid-template-columns:repeat(2,1fr)} /* v5.34 獎勵頁各4顆：2x2不留孤兒格、點擊區更大 */
+  .fun-row{grid-template-columns:repeat(2,1fr)}
   /* 橫幅不重疊：bridge banner 在畫面底部時，整個 bottom-stack 上移預留高度，導覽不被遮 */
   .bottom-stack{bottom:var(--bridge-banner-h,0px)}
   body.native{--bridge-banner-h:0px} /* v5.26 廣告未顯示不預留高度，消除底部大空白；bridge spacer 在廣告載入後才撐開 */
@@ -1817,7 +1825,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.24 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.34 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -3264,6 +3272,7 @@ function areaClear(cx,cy,radius,selector,fn){
     if(Math.sqrt(dx*dx+dy*dy)<=radius) fn(el);
   });
 }
+var _sensLeft=99; /* v5.34 本臉敏感肌剩餘配額（痘痘+粉刺共用） */
 function buildPimple(){
   stage.className='stage skin'; stage.innerHTML=''; applySkin();
   var lv=effLevel();
@@ -3272,6 +3281,7 @@ function buildPimple(){
   var pimpleCount=dailyOverride?Math.ceil(dailyOverride.total*(_theme0.id==='blackhead'?.35:.6)):Math.min(30,11+level)+bossBonus(); /* v5.33 夠多才想清 */
   var bhCount=dailyOverride?(dailyOverride.total-pimpleCount):Math.min(26,(_theme0.id==='blackhead'?16:10)+level);
   total=pimpleCount+bhCount;
+  _sensLeft=lv<=2?1:(lv<=7?3:99); /* v5.34 新手期敏感肌上限：第一張臉曾出現5個敏標籤擠在一起，先學會脈衝擠法再加壓 */
   cleared=0; levelGain=0; revived=false;
   buildFace(); decorateSkin();
   var placedPts=[];
@@ -3297,7 +3307,7 @@ function buildPimple(){
     if(r<bigP)size=64; else if(r<bigP+medP)size=46; else size=32; /* v5.33 痘痘夠大夠腫 */
     var theme=levelTheme();
     var golden=lv>=3&&Math.random()<(theme.id==='golden'?.22:.05);
-    var sensitive=!golden&&Math.random()<.15; /* v5.33 敏感肌：擠太久易紅腫流血 */
+    var sensitive=!golden&&_sensLeft>0&&Math.random()<.15; if(sensitive)_sensLeft--; /* v5.33 敏感肌：擠太久易紅腫流血 */
     var gross=!golden&&Math.random()<(theme.id==='outbreak'?.6:.35);
     if(golden)size=64;
     var pts=golden?100:(size===64?30:(size===46?20:10));
@@ -3414,6 +3424,7 @@ var _beforeSnapshot=[];
 /* v5.33 懲罰/失敗可能性：按著不放不再保證成功，要判斷時機放手 */
 var _lastWarnAt=0;
 function penalize(el,pts,msg,cryTimes){
+  if(mode==='zen')return; /* v5.34 禪定說好無失敗無懲罰：原本切禪定照樣扣分斷連擊，文案與玩法不一致 */
   score=Math.max(0,score-pts); levelGain=Math.max(0,levelGain-pts);
   combo=0; relief=Math.max(0,relief-3); _quality.irritations++;
   var w=$('stageWrap'); if(w)w.classList.remove('combo-glow');
@@ -3441,6 +3452,7 @@ function toolMatch(kind,el){ /* v5.33 工具用錯效率差（不至於卡死）
   return {tweezer:.8,goldTweezer:.9,needle:1.25,towel:1.1,pad:.55,vacuum:1.15,laser:1.3}[t]||1;
 }
 function overpressCheck(el,t0){ /* 回傳 true=已紅腫懲罰並強制放手 */
+  if(mode==='zen')return false; /* 禪定想按多久就按多久，不警告不強制放手 */
   var held=performance.now()-t0, lim=holdLimitMs(el);
   if(held>lim*.68&&held<=lim){
     el.classList.add('overpress');
@@ -3751,7 +3763,7 @@ function spawnBlackheads(count,placedPts){ /* v5.32 粉刺併入擠痘痘清粉�
   var placedBh=placedPts||[];
   for(var i=0;i<count;i++){
     var deep=Math.random()<deepP;
-    var el=document.createElement('div'); var bhSens=Math.random()<.12; el.className='bh'+(deep?' deep':'')+(bhSens?' sensitive':'');
+    var el=document.createElement('div'); var bhSens=_sensLeft>0&&Math.random()<.12; if(bhSens)_sensLeft--; el.className='bh'+(deep?' deep':'')+(bhSens?' sensitive':'');
     var fp=faceZonePoint([['nose',.32],['cheekL',.20],['cheekR',.20],['forehead',.16],['chin',.12]],{hw:19,up:19,dn:19});
     for(var t=0;t<10;t++){
       var tooClose=placedBh.some(function(p){var dx=(p.x-fp.x)*.75,dy=p.y-fp.y;return Math.sqrt(dx*dx+dy*dy)<7;});
@@ -4940,7 +4952,7 @@ $('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textCo
 /* v5.33 按空/按偏：皮膚紅一下、連擊中斷、-2分（拖曳平移/雙指不算） */
 var _missCand=null;
 stage.addEventListener('pointerdown',function(e){
-  if(zone!=='spa'||current!=='pimple'||_pointers.size>1){_missCand=null;return;}
+  if(zone!=='spa'||current!=='pimple'||_pointers.size>1||mode==='zen') {_missCand=null;return;} /* v5.34 禪定按空不罰 */
   if(e.target.closest&&e.target.closest('.pimple,.bh,.residue,button')){_missCand=null;return;}
   var pt=_stageXY(e), near=false;
   stage.querySelectorAll('.pimple:not(.popping),.bh:not(.out)').forEach(function(el){
@@ -6195,7 +6207,7 @@ function requestInterstitialAd(){
     var ring=document.createElement('div'); ring.className='coach-ring';
     ring.style.left=big.style.left; ring.style.top=big.style.top;
     var tip=document.createElement('div'); tip.className='coach-tip';
-    tip.textContent='👆 按住大白頭，慢慢擠不要放';
+    tip.textContent='👆 按住大白頭慢慢擠，快紅腫就放手休息'; /* v5.34 教學不能教人一直按：v5.33 起擠太久會紅腫扣分 */
     stage.appendChild(ring); stage.appendChild(tip);
     var step=1;
     var iv=setInterval(function(){
@@ -6375,6 +6387,26 @@ function requestInterstitialAd(){
     btn.addEventListener('click',function(){ zone='spa'; dailyOverride=null; document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); }); loadGame(key); });
     card.appendChild(btn);
     secs[0].appendChild(card);
+  }catch(e){}
+  /* v5.34 模式頁原本只有切換鈕、70%空白：補三種模式說明卡（點了直接開玩）+闖關進度，給玩家選模式的理由與下一步目標 */
+  try{
+    var mc=document.createElement('div'); mc.className='mode-cards';
+    [['free','🎈','自由玩','全部關卡與工具直接可用，隨便清、隨便換臉，純舒壓不計時。'],
+     ['zen','🧘','禪定','無計時、無失敗、無懲罰，慢慢清到乾淨，睡前放鬆最適合。'],
+     ['challenge','⏱','挑戰','計時拚星星與操作評級，卡關時解鎖工具幫你過關，獎勵最多。']].forEach(function(m){
+      var b=document.createElement('button'); b.className='mode-card';
+      b.innerHTML='<span class="mc-ic">'+m[1]+'</span><span><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="mc-go">開始 ▶</span>';
+      b.addEventListener('click',function(){ setMode(m[0]); var f=document.querySelector('.cat-nav button'); if(f)f.click(); });
+      mc.appendChild(b);
+    });
+    secs[1].appendChild(mc);
+    var mp=document.createElement('div'); mp.className='mode-progress'; mp.id='modeProgress';
+    secs[1].appendChild(mp);
+    var upd=function(){ try{
+      var st=0; if(typeof stars==='object'&&stars)Object.keys(stars).forEach(function(k){st+=stars[k]||0;});
+      mp.innerHTML='🏁 闖關進度：第 '+level+' / '+MAX_LEVEL+' 關 · 已集 ⭐ '+st+' / '+(MAX_LEVEL*3)+'<br><small style="color:#7A5A3A">每關清乾淨自動進下一關，S 級操作（零紅腫、零按空）星星拿好拿滿。</small>';
+    }catch(e){} };
+    upd(); setInterval(upd,1500);
   }catch(e){}
 })();
 
