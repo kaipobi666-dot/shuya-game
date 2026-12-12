@@ -324,6 +324,8 @@
     if (typeof window.showRewardedAd !== 'function') return;
     var orig = window.showRewardedAd;
     window.showRewardedAd = function (cb, onUnavailable) {
+      if (typeof window.__adCapGate === 'function' && !window.__adCapGate()) { if (onUnavailable) onUnavailable(); return; }
+      var _cb = cb; cb = function () { if (typeof window.__adRewardDone === 'function') window.__adRewardDone(); if (_cb) _cb(); };
       if (!window.IS_NATIVE) return orig(cb, onUnavailable);
       /* v5.9：原生版一律攔截。未就緒/未預載時先嘗試載入再播，
          失敗給明確提示，不再按了沒反應（新 App 無填充時也會告知）。 */

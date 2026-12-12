@@ -1,5 +1,5 @@
 /* ============================================================================
-   啵啵舒壓館 — 內購接線（App 版專用）：永久去廣告買斷＋金幣包，無訂閱
+   啵啵舒壓館 — 內購接線（App 版專用）：永久去廣告買斷＋賺錢包（v5.10 雙貨幣：真錢買的叫賺錢，遊戲賺的叫金幣），無訂閱
    ----------------------------------------------------------------------------
    由 scripts/prepare-www.js 在打包時注入 App 版 index.html（網頁版沒有這段，
    網頁版點購買只提示「請在 App 內購買」）。
@@ -11,12 +11,12 @@
 
    產品（兩邊商店同 ID，需先在 App Store Connect / Play Console 建立）：
    - org.eu.daizuo.shuya.noads     非消耗型 NT$150（首週特價 NT$90 顯示）
-   - org.eu.daizuo.shuya.coins500  消耗型 NT$30  → 500 金幣
-   - org.eu.daizuo.shuya.coins1800 消耗型 NT$90  → 1,800 金幣
-   - org.eu.daizuo.shuya.coins4000 消耗型 NT$170 → 4,000 金幣
+   - org.eu.daizuo.shuya.coins500  消耗型 NT$30  → 500 賺錢
+   - org.eu.daizuo.shuya.coins1800 消耗型 NT$90  → 1,800 賺錢
+   - org.eu.daizuo.shuya.coins4000 消耗型 NT$180 → 4,000 賺錢
 
    入帳：交易 approved 後呼叫遊戲本體的 window.__grantNoAds() /
-   window.__grantCoins(n)，再 transaction.finish()（消耗型 finish 會
+   window.__grantCash(n)，再 transaction.finish()（消耗型 finish 會
    consume，之後才能再買；非消耗型 finish 完成交易）。
    無後端收據驗證：本遊戲無伺服器，靠商店交易狀態＋本機旗標；
    永久去廣告另存 localStorage noAdsOwned，啟動時與 owned 狀態同步。
@@ -95,7 +95,8 @@
           if (typeof window.__grantNoAds === 'function') window.__grantNoAds();
           granted = true;
         } else if (COINS_BY_ID[prod.id]) {
-          if (typeof window.__grantCoins === 'function') window.__grantCoins(COINS_BY_ID[prod.id]);
+          if (typeof window.__grantCash === 'function') window.__grantCash(COINS_BY_ID[prod.id]);
+          else if (typeof window.__grantCoins === 'function') window.__grantCoins(COINS_BY_ID[prod.id]);
           granted = true;
         }
       });

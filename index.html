@@ -1509,7 +1509,7 @@ if(!window.IS_NATIVE){
   .wax2.golden{background:radial-gradient(ellipse 72% 62% at 40% 34%,#D9AC4E 0%,#B07E24 52%,#7E5710 100%)}
   .nail-cover{-webkit-mask-image:radial-gradient(ellipse 72% 66% at 50% 44%,#000 58%,transparent 96%);mask-image:radial-gradient(ellipse 72% 66% at 50% 44%,#000 58%,transparent 96%)}
   .nail-short .finger-dome{-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 42%,#000 62%,transparent 97%);mask-image:radial-gradient(ellipse 74% 72% at 50% 42%,#000 62%,transparent 97%)}
-  /* v5.7 商店：永久去廣告買斷＋金幣包（無訂閱） */
+  /* v5.7 商店：永久去廣告買斷＋賺錢包（無訂閱）；v5.10 雙貨幣 */
   .shop-noads{border:2px solid var(--gold);background:linear-gradient(180deg,#FFF6DE,#FFEDBE);color:#5C3D00;border-radius:18px;padding:16px 14px;margin:14px 0 10px;text-align:center}
   .shop-noads .tag{display:inline-block;background:#E8483F;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;margin-bottom:6px}
   .shop-noads b{font-size:19px;display:block}
@@ -1628,7 +1628,8 @@ if(!window.IS_NATIVE){
     <div class="stat"><span>總分 SCORE</span><b id="score">0</b></div>
     <div class="stat"><span>連擊 COMBO</span><b><span class="flame">🔥</span> <span id="combo">0</span></b><span class="combo-title" id="comboTitle"></span></div>
     <div class="stat"><span>舒壓值 RELIEF</span><b id="relief">0%</b></div>
-    <div class="stat"><span>舒壓幣 COINS</span><b>🪙 <span id="coins">0</span><small id="doubleBadge">收益 x2</small></b></div>
+    <div class="stat"><span>金幣 COINS</span><b>🪙 <span id="coins">0</span><small id="doubleBadge">收益 x2</small></b></div>
+    <div class="stat"><span>賺錢 CASH</span><b>💵 <span id="cash">0</span></b></div>
   </div>
 
   <!-- Top banner — AdSense -->
@@ -1693,7 +1694,7 @@ if(!window.IS_NATIVE){
   <!-- You vs Muse -->
   <section class="vs-card">
     <h3>⚔️ 你 vs Muse 跨主題對決</h3>
-    <p>三個主題區賺到的舒壓幣都算數，先集滿 300 幣贏一局，勝者獎勵 100 幣。</p>
+    <p>三個主題區賺到的金幣都算數，先集滿 300 幣贏一局，勝者獎勵 100 幣。</p>
     <div class="vs-row"><span class="who">🙋 你</span><div class="vs-bar you"><i id="vsYouBar"></i></div><span class="num"><span id="vsYou">0</span> / 300</span></div>
     <div class="vs-row"><span class="who">🤖 Muse</span><div class="vs-bar Muse"><i id="vsClaudeBar"></i></div><span class="num"><span id="vsClaude">0</span> / 300</span></div>
     <p style="margin-top:8px" id="vsWins">勝場 — 你 0：0 Muse</p>
@@ -1707,11 +1708,11 @@ if(!window.IS_NATIVE){
 
   <div class="store-card" id="storeCard">
     <b>📱 手機 App 版籌備中</b><br/>
-    iOS App Store 與 Google Play 雙平台版本正在準備上架，永久去廣告與金幣包將在 App 版開放購買。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
+    iOS App Store 與 Google Play 雙平台版本正在準備上架，永久去廣告與賺錢包將在 App 版開放購買。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.9 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.10 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1827,7 +1828,7 @@ if(!window.IS_NATIVE){
   <div class="modal">
     <button class="close-x" data-close="leaderOverlay">✕</button>
     <h2>🏆 排行榜與聯賽</h2>
-    <p>你 vs Muse 跨主題總分對決 — 三個主題區賺到的舒壓幣都算數，先集滿 300 幣贏一局。</p>
+    <p>你 vs Muse 跨主題總分對決 — 三個主題區賺到的金幣都算數，先集滿 300 幣贏一局。</p>
     <div id="rankList"></div>
     <p id="rankGap" style="margin-top:10px"></p>
     <div class="best-box">
@@ -1846,15 +1847,19 @@ if(!window.IS_NATIVE){
     <button class="close-x" data-close="proOverlay">✕</button>
     <div class="big">🛒</div>
     <h2>舒壓商店</h2>
-    <p>金幣不只解鎖工具，還能換限定外觀、特殊客人和救命道具。</p>
+    <p>🪙 金幣玩遊戲賺、💵 賺錢花錢買，兩種都能買限定外觀、特殊客人、救命道具與工具（賺錢優先扣）。</p>
     <div class="shop-tabs" role="tablist" aria-label="商店分頁">
       <button class="shop-tab on" id="coinShopTab" role="tab" aria-selected="true">🪙 金幣商城</button>
-      <button class="shop-tab" id="cashShopTab" role="tab" aria-selected="false">💳 去廣告・買金幣</button>
+      <button class="shop-tab" id="cashShopTab" role="tab" aria-selected="false">💳 去廣告・買賺錢</button>
+    </div>
+    <div class="ad-vs-cash" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:12px;line-height:1.5">
+      <div style="background:rgba(120,180,255,.14);border-radius:12px;padding:8px"><b>🎬 免費慢慢玩</b><br/>看廣告 +15 金幣（每日上限 10 次）<br/>工具免費試用一局<br/>慢慢存金幣換好物</div>
+      <div style="background:rgba(255,200,60,.18);border-radius:12px;padding:8px"><b>💵 儲值立刻爽</b><br/>賺錢買頂級棉片・限定外觀<br/>永久去廣告、不中斷<br/>雙倍卡立刻開、不用等</div>
     </div>
     <div id="coinShopPanel">
-      <div class="coin-shop-head"><div><b>金幣專屬好物</b><small id="coinShopStatus">限定外觀買了永久擁有，可隨時裝備切換</small></div><div class="coin-balance">🪙 <span id="coinShopBalance">0</span></div></div>
+      <div class="coin-shop-head"><div><b>金幣／賺錢好物</b><small id="coinShopStatus">限定外觀買了永久擁有，可隨時裝備切換</small></div><div class="coin-balance">🪙 <span id="coinShopBalance">0</span>　💵 <span id="cashShopBalance">0</span></div></div>
       <div class="coin-shop-grid" id="coinShopGrid"></div>
-      <p class="coin-shop-note">金幣不夠？玩遊戲、每日任務、轉盤都能賺；也可以切到「去廣告・買金幣」直接補充。</p>
+      <p class="coin-shop-note">不夠？玩遊戲、每日任務、轉盤賺金幣；也可以切到「去廣告・買賺錢」直接買賺錢。購買時賺錢優先扣，不夠再扣金幣。</p>
     </div>
     <div id="cashShopPanel" style="display:none">
     <div class="shop-noads">
@@ -1865,11 +1870,11 @@ if(!window.IS_NATIVE){
       <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$90</button>
     </div>
     <div class="shop-coins">
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">🪙 500</span><span class="per">小試身手</span><span class="pr">NT$30</span></button>
-      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">🪙 1,800</span><span class="per">最受歡迎</span><span class="pr">NT$90</span></button>
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">🪙 4,000</span><span class="per">最划算</span><span class="pr">NT$180</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💵 500 賺錢</span><span class="per">小試身手・買得起粉刺棒</span><span class="pr">NT$30</span></button>
+      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💵 1,800 賺錢</span><span class="per">最受歡迎・棉片＋外觀</span><span class="pr">NT$90</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💵 4,000 賺錢</span><span class="per">最划算・全套工具</span><span class="pr">NT$180</span></button>
     </div>
-    <p class="pro-note" id="shopNote">金幣可用來買限定外觀、特殊客人、雙倍卡、清屏炸彈，也能解鎖工具與轉盤。購買由 App Store / Google Play 處理，本遊戲不經手付款資料；換手機或重裝後可用下方「恢復購買」拿回永久去廣告。</p>
+    <p class="pro-note" id="shopNote">💵 賺錢是花錢買的貨幣，可買限定外觀、特殊客人、雙倍卡、清屏炸彈與工具，購買時賺錢優先扣、不夠再扣金幣；🪙 金幣靠玩遊戲、看廣告、轉盤賺。購買由 App Store / Google Play 處理，本遊戲不經手付款資料；換手機或重裝後可用下方「恢復購買」拿回永久去廣告。</p>
     <button class="btn ghost" id="restoreBtn" style="width:100%;margin-top:8px">↩️ 恢復購買</button>
     </div>
     <button class="btn ghost" data-close="proOverlay" style="width:100%;margin-top:8px">之後再說</button>
@@ -1883,10 +1888,10 @@ if(!window.IS_NATIVE){
     <div class="big" id="toolLockIcon">🔒</div>
     <h2 id="toolLockTitle">工具未解鎖</h2>
     <p id="toolLockDesc"></p>
-    <button class="btn gold" id="toolCoinBtn" style="width:100%">🪙 用舒壓幣購買</button>
+    <button class="btn gold" id="toolCoinBtn" style="width:100%">用賺錢／金幣購買</button>
     <button class="btn primary" id="toolAdCoinBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息賺 15 幣</button>
     <button class="btn ghost" id="toolAdBtn" style="width:100%;margin-top:8px">🎬 看贊助訊息，提前試用</button>
-    <button class="btn ghost" id="toolProBtn" style="width:100%;margin-top:8px">🛒 去商店買金幣解鎖</button>
+    <button class="btn ghost" id="toolProBtn" style="width:100%;margin-top:8px">🛒 去商店買賺錢解鎖</button>
   </div>
 </div>
 
@@ -1980,13 +1985,13 @@ if(!window.IS_NATIVE){
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
-        <p>遊戲分數、關卡星星、收藏、成就、對決與排行榜進度、金幣與每日任務狀態，只儲存在你裝置本機的 localStorage 裡，不會傳送到伺服器；本遊戲沒有後端伺服器。清除瀏覽器網站資料或移除 App，就會一併刪除這些本機進度。</p>
+        <p>遊戲分數、關卡星星、收藏、成就、對決與排行榜進度、金幣、賺錢與每日任務狀態，只儲存在你裝置本機的 localStorage 裡，不會傳送到伺服器；本遊戲沒有後端伺服器。清除瀏覽器網站資料或移除 App，就會一併刪除這些本機進度。</p>
         <h3>廣告（網頁版 AdSense／App 版 AdMob）</h3>
         <p>網頁版使用 Google AdSense 顯示廣告；Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。</p>
         <p>App 版（iOS / Android）將使用 Google AdMob 顯示廣告，包含橫幅、插頁與獎勵廣告。Google / AdMob 可能蒐集裝置識別碼、廣告 ID、概略位置等資訊，用於投放與衡量廣告。</p>
         <p>你可以前往 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 廣告設定</a> 管理或停用個人化廣告，或參閱 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 廣告政策</a> 了解 Google 如何使用廣告相關資訊。網頁版的「贊助訊息」是本遊戲自己的訊息，不是 Google 廣告。</p>
         <h3>內購（App 版）</h3>
-        <p>App 版提供一次性內購：永久去廣告與金幣包，沒有訂閱、不會自動續訂。付款由 Apple App Store 或 Google Play 處理，本遊戲不經手、也不儲存你的信用卡或付款資料。App 內提供「恢復購買」功能，可拿回已購買的永久去廣告。網頁版不提供購買。</p>
+        <p>App 版提供一次性內購：永久去廣告與賺錢包（賺錢為遊戲內付費貨幣），沒有訂閱、不會自動續訂。付款由 Apple App Store 或 Google Play 處理，本遊戲不經手、也不儲存你的信用卡或付款資料。App 內提供「恢復購買」功能，可拿回已購買的永久去廣告。網頁版不提供購買。</p>
         <h3>第三方連結</h3>
         <p>本遊戲內的分享與贊助訊息可能連到第三方網站（例如 LINE、Threads、Instagram），其隱私做法依各該網站的政策為準。</p>
         <h3>兒童隱私</h3>
@@ -2014,7 +2019,8 @@ if(IS_NATIVE)document.body.classList.add('native');
 function rewardWord(){ return IS_NATIVE?'獎勵廣告':'贊助訊息'; }
 
 /* ================= State & data ================= */
-var score=0, combo=0, relief=0, coins=0, soundOn=true;
+var score=0, combo=0, relief=0, coins=0, cash=0, soundOn=true;
+var adToday=0, AD_DAILY_CAP=10; /* v5.10 廣告免費但慢：每日獎勵廣告上限 */ /* v5.10 雙貨幣：金幣=遊戲賺，賺錢=真錢買 */
 var streak=1, lastLoginDate='', dailyComboMax=0;
 var LOGIN_REWARDS=[30,40,50,60,80,100,150];
 function loginRewardToday(){ return LOGIN_REWARDS[(Math.max(1,streak)-1)%7]; }
@@ -2028,10 +2034,10 @@ var selectedSkin='peach', selectedSpin='spin_red', selectedSlime='slime_mint';
 /* v5.8 金幣商城狀態：永久外觀/客人可裝備切換，雙倍卡與炸彈為消耗道具 */
 var coinShop={owned:{},equipped:{goldenTools:false,rainbowBubbles:false,neonStage:false,grandma:false},doubleUntil:0,bombs:0};
 var COIN_SHOP_ITEMS=[
-  {id:'goldenTools',icon:'✨',tag:'限定',name:'黃金工具特效',desc:'所有工具鍍金發光，操作時噴出閃光粒子，擠起來超有排面。',price:500,kind:'equip'},
-  {id:'rainbowBubbles',icon:'🌈',tag:'限定',name:'彩虹泡泡紙',desc:'整張泡泡紙變彩虹色，每一顆都是不同顏色，捏起來更療癒。',price:300,kind:'equip'},
-  {id:'neonStage',icon:'🪩',tag:'限定',name:'霓虹舞台背景',desc:'舞台變夜店霓虹燈，青色與粉紅光暈包圍整張臉和場景。',price:600,kind:'equip'},
-  {id:'grandma',icon:'👵',tag:'特殊客人',name:'解鎖阿嬤客人',desc:'銀髮阿嬤加入客人輪換，戴眼鏡、表情超有戲，痘痘照樣擠好擠滿。',price:800,kind:'equip'},
+  {id:'goldenTools',icon:'✨',tag:'💵限定',name:'黃金工具特效',desc:'所有工具鍍金發光，操作時噴出閃光粒子，擠起來超有排面。',price:500,kind:'equip'},
+  {id:'rainbowBubbles',icon:'🌈',tag:'💵限定',name:'彩虹泡泡紙',desc:'整張泡泡紙變彩虹色，每一顆都是不同顏色，捏起來更療癒。',price:300,kind:'equip'},
+  {id:'neonStage',icon:'🪩',tag:'💵限定',name:'霓虹舞台背景',desc:'舞台變夜店霓虹燈，青色與粉紅光暈包圍整張臉和場景。',price:600,kind:'equip'},
+  {id:'grandma',icon:'👵',tag:'💵特殊客人',name:'解鎖阿嬤客人',desc:'銀髮阿嬤加入客人輪換，戴眼鏡、表情超有戲，痘痘照樣擠好擠滿。',price:800,kind:'equip'},
   {id:'doubleCard',icon:'⏰',tag:'熱賣',name:'雙倍金幣卡',desc:'啟用後 30 分鐘，所有遊戲金幣收益 x2；重複買會延長效期。',price:200,kind:'double'},
   {id:'clearBomb',icon:'💣',tag:'救命',name:'一鍵清屏炸彈',desc:'挑戰快來不及就按下去，剩餘目標全部清掉，直接過關。',price:150,kind:'bomb'}
 ];
@@ -2050,9 +2056,9 @@ var CHAPTERS=[
 var TOOLS=[
   {id:'finger',icon:'👆',name:'手指',power:0,unlockLevel:0,cost:0,desc:'最原始的舒壓手感，雙指一捏就爆。'},
   {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
-  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:5,cost:80,desc:'大顆痘痘一壓就爆，黃金痘痘也輕鬆，卡關時最實用。'},
-  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:10,cost:200,desc:'毛孔全開，全部一壓搞定。'},
-  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:20,cost:400,desc:'範圍清除，連旁邊的一起清掉，卡關救星。'}
+  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:5,cost:80,tier:'進階',desc:'擠壓速度 +32%、大顆痘痘少按 2 下，黃金痘痘也輕鬆，卡關時最實用。'},
+  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:10,cost:200,tier:'高階',desc:'毛孔全開：擠壓速度 +48%，幾乎全部一壓搞定，刷關速度明顯變快。'},
+  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:20,cost:400,tier:'頂級',cashOnly:true,desc:'頂級工具・賺錢限定：範圍清除，連旁邊的一起自動清掉，擠壓速度 +64%，卡關救星。'}
 ];
 var SKINS=[
   {id:'peach',name:'蜜桃肌',c1:'#FFE7C6',c2:'#FFD9B3',c3:'#FFC48F',unlockLevel:0},
@@ -2118,7 +2124,7 @@ var GAMES={
   ear:{icon:'👂',tab:'清耳朵',sub:'挖好挖滿',title:'清耳朵',desc:'把耳垢一塊一塊挖出來 — 深處的大塊耳垢要用鑷子以上的工具，挖乾淨耳朵超清爽。',hint:'有 🤏 標記的深層耳垢需要鑷子以上的工具。',reset:'↺ 換一隻耳朵'},
   nail:{icon:'💅',tab:'修指甲',sub:'剪剪剪',title:'修指甲',desc:'指甲一片一片修整齊 — 喀嚓一聲剪掉多餘的指尖，黃金指甲最值分。',hint:'黃金指甲 100 分，連續修中觸發連擊。',reset:'↺ 換一雙手'},
   bubble:{icon:'🫧',tab:'泡泡紙',sub:'捏好捏滿',title:'捏泡泡紙',desc:'整張泡泡紙隨你捏 — 按住滑過去連環捏破，連擊音階越捏越高，整張捏完換新的一張。',hint:'按住不放滑過去，一次捏破一整排最療癒。',reset:'↺ 換一張泡泡紙'},
-  spinner:{icon:'🌀',tab:'指尖陀螺',sub:'轉到飛起',title:'指尖陀螺',desc:'抓住陀螺用力一甩 — 轉速越快分數越高，累計圈數換舒壓幣。收藏裡可以換陀螺造型。',hint:'快速拖曳放開，陀螺會轉得超快。',reset:'↺ 停下陀螺'},
+  spinner:{icon:'🌀',tab:'指尖陀螺',sub:'轉到飛起',title:'指尖陀螺',desc:'抓住陀螺用力一甩 — 轉速越快分數越高，累計圈數換金幣。收藏裡可以換陀螺造型。',hint:'快速拖曳放開，陀螺會轉得超快。',reset:'↺ 停下陀螺'},
   slime:{icon:'🟢',tab:'史萊姆',sub:'戳戳拉拉',title:'史萊姆',desc:'戳它、拉它、捏它 — 軟軟的史萊姆怎麼玩都不會壞，戳出啵啵聲最舒壓。',hint:'按住往外拉再放開，會彈回去晃來晃去。',reset:'↺ 換一坨史萊姆'},
   popit:{icon:'🔴',tab:'按壓玩具',sub:'啵啵啵',title:'按壓玩具',desc:'彩虹按壓玩具一顆一顆壓下去 — 全部壓完翻面再來一輪，強迫症最愛。',hint:'一排一排壓，全部壓完有獎勵。',reset:'↺ 翻面重來'},
   squish:{icon:'🍑',tab:'紓壓球',sub:'捏捏捏',title:'紓壓球',desc:'軟軟的紓壓球用力捏下去 — 按住越久捏得越扁，放開彈回來晃呀晃，壓力跟著一起彈走。',hint:'按住不放捏到底，再放開看它彈回來。',reset:'↺ 換一顆球'},
@@ -2208,6 +2214,8 @@ function refreshStats(){
   $('comboTitle').textContent=comboTitleFor(combo);
   $('relief').textContent=relief+'%';
   $('coins').textContent=coins.toLocaleString();
+  var cashEl=$('cash'); if(cashEl)cashEl.textContent=cash.toLocaleString();
+  var ab=$('adCoinBtn'); if(ab)ab.textContent=adToday>=AD_DAILY_CAP?'🎬 今日廣告已滿，明天再來':('🎬 看'+rewardWord()+' +15 金幣（今日剩 '+(AD_DAILY_CAP-adToday)+' 次）');
   var db=$('doubleBadge'); if(db)db.classList.toggle('on',coinDoubleActive());
   if(typeof refreshBombBtn==='function')refreshBombBtn();
 }
@@ -2241,6 +2249,26 @@ function addCoins(n,quiet,raw){
   refreshStats(); refreshVs();
   if(!quiet&&n>0) sndCoin();
   saveGame();
+}
+/* v5.10 購買扣款：賺錢優先，不夠再扣金幣；兩者合計不足回傳 null */
+function canAfford(price){ return cash+coins>=price; }
+function spendCurrency(price){
+  if(!canAfford(price))return null;
+  var cashUsed=Math.min(cash,price), coinUsed=price-cashUsed;
+  cash-=cashUsed; coins-=coinUsed;
+  return {cashUsed:cashUsed,coinUsed:coinUsed};
+}
+function toolCanAfford(t,price){ price=(price===undefined?t.cost:price); return t.cashOnly?cash>=price:canAfford(price); }
+function toolPayText(t,price){ price=(price===undefined?t.cost:price); return t.cashOnly?('💵 '+price+' 賺錢（頂級限定）'):payBreakdownText(price); }
+function spendForTool(t,price){ price=(price===undefined?t.cost:price);
+  if(t.cashOnly){ if(cash<price)return null; cash-=price; return {cashUsed:price,coinUsed:0}; }
+  return spendCurrency(price);
+}
+function payBreakdownText(price){
+  var cashUsed=Math.min(cash,price), coinUsed=price-cashUsed, parts=[];
+  if(cashUsed>0)parts.push('💵 '+cashUsed+' 賺錢');
+  if(coinUsed>0)parts.push('🪙 '+coinUsed+' 金幣');
+  return parts.join('＋')||('🪙 '+price+' 金幣');
 }
 function refreshVs(){
   $('vsYou').textContent=Math.min(vs.you,vs.target);
@@ -2313,7 +2341,7 @@ function renderLeaderboard(){
   $('rankGap').textContent=diff>0
     ? '你目前領先 Muse '+diff+' 幣，先集滿 300 幣就贏下這一局（獎勵 100 幣）！'
     : diff<0
-      ? '你目前落後 Muse '+(-diff)+' 幣 — 去三個主題區賺舒壓幣追回來，先集滿 300 幣贏一局。'
+      ? '你目前落後 Muse '+(-diff)+' 幣 — 去三個主題區賺金幣追回來，先集滿 300 幣贏一局。'
       : '目前並列！先集滿 300 幣的一方贏下這一局（獎勵 100 幣）。';
   renderBestInto('leaderBest','leaderBestNote');
   if(typeof renderLeague==='function')renderLeague();
@@ -2567,7 +2595,7 @@ function watchAdForCoins(returnToTool){
   showRewardedAd(function(){
     coins+=earnCoins(AD_COIN_REWARD); stats.adCoins++;
     refreshStats(); sndCoin(); renderTools(); checkAchievements(); saveGame();
-    showToast('🎬 '+rewardWord()+'獎勵 +'+AD_COIN_REWARD+' 舒壓幣（共 '+coins+' 幣）');
+    showToast('🎬 '+rewardWord()+'獎勵 +'+AD_COIN_REWARD+' 金幣（共 '+coins+' 幣）');
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
   },function(){
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
@@ -2576,8 +2604,8 @@ function watchAdForCoins(returnToTool){
 function buyTool(t){
   if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); return true; }
   if(level<t.unlockLevel){ showToast('🔒 「'+t.name+'」要通過第 '+t.unlockLevel+' 關才開放購買（你目前第 '+level+' 關）'); return false; }
-  if(coins<t.cost){ showToast('舒壓幣不夠（還差 '+(t.cost-coins)+' 幣）— 看'+rewardWord()+'可以賺 15 幣'); return false; }
-  coins-=t.cost; unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
+  if(!toolCanAfford(t)){ showToast(t.cashOnly?('💵 棉片是頂級工具，只能用賺錢買（還差 '+(t.cost-cash)+' 賺錢）— 去商店買賺錢包'):('金幣＋賺錢不夠（還差 '+(t.cost-cash-coins)+'）— 看'+rewardWord()+'賺金幣，或去商店買賺錢')); return false; }
+  spendForTool(t); unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
   refreshStats(); renderTools(); checkAchievements(); saveGame();
   showToast('🛠️ 已永久解鎖「'+t.name+'」並換上，之後都能用！');
   return true;
@@ -2599,8 +2627,8 @@ function renderTools(){
     b.className='tool'+(selectedTool===t.id?' on':'')+(usable?'':' locked');
     b.dataset.tool=t.id;
     b.setAttribute('aria-pressed',selectedTool===t.id?'true':'false');
-    b.setAttribute('aria-label','切換工具：'+t.name+(owned?'':('，金幣價 '+t.cost)));
-    var sub=owned?(t.power?'★'.repeat(t.power):'基本'):(level<t.unlockLevel?('<span class="price">🔒第'+t.unlockLevel+'關</span>'):('<span class="price">🪙'+t.cost+'</span>'));
+    b.setAttribute('aria-label','切換工具：'+t.name+(owned?'':('，價格 '+t.cost+(t.cashOnly?' 賺錢':' 金幣／賺錢'))));
+    var sub=owned?(t.power?'★'.repeat(t.power):'基本'):(level<t.unlockLevel?('<span class="price">🔒第'+t.unlockLevel+'關</span>'):('<span class="price">'+(t.cashOnly?'💵':'🪙💵')+t.cost+'</span>'));
     b.innerHTML='<span class="tic">'+t.icon+'</span><span>'+t.name+'</span><span class="pwr">'+sub+'</span>'+
       (usable?'':'<span class="lock">🔒</span>');
     b.addEventListener('click',function(){
@@ -2617,13 +2645,13 @@ function openToolLock(t){
   $('toolLockIcon').textContent=t.icon;
   $('toolLockTitle').textContent=t.name+' 未解鎖';
   var lvOk=level>=t.unlockLevel;
-  $('toolLockDesc').textContent=t.desc+' 通過第 '+t.unlockLevel+' 關開放購買，用 '+t.cost+' 金幣買斷、永久解鎖（你目前第 '+level+' 關）。金幣不夠就看'+rewardWord()+'賺：';
-  $('toolCoinBtn').disabled=!lvOk||coins<t.cost;
+  $('toolLockDesc').textContent=t.desc+' 通過第 '+t.unlockLevel+' 關開放購買，買斷永久解鎖（'+(t.cashOnly?'頂級工具只能用賺錢':'賺錢優先扣，不夠扣金幣')+'；你目前第 '+level+' 關）。也可看'+rewardWord()+'免費試用一局：';
+  $('toolCoinBtn').disabled=!lvOk||!toolCanAfford(t);
   $('toolCoinBtn').textContent=!lvOk
     ? '🔒 通過第 '+t.unlockLevel+' 關才開放購買（目前第 '+level+' 關）'
-    : (coins<t.cost
-      ? '🪙 金幣不夠購買（'+t.cost+' 幣，你有 '+coins+'，還差 '+(t.cost-coins)+'）'
-      : '🪙 用 '+t.cost+' 金幣永久解鎖「'+t.name+'」（你有 '+coins+'）');
+    : (!toolCanAfford(t)
+      ? (t.cashOnly?'💵 賺錢不夠（'+t.cost+' 賺錢，你有 '+cash+'，還差 '+(t.cost-cash)+'）':'🪙 金幣＋賺錢不夠（'+t.cost+'，你有金幣 '+coins+'＋賺錢 '+cash+'，還差 '+(t.cost-cash-coins)+'）')
+      : '用 '+toolPayText(t)+' 永久解鎖「'+t.name+'」');
   openOverlay('toolOverlay');
 }
 $('toolCoinBtn').addEventListener('click',function(){
@@ -2637,7 +2665,7 @@ $('toolAdCoinBtn').addEventListener('click',function(){
 $('toolAdBtn').addEventListener('click',function(){
   if(!pendingTool)return;
   var t=pendingTool; closeOverlay('toolOverlay');
-  showRewardedAd(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); saveGame(); showToast('🛠️ '+t.name+' 試用中（本次開啟有效）'); },
+  showRewardedAd(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); saveGame(); showToast('🛠️ '+t.name+' 試用中（本局有效，過關或失敗後到期）'); },
     function(){ openToolLock(t); });
 });
 $('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay'); renderShopState(); setShopTab('cash'); openOverlay('proOverlay'); });
@@ -2712,7 +2740,8 @@ function nextUnlockAfter(lv){
   for(var l=lv+1;l<=30;l++){ var u=unlocksAt(l); if(u.length) return {level:l,item:u[0]}; }
   return null;
 }
-function winLevel(){
+function expireTrials(){ var had=Object.keys(trialTools).length>0; trialTools={}; if(had){ ensureUsableTool(); renderTools(); } }
+function winLevel(){ expireTrials();
   stopTimer(); sndWin();
   var isDaily=!!dailyOverride;
   var starCount=0, isNewBest=false;
@@ -2744,7 +2773,7 @@ function winLevel(){
     dailyChallengeDone=true; stats.challengeCleared++;
   }
   $('winTitle').textContent=isDaily?'今日挑戰完成！':['全部清乾淨了！','乾淨溜溜，超舒壓！','亮晶晶 ✨ 完成！'][level%3];
-  var txt=(isDaily?'今日挑戰':('第 '+level+' 關'))+'共獲得 '+levelGain+' 分、'+bonus+' 舒壓幣，目前總分 '+score.toLocaleString()+'。';
+  var txt=(isDaily?'今日挑戰':('第 '+level+' 關'))+'共獲得 '+levelGain+' 分、'+bonus+' 金幣，目前總分 '+score.toLocaleString()+'。';
   if(mode==='challenge'||isDaily) txt+=' 剩餘 '+Math.ceil(timeLeft)+' 秒，個人最佳剩餘 '+(bestChallenge[current]||0)+' 秒。'+(isNewBest?' 🎉 新紀錄！':'');
   if(newUnlocks.length) txt+=' 🎉 解鎖新工具：'+newUnlocks.map(function(u){return u.name}).join('、')+'，挑戰卡關時用它輕鬆過關！';
   $('winText').textContent=txt;
@@ -2785,7 +2814,7 @@ function recommendedTool(){
   }
   return null; /* every tool already usable */
 }
-function onTimeout(){
+function onTimeout(){ expireTrials();
   sndFail(); vib([30,60,30]);
   var remain=total-cleared;
   $('failText').textContent='還剩 '+remain+' 個沒清完 — 再不續命，它們就要全部爆開了！本關已得 '+levelGain+' 分。';
@@ -2799,12 +2828,12 @@ function onTimeout(){
     failToolCost=Math.ceil(failTool.cost/2);
     $('failToolIcon').textContent=failTool.icon;
     $('failToolTitle').textContent='卡關了？解鎖「'+failTool.name+'」幫你過關';
-    $('failToolText').textContent=failTool.desc+' 失敗專屬半價 '+failToolCost+' 幣，或看'+rewardWord()+'試用；解鎖後自動換上工具重玩本關。';
+    $('failToolText').textContent=failTool.desc+' 失敗專屬限時半價（原價 '+failTool.cost+' → '+failToolCost+'，僅本局），或看'+rewardWord()+'免費試用一局；買了永久擁有、自動換上重玩本關。';
     $('failToolCoinBtn').style.display='block';
-    $('failToolCoinBtn').disabled=coins<failToolCost;
-    $('failToolCoinBtn').textContent=coins<failToolCost
-      ? '🪙 舒壓幣不夠（半價 '+failToolCost+'，你有 '+coins+'）'
-      : '🪙 半價 '+failToolCost+' 幣解鎖「'+failTool.name+'」並重玩';
+    $('failToolCoinBtn').disabled=!toolCanAfford(failTool,failToolCost);
+    $('failToolCoinBtn').textContent=!toolCanAfford(failTool,failToolCost)
+      ? (failTool.cashOnly?'💵 賺錢不夠（半價 '+failToolCost+' 賺錢，你有 '+cash+'）':'🪙 金幣＋賺錢不夠（半價 '+failToolCost+'，你有金幣 '+coins+'＋賺錢 '+cash+'）')
+      : '⚡ 半價 '+toolPayText(failTool,failToolCost)+' 一鍵解鎖「'+failTool.name+'」並重玩';
     $('failToolAdBtn').style.display='block';
     $('failToolAdBtn').textContent='🎬 看'+rewardWord()+'試用「'+failTool.name+'」並重玩';
   }else{
@@ -2826,8 +2855,8 @@ $('failToolCoinBtn').addEventListener('click',function(){
     showToast('🩹 已換上棉片，範圍清除輕鬆過關！');
     return;
   }
-  if(coins<failToolCost){ showToast('舒壓幣不夠，可以看'+rewardWord()+'試用工具'); return; }
-  coins-=failToolCost; unlockedTools[failTool.id]=true; selectedTool=failTool.id;
+  if(!toolCanAfford(failTool,failToolCost)){ showToast(failTool.cashOnly?'💵 賺錢不夠，可以看'+rewardWord()+'試用工具，或去商店買賺錢':'金幣＋賺錢不夠，可以看'+rewardWord()+'試用工具'); return; }
+  spendForTool(failTool,failToolCost); unlockedTools[failTool.id]=true; selectedTool=failTool.id;
   refreshStats(); saveGame(); closeOverlay('failOverlay'); loadGame(current);
   showToast(failTool.icon+' 已解鎖「'+failTool.name+'」並換上，這次輕鬆過關！');
 });
@@ -3022,7 +3051,7 @@ function levelTheme(){ return LEVEL_THEMES[(level-1)%LEVEL_THEMES.length]; }
 var _beforeSnapshot=[];
 function squeezeNeedMs(el){
   var base=el._golden?3000:(el._size>=52?2400:(el._size>=38?1700:1150));
-  return base*(1-Math.min(.45,toolPower()*.13));
+  return base*(1-Math.min(.64,toolPower()*.16)); /* v5.10 工具速度差異加大：鑷子+16% 粉刺棒+32% 熱敷+48% 棉片+64% */
 }
 function squeezeVisual(el){
   var p=el._prog||0;
@@ -4331,7 +4360,7 @@ function loadGame(key,opts){
 var _toyCount=0;
 function toyHit(){
   _toyCount++;
-  if(_toyCount>=30){_toyCount=0;addCoins(10,true);showToast('🎯 玩具目標達成 30 下！+10 舒壓幣');sndWin();}
+  if(_toyCount>=30){_toyCount=0;addCoins(10,true);showToast('🎯 玩具目標達成 30 下！+10 金幣');sndWin();}
 }
 function setZone(z){
   zone=z; dailyOverride=null; _toyCount=0;
@@ -4529,7 +4558,7 @@ function dailyChallengeDef(){
 }
 function renderDaily(){
   var n=new Date();
-  $('dailyDate').textContent=(n.getMonth()+1)+' 月 '+n.getDate()+' 日 · 完成任務賺舒壓幣，解鎖工具更快！';
+  $('dailyDate').textContent=(n.getMonth()+1)+' 月 '+n.getDate()+' 日 · 完成任務賺金幣，解鎖工具更快！';
   $('dailyDate').textContent+=' · 連續登入第 '+streak+' 天';
   var sr=$('streakRow'); sr.innerHTML='';
   var streakIdx=(Math.max(1,streak)-1)%7;
@@ -4579,7 +4608,7 @@ $('chestBtn').addEventListener('click',function(){
   if(chestClaimed)return; chestClaimed=true; stats.chestOpened++;
   var prize=20+Math.floor(Math.random()*61);
   addCoins(prize); sndWin(); renderDaily(); refreshDailyDot(); checkAchievements();
-  showToast('🎁 寶箱開出 '+prize+' 舒壓幣！');
+  showToast('🎁 寶箱開出 '+prize+' 金幣！');
 });
 $('dailyChallengeBtn').addEventListener('click',function(){
   if(dailyChallengeDone)return;
@@ -4603,7 +4632,13 @@ var SPONSORS=[
   {icon:'✍️',title:'代做服務 @bot_ai_no.1',text:'文案、簡報、Excel、履歷、翻譯 — IG 私訊 bot_ai_no.1，快速交件。'}
 ];
 var rewardCallback=null, rewardTimer=null, sponsorIdx=0;
+window.__adCapGate=function(){
+  if(adToday>=AD_DAILY_CAP){ showToast('🎬 今日廣告獎勵已達上限（'+AD_DAILY_CAP+'/'+AD_DAILY_CAP+'），明天再來 — 想立刻爽可以買💵賺錢'); return false; }
+  return true;
+};
+window.__adRewardDone=function(){ adToday++; refreshStats(); saveGame(); };
 function showRewardedAd(cb,onUnavailable){
+  if(!window.__adCapGate()){ if(onUnavailable)onUnavailable(); return; }
   if(IS_NATIVE){
     /* TODO（打包階段接 AdMob 獎勵廣告）：
        使用 @capacitor-community/admob 插件，例如：
@@ -4642,7 +4677,7 @@ function showRewardedAd(cb,onUnavailable){
 }
 $('rewardClaimBtn').addEventListener('click',function(){
   closeOverlay('rewardOverlay');
-  if(rewardCallback){ var cb=rewardCallback; rewardCallback=null; cb(); }
+  if(rewardCallback){ var cb=rewardCallback; rewardCallback=null; window.__adRewardDone(); cb(); }
 });
 
 /* ================= Shop (no-ads buyout + coin packs), share, privacy ================= */
@@ -4696,6 +4731,7 @@ function setShopTab(tab){
 }
 function renderCoinShop(){
   var bal=$('coinShopBalance'); if(bal)bal.textContent=coins.toLocaleString();
+  var cbal=$('cashShopBalance'); if(cbal)cbal.textContent=cash.toLocaleString();
   var st=$('coinShopStatus');
   if(st)st.textContent=coinDoubleText()||('限定外觀永久擁有・清屏炸彈持有 '+coinShop.bombs+' 個');
   var grid=$('coinShopGrid'); if(!grid)return;
@@ -4708,16 +4744,16 @@ function renderCoinShop(){
     var state='', btnText='', btnCls='coin-buy';
     if(item.kind==='equip'){
       state=owned?(equipped?'✅ 已裝備':'已擁有，可裝備'):'永久擁有・可切換';
-      btnText=owned?(equipped?'卸下':'裝備'):'🪙 '+item.price+' 購買';
+      btnText=owned?(equipped?'卸下':'裝備'):payBreakdownText(item.price)+' 購買';
       if(owned)btnCls+=' '+(equipped?'unequip':'equip');
     }else if(item.kind==='double'){
       state=coinDoubleActive()?coinDoubleText():'30 分鐘收益 x2';
-      btnText='🪙 '+item.price+(coinDoubleActive()?' 延長 30 分鐘':' 啟用');
+      btnText=payBreakdownText(item.price)+(coinDoubleActive()?' 延長 30 分鐘':' 啟用');
     }else{
       state='持有 '+coinShop.bombs+' 個・挑戰救命';
-      btnText='🪙 '+item.price+' 買 1 個';
+      btnText=payBreakdownText(item.price)+' 買 1 個';
     }
-    if(!owned&&coins<item.price)btnCls+=' cant';
+    if(!owned&&!canAfford(item.price))btnCls+=' cant';
     card.innerHTML='<span class="coin-tag">'+item.tag+'</span><span class="coin-icon">'+item.icon+'</span><b>'+item.name+'</b><p>'+item.desc+'</p><span class="coin-state">'+state+'</span>';
     var btn=document.createElement('button');
     btn.className=btnCls; btn.textContent=btnText; btn.dataset.coinItem=item.id;
@@ -4736,11 +4772,11 @@ function buyCoinItem(id){
     if(id==='grandma'&&coinShop.equipped[id])showToast('👵 阿嬤已加入客人輪換，下一張臉就可能登場！');
     return;
   }
-  if(coins<item.price){
-    showToast('🪙 金幣不夠，還差 '+(item.price-coins)+' 幣 — 玩遊戲賺，或買金幣包補充');
+  if(!canAfford(item.price)){
+    showToast('🪙 金幣＋賺錢不夠，還差 '+(item.price-cash-coins)+' — 玩遊戲賺金幣，或買賺錢包補充');
     return;
   }
-  coins-=item.price;
+  spendCurrency(item.price);
   if(item.kind==='equip'){
     coinShop.owned[id]=true; coinShop.equipped[id]=true;
     showToast(item.icon+' 買到了「'+item.name+'」，已自動裝備！');
@@ -4777,7 +4813,7 @@ function spawnGoldSparkles(x,y){
 function useClearBomb(){
   if(_bombBusy)return;
   if(zone!=='spa'||total<=0||cleared>=total){ showToast('現在沒有可清的目標'); return; }
-  if(coinShop.bombs<=0){ showToast('💣 沒有清屏炸彈，去金幣商城買一個'); return; }
+  if(coinShop.bombs<=0){ showToast('💣 沒有清屏炸彈，去商店買一個'); return; }
   _bombBusy=true; coinShop.bombs--;
   closeOverlay('failOverlay');
   var wasTimed=(mode==='challenge'||!!dailyOverride);
@@ -4903,10 +4939,12 @@ window.__grantNoAds=function(){
   if(window.ShuyaAdMob&&typeof window.ShuyaAdMob.setNoAds==='function')window.ShuyaAdMob.setNoAds(true);
   showToast('🚫 永久去廣告已生效，舒壓不中斷！');
 };
-window.__grantCoins=function(n){
+window.__grantCash=function(n){
   n=Math.floor(Number(n)||0); if(n<=0)return;
-  addCoins(n,false,true); showToast('🪙 +'+n.toLocaleString()+' 金幣入帳！'); /* 付費金幣不吃雙倍卡 */
+  cash+=n; refreshStats(); sndCoin(); saveGame();
+  showToast('💵 +'+n.toLocaleString()+' 賺錢入帳！（目前賺錢 '+cash.toLocaleString()+'）');
 };
+window.__grantCoins=window.__grantCash; /* 舊 bridge 相容：付費包一律入賺錢，不吃雙倍卡 */
 try{ if(localStorage.getItem('noAdsOwned')==='1')applyNoAds(); }catch(e){}
 function goSpaGame(key){
   zone='spa'; dailyOverride=null;
@@ -4938,7 +4976,7 @@ function renderWheel(){
   $('wheelSpinBtn').textContent=wheelFreeUsed?'🎡 今日免費次數已用完':'🎡 免費轉一次';
   $('wheelAdBtn').disabled=wheelSpinning;
   $('wheelCoinBtn').disabled=wheelSpinning||coins<20;
-  $('wheelCoinBtn').textContent='🪙 用 20 幣轉一次（你有 '+coins+'）';
+  $('wheelCoinBtn').textContent='🪙 用 20 金幣轉一次（你有 '+coins+' 金幣）';
 }
 function spinWheel(){
   if(wheelSpinning)return;
@@ -4958,7 +4996,7 @@ function spinWheel(){
       if(locked){ trialTools[locked.id]=true; selectedTool=locked.id; renderTools(); msg='🛠️ 抽中工具試用：「'+locked.name+'」已換上！'; }
       else { coins+=earnCoins(40); msg='🛠️ 工具都齊了，改領 +40 幣！'; }
     }else{
-      coins+=earnCoins(pr.coins); msg='🎉 抽中 +'+pr.coins+' 舒壓幣！';
+      coins+=earnCoins(pr.coins); msg='🎉 抽中 +'+pr.coins+' 金幣！';
     }
     refreshStats(); sndWin(); checkAchievements(); saveGame();
     $('wheelResult').textContent=msg+'（共 '+coins+' 幣）';
@@ -5160,7 +5198,7 @@ function saveGame(){
     var data={
       version:1,
       savedDate:todayStr(),
-      coins:coins, score:score, relief:relief, stats:stats,
+      coins:coins, cash:cash, score:score, relief:relief, stats:stats,
       stars:stars, maxLevelReached:maxLevelReached,
       unlockedTools:unlockedTools, unlockedSkins:unlockedSkins, unlockedToys:unlockedToys,
       selectedSkin:selectedSkin, selectedSpin:selectedSpin, selectedSlime:selectedSlime,
@@ -5170,7 +5208,7 @@ function saveGame(){
       loginClaimed:loginClaimed, chestClaimed:chestClaimed,
       dailyChallengeDone:dailyChallengeDone,
       dailyTaskClaimed:taskClaimed, dailyTaskBase:dailyTaskBase,
-      dailyComboMax:dailyComboMax, wheelFreeUsed:wheelFreeUsed,
+      dailyComboMax:dailyComboMax, wheelFreeUsed:wheelFreeUsed, adToday:adToday,
       eventClaimed:eventClaimed, eventBase:eventBase,
       shareGiftClaimed:shareGiftClaimed,
       soundOn:soundOn, streak:streak, lastLoginDate:lastLoginDate
@@ -5188,6 +5226,7 @@ function loadSave(){
   var today=todayStr(), yesterday=yesterdayStr();
   if(data){
     coins=Math.floor(saveNum(data.coins,0));
+    cash=Math.floor(saveNum(data.cash,0));
     score=Math.floor(saveNum(data.score,0));
     relief=Math.min(100,Math.floor(saveNum(data.relief,0)));
     if(isObj(data.stats)){
@@ -5245,7 +5284,7 @@ function loadSave(){
   var savedDate=(data&&typeof data.savedDate==='string')?data.savedDate:'';
   if(!data||savedDate!==today){
     loginClaimed=false; chestClaimed=false; dailyChallengeDone=false;
-    dailyComboMax=0; wheelFreeUsed=false;
+    dailyComboMax=0; wheelFreeUsed=false; adToday=0;
     dailyTaskBase={};
     dailyTasks.forEach(function(t){ t.claimed=false; dailyTaskBase[t.name]=t.get(); });
     eventClaimed=false; eventBase=totalClears();
@@ -5255,6 +5294,7 @@ function loadSave(){
     dailyChallengeDone=!!data.dailyChallengeDone;
     dailyComboMax=Math.floor(saveNum(data.dailyComboMax,0));
     wheelFreeUsed=!!data.wheelFreeUsed;
+    adToday=Math.min(AD_DAILY_CAP,Math.floor(saveNum(data.adToday,0)));
     var claimedByName=isObj(data.dailyTaskClaimed)?data.dailyTaskClaimed:{};
     dailyTaskBase={};
     dailyTasks.forEach(function(t){
@@ -5277,11 +5317,11 @@ document.addEventListener('visibilitychange',function(){
 /* ================= Platform labels ================= */
 function applyPlatformLabels(){
   if(!IS_NATIVE)return; /* web labels already say 贊助訊息 */
-  $('adCoinBtn').textContent='🎬 看獎勵廣告 +40 幣';
+  /* adCoinBtn 文案由 refreshStats 統一更新（含每日剩餘次數） */
   $('doubleBtn').textContent='🎬 看獎勵廣告，本關金幣 x2';
   $('failToolAdBtn').textContent='🎬 看獎勵廣告試用工具並重玩';
   $('reviveBtn').textContent='🎬 看獎勵廣告續命 +15 秒';
-  $('toolAdCoinBtn').textContent='🎬 看獎勵廣告賺 40 幣';
+  $('toolAdCoinBtn').textContent='🎬 看獎勵廣告賺 15 金幣';
   $('toolAdBtn').textContent='🎬 看獎勵廣告，提前試用';
   $('wheelAdBtn').textContent='🎬 看獎勵廣告再轉一次';
   $('wheelHint').textContent='每天免費轉一次，獎勵直接入帳；看獎勵廣告或用金幣可以再轉。';
@@ -5460,7 +5500,7 @@ function requestInterstitialAd(){
     g.font='700 44px sans-serif'; g.fillText('分數 SCORE',400,450);
     g.font='800 52px sans-serif';
     g.fillText('第 '+level+' 關 · 最高連擊 '+stats.comboMax,400,580);
-    g.fillText('舒壓值 '+relief+'% · 舒壓幣 '+coins,400,670);
+    g.fillText('舒壓值 '+relief+'% · 金幣 '+coins,400,670);
     g.font='700 40px sans-serif'; g.fillStyle='#A85B1E';
     g.fillText('擠痘痘 · 清粉刺 · 切肥皂',400,800);
     g.fillText('慢慢擠，看膿流出來，超舒壓',400,870);
@@ -5931,7 +5971,7 @@ function requestInterstitialAd(){
   restoreBtn.classList.add('pro-restore-btn'); /* Pro UI 隱藏（IAP 未實作） */
   btn('🗑️ 刪除帳號與所有資料','ghost',function(){
     if(!confirm('確定要刪除遊客帳號與全部遊戲資料嗎？此動作無法復原。'))return;
-    if(!confirm('再確認一次：分數、舒壓幣、收藏、紀錄全部刪除？'))return;
+    if(!confirm('再確認一次：分數、金幣、收藏、紀錄全部刪除？'))return;
     Object.keys(localStorage).forEach(function(k){
       if(k.indexOf('shuya')===0||['guestId','playSeconds','vibOn','notifyDaily','coachDone','colReward50','colReward100','dailyFastClear'].indexOf(k)>=0)
         localStorage.removeItem(k);
