@@ -228,12 +228,6 @@ if(!window.IS_NATIVE){
     border-radius:48% 52% 55% 45%/52% 48% 45% 55%}
   .residue::after{content:"🧻";position:absolute;right:-8px;top:-10px;font-size:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   .residue.wiped{transition:opacity .3s,transform .3s;opacity:0;transform:translate(-50%,-50%) scale(1.5);pointer-events:none}
-  body.vr-on .stage-wrap{transform:scale(.5) translateX(-50%);transform-origin:left center}
-  .vr-eye{position:fixed;top:50%;right:0;width:50vw;aspect-ratio:1;transform:translateY(-50%);overflow:hidden;z-index:60;pointer-events:none;background:#000;display:none}
-  body.vr-on .vr-eye{display:block}
-  .vr-eye .stage{position:absolute;inset:0}
-  .vr-exit{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:61;display:none}
-  body.vr-on .vr-exit{display:block}
   .win-grade{font-size:15px;font-weight:900;color:#B5721F;margin:2px 0 6px}
   @keyframes stageShake{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-2px)}50%{transform:translate(-3px,1px)}75%{transform:translate(2px,2px)}}
   .stage-wrap.shake{animation:stageShake .28s ease}
@@ -1721,10 +1715,10 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><button class="immersive-btn" id="vrBtn" aria-label="VR 雙眼模式" style="top:52px">🥽 VR</button><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
+    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
     <div class="actions">
       <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
-      <button class="btn primary" id="hintBtn">💡 小提示</button>
+      
     </div>
   </section>
 
@@ -4679,7 +4673,7 @@ $('resetBtn').addEventListener('click',function(){
   if(current==='spinner'){ spinState.vel=0; showToast('陀螺停下來了'); return; }
   loadGame(current); showToast('換好了 — 全新一輪，繼續舒壓');
 });
-$('hintBtn').addEventListener('click',function(){ showToast(GAMES[current].hint); });
+var _hb=$('hintBtn');if(_hb)_hb.addEventListener('click',function(){ showToast(GAMES[current].hint); });
 $('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; saveGame(); if(soundOn)sndPop(false); showToast(soundOn?'音效開':'音效關'); });
 stage.addEventListener('pointerdown',function(e){
   ac();
@@ -5873,33 +5867,6 @@ function requestInterstitialAd(){
     var box=$('failMore'); var open=box.style.display!=='none';
     box.style.display=open?'none':''; fm.textContent=open?'更多選項 ▾':'收起 ▴';
   });
-  var vrTimer=null;
-  var vrBtn=$('vrBtn');
-  if(vrBtn)vrBtn.addEventListener('click',function(){
-    if(!document.body.classList.contains('immersive'))setImmersive(true);
-    document.body.classList.add('vr-on');
-    var eye=document.querySelector('.vr-eye');
-    if(!eye){
-      eye=document.createElement('div'); eye.className='vr-eye'; document.body.appendChild(eye);
-      var exit=document.createElement('button'); exit.className='btn primary vr-exit'; exit.textContent='✕ 離開 VR';
-      exit.addEventListener('click',function(){
-        document.body.classList.remove('vr-on');
-        if(vrTimer)clearInterval(vrTimer);
-        setImmersive(false);
-      });
-      document.body.appendChild(exit);
-    }
-    function syncEye(){
-      eye.innerHTML='';
-      var clone=stage.cloneNode(true);
-      clone.style.transform='translateX(7px) scale(1.02)';
-      eye.appendChild(clone);
-    }
-    syncEye();
-    if(vrTimer)clearInterval(vrTimer);
-    vrTimer=setInterval(function(){ if(!document.hidden)syncEye(); },2500);
-    showToast('🥽 VR 雙眼模式：把手機放進 VR 眼鏡盒，轉頭看、手指擠');
-  });
   /* 首頁直達遊戲：開啟就捲到遊戲畫面，大廳功能收合 */
   setTimeout(function(){
     var play=$('play');
@@ -6054,7 +6021,7 @@ function requestInterstitialAd(){
   var wrap=$('stageWrap'); if(!wrap)return;
   var bar=document.createElement('div'); bar.className='stage-toolbar';
   wrap.parentNode.insertBefore(bar,wrap);
-  ['immersiveBtn','vrBtn','viewReset'].forEach(function(id){
+  ['immersiveBtn','viewReset'].forEach(function(id){
     var b=$(id); if(b){b.removeAttribute('style');bar.appendChild(b);}
   });
   var bgm=[...wrap.querySelectorAll('button')].find(function(b){return b.textContent.indexOf('音樂')>=0;});
@@ -6412,7 +6379,7 @@ function requestInterstitialAd(){
   /* 版面搬移 */
   var bar=document.querySelector('.stage-toolbar');
   if(bar){
-    ['resetBtn','hintBtn'].forEach(function(id){
+    ['resetBtn'].forEach(function(id){
       var b=$(id); if(b)bar.appendChild(b);
     });
   }
