@@ -1585,6 +1585,21 @@ if(!window.IS_NATIVE){
   .coin-buy.unequip{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
   .coin-buy.cant{filter:grayscale(.35);opacity:.72}
   .coin-shop-note{font-size:12px;line-height:1.55;color:var(--muted);font-weight:700;text-align:center;margin:8px 2px}
+  /* v5.37 商城專屬介面：分類/排序/總覽 */
+  #proOverlay .modal{max-width:580px;text-align:left}
+  #proOverlay h2,#proOverlay .big{text-align:center}
+  .shop-cats{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 8px}
+  .shop-cat{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+  .shop-cat small{opacity:.65;font-weight:800}
+  .shop-cat.on{background:linear-gradient(180deg,#FFD93C,#F0A81C);border-color:#D98A00;color:#5C3D00;box-shadow:0 6px 14px rgba(240,168,28,.3)}
+  .shop-sort{display:flex;align-items:center;gap:7px;margin:4px 0 8px;font-size:12.5px;font-weight:900;color:var(--muted)}
+  .shop-sort button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+  .shop-sort button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+  .shop-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+  .shop-ov{border:1.5px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;background:var(--card2);cursor:pointer;font:inherit;color:var(--ink)}
+  .shop-ov b{display:block;font-size:13px}.shop-ov small{font-size:11px;color:var(--muted);font-weight:800}
+  .shop-sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 2px}
+  .shop-sec-head b{font-size:17px}.shop-sec-head small{font-size:11.5px;color:var(--muted);font-weight:800}
   #doubleBadge{display:none;margin-left:5px;background:#E8483F;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px;font-weight:900;vertical-align:2px}
   #doubleBadge.on{display:inline-block}
   .bomb-btn{position:absolute;left:12px;top:12px;z-index:13;border:2px solid rgba(255,255,255,.75);background:linear-gradient(180deg,#FF6B4A,#D93636);color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(160,30,20,.38);display:none}
@@ -1802,7 +1817,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.36 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.37 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1937,9 +1952,12 @@ if(!window.IS_NATIVE){
     <div class="big">🛒</div>
     <h2>舒壓商店</h2>
     <p>🧖 基礎療程全免費，加購才付費。🪙 金幣玩遊戲/看廣告/每日任務賺、💎 鑽石只有儲值能獲得。</p>
-    <div class="shop-tabs" role="tablist" aria-label="商店分頁">
-      <button class="shop-tab on" id="coinShopTab" role="tab" aria-selected="true">🪙 金幣商城</button>
-      <button class="shop-tab" id="cashShopTab" role="tab" aria-selected="false">💳 去廣告・買鑽石</button>
+    <div class="shop-cats" id="shopCats" role="tablist" aria-label="商城分類"></div>
+    <div class="shop-overview" id="shopOverview"></div>
+    <div class="shop-sort" id="shopSort"><span>排序</span>
+      <button data-sort="rec" class="on">推薦</button>
+      <button data-sort="asc">價格低→高</button>
+      <button data-sort="desc">價格高→低</button>
     </div>
     <div id="vipPanel" style="background:linear-gradient(135deg,rgba(255,214,64,.22),rgba(255,150,60,.14));border:1.5px solid rgba(240,168,28,.55);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55"></div>
     <div class="ad-vs-cash" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:12px;line-height:1.5">
@@ -2907,7 +2925,7 @@ function buyTool(t){
   if(totalLevelProgress()<t.unlockLevel){ showToast('🔒 「'+t.name+'」要任一玩法通過第 '+t.unlockLevel+' 關才開放購買（你最高第 '+totalLevelProgress()+' 關）'); return false; }
   if(!toolCanAfford(t)){ showToast(t.cashOnly?('💎 「'+t.name+'」是'+(t.tier||'頂級')+'工具，只能用鑽石買（還差 '+(t.cost-cash)+' 鑽石）— 去商店買鑽石包'):('金幣＋鑽石不夠（還差 '+(t.cost-cash-coins)+'）— 看'+rewardWord()+'賺金幣，或去商店買鑽石')); return false; }
   spendForTool(t); unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
-  refreshStats(); renderTools(); checkAchievements(); saveGame(); collapseDock();
+  refreshStats(); renderTools(); if(typeof renderCoinShop==='function')renderCoinShop(); checkAchievements(); saveGame(); collapseDock();
   showToast('🛠️ 已永久解鎖「'+t.name+'」並換上，之後都能用！');
   return true;
 }
@@ -5276,24 +5294,114 @@ function applyCoinCosmetics(){
   }
   refreshBombBtn(); refreshStats();
 }
-function setShopTab(tab){
-  _shopTab=tab;
-  $('coinShopPanel').style.display=tab==='coin'?'':'none';
-  $('cashShopPanel').style.display=tab==='cash'?'':'none';
-  $('coinShopTab').classList.toggle('on',tab==='coin');
-  $('cashShopTab').classList.toggle('on',tab==='cash');
-  $('coinShopTab').setAttribute('aria-selected',tab==='coin'?'true':'false');
-  $('cashShopTab').setAttribute('aria-selected',tab==='cash'?'true':'false');
-  if(tab==='coin')renderCoinShop();
+/* v5.37 商城專屬介面：分類（儲值/工具/外觀/禮包道具/通行證）＋價格排序＋類別總覽 */
+var _shopCat='all', _shopSort='rec';
+var SHOP_CATS=[
+  {id:'all',icon:'🧭',name:'總覽'},
+  {id:'topup',icon:'💎',name:'儲值'},
+  {id:'tools',icon:'🛠️',name:'工具'},
+  {id:'look',icon:'🎨',name:'外觀'},
+  {id:'bundle',icon:'🎁',name:'禮包道具'},
+  {id:'pass',icon:'🎫',name:'通行證'}
+];
+function shopCatOf(item){ return (item.kind==='pass'||item.kind==='month')?'pass':(item.kind==='equip'?'look':'bundle'); }
+function shopCatCount(id){
+  if(id==='topup')return 5; /* 永久去廣告＋4 鑽石包 */
+  if(id==='tools')return TOOLS.length;
+  if(id==='all')return 5+TOOLS.length+COIN_SHOP_ITEMS.length;
+  return COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===id}).length;
 }
+function shopCatPriceRange(id){
+  var ps=[];
+  if(id==='tools')ps=TOOLS.map(function(t){return t.cost});
+  else if(id==='topup')return 'NT$30 起';
+  else ps=COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===id}).map(function(x){return vipPrice(x)});
+  ps=ps.filter(function(x){return x>0});
+  if(!ps.length)return '免費';
+  return Math.min.apply(null,ps).toLocaleString()+'–'+Math.max.apply(null,ps).toLocaleString();
+}
+function renderShopCats(){
+  var wrap=$('shopCats'); if(!wrap)return; wrap.innerHTML='';
+  SHOP_CATS.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='shop-cat'+(_shopCat===c.id?' on':''); b.dataset.cat=c.id;
+    b.setAttribute('role','tab'); b.setAttribute('aria-selected',_shopCat===c.id?'true':'false');
+    b.innerHTML=c.icon+' '+c.name+' <small>'+shopCatCount(c.id)+'</small>';
+    b.addEventListener('click',function(){ setShopCat(c.id); });
+    wrap.appendChild(b);
+  });
+  var ov=$('shopOverview'); if(ov){ ov.innerHTML='';
+    SHOP_CATS.slice(1).forEach(function(c){
+      var d=document.createElement('button'); d.className='shop-ov'; d.dataset.cat=c.id;
+      d.innerHTML='<b>'+c.icon+' '+c.name+'</b><small>'+shopCatCount(c.id)+' 項 · '+shopCatPriceRange(c.id)+'</small>';
+      d.addEventListener('click',function(){ setShopCat(c.id); });
+      ov.appendChild(d);
+    });
+    ov.style.display=_shopCat==='all'?'grid':'none';
+  }
+  document.querySelectorAll('#shopSort button').forEach(function(b){ b.classList.toggle('on',b.dataset.sort===_shopSort); });
+}
+function sortShopPacks(){
+  var box=document.querySelector('.shop-coins'); if(!box)return;
+  var packs=[].slice.call(box.querySelectorAll('.shop-pack'));
+  packs.sort(function(a,b){
+    var pa=parseInt(a.querySelector('.pr').textContent.replace(/[^0-9]/g,''),10);
+    var pb=parseInt(b.querySelector('.pr').textContent.replace(/[^0-9]/g,''),10);
+    return _shopSort==='desc'?pb-pa:pa-pb;
+  });
+  packs.forEach(function(x){ box.appendChild(x); });
+}
+function setShopCat(cat){
+  _shopCat=cat; _shopTab=cat==='topup'?'cash':'coin';
+  var coinP=$('coinShopPanel'), cashP=$('cashShopPanel');
+  if(cashP&&coinP&&cashP.parentNode===coinP.parentNode&&cashP.compareDocumentPosition(coinP)&Node.DOCUMENT_POSITION_FOLLOWING)
+    cashP.parentNode.insertBefore(cashP,coinP); /* 總覽時儲值區在上 */
+  cashP.style.display=(cat==='all'||cat==='topup')?'':'none';
+  coinP.style.display=cat==='topup'?'none':'';
+  renderShopCats(); sortShopPacks(); renderCoinShop();
+}
+function setShopTab(tab){ setShopCat(tab==='cash'?'topup':'all'); }
 function renderCoinShop(){
   var bal=$('coinShopBalance'); if(bal)bal.textContent=coins.toLocaleString();
   var cbal=$('cashShopBalance'); if(cbal)cbal.textContent=cash.toLocaleString();
   var st=$('coinShopStatus');
   if(st)st.textContent=coinDoubleText()||((coinShop.monthUntil>Date.now()&&coinShop.monthLastClaim!==todayStr())?'🗓️ 月卡今日 50 鑽石還沒領！':('限定外觀永久擁有・清屏炸彈持有 '+coinShop.bombs+' 個'));
   var grid=$('coinShopGrid'); if(!grid)return;
-  grid.innerHTML='';
-  COIN_SHOP_ITEMS.forEach(function(item){
+  grid.innerHTML=''; grid.style.display='block';
+  var cats=_shopCat==='all'?['tools','look','bundle','pass']:(_shopCat==='topup'?[]:[_shopCat]);
+  cats.forEach(function(catId){
+    var cat=SHOP_CATS.filter(function(c){return c.id===catId})[0];
+    var head=document.createElement('div'); head.className='shop-sec-head'; head.dataset.cat=catId;
+    head.innerHTML='<b>'+cat.icon+' '+cat.name+'</b><small>'+shopCatCount(catId)+' 項 · 價格 '+shopCatPriceRange(catId)+'</small>';
+    grid.appendChild(head);
+    var sec=document.createElement('div'); sec.className='coin-shop-grid'; sec.dataset.cat=catId;
+    grid.appendChild(sec);
+    if(catId==='tools'){
+      var tools=TOOLS.slice();
+      if(_shopSort==='asc')tools.sort(function(a,b){return a.cost-b.cost});
+      if(_shopSort==='desc')tools.sort(function(a,b){return b.cost-a.cost});
+      tools.forEach(function(t){
+        var owned=!!unlockedTools[t.id], locked=totalLevelProgress()<t.unlockLevel;
+        var card=document.createElement('div');
+        card.className='coin-item'+(owned?' owned':'')+(selectedTool===t.id?' equipped':'');
+        card.dataset.item='tool-'+t.id; card.dataset.price=t.cost;
+        var state=owned?(selectedTool===t.id?'✅ 使用中':'已永久解鎖'):(locked?('🔒 任一玩法第 '+t.unlockLevel+' 關開放（最高第 '+totalLevelProgress()+' 關）'):(t.cashOnly?'💎 鑽石限定・永久解鎖':'永久解鎖・買斷'));
+        card.innerHTML='<span class="coin-tag">'+(t.tier||'基本')+'</span><span class="coin-icon">'+t.icon+'</span><b>'+t.name+'</b><p>'+t.desc+'</p><span class="coin-state">'+state+'</span>';
+        var btn=document.createElement('button');
+        btn.className='coin-buy'+(owned?(selectedTool===t.id?' unequip':' equip'):(locked||!toolCanAfford(t)?' cant':''));
+        btn.textContent=owned?(selectedTool===t.id?'使用中':'換上這個工具'):(locked?('🔒 第 '+t.unlockLevel+' 關開放'):toolPayText(t)+' 購買');
+        btn.addEventListener('click',function(){
+          if(owned){ selectedTool=t.id; renderTools(); renderCoinShop(); saveGame(); showToast(t.icon+' 已換上'+t.name); }
+          else openToolLock(t);
+        });
+        card.appendChild(btn); sec.appendChild(card);
+      });
+      return;
+    }
+    var items=COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===catId});
+    if(_shopSort==='asc')items.sort(function(a,b){return vipPrice(a)-vipPrice(b)});
+    if(_shopSort==='desc')items.sort(function(a,b){return vipPrice(b)-vipPrice(a)});
+    items.forEach(function(item){
     var owned=!!coinShop.owned[item.id], equipped=!!coinShop.equipped[item.id];
     var card=document.createElement('div');
     card.className='coin-item'+(owned?' owned':'')+(equipped?' equipped':'');
@@ -5338,8 +5446,10 @@ function renderCoinShop(){
     btn.className=btnCls; btn.textContent=btnText; btn.dataset.coinItem=item.id;
     btn.setAttribute('aria-label',btnText+' '+item.name);
     btn.addEventListener('click',function(){ buyCoinItem(item.id); });
+    card.dataset.price=vipPrice(item);
     card.appendChild(btn);
-    grid.appendChild(card);
+    sec.appendChild(card);
+    });
   });
 }
 /* v5.14 通行證：過關進度分級，免費軌+付費軌（同主流手遊 NT$290-330/季，縮放至本遊戲貨幣） */
@@ -5500,8 +5610,9 @@ function useClearBomb(){
     },Math.max(420,targets.length*36+360));
   })();
 }
-$('coinShopTab').addEventListener('click',function(){ setShopTab('coin'); });
-$('cashShopTab').addEventListener('click',function(){ setShopTab('cash'); });
+document.querySelectorAll('#shopSort button').forEach(function(b){
+  b.addEventListener('click',function(){ _shopSort=b.dataset.sort; renderShopCats(); sortShopPacks(); renderCoinShop(); });
+});
 $('bombBtn').addEventListener('click',useClearBomb);
 $('bombFailBtn').addEventListener('click',useClearBomb);
 stage.addEventListener('pointerdown',function(e){
@@ -5516,7 +5627,7 @@ function renderVipPanel(){
   var el=$('vipPanel'); if(!el)return;
   var lv=vipLevel(), info=VIP_LEVELS[lv], next=VIP_LEVELS[lv+1];
   var pct=next?Math.min(100,Math.round((coinShop.vipPoints-info.need)/(next.need-info.need)*100)):100;
-  var ladder=[[1,'+10幣'],[3,'雙倍卡'],[5,'炸彈+10💎'],[10,'+30💎']].map(function(m){
+  var ladder=[[1,'+10幣'],[3,'雙倍卡'],[5,'炸彈+100幣'],[10,'+200幣']].map(function(m){
     return (adToday>=m[0]?'✅':'🎬')+m[0]+'支'+m[1];
   }).join('・');
   /* v5.31 精簡：等級/進度/權益/累積/階梯各一行，不再說明牆 */
