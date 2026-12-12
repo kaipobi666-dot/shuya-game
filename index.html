@@ -196,7 +196,7 @@ if(!window.IS_NATIVE){
   .pimple .head::after{content:"";position:absolute;left:20%;top:12%;width:34%;height:24%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(1px)}
 
   /* v5.12 真實操作感：雙指指腹/紅腫/血/水柱/皮膚隆起 */
-  .finger-pad{position:absolute;width:56px;height:158px;z-index:6;pointer-events:none;border-radius:48% 48% 44% 44%/26% 26% 18% 18%;
+  .finger-pad{position:absolute;width:40px;height:104px;z-index:6;pointer-events:none;border-radius:48% 48% 44% 44%/26% 26% 18% 18%;
     background:linear-gradient(90deg,#D98D5F,#F2BE96 38%,#F8D2AE 55%,#E3A173 82%,#C97F52);
     box-shadow:inset 0 -10px 16px rgba(160,90,50,.45),inset 0 8px 12px rgba(255,230,205,.8),0 6px 14px rgba(90,40,20,.35);opacity:0}
   .finger-pad::after{content:"";position:absolute;left:50%;top:5%;width:30px;height:38px;transform:translateX(-50%);border-radius:50%;
@@ -1872,7 +1872,7 @@ if(!window.IS_NATIVE){
     <button class="close-x" data-close="proOverlay">✕</button>
     <div class="big">🛒</div>
     <h2>舒壓商店</h2>
-    <p>🧖 基礎療程全免費：8 種玩法完整開放，就像做臉含清潔清粉刺、洗牙健保給付。加購項目才付費：工具升級、限定外觀、便利道具，就像加導入、噴砂美白。🪙 金幣玩遊戲賺、💵 賺錢花錢買（賺錢優先扣）。</p>
+    <p>🧖 基礎療程全免費，加購才付費。🪙 金幣玩遊戲賺、💵 賺錢花錢買。</p>
     <div class="shop-tabs" role="tablist" aria-label="商店分頁">
       <button class="shop-tab on" id="coinShopTab" role="tab" aria-selected="true">🪙 金幣商城</button>
       <button class="shop-tab" id="cashShopTab" role="tab" aria-selected="false">💳 去廣告・買賺錢</button>
@@ -3257,9 +3257,9 @@ function fingerPads(el,p){
     el._pads=[document.createElement('div'),document.createElement('div')];
     el._pads.forEach(function(d){d.className='finger-pad';stage.appendChild(d);});
   }
-  var cx=el.offsetLeft, cy=el.offsetTop, gap=62-36*p;
-  el._pads[0].style.left=(cx-gap-28)+'px'; el._pads[0].style.top=(cy-34)+'px';
-  el._pads[1].style.left=(cx+gap-28)+'px'; el._pads[1].style.top=(cy-34)+'px';
+  var cx=el.offsetLeft, cy=el.offsetTop, gap=46-26*p;
+  el._pads[0].style.left=(cx-gap-20)+'px'; el._pads[0].style.top=(cy-22)+'px';
+  el._pads[1].style.left=(cx+gap-20)+'px'; el._pads[1].style.top=(cy-22)+'px';
   var sq=1-.16*p;
   el._pads[0].style.transform='rotate(26deg) scale('+sq+',1)';
   el._pads[1].style.transform='rotate(-26deg) scale('+sq+',1)';
@@ -3679,7 +3679,7 @@ function buildHair(){ /* v5.22 拔鬍子取代拔腋毛：大叔臉下巴/下顎
         if(!grab||el.classList.contains('plucked'))return;
         var dx=e.clientX-grab.x, dy=e.clientY-grab.y;
         var dist=Math.hypot(dx,dy);
-        var need=el._thick?175:135; /* 鬍鬚粗硬阻力大、要拉更遠 */
+        var need=el._thick?118:92; /* 鬍鬚粗硬阻力大、要拉更遠 */
         var raw=Math.max(0,Math.min(1,dist/need));
         var prog=grab.base+(1-grab.base)*Math.pow(raw,0.72); /* 前段鬆、後段緊的阻力曲線 */
         el._prog=prog;
@@ -6161,6 +6161,7 @@ function requestInterstitialAd(){
   document.body.setAttribute('data-view','game');
   function show(i){
     document.body.setAttribute('data-view',views[i]);
+    document.querySelectorAll('.overlay').forEach(function(o){o.classList.remove('show');}); /* v5.30 真人試玩:切分頁關彈窗,不然商店蓋住對決頁 */
     if(i===0&&window.__flushPendingBuild)window.__flushPendingBuild();
     var secs=document.querySelectorAll('.cat-section');
     secs.forEach(function(sec,j){
@@ -6333,7 +6334,7 @@ function requestInterstitialAd(){
       }else showToast('通知未開啟，之後想開再點一次');
     });
   });
-  var restoreBtn=btn('🧾 恢復購買（Pro 訂閱）','ghost',function(){
+  var restoreBtn=btn('🧾 恢復購買（永久去廣告）','ghost',function(){
     showToast('📱 App 版訂閱後，可在此恢復已購買的 Pro');
   });
   restoreBtn.classList.add('pro-restore-btn'); /* Pro UI 隱藏（IAP 未實作） */

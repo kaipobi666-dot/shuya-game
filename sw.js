@@ -1,4 +1,4 @@
-const CACHE='popo-shuya-v5.29';
+const CACHE='popo-shuya-v5.30';
 const ASSETS=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png',
  './face.jpg','./face-pain.jpg','./face-blink.jpg','./face2.jpg','./face2-pain.jpg','./face2-blink.jpg',
  './teeth.jpg','./ear-canal.jpg','./nails-long.jpg','./soap.jpg','./paste-tube.jpg','./cry1.mp3','./cry2.mp3','./cry3.mp3'];
