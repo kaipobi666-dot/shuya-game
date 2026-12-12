@@ -1669,6 +1669,22 @@ if(!window.IS_NATIVE){
   .nail-short .short-nail{opacity:.94;filter:saturate(.82)}
 #gestureBadge{position:absolute;left:10px;bottom:10px;z-index:30;background:rgba(43,33,24,.82);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
 .tool-dock.collapsed .tools{display:none}.dock-toggle{border:none;background:transparent;font-size:15px;cursor:pointer;padding:2px 6px}
+
+/* v5.24 第一原則：遊玩臉全版，工具預設收合一行小條 */
+.tool-dock{padding:0 10px 6px}
+.tool-dock-inner{padding:5px 8px;border-radius:18px}
+.tool-dock-head{padding:0 2px;min-height:34px}
+.tool-dock:not(.collapsed) .tool-dock-head{padding-bottom:6px}
+.tool-dock.collapsed .tools{display:none}
+.dock-toggle{font-size:16px;padding:4px 8px}
+.ad-coin-btn{padding:4px 8px!important;font-size:10.5px!important}
+.tool{min-height:50px!important}
+
+.tool-dock-head{flex-wrap:nowrap!important;white-space:nowrap}
+.tool-dock-head>span{white-space:nowrap}
+.tool-dock.collapsed .tool-dock-head>span:first-of-type{display:none}
+
+.ad-coin-btn{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1762,14 +1778,14 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.10 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.24 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
 <div class="bottom-stack">
-  <div class="tool-dock" id="toolDock">
+  <div class="tool-dock collapsed" id="toolDock">
     <div class="tool-dock-inner">
-      <div class="tool-dock-head"><button class="dock-toggle" id="dockToggle" aria-label="收合工具列">▾</button><span>🛠️ 選工具</span><span class="cur" id="toolCurrent"></span><button class="ad-coin-btn" id="adCoinBtn">🎬 看贊助訊息 +15 幣</button></div>
+      <div class="tool-dock-head"><button class="dock-toggle" id="dockToggle" aria-label="展開工具列">▸</button><span>🛠️ 選工具</span><span class="cur" id="toolCurrent"></span><button class="ad-coin-btn" id="adCoinBtn">🎬 +15幣</button></div>
       <div class="tools" id="toolBar" role="group" aria-label="切換工具"></div>
     </div>
   </div>
@@ -2309,7 +2325,7 @@ function refreshStats(){
     ab.textContent=adToday>=adHardCap()?'🎬 今日廣告已滿，明天再來'
       :(cdLeft>0&&lastAdCoinAt?('🎬 冷卻中 '+cdLeft+' 秒（先玩一關）')
       :(adInHalfZone()?('🎬 看'+rewardWord()+' +'+adCoinReward()+' 金幣（減半區，剩 '+(adHardCap()-adToday)+' 次）')
-      :('🎬 看'+rewardWord()+' +'+adCoinReward()+' 金幣（全額剩 '+(adFullQuota()-adToday)+' 次）')));
+      :('🎬 +'+adCoinReward()+'幣（剩'+(adFullQuota()-adToday)+'）')));
   }
   var db=$('doubleBadge'); if(db)db.classList.toggle('on',coinDoubleActive());
   if(typeof refreshBombBtn==='function')refreshBombBtn();
@@ -2774,11 +2790,11 @@ function toolEffortText(t){
   return '🎬 免費路線：還差 '+short2+'，約看 '+ads+' 支全額廣告（每支 +'+perAd+' 金幣、每日全額 '+adFullQuota()+' 支之後減半還能看，約 '+adDays+' 天）或玩約 '+levels+' 關；💵 儲值 '+pack2+' 立刻買。';
 }
 function buyTool(t){
-  if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); return true; }
+  if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); collapseDock(); return true; }
   if(level<t.unlockLevel){ showToast('🔒 「'+t.name+'」要通過第 '+t.unlockLevel+' 關才開放購買（你目前第 '+level+' 關）'); return false; }
   if(!toolCanAfford(t)){ showToast(t.cashOnly?('💵 「'+t.name+'」是'+(t.tier||'頂級')+'工具，只能用賺錢買（還差 '+(t.cost-cash)+' 賺錢）— 去商店買賺錢包'):('金幣＋賺錢不夠（還差 '+(t.cost-cash-coins)+'）— 看'+rewardWord()+'賺金幣，或去商店買賺錢')); return false; }
   spendForTool(t); unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
-  refreshStats(); renderTools(); checkAchievements(); saveGame();
+  refreshStats(); renderTools(); checkAchievements(); saveGame(); collapseDock();
   showToast('🛠️ 已永久解鎖「'+t.name+'」並換上，之後都能用！');
   return true;
 }
@@ -2804,7 +2820,7 @@ function renderTools(){
     b.innerHTML='<span class="tic">'+t.icon+'</span><span>'+t.name+'</span><span class="pwr">'+sub+'</span>'+
       (usable?'':'<span class="lock">🔒</span>');
     b.addEventListener('click',function(){
-      if(toolUsable(t)){ selectedTool=t.id; vib(8); renderTools(); saveGame(); showToast(t.icon+' 已換上'+t.name+'：'+t.desc); }
+      if(toolUsable(t)){ selectedTool=t.id; vib(8); renderTools(); saveGame(); collapseDock(); showToast(t.icon+' 已換上'+t.name+'：'+t.desc); }
       else openToolLock(t);
     });
     bar.appendChild(b);
@@ -2837,7 +2853,7 @@ $('toolAdCoinBtn').addEventListener('click',function(){
 $('toolAdBtn').addEventListener('click',function(){
   if(!pendingTool)return;
   var t=pendingTool; closeOverlay('toolOverlay');
-  showRewardedAd(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); saveGame(); showToast('🛠️ '+t.name+' 試用中（本局有效，過關或失敗後到期）'); },
+  showRewardedAd(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); saveGame(); collapseDock(); showToast('🛠️ '+t.name+' 試用中（本局有效，過關或失敗後到期）'); },
     function(){ openToolLock(t); });
 });
 $('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay'); renderShopState(); setShopTab('cash'); openOverlay('proOverlay'); });
@@ -4664,7 +4680,7 @@ window.__flushPendingBuild=function(){
   var k=_pendingBuild; _pendingBuild=null;
   requestAnimationFrame(function(){ if(current===k)loadGame(k); });
 };
-function loadGame(key,opts){
+function loadGame(key,opts){ if(typeof collapseDock==='function')collapseDock();
   opts=opts||{};
   current=key; combo=0; refreshStats(); resetView(false);
   $('gameTitle').textContent=GAMES[key].title;
@@ -4726,7 +4742,9 @@ $('resetBtn').addEventListener('click',function(){
   if(current==='spinner'){ spinState.vel=0; showToast('陀螺停下來了'); return; }
   loadGame(current); showToast('換好了 — 全新一輪，繼續舒壓');
 });
-var _dt=$('dockToggle');if(_dt)_dt.addEventListener('click',function(){var d=$('toolDock');d.classList.toggle('collapsed');_dt.textContent=d.classList.contains('collapsed')?'▸':'▾';setTimeout(fitStage,60);});
+function collapseDock(){var d=$('toolDock');if(!d)return;d.classList.add('collapsed');var t=$('dockToggle');if(t){t.textContent='▸';t.setAttribute('aria-label','展開工具列');}setTimeout(fitStage,60);}
+var _dt=$('dockToggle');if(_dt)_dt.addEventListener('click',function(e){e.stopPropagation();var d=$('toolDock');d.classList.toggle('collapsed');var c=d.classList.contains('collapsed');_dt.textContent=c?'▸':'▾';_dt.setAttribute('aria-label',c?'展開工具列':'收合工具列');setTimeout(fitStage,60);});
+var _dh=document.querySelector('.tool-dock-head');if(_dh)_dh.addEventListener('click',function(e){if(e.target.id==='adCoinBtn')return;var d=$('toolDock');if(d.classList.contains('collapsed')){_dt.click();}});
 var _hb=$('hintBtn');if(_hb)_hb.addEventListener('click',function(){ showToast(GAMES[current].hint); });
 $('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇'; saveGame(); if(soundOn)sndPop(false); showToast(soundOn?'音效開':'音效關'); });
 stage.addEventListener('pointerdown',function(e){
