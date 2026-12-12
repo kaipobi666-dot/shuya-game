@@ -12,7 +12,7 @@ const projectDir = path.resolve(__dirname, '..');
 const manifestPath = path.resolve(process.argv[2] || path.join(projectDir, 'android', 'app', 'src', 'main', 'AndroidManifest.xml'));
 
 /* 佔位符：絕對不要編造真的 ca-app-pub ID。 */
-const PLACEHOLDER_APP_ID = 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY';
+const PLACEHOLDER_APP_ID = 'ca-app-pub-6187255672771396~9372570789';
 const META_NAME = 'com.google.android.gms.ads.APPLICATION_ID';
 
 function fail(msg) { console.error('[patch-manifest] 失敗：' + msg); process.exit(1); }

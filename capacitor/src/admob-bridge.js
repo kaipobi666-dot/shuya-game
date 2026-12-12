@@ -16,10 +16,10 @@
 
   /* 佔位符：申請到真的 AdMob ID 後再換掉。絕對不要編造 ca-app-pub ID。 */
   var CONFIG = {
-    appId: 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY', // AndroidManifest 的 APPLICATION_ID（同值）
-    bannerAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ',
-    interstitialAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ',
-    rewardAdId: 'ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ'
+    appId: 'ca-app-pub-6187255672771396~9372570789', // AndroidManifest 的 APPLICATION_ID（同值）
+    bannerAdId: 'ca-app-pub-6187255672771396/6746407443',
+    interstitialAdId: 'ca-app-pub-6187255672771396/7903255641',
+    rewardAdId: 'ca-app-pub-6187255672771396/2799423574'
   };
 
   function isPlaceholder(id) {
