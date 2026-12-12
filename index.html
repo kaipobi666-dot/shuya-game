@@ -3180,11 +3180,8 @@ function grimace(ms){
   if(painTimer) clearTimeout(painTimer);
   painTimer=setTimeout(function(){ f.classList.remove('pain'); if(f.classList.contains('photo')&&_curFace.img)f.style.backgroundImage='url('+_curFace.img+')'; },ms||900);
 }
-/* 推進鏡頭：爆開瞬間舞台微微放大，像鏡頭推近皮膚 */
-function camPush(){
-  _viewExtra=1.035; applyView();
-  setTimeout(function(){ _viewExtra=1; applyView(); },350);
-}
+/* v5.28 畫面固定：爆開不再推鏡放大（原 camPush 已停用），保留函式避免呼叫端改動 */
+function camPush(){}
 /* 痛叫：隨機一句真人男聲（啊！／哎喲！／痛啊！），跟著音效開關 */
 var CRY_FILES=['cry1.mp3','cry2.mp3','cry3.mp3'];
 function playCry(){
@@ -3284,13 +3281,7 @@ function squeezeVisual(el,active){
 function squeezeStart(el){
   if(el.classList.contains('popping')||_sq)return;
   showDent(el.offsetLeft,el.offsetTop);
-  if(_view.s<1.15){
-    var r=el.getBoundingClientRect();
-    stage.style.transition='transform .45s ease';
-    zoomAround(r.left+r.width/2,r.top+r.height/2,1.42);
-    el._autoZoom=true;
-    setTimeout(function(){stage.style.transition='';},480);
-  }
+  /* v5.28 使用者要求畫面固定：擠痘痘不再自動放大，只保留雙指手動縮放 */
   el.classList.add('pressing'); sndPress();
   _sq={el:el,t0:performance.now(),last:performance.now(),startProg:el._prog||0,s45:false,s68:false};
   requestAnimationFrame(squeezeLoop);
@@ -3370,7 +3361,6 @@ function doPop(el){
     });
     grimace(); camPush(); playCry(); vib([28,40,55]);
     _quality.pops++;
-    if(el._autoZoom){el._autoZoom=false;setTimeout(function(){if(_view.s>1.05&&!_sq)resetView(true);},650);}
     var res=document.createElement('div'); res.className='residue';
     res.style.left=el.style.left; res.style.top=el.style.top; stage.appendChild(res);
     _quality.residue++;
@@ -3509,7 +3499,7 @@ function startPinch(){
   });
   _pinch={el:best,startDist:dist,dents:dents,ticks:0,press:0};
   best.classList.add('pinching');
-  stage.classList.add('pinch-zoom'); _viewExtra=1.055; applyView();
+  /* v5.28 雙指捏擠不再推近畫面，固定視角 */
   sndPress();
   if(!_sq){_sq={el:best,t0:performance.now(),last:performance.now(),startProg:best._prog||0,s45:false,s68:false};requestAnimationFrame(squeezeLoop);}
 }
@@ -3527,7 +3517,7 @@ function updatePinch(){
 function endPinch(popped){
   var p=_pinch; if(!p)return; _pinch=null;
   p.dents.forEach(function(d){ d.remove(); });
-  stage.classList.remove('pinch-zoom'); _viewExtra=1; applyView();
+  
   p.el.classList.remove('pinching'); clearFingerPads(p.el);
   if(_sq&&_sq.el===p.el)_sq=null;
   if(p.el._prog<1){
