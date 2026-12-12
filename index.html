@@ -1147,6 +1147,82 @@ if(!window.IS_NATIVE){
   .pimple.gross .head{
     background:radial-gradient(circle at 44% 36%, #F8FBD2 0%, #E2ECA8 34%, rgba(196,214,110,.92) 54%, rgba(190,150,90,.55) 74%, rgba(180,110,80,0) 94%)}
   .pimple .head::after{left:26%;top:16%;width:24%;height:16%;background:rgba(255,255,255,.9);filter:blur(1.2px)}
+
+  /* ===== v4.7 去制式化：手作貼紙風 =====
+     厚描邊＋硬偏移陰影＋微旋轉貼紙＋顆粒底紋，像一間手工舒壓小店，不是後台介面。 */
+  body{
+    background:
+      radial-gradient(circle at 12% 4%, rgba(255,176,32,.20), transparent 34%),
+      radial-gradient(circle at 88% 12%, rgba(255,107,74,.16), transparent 36%),
+      radial-gradient(circle at 50% 96%, rgba(47,191,143,.12), transparent 40%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(160,100,50,.07) 1.2px, transparent 1.6px);
+    background-size:22px 22px}
+  .wrap{position:relative;z-index:1}
+  .brand-bar{display:flex;align-items:center;gap:10px;margin:2px 2px 14px}
+  .brand-logo{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:30px;font-weight:800;letter-spacing:.02em;
+    color:var(--ink);line-height:1;transform:rotate(-1.6deg)}
+  .brand-logo em{font-style:normal;color:var(--accent)}
+  .brand-tag{background:var(--accent2);color:#5C3A00;font-size:11px;font-weight:900;padding:4px 10px;
+    border:2px solid var(--ink);border-radius:999px;transform:rotate(2.4deg);
+    box-shadow:2.5px 2.5px 0 var(--ink);white-space:nowrap}
+  .brand-sub{margin-left:auto;font-size:11px;font-weight:800;color:var(--muted);text-align:right;line-height:1.35}
+  .stat{border:2.5px solid var(--ink);border-radius:18px 22px 16px 24px;box-shadow:3.5px 3.5px 0 rgba(43,33,24,.9);
+    padding:9px 10px 8px}
+  .stat:nth-child(1){transform:rotate(-1.3deg);background:#FFF9F0}
+  .stat:nth-child(2){transform:rotate(1deg);background:#FFF3E8}
+  .stat:nth-child(3){transform:rotate(-.8deg);background:#EFFBF5}
+  .stat:nth-child(4){transform:rotate(1.4deg);background:#FFF8E1}
+  .stat b{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:22px}
+  .stat span{font-weight:900;letter-spacing:.08em}
+  .zone{border:2.5px solid var(--ink);border-radius:20px 24px 18px 26px;background:var(--card);
+    box-shadow:3.5px 3.5px 0 rgba(43,33,24,.9);padding:12px 4px 10px;font-size:17px;
+    transition:transform .12s,box-shadow .12s}
+  .zone:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(43,33,24,.9)}
+  .zone.active{background:linear-gradient(160deg,#FF8A5C,#FF5A3C);color:#fff;border-color:var(--ink);
+    transform:rotate(-1deg) translateY(-2px);box-shadow:4.5px 5px 0 rgba(43,33,24,.95)}
+  .zone.active small{color:rgba(255,255,255,.88)}
+  .mode-toggle{border:2.5px solid var(--ink);box-shadow:3px 3px 0 rgba(43,33,24,.9);padding:4px}
+  .mode-toggle button{font-size:14px;padding:8px 4px}
+  .mode-toggle button.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+  .level-btn{border:2.5px solid var(--ink);box-shadow:3px 3px 0 rgba(43,33,24,.9);font-size:14px}
+  .tab{border:2.5px solid var(--ink);border-radius:18px 22px 16px 24px;box-shadow:3px 3px 0 rgba(43,33,24,.85);
+    transition:transform .12s,box-shadow .12s;padding:11px 4px 9px}
+  .tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(43,33,24,.85)}
+  .tab.active{background:linear-gradient(160deg,#FFC94D,#FFB020);border-color:var(--ink);color:#4A2E00;
+    transform:rotate(-1.2deg) translateY(-2px)}
+  .tab.active small{color:#7A5200}
+  .tab .ic{font-size:25px}
+  .tab span{font-size:13px;font-weight:900}
+  .act{border:2.5px solid var(--ink);border-radius:16px 20px 14px 22px;box-shadow:3px 3px 0 rgba(43,33,24,.85);
+    transition:transform .12s,box-shadow .12s}
+  .act:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(43,33,24,.85)}
+  .card{border:2.5px solid var(--ink);border-radius:28px 32px 26px 34px;
+    box-shadow:5px 6px 0 rgba(43,33,24,.9)}
+  .card-head h2{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:23px;letter-spacing:.01em}
+  .stage{border:3px solid var(--ink);border-radius:24px 28px 22px 30px;
+    box-shadow:4px 5px 0 rgba(43,33,24,.9)}
+  .progress{border:2px solid var(--ink);height:13px;background:#FFF6E8}
+  .progress i{background:repeating-linear-gradient(45deg,#FFB020 0 10px,#FF9A3C 10px 20px)}
+  .btn{border:2.5px solid var(--ink)!important;box-shadow:3.5px 3.5px 0 rgba(43,33,24,.9);
+    font-weight:900;transition:transform .1s,box-shadow .1s}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(43,33,24,.9)}
+  .tool{border:2px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 rgba(43,33,24,.8)}
+  .tool.on{background:var(--accent);color:#fff;border-color:var(--ink)}
+  .tool-dock-inner{border:2.5px solid var(--ink);border-radius:24px 28px 22px 30px;
+    box-shadow:4px 5px 0 rgba(43,33,24,.9)}
+  .stage-toolbar .immersive-btn,.stage-toolbar .view-reset{border:2px solid var(--ink);
+    box-shadow:2.5px 2.5px 0 rgba(43,33,24,.9);font-weight:900}
+  .stage-toolbar .tool-chip.in-toolbar{border:2px solid var(--ink);box-shadow:2.5px 2.5px 0 rgba(43,33,24,.9)}
+  .ad-banner{border:2px dashed rgba(160,100,50,.45);border-radius:18px;background:rgba(255,251,244,.7)}
+  @media (prefers-color-scheme: dark){
+    .stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3),.stat:nth-child(4){background:var(--card)}
+    .brand-tag{box-shadow:2.5px 2.5px 0 rgba(0,0,0,.8)}
+    .stat,.zone,.mode-toggle,.level-btn,.tab,.act,.card,.stage,.btn,.tool-dock-inner{border-color:#0E0A08}
+  }
 </style>
 </head>
 <body>
@@ -1239,7 +1315,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v4.6 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v4.7 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1490,7 +1566,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.7 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -4725,6 +4801,16 @@ function requestInterstitialAd(){
   if(bgm){bgm.removeAttribute('style');bar.insertBefore(bgm,bar.children[2]||null);}
   var chip=$('toolChip');
   if(chip){chip.classList.add('in-toolbar');bar.insertBefore(chip,bar.firstChild);}
+})();
+
+/* v4.7 品牌列 */
+(function(){
+  var wrap=document.querySelector('.wrap'); if(!wrap)return;
+  var bar=document.createElement('div'); bar.className='brand-bar';
+  bar.innerHTML='<div class="brand-logo">啵啵<em>舒壓館</em></div>'+
+    '<div class="brand-tag">慢慢擠 · 超舒壓</div>'+
+    '<div class="brand-sub">擠痘痘 清粉刺<br>切肥皂 挖耳垢</div>';
+  wrap.insertBefore(bar,wrap.firstChild);
 })();
 </script>
 </body>
