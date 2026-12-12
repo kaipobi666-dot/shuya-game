@@ -1306,6 +1306,23 @@ if(!window.IS_NATIVE){
   .foot-note{margin:18px 18px 0;text-align:center}
   .cat-section{animation:viewIn .25s ease}
   @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* v5.4 紀錄頁：帳號卡＋生涯統計＋設定＋存檔備份 */
+  .record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .record-cell{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 4px;text-align:center;
+    box-shadow:2.5px 2.5px 0 rgba(43,33,24,.85)}
+  .record-cell b{display:block;font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:19px;line-height:1.15}
+  .record-cell span{font-size:11px;font-weight:900;color:var(--muted)}
+  .account-card{margin-top:14px;background:linear-gradient(160deg,#FFF3E0,#FFE7C6);border:2px solid var(--ink);
+    border-radius:18px;padding:12px 14px;box-shadow:2.5px 2.5px 0 rgba(43,33,24,.85)}
+  .account-card h4{margin:0 0 4px;font-size:15px}
+  .account-card p{margin:0;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.55}
+  .setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:900;font-size:14px}
+  .setting-row button{border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:900;
+    background:var(--card2);cursor:pointer;min-height:0}
+  .setting-row button.on{background:var(--green);color:#fff}
+  @media (prefers-color-scheme: dark){.record-cell,.setting-row{background:var(--card)}}
 </style>
 </head>
 <body>
@@ -1398,7 +1415,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.3 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.4 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1649,7 +1666,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v5.3 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v5.4 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1853,7 +1870,7 @@ function sndClip(){ noiseBurst(.04,3400,.26); tone(1500,700,.06,'square',.10); v
 function sndCoin(){ tone(1180,1180,.07,'square',.08); setTimeout(function(){tone(1560,1560,.12,'square',.08)},70); }
 function sndWin(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){tone(f,f,.22,'triangle',.16)},i*110); }); }
 function sndFail(){ [392,330,262].forEach(function(f,i){ setTimeout(function(){tone(f,f*.9,.24,'triangle',.15)},i*150); }); }
-function vib(pat){ if(navigator.vibrate) try{navigator.vibrate(pat)}catch(e){} }
+function vib(pat){ if(window.__vibOn&&!window.__vibOn())return; if(navigator.vibrate) try{navigator.vibrate(pat)}catch(e){} }
 
 /* ================= Shared UI ================= */
 var stage=document.getElementById('stage');
@@ -5065,6 +5082,97 @@ function requestInterstitialAd(){
   if(tabs)tabs.addEventListener('click',function(e){ if(e.target.closest('.tab'))backToGame(); });
   if(zones)zones.addEventListener('click',function(e){ if(e.target.closest('.zone')){ /* 留在玩法頁選細項 */ } });
   show(0);
+})();
+
+/* v5.4 App 必備：遊客帳號卡、生涯紀錄、設定、存檔備份/還原 */
+(function(){
+  var secs=document.querySelectorAll('.cat-section');
+  var last=secs[secs.length-1]; if(!last)return;
+  /* 遊客 ID（未來綁定 Google/Apple 時沿用） */
+  var gid=localStorage.getItem('guestId');
+  if(!gid){
+    gid='GUEST-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    localStorage.setItem('guestId',gid);
+  }
+  /* 遊玩時間累計 */
+  var playSec=parseInt(localStorage.getItem('playSeconds')||'0',10);
+  setInterval(function(){
+    if(document.visibilityState==='visible'){
+      playSec+=5;
+      localStorage.setItem('playSeconds',String(playSec));
+    }
+  },5000);
+  var card=document.createElement('div'); card.className='account-card';
+  card.innerHTML='<h4>👤 遊客帳號 '+gid+'</h4>'+
+    '<p>不用登入就能玩，進度存在這台裝置。App 版將提供 Google / Apple 綁定，換手機也能同步進度與訂閱。</p>';
+  last.appendChild(card);
+  var grid=document.createElement('div'); grid.className='record-grid'; grid.id='recordGrid';
+  last.appendChild(grid);
+  function renderRecords(){
+    var mins=Math.floor(playSec/60);
+    var cells=[
+      [stats.pops,'擠爆痘痘'],[stats.blackheads,'清粉刺'],[stats.plucks,'拔腋毛'],
+      [stats.soaps,'切肥皂'],[stats.wax,'挖耳垢'],[stats.nails,'修指甲'],
+      [stats.comboMax,'最高連擊'],[stats.levelsCleared,'完成關卡'],[mins+' 分','遊玩時間']
+    ];
+    grid.innerHTML=cells.map(function(c){
+      return '<div class="record-cell"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';
+    }).join('');
+  }
+  renderRecords();
+  setInterval(renderRecords,4000);
+  /* 設定：音效 / 震動 */
+  var vibOn=localStorage.getItem('vibOn')!=='0';
+  window.__vibOn=function(){return vibOn;};
+  function settingRow(label,get,set){
+    var row=document.createElement('div'); row.className='setting-row';
+    row.innerHTML='<span>'+label+'</span>';
+    var b=document.createElement('button');
+    function paint(){ b.textContent=get()?'開':'關'; b.classList.toggle('on',get()); }
+    b.addEventListener('click',function(){ set(!get()); paint(); });
+    paint(); row.appendChild(b);
+    return row;
+  }
+  last.appendChild(settingRow('🔊 音效',function(){return soundOn;},function(v){
+    soundOn=v; var sb=$('soundBtn'); if(sb)sb.textContent=v?'🔊':'🔇'; saveGame();
+  }));
+  last.appendChild(settingRow('📳 震動回饋',function(){return vibOn;},function(v){
+    vibOn=v; localStorage.setItem('vibOn',v?'1':'0'); if(v)vib(30);
+  }));
+  /* 存檔備份 / 還原 */
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;gap:10px;margin-top:12px';
+  var exp=document.createElement('button'); exp.className='btn ghost'; exp.textContent='⬇️ 備份存檔';
+  exp.addEventListener('click',function(){
+    saveGame();
+    var raw=localStorage.getItem('shuya_save_v1')||'{}';
+    var blob=new Blob([raw],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='popo-shuya-save.json';
+    a.click();
+    showToast('⬇️ 存檔已下載，換裝置時用「還原存檔」讀回');
+  });
+  var imp=document.createElement('button'); imp.className='btn ghost'; imp.textContent='⬆️ 還原存檔';
+  var file=document.createElement('input'); file.type='file'; file.accept='.json,application/json';
+  file.style.display='none';
+  imp.addEventListener('click',function(){file.click();});
+  file.addEventListener('change',function(){
+    var f=file.files[0]; if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var data=JSON.parse(r.result);
+        if(!data||typeof data.coins!=='number')throw new Error('bad');
+        localStorage.setItem('shuya_save_v1',r.result);
+        showToast('✅ 存檔還原成功，重新載入中…');
+        setTimeout(function(){location.reload();},800);
+      }catch(e){ showToast('⚠️ 這個檔案不是有效的存檔'); }
+    };
+    r.readAsText(f);
+  });
+  row.appendChild(exp); row.appendChild(imp); row.appendChild(file);
+  last.appendChild(row);
 })();
 </script>
 </body>
