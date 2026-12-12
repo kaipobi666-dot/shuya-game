@@ -1,0 +1,5 @@
+
+# iOS 產出物
+capacitor/ios/App/App/public/
+capacitor/ios/App/Pods/
+capacitor/ios/DerivedData/
