@@ -3,3 +3,6 @@
 capacitor/ios/App/App/public/
 capacitor/ios/App/Pods/
 capacitor/ios/DerivedData/
+
+# Capacitor sync 產生的 symlink（dangling 時會讓 GitHub Pages artifact 打包失敗）
+capacitor/ios/App/CapApp-SPM/symlinks/
