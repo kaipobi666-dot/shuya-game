@@ -1901,7 +1901,7 @@ if(!window.IS_NATIVE){
     <button class="close-x" data-close="proOverlay">✕</button>
     <div class="big">🛒</div>
     <h2>舒壓商店</h2>
-    <p>🪙 金幣玩遊戲賺、💵 賺錢花錢買，兩種都能買限定外觀、特殊客人、救命道具與工具（賺錢優先扣）。</p>
+    <p>🧖 基礎療程全免費：8 種玩法完整開放，就像做臉含清潔清粉刺、洗牙健保給付。加購項目才付費：工具升級、限定外觀、便利道具，就像加導入、噴砂美白。🪙 金幣玩遊戲賺、💵 賺錢花錢買（賺錢優先扣）。</p>
     <div class="shop-tabs" role="tablist" aria-label="商店分頁">
       <button class="shop-tab on" id="coinShopTab" role="tab" aria-selected="true">🪙 金幣商城</button>
       <button class="shop-tab" id="cashShopTab" role="tab" aria-selected="false">💳 去廣告・買賺錢</button>
@@ -1926,9 +1926,9 @@ if(!window.IS_NATIVE){
     </div>
     <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍：第一次買賺錢包，賺錢直接 x2 入帳！</div>
     <div class="shop-coins">
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💵 500 賺錢</span><span class="per">小試身手・買得起粉刺棒</span><span class="pr">NT$30</span></button>
-      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💵 1,800 賺錢</span><span class="per">最受歡迎・棉片＋外觀</span><span class="pr">NT$90</span></button>
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💵 4,000 賺錢</span><span class="per">最划算・全套工具</span><span class="pr">NT$180</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💵 500 賺錢</span><span class="per">體驗儲值・買得起粉刺棒</span><span class="pr">NT$30</span></button>
+      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💵 1,800 賺錢</span><span class="per">最受歡迎・多送 20%・棉片＋外觀</span><span class="pr">NT$90</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💵 4,000 賺錢</span><span class="per">最划算・多送 33%・全套工具</span><span class="pr">NT$180</span></button>
     </div>
     <p class="pro-note" id="shopNote">💵 賺錢是花錢買的貨幣，可買限定外觀、特殊客人、雙倍卡、清屏炸彈與工具，購買時賺錢優先扣、不夠再扣金幣；🪙 金幣靠玩遊戲、看廣告、轉盤賺。購買由 App Store / Google Play 處理，本遊戲不經手付款資料；換手機或重裝後可用下方「恢復購買」拿回永久去廣告。</p>
     <button class="btn ghost" id="restoreBtn" style="width:100%;margin-top:8px">↩️ 恢復購買</button>
@@ -2090,9 +2090,9 @@ var selectedSkin='peach', selectedSpin='spin_red', selectedSlime='slime_mint';
 /* v5.8 金幣商城狀態：永久外觀/客人可裝備切換，雙倍卡與炸彈為消耗道具 */
 var coinShop={owned:{},equipped:{},doubleUntil:0,bombs:0,firstTopupDone:false,monthUntil:0,monthLastClaim:'',dailyPackDate:'',vipPoints:0};
 var COIN_SHOP_ITEMS=[
-  {id:'dailyPack',icon:'🎁',tag:'每日限購',name:'每日禮包',desc:'每天限買 1 次：清屏炸彈 x1＋雙倍卡 30 分鐘，單買要 350，禮包只要 100。',price:100,kind:'daily'},
-  {id:'monthCard',icon:'🗓️',tag:'💵賺錢限定',name:'舒壓月卡',desc:'30 天每天領 60 賺錢，總共領 1,800 賺錢，買 800 賺錢超划算。',price:800,kind:'month',cashOnly:true},
-  {id:'starterBundle',icon:'🧧',tag:'超值組合',name:'新手大禮包',desc:'黃金工具特效＋彩虹泡泡紙＋清屏炸彈 x2＋雙倍卡，單買 1,300，組合只要 700。',price:700,kind:'bundle'},
+  {id:'dailyPack',icon:'🎁',tag:'每日加購',name:'每日禮包',desc:'今日加購限定，每天限買 1 次：清屏炸彈 x1＋雙倍卡 30 分鐘，單買要 350，禮包只要 100。',price:100,kind:'daily'},
+  {id:'monthCard',icon:'🗓️',tag:'療程卡・包套價',name:'舒壓療程卡（月卡）',desc:'包套邏輯：一次買 30 天療程，每天領 60 賺錢，總共領 1,800，包套價只要 800，單買現省 55%。',price:800,kind:'month',cashOnly:true},
+  {id:'starterBundle',icon:'🧧',tag:'新客體驗價',name:'新手大禮包',desc:'黃金工具特效＋彩虹泡泡紙＋清屏炸彈 x2＋雙倍卡，單買 1,300，組合只要 700。',price:700,kind:'bundle'},
   {id:'bombPack',icon:'🧨',tag:'組合包',name:'清屏炸彈 x5',desc:'一次補滿 5 顆清屏炸彈，單買 750，組合包 600，挑戰救命不求人。',price:600,kind:'bomb5'},
   {id:'vipBadge',icon:'👑',tag:'💵賺錢限定',name:'VIP 尊榮徽章',desc:'頂部賺錢旁掛上 👑 VIP 金徽章，沉浸模式也看得到，排面拉滿。',price:1000,kind:'equip',cashOnly:true},
   {id:'goldenTools',icon:'✨',tag:'工具皮膚',name:'黃金工具特效',desc:'所有工具鍍金發光，操作時噴出閃光粒子，擠起來超有排面。',price:500,kind:'equip',group:'toolSkin'},
@@ -2322,14 +2322,17 @@ function addScore(base,x,y){
 function coinDoubleActive(){ return coinShop.doubleUntil>Date.now(); }
 function earnCoins(n){ if(n<=0)return n; var m=(coinDoubleActive()?2:1)*(1+vipInfo().bonus); if(selectedTool==='goldTweezer'&&toolUsable(toolById('goldTweezer')))m*=1.2; return Math.round(n*m); }
 /* v5.12 VIP 累積：看廣告 +10 點、儲值每 10 賺錢 +1 點、去廣告 +150 點 */
+/* v5.13 真實世界邏輯：基礎療程免費完整、加購付費、療程卡包套、儲值贈額、VIP 累積折扣(最高8折) */
 var VIP_LEVELS=[
- {lv:0,need:0,cap:10,bonus:0,perk:'看廣告或儲值累積 VIP 點數升級'},
- {lv:1,need:100,cap:12,bonus:.05,perk:'廣告上限 12 次/日・金幣 +5%'},
- {lv:2,need:300,cap:14,bonus:.10,perk:'廣告上限 14 次・金幣 +10%・送櫻花舞台🌸'},
- {lv:3,need:700,cap:16,bonus:.15,perk:'廣告上限 16 次・金幣 +15%・送貓耳造型🐱'},
- {lv:4,need:1500,cap:18,bonus:.20,perk:'廣告上限 18 次・金幣 +20%・送銀河舞台🌌＋阿嬤客人👵'},
- {lv:5,need:3000,cap:20,bonus:.30,perk:'廣告上限 20 次・金幣 +30%・送鑽石工具💎'}
+ {lv:0,need:0,cap:10,bonus:0,disc:0,perk:'基礎療程全免費・看廣告或儲值累積 VIP 點數升級'},
+ {lv:1,need:100,cap:12,bonus:.05,disc:.05,perk:'加購 95 折・廣告上限 12 次/日・金幣 +5%'},
+ {lv:2,need:300,cap:14,bonus:.10,disc:.10,perk:'加購 9 折・廣告上限 14 次・金幣 +10%・送櫻花舞台🌸'},
+ {lv:3,need:700,cap:16,bonus:.15,disc:.15,perk:'加購 85 折・廣告上限 16 次・金幣 +15%・送貓耳造型🐱'},
+ {lv:4,need:1500,cap:18,bonus:.20,disc:.18,perk:'加購 82 折・廣告上限 18 次・金幣 +20%・送銀河舞台🌌＋阿嬤客人👵'},
+ {lv:5,need:3000,cap:20,bonus:.30,disc:.20,perk:'加購 8 折・廣告上限 20 次・金幣 +30%・送鑽石工具💎'}
 ];
+/* 包套/療程卡/每日加購已是組合價，不再疊 VIP 折扣（同真實美容院） */
+function vipPrice(item){ if(['month','daily','bundle'].indexOf(item.kind)>=0)return item.price; return Math.round(item.price*(1-vipInfo().disc)); }
 function vipLevel(){ var lv=0; VIP_LEVELS.forEach(function(v){ if(coinShop.vipPoints>=v.need)lv=v.lv; }); return lv; }
 function vipInfo(){ return VIP_LEVELS[vipLevel()]; }
 function adCap(){ return vipInfo().cap; }
@@ -4998,32 +5001,33 @@ function renderCoinShop(){
     var state='', btnText='', btnCls='coin-buy';
     if(item.kind==='equip'){
       state=owned?(equipped?'✅ 已裝備':'已擁有，可裝備'):(item.cashOnly?'💵 賺錢限定・永久擁有':'永久擁有・可切換');
-      btnText=owned?(equipped?'卸下':'裝備'):(item.cashOnly?('💵 '+item.price+' 賺錢 購買'):payBreakdownText(item.price)+' 購買');
+      btnText=owned?(equipped?'卸下':'裝備'):(item.cashOnly?('💵 '+vipPrice(item)+' 賺錢 購買'):payBreakdownText(vipPrice(item))+' 購買');
       if(owned)btnCls+=' '+(equipped?'unequip':'equip');
     }else if(item.kind==='daily'){
       var boughtToday=coinShop.dailyPackDate===todayStr();
       state=boughtToday?'✅ 今日已購買，明天再來':'每日限購 1 次・現省 250';
-      btnText=boughtToday?'今日已買':payBreakdownText(item.price)+' 買禮包';
+      btnText=boughtToday?'今日已買':payBreakdownText(vipPrice(item))+' 買禮包';
       if(boughtToday)btnCls+=' cant';
     }else if(item.kind==='month'){
       var mActive=coinShop.monthUntil>Date.now(), mClaimed=coinShop.monthLastClaim===todayStr();
       state=mActive?('月卡生效中・剩 '+Math.ceil((coinShop.monthUntil-Date.now())/86400000)+' 天'+(mClaimed?'・今日已領':'・今日可領 60 賺錢')):'30 天共領 1,800 賺錢';
-      btnText=mActive?(mClaimed?'今日已領':'💵 領今日 60 賺錢'):('💵 '+item.price+' 賺錢 購買');
+      btnText=mActive?(mClaimed?'今日已領':'💵 領今日 60 賺錢'):('💵 '+vipPrice(item)+' 賺錢 購買');
       if(mActive)btnCls+=' equip';
     }else if(item.kind==='bundle'){
       state='組合現省 600・內容永久擁有';
-      btnText=payBreakdownText(item.price)+' 買禮包';
+      btnText=payBreakdownText(vipPrice(item))+' 買禮包';
     }else if(item.kind==='bomb5'){
       state='持有 '+coinShop.bombs+' 個・現省 150';
-      btnText=payBreakdownText(item.price)+' 買 5 個';
+      btnText=payBreakdownText(vipPrice(item))+' 買 5 個';
     }else if(item.kind==='double'){
       state=coinDoubleActive()?coinDoubleText():'30 分鐘收益 x2';
-      btnText=payBreakdownText(item.price)+(coinDoubleActive()?' 延長 30 分鐘':' 啟用');
+      btnText=payBreakdownText(vipPrice(item))+(coinDoubleActive()?' 延長 30 分鐘':' 啟用');
     }else{
       state='持有 '+coinShop.bombs+' 個・挑戰救命';
-      btnText=payBreakdownText(item.price)+' 買 1 個';
+      btnText=payBreakdownText(vipPrice(item))+' 買 1 個';
     }
-    if(!owned&&!(item.cashOnly?cash>=item.price:canAfford(item.price)))btnCls+=' cant';
+    if(!owned&&!(item.cashOnly?cash>=vipPrice(item):canAfford(vipPrice(item))))btnCls+=' cant';
+    if(vipPrice(item)<item.price&&!owned)state+='・VIP'+vipLevel()+' 折扣價（原價 '+item.price+'）';
     card.innerHTML='<span class="coin-tag">'+item.tag+'</span><span class="coin-icon">'+item.icon+'</span><b>'+item.name+'</b><p>'+item.desc+'</p><span class="coin-state">'+state+'</span>';
     var btn=document.createElement('button');
     btn.className=btnCls; btn.textContent=btnText; btn.dataset.coinItem=item.id;
@@ -5051,15 +5055,16 @@ function buyCoinItem(id){
     if(id==='grandma'&&coinShop.equipped[id])showToast('👵 阿嬤已加入客人輪換，下一張臉就可能登場！');
     return;
   }
-  if(item.cashOnly&&cash<item.price){
-    showToast('💵 「'+item.name+'」是賺錢限定，還差 '+(item.price-cash)+' 賺錢 — 切到「去廣告・買賺錢」儲值');
+  var price=vipPrice(item);
+  if(item.cashOnly&&cash<price){
+    showToast('💵 「'+item.name+'」是賺錢限定，還差 '+(price-cash)+' 賺錢 — 切到「去廣告・買賺錢」儲值');
     return;
   }
-  if(!item.cashOnly&&!canAfford(item.price)){
-    showToast('🪙 金幣＋賺錢不夠，還差 '+(item.price-cash-coins)+' — 玩遊戲賺金幣，或買賺錢包補充');
+  if(!item.cashOnly&&!canAfford(price)){
+    showToast('🪙 金幣＋賺錢不夠，還差 '+(price-cash-coins)+' — 玩遊戲賺金幣，或買賺錢包補充');
     return;
   }
-  if(item.cashOnly)cash-=item.price; else spendCurrency(item.price);
+  if(item.cashOnly)cash-=price; else spendCurrency(price);
   if(item.kind==='equip'){
     coinShop.owned[id]=true; coinShop.equipped[id]=true;
     if(item.group)COIN_SHOP_ITEMS.forEach(function(x){ if(x.group===item.group&&x.id!==id)coinShop.equipped[x.id]=false; });
@@ -5195,7 +5200,7 @@ function renderVipPanel(){
     +'<div style="height:9px;background:rgba(0,0,0,.14);border-radius:99px;margin:6px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#FFD93C,#F0A81C);border-radius:99px"></div></div>'
     +'目前權益：'+info.perk+'<br/>'
     +(next?('下一級 VIP'+next.lv+'（'+next.need+' 點）：'+next.perk+'<br/>'):'')
-    +'累積方式：看廣告 +10 點/支、儲值每 10 賺錢 +1 點、永久去廣告 +150 點<br/>'
+    +'累積方式：看廣告 +10 點/支、儲值每 10 賺錢 +1 點、永久去廣告 +150 點（同美容院累積消費升 VIP，最高加購 8 折；療程卡/禮包為包套價不疊折）<br/>'
     +'🎬 今日已看 '+adToday+'/'+adCap()+' 支　每日階梯獎勵：'+ladder;
 }
 function renderShopState(){
