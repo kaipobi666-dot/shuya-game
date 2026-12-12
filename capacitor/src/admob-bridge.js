@@ -324,21 +324,30 @@
     if (typeof window.showRewardedAd !== 'function') return;
     var orig = window.showRewardedAd;
     window.showRewardedAd = function (cb, onUnavailable) {
-      if (window.IS_NATIVE && ShuyaAdMob.ready && ShuyaAdMob.AdMob) {
-        var AdMob = ShuyaAdMob.AdMob;
-        AdMob.showRewardVideoAd().then(function (reward) {
-          var gotReward = !!(reward && reward.amount > 0);
-          // 播完再預載下一則
-          prepareReward(AdMob);
-          if (gotReward) { cb(); }
-          else if (onUnavailable) { onUnavailable(); }
-        }).catch(function () {
-          prepareReward(AdMob);
-          if (onUnavailable) onUnavailable();
-        });
+      if (!window.IS_NATIVE) return orig(cb, onUnavailable);
+      /* v5.9：原生版一律攔截。未就緒/未預載時先嘗試載入再播，
+         失敗給明確提示，不再按了沒反應（新 App 無填充時也會告知）。 */
+      var toast = (typeof window.showToast === 'function') ? window.showToast : function () {};
+      if (!ShuyaAdMob.ready || !ShuyaAdMob.AdMob) {
+        toast('廣告載入中，請稍後再試一次');
+        if (onUnavailable) onUnavailable();
         return;
       }
-      return orig(cb, onUnavailable);
+      var AdMob = ShuyaAdMob.AdMob;
+      toast('廣告載入中…');
+      prepareReward(AdMob).then(function () {
+        return AdMob.showRewardVideoAd();
+      }).then(function (reward) {
+        var gotReward = !!(reward && reward.amount > 0);
+        prepareReward(AdMob);
+        if (gotReward) { cb(); }
+        else { toast('廣告還沒準備好，請稍後再試'); if (onUnavailable) onUnavailable(); }
+      }).catch(function (e) {
+        console.log('[ShuyaAdMob] 獎勵廣告顯示失敗', e);
+        prepareReward(AdMob);
+        toast('目前沒有可播放的廣告，請稍後再試');
+        if (onUnavailable) onUnavailable();
+      });
     };
   }
 

@@ -1297,7 +1297,8 @@ if(!window.IS_NATIVE){
   /* ===== v5.3 分頁切換：一次只看一區，不長捲動 ===== */
   body[data-view="game"] .cat-section{display:none}
   body:not([data-view="game"]) #play{display:none}
-  body[data-view="play"] .cat-section:not(:nth-of-type(1)){display:none}
+  /* v5.9 修玩法頁空白：nth-of-type 會把 #play(SECTION.card) 算進去，
+     玩法區永遠被藏；分頁顯示只靠 .view-off 控制 */
   .cat-section.view-off{display:none!important}
   .wrap>.native-ad,.wrap>.store-card{margin:22px 14px 0}
   body:not([data-view="record"]) .wrap>.native-ad,
@@ -1710,7 +1711,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.8 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.9 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2049,9 +2050,9 @@ var CHAPTERS=[
 var TOOLS=[
   {id:'finger',icon:'👆',name:'手指',power:0,unlockLevel:0,cost:0,desc:'最原始的舒壓手感，雙指一捏就爆。'},
   {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
-  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:2,cost:45,desc:'大顆痘痘一壓就爆，黃金痘痘也輕鬆，卡關時最實用。'},
-  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:4,cost:120,desc:'毛孔全開，全部一壓搞定。'},
-  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:7,cost:220,desc:'範圍清除，連旁邊的一起清掉，卡關救星。'}
+  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:5,cost:80,desc:'大顆痘痘一壓就爆，黃金痘痘也輕鬆，卡關時最實用。'},
+  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:10,cost:200,desc:'毛孔全開，全部一壓搞定。'},
+  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:20,cost:400,desc:'範圍清除，連旁邊的一起清掉，卡關救星。'}
 ];
 var SKINS=[
   {id:'peach',name:'蜜桃肌',c1:'#FFE7C6',c2:'#FFD9B3',c3:'#FFC48F',unlockLevel:0},
@@ -2551,7 +2552,7 @@ function faceZonePoint(weighted,opt){
 
 /* ================= Tools ================= */
 function toolById(id){ return TOOLS.filter(function(t){return t.id===id})[0]; }
-function toolUsable(t){ return mode!=='challenge'||proTrial||unlockedTools[t.id]||trialTools[t.id]; }
+function toolUsable(t){ return !!unlockedTools[t.id]||!!trialTools[t.id]; } /* v5.9 永久解鎖制 */
 function ensureUsableTool(){
   var t=toolById(selectedTool);
   if(t&&!toolUsable(t)){
@@ -2574,10 +2575,11 @@ function watchAdForCoins(returnToTool){
 }
 function buyTool(t){
   if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); return true; }
+  if(level<t.unlockLevel){ showToast('🔒 「'+t.name+'」要通過第 '+t.unlockLevel+' 關才開放購買（你目前第 '+level+' 關）'); return false; }
   if(coins<t.cost){ showToast('舒壓幣不夠（還差 '+(t.cost-coins)+' 幣）— 看'+rewardWord()+'可以賺 15 幣'); return false; }
   coins-=t.cost; unlockedTools[t.id]=true; selectedTool=t.id; stats.toolsBought++;
   refreshStats(); renderTools(); checkAchievements(); saveGame();
-  showToast('🛠️ 已購買「'+t.name+'」並換上，挑戰模式也能用了！');
+  showToast('🛠️ 已永久解鎖「'+t.name+'」並換上，之後都能用！');
   return true;
 }
 function renderTools(){
@@ -2598,7 +2600,7 @@ function renderTools(){
     b.dataset.tool=t.id;
     b.setAttribute('aria-pressed',selectedTool===t.id?'true':'false');
     b.setAttribute('aria-label','切換工具：'+t.name+(owned?'':('，金幣價 '+t.cost)));
-    var sub=owned?(t.power?'★'.repeat(t.power):'基本'):('<span class="price">🪙'+t.cost+'</span>');
+    var sub=owned?(t.power?'★'.repeat(t.power):'基本'):(level<t.unlockLevel?('<span class="price">🔒第'+t.unlockLevel+'關</span>'):('<span class="price">🪙'+t.cost+'</span>'));
     b.innerHTML='<span class="tic">'+t.icon+'</span><span>'+t.name+'</span><span class="pwr">'+sub+'</span>'+
       (usable?'':'<span class="lock">🔒</span>');
     b.addEventListener('click',function(){
@@ -2614,11 +2616,14 @@ function openToolLock(t){
   pendingTool=t;
   $('toolLockIcon').textContent=t.icon;
   $('toolLockTitle').textContent=t.name+' 未解鎖';
-  $('toolLockDesc').textContent=t.desc+' 自由玩與禪定模式可直接使用；挑戰模式用金幣購買後永久擁有、卡關幫你過關（通過第 '+t.unlockLevel+' 關也會免費解鎖）。金幣不夠就看'+rewardWord()+'賺：';
-  $('toolCoinBtn').disabled=coins<t.cost;
-  $('toolCoinBtn').textContent=coins<t.cost
-    ? '🪙 金幣不夠購買（'+t.cost+' 幣，你有 '+coins+'，還差 '+(t.cost-coins)+'）'
-    : '🪙 用 '+t.cost+' 金幣購買「'+t.name+'」（你有 '+coins+'）';
+  var lvOk=level>=t.unlockLevel;
+  $('toolLockDesc').textContent=t.desc+' 通過第 '+t.unlockLevel+' 關開放購買，用 '+t.cost+' 金幣買斷、永久解鎖（你目前第 '+level+' 關）。金幣不夠就看'+rewardWord()+'賺：';
+  $('toolCoinBtn').disabled=!lvOk||coins<t.cost;
+  $('toolCoinBtn').textContent=!lvOk
+    ? '🔒 通過第 '+t.unlockLevel+' 關才開放購買（目前第 '+level+' 關）'
+    : (coins<t.cost
+      ? '🪙 金幣不夠購買（'+t.cost+' 幣，你有 '+coins+'，還差 '+(t.cost-coins)+'）'
+      : '🪙 用 '+t.cost+' 金幣永久解鎖「'+t.name+'」（你有 '+coins+'）');
   openOverlay('toolOverlay');
 }
 $('toolCoinBtn').addEventListener('click',function(){
@@ -3158,7 +3163,7 @@ function zoomAround(cx,cy,newS){
   var r=stage.getBoundingClientRect();
   var layoutLeft=r.left-_view.tx, layoutTop=r.top-_view.ty;
   var px=(cx-layoutLeft-_view.tx)/_view.s, py=(cy-layoutTop-_view.ty)/_view.s;
-  _view.s=Math.max(1,Math.min(2.8,newS));
+  _view.s=Math.max(1,Math.min(2.2,newS));
   _view.tx=cx-layoutLeft-_view.s*px;
   _view.ty=cy-layoutTop-_view.s*py;
   clampView(); applyView();
@@ -3219,18 +3224,8 @@ function _pointerEnd(e){
   if(_pointers.size<2)_gesture=null;
   if(wasPan){
     _pan=null;
-    if(!wasPan.moved&&e.type==='pointerup'){
-      var now=Date.now();
-      if(_lastTap&&now-_lastTap.t<340&&Math.hypot(e.clientX-_lastTap.x,e.clientY-_lastTap.y)<52){
-        _lastTap=null;
-        stage.style.transition='transform .3s ease';
-        if(_view.s>1.05)resetView(true);
-        else zoomAround(e.clientX,e.clientY,2);
-        setTimeout(function(){stage.style.transition='';},320);
-      }else{
-        _lastTap={t:now,x:e.clientX,y:e.clientY};
-      }
-    }
+    /* v5.9 移除雙擊放大：擠痘痘連點常沒點中目標、落在舞台空白處，
+       雙擊判定會一直把畫面放大。縮放只留雙指捏合＋⌂還原。 */
   }
   if(_pointers.size===0)stage.style.transition='';
 }
@@ -3323,8 +3318,10 @@ window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&_immersive) 
 document.addEventListener('fullscreenchange',function(){
   if(!document.fullscreenElement && _immersive && window.innerWidth>900) setImmersive(false);
 });
+var _tiltAt=0;
 function applyTilt(nx,ny){ /* nx,ny: -1..1 */
   if(!_immersive||_pinch) return;
+  var _now=performance.now(); if(_now-_tiltAt<50)return; _tiltAt=_now;
   var w=$('stageWrap');
   w.style.setProperty('--tiltY',(nx*2.4).toFixed(2)+'deg');
   w.style.setProperty('--tiltX',(-ny*1.7).toFixed(2)+'deg');
@@ -5438,7 +5435,7 @@ function requestInterstitialAd(){
     }
     syncEye();
     if(vrTimer)clearInterval(vrTimer);
-    vrTimer=setInterval(syncEye,700);
+    vrTimer=setInterval(function(){ if(!document.hidden)syncEye(); },2500);
     showToast('🥽 VR 雙眼模式：把手機放進 VR 眼鏡盒，轉頭看、手指擠');
   });
   /* 首頁直達遊戲：開啟就捲到遊戲畫面，大廳功能收合 */
