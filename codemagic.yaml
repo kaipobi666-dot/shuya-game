@@ -17,7 +17,7 @@ workflows:
         XCODE_WORKSPACE: "capacitor/ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "org.eu.daizuo.shuya"
-      node: 22
+      node: 24
       xcode: latest
       cocoapods: default
     triggering:
