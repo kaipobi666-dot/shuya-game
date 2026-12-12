@@ -1250,9 +1250,9 @@ if(!window.IS_NATIVE){
     padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
     background:rgba(255,246,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:2px solid rgba(43,33,24,.9)}
-  .hud-logo{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
+  .hud-logo{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-weight:800;font-size:16px;white-space:nowrap}
   .hud-logo em{font-style:normal;color:var(--accent)}
-  .hud-stats{display:flex;gap:6px;margin-left:auto;overflow:hidden}
+  .hud-stats{display:flex;gap:4px;margin-left:auto;overflow:hidden}
   .hud-pill{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;
     font-size:12.5px;font-weight:900;white-space:nowrap;box-shadow:2px 2px 0 rgba(43,33,24,.9)}
   .hud-pill b{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:14px}
@@ -2644,6 +2644,7 @@ function fitStage(){
   if(avail>260) stage.style.height=Math.round(avail)+'px';
 }
 window.addEventListener('resize',function(){ fitStage(); });
+window.addEventListener('load',function(){ setTimeout(fitStage,350); setTimeout(fitStage,1000); });
 window.addEventListener('orientationchange',function(){ setTimeout(fitStage,120); });
 function faceBox(){
   var f=stage.querySelector('.face3d');
@@ -6122,6 +6123,7 @@ function requestInterstitialAd(){
     '<span class="hud-pill">⭐ <b id="hudScore">0</b></span>'+
     '<span class="hud-pill">🔥 <b id="hudCombo">0</b></span>'+
     '<span class="hud-pill">🪙 <b id="hudCoins">0</b></span>'+
+    '<span class="hud-pill" id="hudCashPill" role="button" aria-label="賺錢餘額，點開商店儲值" style="cursor:pointer">💵 <b id="hudCash">0</b> ＋</span>'+
     '</div>';
   wrap.insertBefore(hud,wrap.firstChild);
   if(play)wrap.insertBefore(play,hud.nextSibling);
@@ -6130,11 +6132,14 @@ function requestInterstitialAd(){
   var stats=document.querySelector('.stats');
   if(stats)wrap.insertBefore(label,stats);
   setInterval(function(){
-    var sc=$('score'),cb=$('combo'),cn=$('coins');
+    var sc=$('score'),cb=$('combo'),cn=$('coins'),cs=$('cash');
     if(sc)$('hudScore').textContent=sc.textContent;
     if(cb)$('hudCombo').textContent=cb.textContent;
     if(cn)$('hudCoins').textContent=cn.textContent;
+    if(cs&&$('hudCash'))$('hudCash').textContent=cs.textContent;
   },400);
+  var pill=$('hudCashPill');
+  if(pill)pill.addEventListener('click',function(){ var o=$('proOverlay'); if(o)o.classList.add('show'); if(typeof setShopTab==='function')setShopTab('cash'); if(typeof renderShopState==='function')renderShopState(); });
   window.scrollTo(0,0);
 })();
 
