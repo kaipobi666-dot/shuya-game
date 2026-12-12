@@ -968,6 +968,14 @@ if(!window.IS_NATIVE){
     background:rgba(43,33,24,.72);color:#FFF6EC;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;
     cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(60,30,0,.28)}
   .immersive-btn:active{transform:scale(.94)}
+  .stage-toolbar{display:flex;justify-content:flex-end;gap:6px;padding:2px 16px 0;flex-wrap:wrap}
+  .stage-toolbar .immersive-btn,.stage-toolbar .view-reset{position:static;top:auto;right:auto;
+    background:rgba(255,251,245,.92);color:#7A4A22;border:1px solid rgba(190,130,70,.35);
+    padding:5px 11px;font-size:12px;box-shadow:0 2px 8px rgba(120,70,20,.12);backdrop-filter:none}
+  .stage-toolbar .view-reset{display:none}
+  .stage-toolbar .view-reset.show{display:inline-block}
+  .stage-toolbar .tool-chip.in-toolbar{position:static;margin-right:auto;background:rgba(43,33,24,.85);color:#FFF6EC;
+    border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900}
   .immersive-hud{display:none}
   body.immersive{overflow:hidden}
   body.immersive .stage-wrap{position:fixed;inset:0;z-index:55;
@@ -1231,7 +1239,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v4.5 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v4.6 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1482,7 +1490,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.5 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -4703,6 +4711,20 @@ function requestInterstitialAd(){
       e.preventDefault();
     }
   },{passive:false});
+})();
+
+/* v4.6 工具鈕移出遊戲畫面：沉浸/VR/音樂/還原改放畫面上方工具列，不擋臉 */
+(function(){
+  var wrap=$('stageWrap'); if(!wrap)return;
+  var bar=document.createElement('div'); bar.className='stage-toolbar';
+  wrap.parentNode.insertBefore(bar,wrap);
+  ['immersiveBtn','vrBtn','viewReset'].forEach(function(id){
+    var b=$(id); if(b){b.removeAttribute('style');bar.appendChild(b);}
+  });
+  var bgm=[...wrap.querySelectorAll('button')].find(function(b){return b.textContent.indexOf('音樂')>=0;});
+  if(bgm){bgm.removeAttribute('style');bar.insertBefore(bgm,bar.children[2]||null);}
+  var chip=$('toolChip');
+  if(chip){chip.classList.add('in-toolbar');bar.insertBefore(chip,bar.firstChild);}
 })();
 </script>
 </body>
