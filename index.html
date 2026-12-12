@@ -1223,6 +1223,41 @@ if(!window.IS_NATIVE){
     .brand-tag{box-shadow:2.5px 2.5px 0 rgba(0,0,0,.8)}
     .stat,.zone,.mode-toggle,.level-btn,.tab,.act,.card,.stage,.btn,.tool-dock-inner{border-color:#0E0A08}
   }
+
+  /* ===== v4.8 遊戲優先版面：打開就是臉，不是介面 =====
+     第一屏只有一條細 HUD＋滿版遊戲畫面＋底部工具列；
+     分區/模式/任務全部沉到下方捲動區。 */
+  .wrap{padding:0 0 110px;max-width:720px}
+  .brand-bar{display:none}
+  .hud-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+    background:rgba(255,246,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:2px solid rgba(43,33,24,.9)}
+  .hud-logo{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
+  .hud-logo em{font-style:normal;color:var(--accent)}
+  .hud-stats{display:flex;gap:6px;margin-left:auto;overflow:hidden}
+  .hud-pill{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;
+    font-size:12.5px;font-weight:900;white-space:nowrap;box-shadow:2px 2px 0 rgba(43,33,24,.9)}
+  .hud-pill b{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:14px}
+  #play{margin:0;border:none;border-radius:0;box-shadow:none;background:transparent}
+  #play .card-head{display:none}
+  #play .progress-row{padding:8px 14px 0;font-size:12.5px;font-weight:800}
+  #play .progress{margin:4px 14px 0}
+  #play .timerbar{margin:5px 14px 0}
+  .stage-toolbar{padding:8px 14px 0}
+  .stage{margin:8px 0 0;border:none;border-radius:0;box-shadow:none;
+    height:calc(100dvh - 252px);min-height:400px;background:linear-gradient(180deg,#D99E72,#C98A5E)}
+  body.immersive .stage{height:100dvh}
+  #play .actions{padding:12px 14px 2px;display:flex;gap:10px}
+  .stats,.zones,.mode-row,.tabs,.action-row,.fun-row,.vs-card,.ad-banner{margin-left:14px;margin-right:14px}
+  .stats{margin-top:16px}
+  .section-label{margin:20px 16px 2px;font-family:"Baloo 2","Noto Sans TC",sans-serif;
+    font-size:17px;font-weight:800}
+  .section-label small{color:var(--muted);font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:700}
+  @media (prefers-color-scheme: dark){
+    .hud-bar{background:rgba(23,18,16,.88)}
+    .hud-pill{background:var(--card)}
+  }
 </style>
 </head>
 <body>
@@ -1315,7 +1350,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v4.7 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v4.8 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1566,7 +1601,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.7 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.8 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -4811,6 +4846,32 @@ function requestInterstitialAd(){
     '<div class="brand-tag">慢慢擠 · 超舒壓</div>'+
     '<div class="brand-sub">擠痘痘 清粉刺<br>切肥皂 挖耳垢</div>';
   wrap.insertBefore(bar,wrap.firstChild);
+})();
+
+/* v4.8 遊戲優先：HUD 細條＋遊戲卡移到最上面，其餘沉到下方 */
+(function(){
+  var wrap=document.querySelector('.wrap'); if(!wrap)return;
+  var play=$('play');
+  var hud=document.createElement('div'); hud.className='hud-bar';
+  hud.innerHTML='<div class="hud-logo">啵啵<em>舒壓館</em></div>'+
+    '<div class="hud-stats">'+
+    '<span class="hud-pill">⭐ <b id="hudScore">0</b></span>'+
+    '<span class="hud-pill">🔥 <b id="hudCombo">0</b></span>'+
+    '<span class="hud-pill">🪙 <b id="hudCoins">0</b></span>'+
+    '</div>';
+  wrap.insertBefore(hud,wrap.firstChild);
+  if(play)wrap.insertBefore(play,hud.nextSibling);
+  var label=document.createElement('div'); label.className='section-label';
+  label.innerHTML='更多玩法 <small>分區 · 模式 · 任務 · 收藏</small>';
+  var stats=document.querySelector('.stats');
+  if(stats)wrap.insertBefore(label,stats);
+  setInterval(function(){
+    var sc=$('score'),cb=$('combo'),cn=$('coins');
+    if(sc)$('hudScore').textContent=sc.textContent;
+    if(cb)$('hudCombo').textContent=cb.textContent;
+    if(cn)$('hudCoins').textContent=cn.textContent;
+  },400);
+  window.scrollTo(0,0);
 })();
 </script>
 </body>
