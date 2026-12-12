@@ -1048,6 +1048,41 @@ if(!window.IS_NATIVE){
   .view-reset.show{display:block}
   .view-reset:active{transform:scale(.94)}
   body.immersive .view-reset{top:calc(64px + env(safe-area-inset-top,0px));right:32px}
+  /* ===== v3.6：痘痘埋在皮膚裡 —— 腫脹組織由皮膚下隆起，不是貼上去的圓球 =====
+     基底比高更寬（腫脹向四周擴散）、發炎核心偏心、邊緣長時間漸層融進膚色、
+     毛孔紋理覆蓋整個隆起、膿頭在薄皮下（粉紅邊圈＋半透明）、紅暈斑駁不規則。 */
+  .pimple .halo{opacity:.8;
+    background:
+      radial-gradient(ellipse 46% 38% at 42% 44%, rgba(178,52,30,.20), rgba(178,52,30,0) 70%),
+      radial-gradient(ellipse 58% 50% at 58% 58%, rgba(196,84,48,.15), rgba(196,84,48,0) 72%),
+      radial-gradient(circle at 50% 50%, rgba(205,110,70,.09), rgba(205,110,70,0) 74%);
+    -webkit-mask-image:radial-gradient(circle,#000 46%,transparent 88%);
+    mask-image:radial-gradient(circle,#000 46%,transparent 88%)}
+  .pimple .base{
+    background:
+      radial-gradient(ellipse 52% 34% at 34% 22%, rgba(255,244,228,.62), rgba(255,244,228,0) 64%),
+      radial-gradient(ellipse 44% 40% at 46% 42%, rgba(172,52,34,.38) 0%, rgba(184,68,44,.22) 46%, rgba(192,88,58,0) 74%),
+      radial-gradient(ellipse 68% 60% at 54% 56%, rgba(200,100,66,.24) 0%, rgba(206,122,84,.11) 52%, rgba(212,142,104,0) 80%),
+      radial-gradient(ellipse 88% 80% at 48% 46%, rgba(218,156,118,.58) 0%, rgba(206,140,102,.40) 48%, rgba(198,128,94,.14) 76%, rgba(198,128,94,0) 94%);
+    background-size:100% 100%,100% 100%,100% 100%,100% 100%;
+    -webkit-mask-image:radial-gradient(ellipse 74% 70% at 50% 50%,#000 38%,transparent 98%);
+    mask-image:radial-gradient(ellipse 74% 70% at 50% 50%,#000 38%,transparent 98%);
+    box-shadow:inset 0 -14px 24px rgba(96,36,16,.30), inset 0 10px 20px rgba(255,238,216,.40)}
+  .pimple.gross .base{
+    background:
+      radial-gradient(ellipse 52% 34% at 34% 22%, rgba(255,240,218,.5), rgba(255,240,218,0) 64%),
+      radial-gradient(ellipse 46% 42% at 46% 42%, rgba(148,28,24,.66) 0%, rgba(168,40,30,.44) 46%, rgba(182,64,42,0) 74%),
+      radial-gradient(ellipse 70% 62% at 54% 56%, rgba(190,68,42,.44) 0%, rgba(200,94,60,.20) 52%, rgba(208,122,84,0) 80%),
+      radial-gradient(ellipse 88% 80% at 48% 46%, rgba(220,150,110,.62) 0%, rgba(208,132,94,.44) 48%, rgba(198,118,84,.16) 76%, rgba(198,118,84,0) 94%);
+    background-size:100% 100%,100% 100%,100% 100%,100% 100%}
+  .pimple .head{
+    background:radial-gradient(ellipse 80% 90% at 44% 36%, rgba(255,246,220,.96) 0%, rgba(242,223,172,.88) 40%, rgba(234,196,128,.62) 62%, rgba(222,152,112,.28) 80%, rgba(214,124,92,0) 95%);
+    -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 96%);
+    mask-image:radial-gradient(circle,#000 62%,transparent 96%);
+    box-shadow:inset 0 -4px 7px rgba(150,90,40,.42), inset 0 2px 3px rgba(255,255,255,.8), 0 0 0 2px rgba(206,96,64,.20)}
+  .pimple.gross .head{
+    background:radial-gradient(circle at 44% 36%, #F8FBD2 0%, #E2ECA8 34%, rgba(196,214,110,.92) 54%, rgba(190,150,90,.55) 74%, rgba(180,110,80,0) 94%)}
+  .pimple .head::after{left:26%;top:16%;width:24%;height:16%;background:rgba(255,255,255,.9);filter:blur(1.2px)}
 </style>
 </head>
 <body>
@@ -1140,7 +1175,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v3.5 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v3.6 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1388,7 +1423,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v3.5 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v3.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -2244,6 +2279,21 @@ function buildPimple(){
   cleared=0; levelGain=0; revived=false;
   buildFace(); decorateSkin();
   var placedPts=[];
+  var clusterAnchors=[];
+  for(var ca=0;ca<2;ca++)
+    clusterAnchors.push(faceZonePoint([['forehead',.4],['cheekL',.25],['cheekR',.25],['nose',.1]],{hw:20,up:20,dn:20}));
+  function clusterPoint(size){
+    var a=clusterAnchors[Math.floor(Math.random()*clusterAnchors.length)];
+    var b=faceBox(); if(!b) return null;
+    for(var t=0;t<24;t++){
+      var x=a.x+(Math.random()+Math.random()-1)*11;
+      var y=a.y+(Math.random()+Math.random()-1)*10;
+      if(x<4||x>96||y<5||y>95) continue;
+      var fx=(x/100*b.sw-b.x)/b.w, fy=(y/100*b.sh-b.y)/b.h;
+      if(skinOK(fx,fy)) return {x:x,y:y};
+    }
+    return null;
+  }
   for(var i=0;i<total;i++){
     var r=Math.random(), size;
     var bigP=Math.min(.55,.18+lv*.02), medP=.38;
@@ -2254,18 +2304,19 @@ function buildPimple(){
     var pts=golden?100:(size===52?30:(size===38?20:10));
     var need=golden?3:(size===52?(2+(lv>=10?1:0)):(size===38&&lv>=6?2:1));
     var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'')+(gross?' gross':'');
-    var fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]],{hw:size/2,up:size/2,dn:size/2});
+    var fp=(!golden&&Math.random()<.55)?clusterPoint(size):null;
+    if(!fp)fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]],{hw:size/2,up:size/2,dn:size/2});
     for(var t=0;t<10;t++){
-      var tooClose=placedPts.some(function(p){ var dx=(p.x-fp.x)*.75, dy=p.y-fp.y; return Math.sqrt(dx*dx+dy*dy)<8.5; });
+      var tooClose=placedPts.some(function(p){ var dx=(p.x-fp.x)*.75, dy=p.y-fp.y; return Math.sqrt(dx*dx+dy*dy)<6.8; });
       if(!tooClose) break;
       fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]],{hw:size/2,up:size/2,dn:size/2});
     }
     placedPts.push(fp);
     el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
     var br=function(){return Math.round(42+Math.random()*16)};
-    var baseStyle='width:'+size+'px;height:'+size+'px;border-radius:'+br()+'% '+br()+'% '+br()+'% '+br()+'%/'+br()+'% '+br()+'% '+br()+'% '+br()+'%'+(golden?'':';filter:hue-rotate('+Math.round(Math.random()*12-6)+'deg) saturate('+(0.92+Math.random()*0.16).toFixed(2)+')');
+    var baseStyle='width:'+Math.round(size*1.3)+'px;height:'+Math.round(size*1.04)+'px;border-radius:'+br()+'% '+br()+'% '+br()+'% '+br()+'%/'+br()+'% '+br()+'% '+br()+'% '+br()+'%'+(golden?'':';filter:hue-rotate('+Math.round(Math.random()*12-6)+'deg) saturate('+(0.92+Math.random()*0.16).toFixed(2)+')');
     el.style.setProperty('--rot',Math.round(Math.random()*50-25)+'deg');
-    el.innerHTML='<div class="halo" style="width:'+Math.round(size*1.9)+'px;height:'+Math.round(size*1.9)+'px"></div><div class="base" style="'+baseStyle+'"><div class="head" style="width:'+Math.round(size*(gross?.52:.44))+'px;height:'+Math.round(size*(gross?.52:.44))+'px"></div></div>'+
+    el.innerHTML='<div class="halo" style="width:'+Math.round(size*2.7)+'px;height:'+Math.round(size*2.4)+'px;border-radius:'+br()+'% '+br()+'% '+br()+'% '+br()+'%/'+br()+'% '+br()+'% '+br()+'% '+br()+'%;transform:translate(-50%,-50%) rotate('+Math.round(Math.random()*70-35)+'deg)"></div><div class="base" style="'+baseStyle+'"><div class="head" style="width:'+Math.round(size*(gross?.44:.36))+'px;height:'+Math.round(size*(gross?.30:.24))+'px;margin-left:'+Math.round(rnd(-4,4))+'px;margin-top:'+Math.round(rnd(-3,2))+'px"></div></div>'+
       (need>1?'<span class="need-badge">×'+need+'</span>':'');
     el._need=need; el._pts=pts; el._golden=golden; el._done=0;
     (function(el){
