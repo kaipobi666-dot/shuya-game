@@ -1033,6 +1033,21 @@ if(!window.IS_NATIVE){
   /* 清完一輪的亮光回饋 */
   @keyframes clearedGlow{0%{filter:brightness(1)}40%{filter:brightness(1.2) saturate(1.12)}100%{filter:brightness(1)}}
   .stage.cleared-shine{animation:clearedGlow .9s ease-out}
+  /* ===== v3.4：一般模式臉也滿版 —— 照片臉邊到邊填滿舞台卡片，不再橢圓＋桃色底 ===== */
+  .face3d.photo{width:104%;height:auto;max-width:none;top:50%;
+    -webkit-mask-image:none;mask-image:none;border-radius:0}
+  body.immersive .face3d.photo{width:auto;height:96%;top:43%}
+  .stage.skin.photo-face{background:#2A1A12}
+  /* ===== v3.5：放大＋拖曳移動整張臉（所有模式通用） ===== */
+  .stage{transform-origin:0 0;touch-action:none}
+  .stage.zoom,.stage.pinch-zoom{transform:none}
+  .view-reset{position:absolute;top:64px;right:24px;z-index:11;display:none;
+    border:1px solid rgba(255,255,255,.35);background:rgba(43,33,24,.72);color:#FFF6EC;
+    border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;cursor:pointer;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(60,30,0,.28)}
+  .view-reset.show{display:block}
+  .view-reset:active{transform:scale(.94)}
+  body.immersive .view-reset{top:calc(64px + env(safe-area-inset-top,0px));right:32px}
 </style>
 </head>
 <body>
@@ -1079,7 +1094,7 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
+    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
     <div class="actions">
       <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
       <button class="btn primary" id="hintBtn">💡 小提示</button>
@@ -1125,7 +1140,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v3.3 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v3.5 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1373,7 +1388,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v3.3 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v3.5 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1496,7 +1511,7 @@ var ZONES={
   toy:{games:['spinner','slime','popit','squish','keys','switches','spring']}
 };
 var GAMES={
-  pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'雙指捏住痘痘兩側往內擠，一次擠爆！點按也可以，大痘痘 30 分，黃金痘痘 100 分。',reset:'↺ 換一張臉'},
+  pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'雙指捏住痘痘兩側往內擠，一次擠爆！雙指張開放大、拖曳移動整張臉、雙擊縮放。大痘痘 30 分，黃金痘痘 100 分。',reset:'↺ 換一張臉'},
   blackhead:{icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'深色粉刺需要鑷子；連續擠中 5 顆以上連擊分數翻倍。',reset:'↺ 換一張臉'},
   hair:{icon:'〰️',tab:'拔毛',sub:'連根拔起',title:'拔毛',desc:'雜毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'粗毛 20 分、細毛 10 分，全部拔完皮膚超光滑。',reset:'↺ 換一張臉'},
   tartar:{icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'同一塊結石連刮 3 下就會整塊掉下來。',reset:'↺ 換一排牙'},
@@ -1834,9 +1849,8 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
   var hw0=(opt.hw||0)/b.w, up0=(opt.up||0)/b.h, dn0=(opt.dn||0)/b.h;
   var immersive=document.body.classList.contains('immersive');
   function vis(fx,fy){
-    if(!immersive) return true;
     var sx=(b.x+fx*b.w)/b.sw*100, sy=(b.y+fy*b.h)/b.sh*100;
-    return sx>4&&sx<96&&sy>6&&sy<76;
+    return immersive ? (sx>4&&sx<96&&sy>6&&sy<76) : (sx>3&&sx<97&&sy>4&&sy<96);
   }
   function okAt(fx,fy,s){
     /* 邊距框比元素本身大一圈，只查邊距框四角會漏掉「邊距角在禁區外、
@@ -2289,8 +2303,8 @@ function grimace(){
 }
 /* 推進鏡頭：爆開瞬間舞台微微放大，像鏡頭推近皮膚 */
 function camPush(){
-  stage.classList.add('zoom');
-  setTimeout(function(){ stage.classList.remove('zoom'); },350);
+  _viewExtra=1.035; applyView();
+  setTimeout(function(){ _viewExtra=1; applyView(); },350);
 }
 /* 痛叫：隨機一句真人男聲（啊！／哎喲！／痛啊！），跟著音效開關 */
 var CRY_FILES=['cry1.mp3','cry2.mp3','cry3.mp3'];
@@ -2360,22 +2374,110 @@ function doPop(el){
    單指點按照舊（大顆要按多次）；雙指捏是「真的用手擠」，壓力到頂直接爆。
    捏的過程鏡頭推近＋景深暗角加深，震動隨壓力增強（支援的裝置）。 */
 var _pointers=new Map(), _pinch=null;
-function _stageXY(e){ var r=stage.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+/* v3.5 視角：拖曳平移＋雙指張開放大＋雙擊縮放，整張臉/場景自由移動。
+   雙指往內捏＝擠痘痘（原有），往外張＝放大；單指拖曳空白處＝移動畫面。 */
+var _view={s:1,tx:0,ty:0}, _viewExtra=1, _gesture=null, _pan=null, _lastTap=null;
+function applyView(){
+  var se=_view.s*_viewExtra, W=stage.offsetWidth, H=stage.offsetHeight;
+  var txe=_view.tx+(_view.s-se)*W/2, tye=_view.ty+(_view.s-se)*H/2;
+  stage.style.transform='translate('+txe+'px,'+tye+'px) scale('+se+')';
+  var rb=$('viewReset'); if(rb)rb.classList.toggle('show',_view.s>1.05);
+}
+function clampView(){
+  var W=stage.offsetWidth, H=stage.offsetHeight;
+  _view.s=Math.max(1,Math.min(2.8,_view.s));
+  _view.tx=Math.max(W*(1-_view.s),Math.min(0,_view.tx));
+  _view.ty=Math.max(H*(1-_view.s),Math.min(0,_view.ty));
+}
+function resetView(animate){
+  _view={s:1,tx:0,ty:0};
+  stage.style.transition=animate?'transform .3s ease':'none';
+  applyView();
+  if(animate)setTimeout(function(){stage.style.transition='';},320);
+}
+function zoomAround(cx,cy,newS){
+  var r=stage.getBoundingClientRect();
+  var layoutLeft=r.left-_view.tx, layoutTop=r.top-_view.ty;
+  var px=(cx-layoutLeft-_view.tx)/_view.s, py=(cy-layoutTop-_view.ty)/_view.s;
+  _view.s=Math.max(1,Math.min(2.8,newS));
+  _view.tx=cx-layoutLeft-_view.s*px;
+  _view.ty=cy-layoutTop-_view.s*py;
+  clampView(); applyView();
+}
+function _stageXY(e){
+  var r=stage.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width*stage.offsetWidth,
+          y:(e.clientY-r.top)/r.height*stage.offsetHeight,
+          cx:e.clientX, cy:e.clientY};
+}
+function _interactive(t){ return t&&t.closest&&t.closest('.pimple,.bh,.hair,.tartar,.fx-target,.bubble,button'); }
 stage.addEventListener('pointerdown',function(e){
   _pointers.set(e.pointerId,_stageXY(e));
-  if(_pointers.size===2 && !_pinch) startPinch();
+  stage.style.transition='none';
+  if(_pointers.size===2){
+    var pts=[..._pointers.values()];
+    _gesture={mode:null,
+      startDist:Math.hypot(pts[0].cx-pts[1].cx,pts[0].cy-pts[1].cy),
+      startMid:{x:(pts[0].cx+pts[1].cx)/2,y:(pts[0].cy+pts[1].cy)/2},
+      view0:{s:_view.s,tx:_view.tx,ty:_view.ty}};
+    _pan=null;
+  }else if(_pointers.size===1&&!_interactive(e.target)){
+    _pan={id:e.pointerId,startX:e.clientX,startY:e.clientY,tx0:_view.tx,ty0:_view.ty,moved:false};
+  }
 });
 window.addEventListener('pointermove',function(e){
   if(!_pointers.has(e.pointerId))return;
   _pointers.set(e.pointerId,_stageXY(e));
-  if(_pinch) updatePinch();
+  if(_pointers.size===2&&_gesture){
+    var pts=[..._pointers.values()];
+    var dist=Math.hypot(pts[0].cx-pts[1].cx,pts[0].cy-pts[1].cy);
+    var mid={x:(pts[0].cx+pts[1].cx)/2,y:(pts[0].cy+pts[1].cy)/2};
+    if(!_gesture.mode&&Math.abs(dist-_gesture.startDist)>14){
+      _gesture.mode=dist>_gesture.startDist?'zoom':'squeeze';
+      if(_gesture.mode==='squeeze') startPinch();
+    }
+    if(_gesture.mode==='zoom'){
+      _view.s=_gesture.view0.s; _view.tx=_gesture.view0.tx; _view.ty=_gesture.view0.ty;
+      zoomAround(_gesture.startMid.x,_gesture.startMid.y,_gesture.view0.s*dist/_gesture.startDist);
+      _view.tx+=mid.x-_gesture.startMid.x; _view.ty+=mid.y-_gesture.startMid.y;
+      clampView(); applyView();
+    }else if(_gesture.mode==='squeeze'&&_pinch){
+      updatePinch();
+    }
+  }else if(_pan&&e.pointerId===_pan.id){
+    var dx=e.clientX-_pan.startX, dy=e.clientY-_pan.startY;
+    if(Math.abs(dx)+Math.abs(dy)>7)_pan.moved=true;
+    if(_pan.moved){
+      _view.tx=_pan.tx0+dx; _view.ty=_pan.ty0+dy;
+      clampView(); applyView();
+    }
+  }
 },{passive:true});
 function _pointerEnd(e){
+  var wasPan=_pan&&e.pointerId===_pan.id?_pan:null;
   _pointers.delete(e.pointerId);
-  if(_pinch && _pointers.size<2) endPinch(false);
+  if(_pinch&&_pointers.size<2)endPinch(false);
+  if(_pointers.size<2)_gesture=null;
+  if(wasPan){
+    _pan=null;
+    if(!wasPan.moved&&e.type==='pointerup'){
+      var now=Date.now();
+      if(_lastTap&&now-_lastTap.t<340&&Math.hypot(e.clientX-_lastTap.x,e.clientY-_lastTap.y)<52){
+        _lastTap=null;
+        stage.style.transition='transform .3s ease';
+        if(_view.s>1.05)resetView(true);
+        else zoomAround(e.clientX,e.clientY,2);
+        setTimeout(function(){stage.style.transition='';},320);
+      }else{
+        _lastTap={t:now,x:e.clientX,y:e.clientY};
+      }
+    }
+  }
+  if(_pointers.size===0)stage.style.transition='';
 }
 window.addEventListener('pointerup',_pointerEnd);
 window.addEventListener('pointercancel',_pointerEnd);
+$('viewReset').addEventListener('click',function(){ resetView(true); });
 function startPinch(){
   if(!stage.classList.contains('skin'))return;
   var pts=[..._pointers.values()];
@@ -2386,7 +2488,7 @@ function startPinch(){
     if(d<bestD){bestD=d;best=el;}
   });
   if(!best||bestD>120)return;
-  var dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+  var dist=_gesture?_gesture.startDist/_view.s:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
   var dents=pts.map(function(p){
     var d=document.createElement('div'); d.className='dent pinch-dent';
     d.style.left=p.x+'px'; d.style.top=p.y+'px'; stage.appendChild(d); return d;
@@ -2394,14 +2496,14 @@ function startPinch(){
   _pinch={el:best,startDist:dist,dents:dents,ticks:0};
   best.classList.remove('pressing'); best.classList.add('pinching');
   best.style.setProperty('--press','0');
-  stage.classList.add('pinch-zoom');
+  stage.classList.add('pinch-zoom'); _viewExtra=1.055; applyView();
   sndPress();
 }
 function updatePinch(){
   var pts=[..._pointers.values()];
   if(pts.length<2)return;
   var dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-  var denom=Math.max(38,_pinch.startDist*0.5);
+  var denom=Math.max(38/_view.s,_pinch.startDist*0.5);
   var press=Math.max(0,Math.min(1,(_pinch.startDist-dist)/denom));
   _pinch.el.style.setProperty('--press',press.toFixed(3));
   _pinch.dents.forEach(function(d,i){ d.style.left=pts[i].x+'px'; d.style.top=pts[i].y+'px'; });
@@ -2412,7 +2514,7 @@ function updatePinch(){
 function endPinch(popped){
   var p=_pinch; _pinch=null;
   p.dents.forEach(function(d){ d.remove(); });
-  stage.classList.remove('pinch-zoom');
+  stage.classList.remove('pinch-zoom'); _viewExtra=1; applyView();
   if(popped){ doPop(p.el); }
   else{
     p.el.classList.remove('pinching');
@@ -2423,7 +2525,7 @@ function endPinch(popped){
 /* ===== v3.1 全螢幕沉浸模式：臉佔滿畫面＋極簡 HUD＋3D 視差（指標／陀螺儀） ===== */
 var _immersive=false, _gyroOn=false;
 function setImmersive(on){
-  _immersive=on;
+  _immersive=on; resetView(false);
   document.body.classList.toggle('immersive',on);
   if(on){
     /* 滿版後臉放大溢出畫面：把跑到畫面外／工具列下的痘痘搬回可見皮膚 */
@@ -3161,7 +3263,7 @@ function renderTabs(){
   });
 }
 function loadGame(key){
-  current=key; combo=0; refreshStats();
+  current=key; combo=0; refreshStats(); resetView(false);
   $('gameTitle').textContent=GAMES[key].title;
   $('gameDesc').textContent=GAMES[key].desc;
   $('resetBtn').textContent=GAMES[key].reset;
