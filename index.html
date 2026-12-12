@@ -8,12 +8,12 @@
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-<meta name="apple-mobile-web-app-title" content="遊戲舒壓"/>
+<meta name="apple-mobile-web-app-title" content="啵啵舒壓館"/>
 <link rel="icon" href="data:,"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"/>
-<title>遊戲舒壓 App</title>
+<title>啵啵舒壓館 · 遊戲舒壓 App</title>
 <!-- Google AdSense（網頁版專用，發佈商 ca-pub-6187255672771396）
      App 版（Capacitor 原生環境）不載入 AdSense，改用 Google AdMob
      （@capacitor-community/admob 插件，於打包階段接橫幅／插頁／獎勵廣告）。 -->
@@ -205,6 +205,16 @@ if(!window.IS_NATIVE){
   .vr-exit{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:61;display:none}
   body.vr-on .vr-exit{display:block}
   .win-grade{font-size:15px;font-weight:900;color:#B5721F;margin:2px 0 6px}
+  @keyframes stageShake{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-2px)}50%{transform:translate(-3px,1px)}75%{transform:translate(2px,2px)}}
+  .stage-wrap.shake{animation:stageShake .28s ease}
+  .stage-wrap.combo-glow{box-shadow:0 0 0 3px rgba(245,197,66,.85),0 0 34px rgba(245,197,66,.65);border-radius:22px}
+  .golden-flash{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,233,168,.95),rgba(245,197,66,.45) 45%,transparent 72%);animation:goldFlash .8s ease-out forwards}
+  @keyframes goldFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+  .coach-ring{position:absolute;width:86px;height:86px;transform:translate(-50%,-50%);border:4px solid #FFD93C;border-radius:50%;z-index:9;pointer-events:none;animation:coachPulse 1s ease-in-out infinite;box-shadow:0 0 0 6px rgba(255,217,60,.3)}
+  @keyframes coachPulse{0%,100%{scale:1;opacity:1}50%{scale:1.18;opacity:.65}}
+  .coach-tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;background:rgba(38,28,22,.88);color:#fff;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:900;white-space:nowrap;pointer-events:none}
+  .col-bar{height:12px;background:rgba(0,0,0,.1);border-radius:999px;overflow:hidden;margin:8px 0}
+  .col-bar i{display:block;height:100%;background:linear-gradient(90deg,#F5C542,#FF8A5C);border-radius:999px;transition:width .4s}
   .stage.face-clean .pimple .base{filter:saturate(.72) brightness(1.07)}
   .stage.face-clean .pimple .head{opacity:.92}
   .paste-press{position:absolute;inset:0;background:transparent;border:0;z-index:5;cursor:pointer;touch-action:none}
@@ -1214,7 +1224,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v4.3 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v4.4 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1289,7 +1299,7 @@ if(!window.IS_NATIVE){
   <div class="modal">
     <button class="close-x" data-close="collectionOverlay">✕</button>
     <h2>🏆 收藏圖鑑</h2>
-    <p id="collectionSummary"></p>
+    <p id="collectionSummary"></p><div class="col-bar"><i id="colBarFill" style="width:0%"></i></div><button class="btn gold" id="colRewardBtn" style="width:100%;margin-bottom:8px;display:none">🎁 領取圖鑑獎勵</button>
     <div class="col-tabs" id="colTabs">
       <button data-col="tools" class="on">🛠️ 工具</button>
       <button data-col="skins">🎨 皮膚</button>
@@ -1446,7 +1456,7 @@ if(!window.IS_NATIVE){
     <div class="big">📤</div>
     <h2>分享你的舒壓成績</h2>
     <p id="shareText"></p>
-    <button class="btn gold" id="shareGiftBtn" style="width:100%;margin-bottom:10px" disabled>🎁 分享後領禮包 +30 幣</button>
+    <button class="btn gold" id="shareGiftBtn" style="width:100%;margin-bottom:10px" disabled>🎁 分享後領禮包 +30 幣</button><button class="btn primary" id="shareImgBtn" style="width:100%;margin-bottom:10px">🖼️ 產生戰績圖分享</button>
     <div class="share-links">
       <a id="shareLine" target="_blank" rel="noopener">LINE</a>
       <a id="shareThreads" target="_blank" rel="noopener">Threads</a>
@@ -1465,7 +1475,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.3 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.4 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1529,7 +1539,7 @@ var CHAPTERS=[
 var TOOLS=[
   {id:'finger',icon:'👆',name:'手指',power:0,unlockLevel:0,cost:0,desc:'最原始的舒壓手感，雙指一捏就爆。'},
   {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
-  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:2,cost:60,desc:'大顆痘痘一壓就爆，黃金痘痘也輕鬆，卡關時最實用。'},
+  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:2,cost:45,desc:'大顆痘痘一壓就爆，黃金痘痘也輕鬆，卡關時最實用。'},
   {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:4,cost:120,desc:'毛孔全開，全部一壓搞定。'},
   {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:7,cost:220,desc:'範圍清除，連旁邊的一起清掉，卡關救星。'}
 ];
@@ -1637,10 +1647,17 @@ function noiseSweep(dur,f0,f1,vol){
   var g=c.createGain(); g.gain.value=vol||.2;
   s.connect(f); f.connect(g); g.connect(c.destination); s.start();
 }
-function sndPop(big){ /* wet burst: pressure build, then splat */
+function sndPop(tier){ /* 啵聲分層：小顆清脆、大顆低沉濕潤、黃金琶音 */
+  var big=tier>=2;
   noiseSweep(.07,900,2400,.10);
-  setTimeout(function(){ noiseBurst(.10, big?620:980, .34); noiseSweep(.16, big?500:760, 160, .22); tone(big?280:400,70,.13,'square',.11); tone(big?140:190,60,.16,'sine',.20); },55);
-  vib(big?[14,26,42]:[10,20,24]);
+  setTimeout(function(){
+    noiseBurst(.10, big?560:980, .38);
+    noiseSweep(.18, big?460:760, 140, .26);
+    tone(big?250:420,65,.14,'square',.12);
+    tone(big?120:200,55,.17,'sine',.22);
+    if(tier>=3){[660,880,1174,1568].forEach(function(f,i){setTimeout(function(){tone(f,f,.16,'sine',.14);},i*70);});}
+  },55);
+  vib(tier>=3?[30,40,60,40,80]:(big?[16,28,46]:[10,20,26]));
 }
 function sndPress(){ /* skin creak while squeezing a tough one */
   noiseSweep(.16,240,620,.16); tone(120,240,.14,'sine',.07); vib(8);
@@ -1688,11 +1705,16 @@ function addScore(base,x,y){
   score+=pts; levelGain+=pts;
   relief=Math.min(100,relief+2);
   if(combo===10||combo===25||combo===50){ var fever=combo===10?5:(combo===25?15:40); coins+=fever; showToast('🔥 '+combo+' 連擊獎勵 +'+fever+' 幣！'); }
+  var wrap=$('stageWrap');
+  if(wrap){
+    wrap.classList.toggle('combo-glow',combo>=5);
+    if(combo>=5&&combo%5===0){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake');vib([12,30,18]);}
+  }
   var title=comboTitleFor(combo);
   if(title && comboTitleFor(combo-1)!==title && combo>=5) showToast(title+'！'+combo+' 連擊');
   refreshStats(); checkAchievements();
   clearTimeout(comboDecayId);
-  comboDecayId=setTimeout(function(){ combo=0; refreshStats(); },5000);
+  comboDecayId=setTimeout(function(){ combo=0; var w=$('stageWrap'); if(w)w.classList.remove('combo-glow'); refreshStats(); },5000);
   if(x!==undefined){ var s=document.createElement('span'); s.className='combo-pop'; s.style.left=x+'px'; s.style.top=y+'px'; s.textContent='+'+pts+(mult>1?' x'+mult:''); stage.appendChild(s); setTimeout(function(){s.remove()},720); }
   if(typeof checkFriendChallenge==='function')checkFriendChallenge();
   saveGame();
@@ -1897,7 +1919,7 @@ function buildFace(){
   var f=document.createElement('div'); f.className='face3d'+(selectedSkin==='peach'?' photo':'');
   if(selectedSkin==='peach')f.style.backgroundImage='url('+_curFace.img+')';
   stage.classList.toggle('face-clean',_curFace.name==='小美');
-  if(mode==='challenge')showToast('🧖 新客人：'+_curFace.name+'，幫他清乾淨！');
+  if(mode==='challenge')showToast('🧖 新客人：'+_curFace.name+' · '+levelTheme().name);
   _quality={wiped:0,residue:0,releases:0,pops:0}; _beforeSnapshot=[];
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
@@ -2359,8 +2381,9 @@ function buildPimple(){
     var r=Math.random(), size;
     var bigP=Math.min(.55,.18+lv*.02), medP=.38;
     if(r<bigP)size=52; else if(r<bigP+medP)size=38; else size=26;
-    var golden=lv>=3&&Math.random()<.05;
-    var gross=!golden&&Math.random()<.35;
+    var theme=levelTheme();
+    var golden=lv>=3&&Math.random()<(theme.id==='golden'?.22:.05);
+    var gross=!golden&&Math.random()<(theme.id==='outbreak'?.6:.35);
     if(golden)size=52;
     var pts=golden?100:(size===52?30:(size===38?20:10));
     var need=golden?3:(size===52?(2+(lv>=10?1:0)):(size===38&&lv>=6?2:1));
@@ -2442,6 +2465,14 @@ var _blinkImg=new Image(); _blinkImg.src='face-blink.jpg';
    輕點也有效（一次推進一截），雙指捏的壓力決定擠出速度。 */
 var _sq=null;
 var _quality={wiped:0,residue:0,releases:0,pops:0};
+var LEVEL_THEMES=[
+ {id:'outbreak',name:'🌋 青春痘大爆發',desc:'膿包特別多，擠到手軟'},
+ {id:'blackhead',name:'⚫ 黑頭專場',desc:'粉刺模式加倍爽'},
+ {id:'golden',name:'🌟 黃金痘挑戰',desc:'黃金痘出現率大增'},
+ {id:'deep',name:'🔬 深層清潔',desc:'慢慢擠，清到最乾淨'},
+ {id:'oily',name:'✨ 油光滿面',desc:'客人今天特別油'}
+];
+function levelTheme(){ return LEVEL_THEMES[(level-1)%LEVEL_THEMES.length]; }
 var _beforeSnapshot=[];
 function squeezeNeedMs(el){
   var base=el._golden?3000:(el._size>=52?2400:(el._size>=38?1700:1150));
@@ -2514,10 +2545,15 @@ function popPimple(el,e){
 function doPop(el){
   if(el.classList.contains('popping'))return;
   var cx=el.offsetLeft, cy=el.offsetTop;
-  sndPop(el._pts>=30);
+  sndPop(el._golden?3:(el._size>=52?2:(el._size>=38?1:0)));
   setTimeout(function(){
     el.classList.remove('pressing','pinching'); el.style.removeProperty('--press'); el.classList.add('popping');
-    burst(cx,cy,el._golden?18:(el._pts>=30?14:9),el._golden?'#FFD93C':'#D8C93A');
+    burst(cx,cy,el._golden?42:(el._pts>=30?22:13),el._golden?'#FFD93C':'#D8C93A');
+    if(el._golden){
+      var gf=document.createElement('div'); gf.className='golden-flash'; stage.appendChild(gf);
+      setTimeout(function(){gf.remove();},820);
+      showToast('🌟 黃金痘爆開！');
+    }
     splash(cx,cy,el._pts>=30);
     var hole=document.createElement('div'); hole.className='hole';
     var hb=el.querySelector('.base'); var hw=hb?hb.offsetWidth:26;
@@ -3693,6 +3729,21 @@ $('levelBtn').addEventListener('click',function(){ renderLevelMap(); openOverlay
 /* ================= Collection ================= */
 var colTab='tools';
 function renderCollection(){
+  setTimeout(function(){
+    var pct=0;
+    try{
+      var ach=ACHIEVEMENTS.filter(function(a){return a.check();}).length;
+      pct=Math.round(ach/ACHIEVEMENTS.length*100);
+    }catch(e){}
+    var fill=$('colBarFill'); if(fill)fill.style.width=pct+'%';
+    var btn=$('colRewardBtn');
+    if(btn){
+      var claimed50=localStorage.getItem('colReward50'), claimed100=localStorage.getItem('colReward100');
+      if(pct>=100&&!claimed100){btn.style.display='';btn.textContent='🎁 圖鑑全收集！領取 +200 幣';btn.onclick=function(){localStorage.setItem('colReward100','1');addCoins(200,true);btn.style.display='none';showToast('🏆 圖鑑全收集 +200 幣');};}
+      else if(pct>=50&&!claimed50){btn.style.display='';btn.textContent='🎁 圖鑑完成一半！領取 +80 幣';btn.onclick=function(){localStorage.setItem('colReward50','1');addCoins(80,true);btn.style.display='none';showToast('🏆 圖鑑獎勵 +80 幣');};}
+      else btn.style.display='none';
+    }
+  },30);
   var grid=$('colGrid'); grid.innerHTML='';
   var owned=0, all=0;
   if(colTab==='tools'){
@@ -4498,6 +4549,61 @@ function requestInterstitialAd(){
     var play=$('play');
     if(play)play.scrollIntoView({behavior:'smooth',block:'start'});
   },600);
+})();
+
+/* v4.4 新手第一分鐘引導＋戰績圖 */
+(function(){
+  var imgBtn=$('shareImgBtn');
+  if(imgBtn)imgBtn.addEventListener('click',function(){
+    var c=document.createElement('canvas'); c.width=800; c.height=1000;
+    var g=c.getContext('2d');
+    var grad=g.createLinearGradient(0,0,0,1000);
+    grad.addColorStop(0,'#FFE7C6'); grad.addColorStop(1,'#FFC48F');
+    g.fillStyle=grad; g.fillRect(0,0,800,1000);
+    g.fillStyle='#7A3B12'; g.textAlign='center';
+    g.font='900 64px sans-serif'; g.fillText('啵啵舒壓館',400,150);
+    g.font='900 120px sans-serif'; g.fillText(score.toLocaleString(),400,380);
+    g.font='700 44px sans-serif'; g.fillText('分數 SCORE',400,450);
+    g.font='800 52px sans-serif';
+    g.fillText('第 '+level+' 關 · 最高連擊 '+stats.comboMax,400,580);
+    g.fillText('舒壓值 '+relief+'% · 舒壓幣 '+coins,400,670);
+    g.font='700 40px sans-serif'; g.fillStyle='#A85B1E';
+    g.fillText('擠痘痘 · 清粉刺 · 切肥皂',400,800);
+    g.fillText('慢慢擠，看膿流出來，超舒壓',400,870);
+    var a=document.createElement('a');
+    a.download='popo-shuya-score.png';
+    a.href=c.toDataURL('image/png');
+    a.click();
+    showToast('🖼️ 戰績圖已產生，分享給朋友挑戰你！');
+  });
+  if(localStorage.getItem('coachDone'))return;
+  setTimeout(function(){
+    if(current!=='pimple')return;
+    var els=[...stage.querySelectorAll('.pimple')];
+    if(!els.length)return;
+    var big=els.reduce(function(a,b){return (b._size||0)>(a._size||0)?b:a;});
+    var ring=document.createElement('div'); ring.className='coach-ring';
+    ring.style.left=big.style.left; ring.style.top=big.style.top;
+    var tip=document.createElement('div'); tip.className='coach-tip';
+    tip.textContent='👆 按住這顆大白頭，慢慢擠不要放';
+    stage.appendChild(ring); stage.appendChild(tip);
+    var step=1;
+    var iv=setInterval(function(){
+      if(step===1&&_quality.pops>=1){
+        step=2;
+        tip.textContent='🧻 膿流出來了！點膿漬擦乾淨';
+        var res=stage.querySelector('.residue');
+        if(res){ring.style.left=res.style.left;ring.style.top=res.style.top;}
+      }else if(step===2&&_quality.wiped>=1){
+        clearInterval(iv);
+        ring.remove(); tip.remove();
+        localStorage.setItem('coachDone','1');
+        addCoins(20,true);
+        showToast('🎉 你學會了！新手禮包 +20 幣，繼續擠滿整張臉');
+      }
+    },400);
+    setTimeout(function(){clearInterval(iv);ring.remove();tip.remove();},60000);
+  },1200);
 })();
 </script>
 </body>
