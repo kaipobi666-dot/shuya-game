@@ -957,6 +957,82 @@ if(!window.IS_NATIVE){
   .pimple.shrink1{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.9)}
   .pimple.shrink2{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.8)}
   .bh{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px)));transition:transform .2s ease-out}
+  /* ===== v3.2：沉浸模式臉滿版 —— 拿掉橢圓遮罩，臉邊到邊填滿畫面 =====
+     臉維持 4/5 比例放大到接近全高，手機上左右自然溢出裁切（微距特寫）；
+     桌機寬螢幕兩側用模糊臉圖填滿。落點取樣同步加可見範圍檢查（JS）。 */
+  .immersive-bg{display:none}
+  body.immersive .stage-wrap{overflow:hidden}
+  body.immersive .immersive-bg{display:block;position:absolute;inset:-48px;z-index:0;
+    background:url(face.jpg) center/cover;filter:blur(32px) brightness(.48) saturate(1.15)}
+  body.immersive .stage{position:relative;z-index:1;background:transparent}
+  body.immersive .stage.skin{background:transparent}
+  body.immersive .face3d{height:96%;max-width:none;top:43%;
+    -webkit-mask-image:none;mask-image:none;border-radius:0}
+  /* ===== v3.3：全部模式寫實化 —— 真實場景底圖＋融進場景的目標材質 ===== */
+  .scene-blur{position:absolute;inset:-48px;z-index:0;background:center/cover no-repeat;
+    filter:blur(26px) brightness(.62) saturate(1.1)}
+  .scene{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:3/2;z-index:1;
+    transform:translate(-50%,-50%);background:center/cover no-repeat;pointer-events:none}
+  .scene.nail-scene{top:57%}
+  .stage.mouth,.stage.ear-stage,.stage.nail-stage,.stage.soap-stage,.stage.paste-stage{background:#241812}
+  /* 牙結石：粗糙黃褐色結晶塊，刮痕裂紋逐段出現 */
+  .tartar{background:
+      radial-gradient(rgba(110,76,18,.4) .9px,transparent 1.6px),
+      radial-gradient(circle at 38% 30%,#E8CC82 0%,#CFA855 42%,#A87C2E 74%,#7E5A1C 100%);
+    background-size:4px 4px,100% 100%;
+    border-radius:38% 62% 52% 48%/62% 40% 60% 38%;
+    box-shadow:inset 0 -4px 7px rgba(110,74,14,.55),inset 0 3px 5px rgba(255,240,200,.65),0 2px 4px rgba(60,35,5,.4);
+    transition:transform .12s,opacity .12s}
+  .tartar.hit1{background:
+      linear-gradient(115deg,transparent 46%,rgba(90,58,10,.75) 48%,transparent 51%),
+      radial-gradient(rgba(120,84,20,.55) 1.2px,transparent 2px),
+      radial-gradient(circle at 38% 30%,#EAD08A 0%,#D2AA52 42%,#AE8030 74%,#85601D 100%);
+    background-size:100% 100%,4px 4px,100% 100%}
+  .tartar.hit2{background:
+      linear-gradient(115deg,transparent 44%,rgba(80,50,8,.85) 47%,transparent 50%),
+      linear-gradient(28deg,transparent 56%,rgba(80,50,8,.8) 59%,transparent 62%),
+      radial-gradient(rgba(110,76,18,.6) 1.2px,transparent 2px),
+      radial-gradient(circle at 38% 30%,#E4C67E 0%,#C69E46 42%,#9E742A 74%,#77561A 100%);
+    background-size:100% 100%,100% 100%,6px 6px,100% 100%}
+  /* 耳垢：琥珀色油亮不規則團塊 */
+  .wax{width:34px;height:30px;border-radius:46% 54% 58% 42%/52% 46% 54% 48%;
+    background:radial-gradient(circle at 36% 28%,#E8B45E 0%,#C98A34 45%,#9A5F1C 78%,#74440F 100%);
+    box-shadow:inset 0 -6px 10px rgba(90,50,8,.55),inset 0 4px 7px rgba(255,226,170,.7),0 3px 6px rgba(80,45,10,.45);
+    transition:transform .3s,opacity .3s}
+  .wax.done{transform:translate(-50%,-130%) scale(.7) rotate(14deg);opacity:0}
+  /* 指甲游離緣：半透明白色月牙片，剪下飛走 */
+  .nail-tip{width:38px;height:18px;border-radius:50% 50% 50% 50%/100% 100% 8% 8%;
+    background:linear-gradient(180deg,rgba(255,252,246,.96) 0%,rgba(250,238,228,.88) 55%,rgba(245,220,205,.25) 100%);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 2px 4px rgba(120,70,50,.35);
+    transition:transform .38s cubic-bezier(.3,.7,.4,1),opacity .38s}
+  .nail-tip.done{transform:translate(-50%,-190%) rotate(-24deg);opacity:0}
+  /* 肥皂片：橫切的皂片帶泡沫邊，切下墜落 */
+  .soap-slice{width:132px;height:32px}
+  .soap-slice .half{box-shadow:inset 0 -7px 11px rgba(90,140,130,.28),inset 0 5px 8px rgba(255,255,255,.85),0 5px 10px rgba(40,70,60,.35)}
+  .soap-slice .half.l{border-radius:12px 2px 2px 12px}
+  .soap-slice .half.r{border-radius:2px 12px 12px 2px}
+  .soap-slice.done .half.l{transform:translate(-26px,44px) rotate(-16deg);opacity:0}
+  .soap-slice.done .half.r{transform:translate(26px,44px) rotate(16deg);opacity:0}
+  /* 牙膏坨：薄荷旋渦＋光澤尖峰 */
+  .paste-dollop{width:46px;height:46px;border-radius:46% 54% 58% 42%/54% 46% 54% 46%;
+    background:conic-gradient(from 210deg,#EFFFF5,#9FE8C4 26%,#FFFFFF 48%,#7FD9AC 72%,#EFFFF5);
+    box-shadow:inset 0 -9px 14px rgba(24,140,92,.35),inset 0 7px 11px rgba(255,255,255,.95),0 6px 12px rgba(20,90,60,.35)}
+  .paste-dollop::before{content:"";position:absolute;left:38%;top:-9px;width:24%;height:34%;
+    border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform:rotate(18deg);
+    background:linear-gradient(160deg,#FFFFFF,#A9EBC9 70%);box-shadow:inset -2px -3px 5px rgba(24,140,92,.3)}
+  /* 粉刺：小而貼平的毛孔＋啞光栓塞，不再是珠子 */
+  .bh .pore{width:19px;height:19px;
+    background:radial-gradient(circle,rgba(96,52,24,.42) 0 34%,rgba(190,120,72,.26) 58%,rgba(255,220,180,.10) 76%,transparent 82%);
+    box-shadow:inset 0 2px 4px rgba(90,40,10,.5)}
+  .bh .dot{width:8px;height:8px;
+    background:radial-gradient(circle at 40% 32%,#6B5138 0%,#33220F 55%,#170D04 100%)}
+  .bh .dot::after{display:none}
+  .bh.deep .pore{width:25px;height:25px}
+  .bh.deep .dot{width:12px;height:12px}
+  .hair{filter:drop-shadow(1px 2px 1px rgba(120,60,20,.22))}
+  /* 清完一輪的亮光回饋 */
+  @keyframes clearedGlow{0%{filter:brightness(1)}40%{filter:brightness(1.2) saturate(1.12)}100%{filter:brightness(1)}}
+  .stage.cleared-shine{animation:clearedGlow .9s ease-out}
 </style>
 </head>
 <body>
@@ -1003,7 +1079,7 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
+    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
     <div class="actions">
       <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
       <button class="btn primary" id="hintBtn">💡 小提示</button>
@@ -1049,7 +1125,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v3.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v3.3 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1297,7 +1373,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v3.1 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v3.3 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1756,6 +1832,12 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
   if(!b) return facePoint(fx0,fx1,fy0,fy1);
   opt=opt||{};
   var hw0=(opt.hw||0)/b.w, up0=(opt.up||0)/b.h, dn0=(opt.dn||0)/b.h;
+  var immersive=document.body.classList.contains('immersive');
+  function vis(fx,fy){
+    if(!immersive) return true;
+    var sx=(b.x+fx*b.w)/b.sw*100, sy=(b.y+fy*b.h)/b.sh*100;
+    return sx>4&&sx<96&&sy>6&&sy<76;
+  }
   function okAt(fx,fy,s){
     /* 邊距框比元素本身大一圈，只查邊距框四角會漏掉「邊距角在禁區外、
        元素角卻落在禁區裡」的情況（例如長毛髮下緣掃到眼睛），
@@ -1773,31 +1855,31 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
      真的都沒有才逐步放寬邊距，避免全部掉到臉中央疊在一起。 */
   for(var i=0;i<200&&!found;i++){
     var tx=rnd(fx0,fx1), ty=rnd(fy0,fy1);
-    if(okAt(tx,ty,1)){ fx=tx; fy=ty; found=true; }
+    if(okAt(tx,ty,1)&&vis(tx,ty)){ fx=tx; fy=ty; found=true; }
   }
   if(!found){
     var cands=[];
     for(var gx=.10;gx<=.901;gx+=.04) for(var gy=.08;gy<=.921;gy+=.04)
-      if(okAt(gx,gy,1)) cands.push([gx,gy]);
+      if(okAt(gx,gy,1)&&vis(gx,gy)) cands.push([gx,gy]);
     if(cands.length){
       var pick=cands[Math.floor(Math.random()*cands.length)];
       fx=pick[0]; fy=pick[1];
       var jx=fx+rnd(-.015,.015), jy=fy+rnd(-.015,.015);
-      if(okAt(jx,jy,1)){ fx=jx; fy=jy; }
+      if(okAt(jx,jy,1)&&vis(jx,jy)){ fx=jx; fy=jy; }
       found=true;
     }
   }
   if(!found){
     for(var i2=0;i2<60&&!found;i2++){
       var tx2=rnd(fx0,fx1), ty2=rnd(fy0,fy1);
-      if(okAt(tx2,ty2,.6)){ fx=tx2; fy=ty2; found=true; }
+      if(okAt(tx2,ty2,.6)&&vis(tx2,ty2)){ fx=tx2; fy=ty2; found=true; }
     }
   }
   if(!found){
     var anchors=[[.23,.52],[.77,.52],[.5,.16],[.5,.83],[.5,.44],[.3,.68],[.7,.68]];
     for(var a=0;a<anchors.length;a++){
       var ax=anchors[a][0]+rnd(-.03,.03), ay=anchors[a][1]+rnd(-.03,.03);
-      if(skinOK(ax,ay)){ fx=ax; fy=ay; found=true; break; }
+      if(skinOK(ax,ay)&&vis(ax,ay)){ fx=ax; fy=ay; found=true; break; }
     }
     if(!found){ fx=.5; fy=.44; }
   }
@@ -1915,6 +1997,8 @@ function updateProgress(){
   if(hl) hl.textContent='剩 '+Math.max(0,total-cleared)+' 顆';
   if(zone==='spa') $('progLabel').textContent='已清除 '+cleared+' / '+total;
   if(zone==='spa'&&total>0&&cleared>=total){
+    stage.classList.add('cleared-shine');
+    setTimeout(function(){ stage.classList.remove('cleared-shine'); },950);
     if(mode==='free'&&!dailyOverride) setTimeout(freeComplete,450);
     else setTimeout(winLevel,450);
   }
@@ -2342,6 +2426,24 @@ function setImmersive(on){
   _immersive=on;
   document.body.classList.toggle('immersive',on);
   if(on){
+    /* 滿版後臉放大溢出畫面：把跑到畫面外／工具列下的痘痘搬回可見皮膚 */
+    stage.querySelectorAll('.pimple,.bh,.hair').forEach(function(el){
+      var x=parseFloat(el.style.left), y=parseFloat(el.style.top);
+      if(!(x>4&&x<96&&y>6&&y<76)){
+        var fp=skinFacePoint(.12,.88,.10,.90,{hw:24,up:24,dn:24});
+        el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
+      }
+    });
+    if(_sceneZones){
+      _scenePlaced=[];
+      stage.querySelectorAll('.tartar,.fx-target').forEach(function(el){
+        var x=parseFloat(el.style.left), y=parseFloat(el.style.top);
+        if(!(x>6&&x<94&&y>7&&y<78)){
+          var fp=scenePoint(_sceneZones,9);
+          el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
+        } else { _scenePlaced.push({x:x,y:y}); }
+      });
+    }
     updateProgress();
     if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
     if(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission && !_gyroOn){
@@ -2386,10 +2488,17 @@ function buildBlackhead(){
   cleared=0; levelGain=0; revived=false;
   buildFace(); decorateSkin();
   var deepP=lv>=2?Math.min(.5,.08+lv*.02):0;
+  var placedBh=[];
   for(var i=0;i<total;i++){
     var deep=Math.random()<deepP;
     var el=document.createElement('div'); el.className='bh'+(deep?' deep':'');
-    var fp=faceZonePoint([['nose',.45],['cheekL',.15],['cheekR',.15],['forehead',.15],['chin',.10]],{hw:19,up:19,dn:19});
+    var fp=faceZonePoint([['nose',.32],['cheekL',.20],['cheekR',.20],['forehead',.16],['chin',.12]],{hw:19,up:19,dn:19});
+    for(var t=0;t<10;t++){
+      var tooClose=placedBh.some(function(p){var dx=(p.x-fp.x)*.75,dy=p.y-fp.y;return Math.sqrt(dx*dx+dy*dy)<8.5;});
+      if(!tooClose)break;
+      fp=faceZonePoint([['nose',.32],['cheekL',.20],['cheekR',.20],['forehead',.16],['chin',.12]],{hw:19,up:19,dn:19});
+    }
+    placedBh.push(fp);
     var cx=fp.x, cy=fp.y;
     el.style.left=cx+'%'; el.style.top=cy+'%';
     el.innerHTML='<div class="pore"><div class="dot"></div></div>'+(deep?'<span class="need-badge">深</span>':'');
@@ -2433,19 +2542,26 @@ function buildHair(){
   total=dailyOverride?dailyOverride.total:Math.min(26,11+level);
   cleared=0; levelGain=0; revived=false;
   buildFace(); decorateSkin();
+  var placedHair=[];
   for(var i=0;i<total;i++){
     var thick=Math.random()<Math.min(.6,.3+effLevel()*.015), len=rnd(26,52), lean=rnd(-16,16);
     var el=document.createElement('div'); el.className='hair';
     var fp=faceZonePoint([['forehead',.20],['cheekL',.25],['cheekR',.25],['chin',.15],['jawL',.075],['jawR',.075]],{hw:18,up:(len+14)/2+4,dn:(len+14)/2+4});
+    for(var t=0;t<10;t++){
+      var tooClose=placedHair.some(function(p){var dx=(p.x-fp.x)*.75,dy=p.y-fp.y;return Math.sqrt(dx*dx+dy*dy)<8;});
+      if(!tooClose)break;
+      fp=faceZonePoint([['forehead',.20],['cheekL',.25],['cheekR',.25],['chin',.15],['jawL',.075],['jawR',.075]],{hw:18,up:(len+14)/2+4,dn:(len+14)/2+4});
+    }
+    placedHair.push(fp);
     var sh=stage.getBoundingClientRect().height;
     var lx=fp.x, ly=fp.y+((len+14)/2)/sh*100; el.style.left=lx+'%'; el.style.top=ly+'%';
-    var w=thick?4.5:2.2, toneC=['#3A2417','#2A1A10','#4A2E1C'][Math.floor(Math.random()*3)];
+    var w=thick?2.7:1.5, toneC=['#3A2417','#2A1A10','#4A2E1C'][Math.floor(Math.random()*3)];
     var d='M15 '+(len+8)+' Q '+(15+lean*.4)+' '+Math.round(len*.5)+' '+(15+lean)+' 4';
     el.innerHTML='<svg width="30" height="'+Math.round(len+14)+'" viewBox="0 0 30 '+(len+14)+'">'
-      +'<ellipse cx="15" cy="'+(len+9)+'" rx="'+(thick?6.5:4.5)+'" ry="'+(thick?3.4:2.4)+'" fill="rgba(150,85,40,.28)"/>'
+      +'<ellipse cx="15" cy="'+(len+9)+'" rx="'+(thick?4.5:3.2)+'" ry="'+(thick?2.4:1.8)+'" fill="rgba(150,85,40,.22)"/>'
       +'<path d="'+d+'" stroke="'+toneC+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'
       +'<path d="'+d+'" stroke="rgba(255,225,190,.38)" stroke-width="'+(w*.38)+'" fill="none" stroke-linecap="round" transform="translate(-.8,-.4)"/>'
-      +'<ellipse cx="15" cy="'+(len+8)+'" rx="'+(thick?4.2:2.7)+'" ry="'+(thick?5.8:3.8)+'" fill="#7A5230"/>'
+      +'<ellipse cx="15" cy="'+(len+8)+'" rx="'+(thick?2.8:1.9)+'" ry="'+(thick?4:2.8)+'" fill="#7A5230"/>'
       +'<ellipse cx="13.8" cy="'+(len+6)+'" rx="'+(thick?1.5:.9)+'" ry="'+(thick?2.2:1.4)+'" fill="rgba(255,230,195,.55)"/>'
       +'</svg>';
     el._thick=thick; el._lx=lx; el._ly=ly;
@@ -2474,44 +2590,72 @@ function pluckHair(el){
     }
   },110);
 }
+/* ===== v3.3 場景底圖：真實特寫照片＋目標落點對位 =====
+   .scene 以 3/2 比例填滿舞台高度，落點用照片座標換算舞台 %，
+   並檢查可見範圍（沉浸模式避開 HUD／工具列）與目標間距。 */
+var _scenePlaced=[], _sceneZones=null;
+function buildScene(img,extraCls){
+  var blur=document.createElement('div'); blur.className='scene-blur';
+  blur.style.backgroundImage='url('+img+')'; stage.appendChild(blur);
+  var sc=document.createElement('div'); sc.className='scene'+(extraCls?' '+extraCls:'');
+  sc.style.backgroundImage='url('+img+')'; stage.appendChild(sc);
+  _scenePlaced=[];
+  return sc;
+}
+function scenePoint(zones,minDist){
+  _sceneZones=zones;
+  var sc=stage.querySelector('.scene');
+  if(!sc) return {x:rnd(15,85),y:rnd(15,85)};
+  var sr=stage.getBoundingClientRect(), cr=sc.getBoundingClientRect();
+  var yMax=document.body.classList.contains('immersive')?78:90;
+  for(var t=0;t<70;t++){
+    var z=zones[Math.floor(Math.random()*zones.length)];
+    var fx=rnd(z[0],z[1]), fy=rnd(z[2],z[3]);
+    var x=(cr.left-sr.left+fx*cr.width)/sr.width*100;
+    var y=(cr.top-sr.top+fy*cr.height)/sr.height*100;
+    if(x<6||x>94||y<7||y>yMax) continue;
+    var close=_scenePlaced.some(function(p){var dx=(p.x-x)*.8,dy=p.y-y;return Math.sqrt(dx*dx+dy*dy)<(minDist||9);});
+    if(close&&t<45) continue;
+    _scenePlaced.push({x:x,y:y});
+    return {x:x,y:y};
+  }
+  return {x:50,y:45};
+}
+
 function buildTartar(){
-  stage.className='stage mouth'; stage.innerHTML='';
+  stage.className='stage mouth'; stage.innerHTML=''; stage.style.background='';
   cleared=0; levelGain=0; revived=false;
-  var gum=document.createElement('div'); gum.className='gum';
-  var teeth=document.createElement('div'); teeth.className='teeth'; gum.appendChild(teeth); stage.appendChild(gum);
-  var chunks=0, lv=effLevel();
-  for(var t=0;t<10;t++){
-    var tooth=document.createElement('div'); tooth.className='tooth'; teeth.appendChild(tooth);
-    var n=1+Math.floor(Math.random()*2)+(lv>3&&Math.random()<.5?1:0)+(lv>12&&Math.random()<.4?1:0);
-    if(dailyOverride&&chunks>=dailyOverride.total) n=0;
-    for(var k=0;k<n;k++){
-      if(dailyOverride&&chunks>=dailyOverride.total) break;
-      chunks++;
-      var s=rnd(20,36);
-      var c=document.createElement('div'); c.className='tartar';
-      c.style.width=s+'px'; c.style.height=(s*.78)+'px';
-      c.style.left=rnd(2,58)+'%'; c.style.top=(Math.random()<.6?rnd(58,76):rnd(4,20))+'%';
-      c._hp=3;
-      (function(c,tooth){
-        c.addEventListener('pointerdown',function(e){
-          e.preventDefault();
-          showTool(c.offsetLeft+tooth.offsetLeft+c.offsetWidth/2, tooth.offsetTop+c.offsetTop+6);
-          var dmg=1+Math.min(toolPower(),2); /* better tools scrape faster */
-          c._hp-=dmg; sndScrape();
-          c.classList.add(c._hp===2?'hit1':'hit2');
-          var nChips=c._hp<=0?6:3;
-          for(var j=0;j<nChips;j++){ var ch=document.createElement('span'); ch.className='chip'; var cs=3+Math.random()*(c._hp<=0?7:5); ch.style.width=cs+'px'; ch.style.height=cs+'px'; ch.style.left=(c.offsetLeft+6)+'px'; ch.style.top=(c.offsetTop+4)+'px'; tooth.appendChild(ch);
-            ch.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+rnd(-30,30)+'px,'+rnd(22,52)+'px) rotate('+rnd(90,260)+'deg)',opacity:0}],{duration:520,easing:'cubic-bezier(.3,.6,.4,1)'}); setTimeout(function(el){el.remove()},540,ch); }
-          burst(c.offsetLeft+tooth.offsetLeft+c.offsetWidth/2, tooth.offsetTop+c.offsetTop+4, 3, '#E8C766');
-          if(c._hp<=0){ sndChunk(); vib([14,26,36]); addScore(25,c.offsetLeft+tooth.offsetLeft,tooth.offsetTop+c.offsetTop); c.remove(); cleared++;
-            stats.tartar++; addCoins(2,true); claudeProgress();
-            if(!tooth.querySelector('.tartar')) tooth.classList.add('shine');
-            updateProgress(); }
-          else { c.style.transform='scale('+(0.72+c._hp*0.1)+') rotate('+(c._hp===1?-3:2)+'deg)'; c.style.opacity=0.5+c._hp*0.22; addScore(5,c.offsetLeft+tooth.offsetLeft,tooth.offsetTop+c.offsetTop); }
-        });
-      })(c,tooth);
-      tooth.appendChild(c);
-    }
+  _fxReveal=null;
+  buildScene('teeth.jpg');
+  var lv=effLevel();
+  var chunks=dailyOverride?dailyOverride.total:Math.min(24,10+level+Math.floor(lv/3));
+  var zones=[[.24,.76,.09,.16],[.24,.76,.09,.16],[.24,.76,.83,.90],[.24,.76,.83,.90],[.28,.72,.18,.34],[.28,.72,.66,.81]];
+  for(var i=0;i<chunks;i++){
+    var s2=rnd(24,42);
+    var c=document.createElement('div'); c.className='tartar';
+    c.style.width=s2+'px'; c.style.height=(s2*.8)+'px';
+    var pos=scenePoint(zones,10);
+    c.style.left=pos.x+'%'; c.style.top=pos.y+'%';
+    c.style.transform='translate(-50%,-50%) rotate('+Math.round(rnd(-24,24))+'deg)';
+    c._hp=3;
+    (function(c){
+      c.addEventListener('pointerdown',function(e){
+        e.preventDefault();
+        var cx=c.offsetLeft, cy=c.offsetTop;
+        showTool(cx,cy);
+        var dmg=1+Math.min(toolPower(),2);
+        c._hp-=dmg; sndScrape();
+        c.classList.add(c._hp===2?'hit1':'hit2');
+        var nChips=c._hp<=0?7:3;
+        for(var j=0;j<nChips;j++){ var ch=document.createElement('span'); ch.className='chip'; var cs=3+Math.random()*(c._hp<=0?7:5); ch.style.width=cs+'px'; ch.style.height=cs+'px'; ch.style.left=cx+'px'; ch.style.top=cy+'px'; stage.appendChild(ch);
+          ch.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+rnd(-34,34)+'px,'+rnd(26,58)+'px) rotate('+rnd(90,260)+'deg)',opacity:0}],{duration:540,easing:'cubic-bezier(.3,.6,.4,1)'}); setTimeout(function(el){el.remove()},560,ch); }
+        burst(cx,cy,3,'#E8C766');
+        if(c._hp<=0){ sndChunk(); vib([14,26,36]); addScore(25,cx,cy-10); c.remove(); cleared++;
+          stats.tartar++; addCoins(2,true); claudeProgress(); updateProgress(); }
+        else { c.style.transform='translate(-50%,-50%) scale('+(0.74+c._hp*0.09)+') rotate('+(c._hp===1?-4:3)+'deg)'; addScore(5,cx,cy-10); }
+      });
+    })(c);
+    stage.appendChild(c);
   }
   total=chunks; updateProgress();
 }
@@ -2521,6 +2665,17 @@ function buildTartar(){
    Same loop as the original four: total+cleared drive progress, combo and
    golden targets score big, the selected tool is drawn acting on the target,
    and the cotton pad (power 4) area-clears neighbours. */
+var _fxReveal=null;
+function fxQueue(maxVisible){
+  var els=[...stage.querySelectorAll('.fx-target')];
+  els.forEach(function(el,i){ if(i>=maxVisible) el.style.display='none'; });
+  _fxReveal=function(){
+    var hidden=null;
+    stage.querySelectorAll('.fx-target').forEach(function(el){ if(!hidden&&el.style.display==='none') hidden=el; });
+    if(hidden){ hidden.style.display='';
+      hidden.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'}); }
+  };
+}
 function clearFxTarget(el,statKey,basePts,coinN,snd){
   if(el.classList.contains('done'))return;
   var cx=el.offsetLeft, cy=el.offsetTop;
@@ -2531,9 +2686,11 @@ function clearFxTarget(el,statKey,basePts,coinN,snd){
   addScore(el._golden?100:basePts,cx,cy-12);
   stats[statKey]++; addCoins(el._golden?5:coinN,true); claudeProgress();
   cleared++; updateProgress();
+  if(_fxReveal)_fxReveal();
   setTimeout(function(){ if(el.parentNode)el.remove(); },460);
   if(toolPower()>=4){
     areaClear(cx,cy,92,'.fx-target:not(.done)',function(other){
+      if(other.style.display==='none')return;
       setTimeout(function(){ if(other._clear)other._clear(); },90);
     });
   }
@@ -2548,16 +2705,17 @@ function buildSoap(){
   stage.className='stage soap-stage'; stage.innerHTML=''; stage.style.background='';
   total=dailyOverride?dailyOverride.total:Math.min(20,11+level);
   cleared=0; levelGain=0; revived=false;
-  var cols=['#FFD6E8','#BFE7FF','#D8F5C8','#FFF0B8','#E4D8FF','#FFDFC4'];
+  buildScene('soap.jpg');
+  var cols=['#DFF3EC','#E8F6F0','#D8F0E4','#FFF6DE','#EDE8F7','#FFEEDD'];
   var goldenAt=Math.floor(Math.random()*total);
   for(var i=0;i<total;i++){
     var golden=i===goldenAt, thick=!golden&&effLevel()>=3&&Math.random()<.3;
     var el=document.createElement('div');
     el.className='fx-target soap-slice'+(golden?' golden':'');
-    var pos=fxGridPos(i,total,4,14,86);
+    var pos=scenePoint([[.34,.66,.15,.85]],12);
     el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
     var c=golden?'#FFD93C':cols[i%cols.length];
-    el.innerHTML='<span class="half l" style="background:linear-gradient(160deg,#FFFFFF,'+c+' 55%)"></span><span class="half r" style="background:linear-gradient(200deg,#FFFFFF,'+c+' 55%)"></span>'+
+    el.innerHTML='<span class="half l" style="background:linear-gradient(180deg,rgba(255,255,255,.95) 0 22%,'+c+' 55%,rgba(210,230,220,.9) 100%)"></span><span class="half r" style="background:linear-gradient(180deg,rgba(255,255,255,.95) 0 22%,'+c+' 55%,rgba(210,230,220,.9) 100%)"></span>'+
       (thick?'<span class="need-badge">×2</span>':'');
     el._golden=golden; el._need=thick?2:1; el._done=0;
     (function(el){
@@ -2578,19 +2736,20 @@ function buildSoap(){
     })(el);
     stage.appendChild(el);
   }
+  fxQueue(5);
   updateProgress();
 }
 function buildPaste(){
   stage.className='stage paste-stage'; stage.innerHTML=''; stage.style.background='';
   total=dailyOverride?dailyOverride.total:Math.min(22,12+level);
   cleared=0; levelGain=0; revived=false;
-  var brush=document.createElement('div'); brush.className='toothbrush'; stage.appendChild(brush);
+  buildScene('paste.jpg');
   var goldenAt=Math.floor(Math.random()*total);
   for(var i=0;i<total;i++){
     var golden=i===goldenAt;
     var el=document.createElement('div');
     el.className='fx-target paste-dollop'+(golden?' golden':'');
-    var pos=fxGridPos(i,total,5,15,72);
+    var pos=scenePoint([[.28,.60,.32,.58],[.24,.46,.46,.66]],10);
     el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
     if(golden)el.style.background='conic-gradient(from 20deg,#FFF6C4,#FFD93C 30%,#FFF6C4 55%,#F0A81C 78%,#FFF6C4)';
     el._golden=golden;
@@ -2600,21 +2759,24 @@ function buildPaste(){
     })(el);
     stage.appendChild(el);
   }
+  fxQueue(5);
   updateProgress();
 }
 function buildEar(){
   stage.className='stage ear-stage'; stage.innerHTML=''; stage.style.background='';
   total=dailyOverride?dailyOverride.total:Math.min(20,11+level);
   cleared=0; levelGain=0; revived=false;
-  var ear=document.createElement('div'); ear.className='ear-shape'; stage.appendChild(ear);
+  buildScene('ear.jpg');
   var goldenAt=Math.floor(Math.random()*total);
   for(var i=0;i<total;i++){
     var golden=i===goldenAt, deep=!golden&&effLevel()>=2&&Math.random()<.35;
     var el=document.createElement('div');
     el.className='fx-target wax'+(golden?' golden':'');
-    var a=Math.random()*Math.PI*2, r=.25+Math.random()*.75;
-    el.style.left=(50+Math.cos(a)*25*r)+'%';
-    el.style.top=(50+Math.sin(a)*33*r)+'%';
+    var pos=scenePoint([[.35,.47,.47,.65],[.47,.68,.36,.70],[.40,.60,.30,.46]],10);
+    el.style.left=pos.x+'%';
+    el.style.top=pos.y+'%';
+    el.style.transform='translate(-50%,-50%) rotate('+Math.round(rnd(-30,30))+'deg) scale('+rnd(.8,1.15).toFixed(2)+')';
+    if(!golden)el.style.filter='hue-rotate('+Math.round(rnd(-14,10))+'deg) brightness('+rnd(.82,1.08).toFixed(2)+')';
     if(golden)el.style.background='radial-gradient(circle at 34% 28%,#FFF3B0,#FFD93C 55%,#E09A12)';
     if(deep)el.innerHTML='<span class="need-badge">深</span>';
     el._golden=golden; el._deep=deep;
@@ -2632,20 +2794,23 @@ function buildEar(){
     })(el);
     stage.appendChild(el);
   }
+  fxQueue(6);
   updateProgress();
 }
 function buildNail(){
   stage.className='stage nail-stage'; stage.innerHTML=''; stage.style.background='';
   total=dailyOverride?dailyOverride.total:Math.min(22,12+level);
   cleared=0; levelGain=0; revived=false;
+  buildScene('nails.jpg','nail-scene');
   var goldenAt=Math.floor(Math.random()*total);
+  var nailZones=[.10,.29,.48,.68,.88].map(function(c){return [c-.04,c+.04,.008,.05];});
   for(var i=0;i<total;i++){
     var golden=i===goldenAt;
     var el=document.createElement('div');
     el.className='fx-target nail-tip'+(golden?' golden':'');
-    var pos=fxGridPos(i,total,5,16,84);
+    var pos=scenePoint(nailZones,7);
     el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
-    if(golden)el.style.background='linear-gradient(180deg,#FFFBEA 0 30%,#FFD93C 31% 100%)';
+    if(golden)el.style.background='linear-gradient(180deg,#FFF6C4 0%,#FFD93C 60%,rgba(240,168,28,.35) 100%)';
     el._golden=golden;
     (function(el){
       el._clear=function(){ clearFxTarget(el,'nails',12,1,sndClip); };
@@ -2653,6 +2818,7 @@ function buildNail(){
     })(el);
     stage.appendChild(el);
   }
+  fxQueue(3);
   updateProgress();
 }
 
