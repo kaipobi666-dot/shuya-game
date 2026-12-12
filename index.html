@@ -252,7 +252,7 @@ if(!window.IS_NATIVE){
   .pimple.golden .halo{background:radial-gradient(circle, rgba(245,197,66,.55) 0 45%, rgba(245,197,66,.18) 68%, transparent 76%)}
   .pimple.popping{pointer-events:none;animation:popOut .5s cubic-bezier(.2,.8,.3,1) forwards}
   .pimple.popping .base{animation:baseBurst .5s forwards}
-  @keyframes popOut{22%{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(1.28,.82)}55%{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.92)}100%{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.15);opacity:0}}
+  @keyframes popOut{22%{transform:translate(-50%,-50%) scale(1.28,.82)}55%{transform:translate(-50%,-50%) scale(.92)}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
   @keyframes baseBurst{40%{transform:scale(1.35,.6);opacity:1}100%{transform:scale(.3);opacity:0}}
   .ring{position:absolute;border:2px solid rgba(255,240,200,.85);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;animation:ringOut .45s ease-out forwards}
   @keyframes ringOut{from{width:10px;height:10px;opacity:.9}to{width:74px;height:74px;opacity:0}}
@@ -880,7 +880,7 @@ if(!window.IS_NATIVE){
      寫這些行內樣式，清掉不會誤傷）；狀態為 filled（真廣告）時不清，尊重
      Google 給的尺寸。版位外框的封頂＋overflow:hidden 因此隨時有效。 */
   /* 底部固定區：工具列貼齊底部安全區，廣告未填入時不留空白條 */
-  .bottom-stack{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottom-stack{padding-bottom:min(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)),12px)}
   body.bottom-ad-on .bottom-stack{padding-bottom:0}
   .bottom-stack>*{flex:none}
   .wrap{padding-bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -978,59 +978,18 @@ if(!window.IS_NATIVE){
   .pimple.pinching .head{transform:translateY(calc(-14% - 7%*var(--press,0))) scale(calc(.88 + .44*var(--press,0)), calc(.88 + .24*var(--press,0)));
     filter:brightness(calc(1 + .16*var(--press,0))) saturate(calc(1 + .12*var(--press,0)))}
   .dent.pinch-dent{animation:none;width:84px;height:84px}
-  /* ===== v3.1：全螢幕沉浸模式（第一人稱微距）＋3D 視差 =====
-     臉佔滿整個畫面、極簡 HUD（清潔進度／剩餘顆數）、底部工具列保留；
-     指標／陀螺儀帶動舞台 3D 傾斜，痘痘層視差位移比臉多，像真的有深度。 */
-  .immersive-btn{position:absolute;top:22px;right:24px;z-index:11;border:1px solid rgba(255,255,255,.35);
-    background:rgba(43,33,24,.72);color:#FFF6EC;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;
-    cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(60,30,0,.28)}
-  .immersive-btn:active{transform:scale(.94)}
   .stage-toolbar{display:flex;justify-content:flex-end;gap:6px;padding:2px 16px 0;flex-wrap:wrap}
-  .stage-toolbar .immersive-btn,.stage-toolbar .view-reset{position:static;top:auto;right:auto;
+  .stage-toolbar .toolbar-btn,.stage-toolbar .view-reset{position:static;top:auto;right:auto;
     background:rgba(255,251,245,.92);color:#7A4A22;border:1px solid rgba(190,130,70,.35);
-    padding:5px 11px;font-size:12px;box-shadow:0 2px 8px rgba(120,70,20,.12);backdrop-filter:none}
+    padding:5px 11px;font-size:12px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(120,70,20,.12);backdrop-filter:none}
   .stage-toolbar .view-reset{display:none}
   .stage-toolbar .view-reset.show{display:inline-block}
   .stage-toolbar .tool-chip.in-toolbar{position:static;margin-right:auto;background:rgba(43,33,24,.85);color:#FFF6EC;
     border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900}
-  .immersive-hud{display:none}
-  body.immersive{overflow:hidden}
-  body.immersive .stage-wrap{position:fixed;inset:0;z-index:55;
-    background:radial-gradient(ellipse 90% 70% at 50% 38%, #4A3226 0%, #2E1E16 55%, #1C120C 100%);
-    transform:perspective(950px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg)) scale(1.045);
-    transition:transform .22s ease-out}
-  body.immersive .stage{margin:0;border-radius:0;height:100vh;height:100dvh;min-height:0;box-shadow:none}
-  body.immersive .stage.skin{background:radial-gradient(ellipse 88% 66% at 50% 40%, #5C4232 0%, #38271C 58%, #21150E 100%)}
-  body.immersive .face3d{height:97%;max-width:97%}
-  body.immersive .tool-chip,body.immersive .immersive-btn{display:none}
-  body.immersive .bottom-ad{display:none}
-  body.immersive .immersive-hud{display:flex;position:absolute;top:0;left:0;right:0;z-index:12;
-    align-items:center;justify-content:space-between;gap:10px;
-    padding:calc(12px + env(safe-area-inset-top,0px)) 32px 26px;
-    background:linear-gradient(180deg,rgba(24,14,8,.72),rgba(24,14,8,0));color:#FFF3E4;pointer-events:none}
-  .hud-left{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.03em}
-  .hud-title{font-size:11px;letter-spacing:.22em;opacity:.75;font-weight:900}
-  #hudProg{color:#FFC98A}
-  .hud-exit{pointer-events:auto;border:1px solid rgba(255,255,255,.35);background:rgba(43,33,24,.66);
-    color:#FFF6EC;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:900;cursor:pointer;
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .hud-exit:active{transform:scale(.94)}
-  /* 痘痘／粉刺層視差：比臉多移一點，製造深度（--parX/--parY 由 JS 設定，沉浸模式外為 0） */
-  .pimple{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px)));transition:transform .2s ease-out}
-  .pimple.shrink1{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.9)}
-  .pimple.shrink2{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.8)}
-  .bh{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px)));transition:transform .2s ease-out}
-  /* ===== v3.2：沉浸模式臉滿版 —— 拿掉橢圓遮罩，臉邊到邊填滿畫面 =====
-     臉維持 4/5 比例放大到接近全高，手機上左右自然溢出裁切（微距特寫）；
-     桌機寬螢幕兩側用模糊臉圖填滿。落點取樣同步加可見範圍檢查（JS）。 */
-  .immersive-bg{display:none}
-  body.immersive .stage-wrap{overflow:hidden}
-  body.immersive .immersive-bg{display:block;position:absolute;inset:-48px;z-index:0;
-    background:url(face.jpg) center/cover;filter:blur(32px) brightness(.48) saturate(1.15)}
-  body.immersive .stage{position:relative;z-index:1;background:transparent}
-  body.immersive .stage.skin{background:transparent}
-  body.immersive .face3d{height:96%;max-width:none;top:43%;
-    -webkit-mask-image:none;mask-image:none;border-radius:0}
+  .pimple{transform:translate(-50%,-50%);transition:transform .2s ease-out}
+  .pimple.shrink1{transform:translate(-50%,-50%) scale(.9)}
+  .pimple.shrink2{transform:translate(-50%,-50%) scale(.8)}
+  .bh{transform:translate(-50%,-50%);transition:transform .2s ease-out}
   /* ===== v3.3：全部模式寫實化 —— 真實場景底圖＋融進場景的目標材質 ===== */
   .scene-blur{position:absolute;inset:-48px;z-index:0;background:center/cover no-repeat;
     filter:blur(26px) brightness(.62) saturate(1.1)}
@@ -1117,7 +1076,6 @@ if(!window.IS_NATIVE){
   /* ===== v3.4：一般模式臉也滿版 —— 照片臉邊到邊填滿舞台卡片，不再橢圓＋桃色底 ===== */
   .face3d.photo{width:104%;height:auto;max-width:none;top:50%;
     -webkit-mask-image:none;mask-image:none;border-radius:0}
-  body.immersive .face3d.photo{width:auto;height:96%;top:43%}
   .stage.skin.photo-face{background:#2A1A12}
   /* ===== v3.5：放大＋拖曳移動整張臉（所有模式通用） ===== */
   .stage{transform-origin:0 0;touch-action:none}
@@ -1128,7 +1086,6 @@ if(!window.IS_NATIVE){
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(60,30,0,.28)}
   .view-reset.show{display:block}
   .view-reset:active{transform:scale(.94)}
-  body.immersive .view-reset{top:calc(64px + env(safe-area-inset-top,0px));right:32px}
   /* ===== v3.6：痘痘埋在皮膚裡 —— 腫脹組織由皮膚下隆起，不是貼上去的圓球 =====
      基底比高更寬（腫脹向四周擴散）、發炎核心偏心、邊緣長時間漸層融進膚色、
      毛孔紋理覆蓋整個隆起、膿頭在薄皮下（粉紅邊圈＋半透明）、紅暈斑駁不規則。 */
@@ -1231,7 +1188,7 @@ if(!window.IS_NATIVE){
   .tool.on{background:var(--accent);color:#fff;border-color:var(--ink)}
   .tool-dock-inner{border:2.5px solid var(--ink);border-radius:24px 28px 22px 30px;
     box-shadow:4px 5px 0 rgba(43,33,24,.9)}
-  .stage-toolbar .immersive-btn,.stage-toolbar .view-reset{border:2px solid var(--ink);
+  .stage-toolbar .toolbar-btn,.stage-toolbar .view-reset{border:2px solid var(--ink);
     box-shadow:2.5px 2.5px 0 rgba(43,33,24,.9);font-weight:900}
   .stage-toolbar .tool-chip.in-toolbar{border:2px solid var(--ink);box-shadow:2.5px 2.5px 0 rgba(43,33,24,.9)}
   .ad-banner{border:2px dashed rgba(160,100,50,.45);border-radius:18px;background:rgba(255,251,244,.7)}
@@ -1264,7 +1221,6 @@ if(!window.IS_NATIVE){
   .stage-toolbar{padding:8px 14px 0}
   .stage{margin:8px 0 0;border:none;border-radius:0;box-shadow:none;
     height:calc(100dvh - 252px);min-height:400px;background:linear-gradient(180deg,#D99E72,#C98A5E)}
-  body.immersive .stage{height:100dvh}
   #play .actions{padding:12px 14px 2px;display:flex;gap:10px}
   .stats,.zones,.mode-row,.tabs,.action-row,.fun-row,.vs-card,.ad-banner{margin-left:14px;margin-right:14px}
   .stats{margin-top:16px}
@@ -1305,7 +1261,6 @@ if(!window.IS_NATIVE){
   .cat-nav button .ic{display:block;font-size:19px;line-height:1.1}
   .cat-nav button.on{background:linear-gradient(160deg,#FF8A5C,#FF5A3C);color:#fff}
   .wrap{padding-bottom:196px}
-  body.immersive .cat-nav{display:none}
 
   /* v5.2 工具列只在玩的時候出現 */
   .tool-dock{transition:transform .32s ease,opacity .32s ease}
@@ -1344,7 +1299,6 @@ if(!window.IS_NATIVE){
 
   /* ===== v5.6 真實感修復：目標埋進場景、工具全程跟隨、版面不遮擋 ===== */
   .stage{height:calc(100dvh - 296px);min-height:400px}
-  body.immersive .stage{height:100dvh;min-height:0}
   #play .actions{display:none}
   .stage-toolbar{gap:6px;align-items:center}
   .stage-toolbar .btn{padding:5px 11px;font-size:12px;border-radius:999px;min-height:0;box-shadow:2px 2px 0 rgba(43,33,24,.9)}
@@ -1543,7 +1497,7 @@ if(!window.IS_NATIVE){
   .fun-row{grid-template-columns:repeat(3,1fr)}
   /* 橫幅不重疊：bridge banner 在畫面底部時，整個 bottom-stack 上移預留高度，導覽不被遮 */
   .bottom-stack{bottom:var(--bridge-banner-h,0px)}
-  body.native{--bridge-banner-h:50px}
+  body.native{--bridge-banner-h:0px} /* v5.26 廣告未顯示不預留高度，消除底部大空白；bridge spacer 在廣告載入後才撐開 */
   body.native.bridge-banner-margin{--bridge-banner-h:0px} /* bridge 已留 margin 時不重複預留 */
   .wheel-odds{font-size:11px;line-height:1.6;color:var(--muted);font-weight:700;margin:8px 2px 2px;text-align:center}
 
@@ -1574,7 +1528,6 @@ if(!window.IS_NATIVE){
   #doubleBadge.on{display:inline-block}
   .bomb-btn{position:absolute;left:12px;top:12px;z-index:13;border:2px solid rgba(255,255,255,.75);background:linear-gradient(180deg,#FF6B4A,#D93636);color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(160,30,20,.38);display:none}
   .bomb-btn.show{display:block}.bomb-btn:active{transform:scale(.94)}
-  body.immersive .bomb-btn{top:calc(58px + env(safe-area-inset-top,0px));left:18px}
   .bomb-flash{position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.98),rgba(255,213,79,.82) 34%,rgba(255,107,74,.38) 62%,transparent 82%);animation:bombFlash .72s ease-out forwards}
   @keyframes bombFlash{0%{opacity:0;transform:scale(.55)}22%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
   /* 黃金工具：工具游標與工具列鍍金，操作時噴閃光粒子 */
@@ -1590,7 +1543,6 @@ if(!window.IS_NATIVE){
   body.coin-neon-stage .stage{box-shadow:0 0 0 2px rgba(0,229,255,.75),0 0 24px rgba(0,229,255,.55),0 0 46px rgba(255,0,200,.38),inset 0 0 42px rgba(80,0,160,.28)!important}
   body.coin-neon-stage .stage:not(.photo-face){background:radial-gradient(circle at 18% 18%,rgba(0,229,255,.34),transparent 34%),radial-gradient(circle at 84% 24%,rgba(255,0,200,.30),transparent 36%),linear-gradient(160deg,#17113A,#25104A 52%,#071A38)!important}
   body.coin-neon-stage .stage.photo-face{background:radial-gradient(circle at 15% 12%,rgba(0,229,255,.55),transparent 36%),radial-gradient(circle at 88% 18%,rgba(255,0,200,.48),transparent 38%),#120B2E!important}
-  body.coin-neon-stage .immersive-bg{filter:blur(30px) brightness(.62) saturate(1.7) hue-rotate(18deg)}
   body.coin-neon-stage .stage-wrap::after{content:"";position:absolute;inset:0;z-index:14;pointer-events:none;border:3px solid rgba(0,229,255,.72);border-radius:24px;box-shadow:inset 0 0 24px rgba(0,229,255,.38),inset 0 0 54px rgba(255,0,200,.28),0 0 24px rgba(255,0,200,.42)}
   /* 第三位客人：阿嬤（CSS 臉＋銀髮、眼鏡、皺紋） */
   .face3d.guest-grandma{width:104%;height:auto;max-width:none;top:50%;border-radius:0;-webkit-mask-image:none;mask-image:none}
@@ -1640,7 +1592,6 @@ if(!window.IS_NATIVE){
 
   /* v5.6c 舞台高度避開 dock/nav、泡泡格填滿、指甲/肥皂修形 */
   .stage{height:calc(100dvh - 336px);min-height:380px}
-  body.immersive .stage{height:100dvh;min-height:0}
   .stage.bubbles{padding:10px}
   .bubble-grid{height:100%;grid-template-rows:repeat(12,1fr)}
   .bubble{aspect-ratio:auto;height:100%}
@@ -1732,7 +1683,7 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
+    <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button></div>
     <div class="actions">
       <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
       
@@ -2115,7 +2066,7 @@ var COIN_SHOP_ITEMS=[
   {id:'seasonPass',icon:'🎫',tag:'通行證・30天',name:'舒壓通行證',desc:'30 天賽季：每過 2 關升 1 級（共 10 級）。免費軌領金幣，付費軌加領賺錢/炸彈/雙倍卡，滿級共領 800 賺錢＋道具，買了玩越多領越多。',price:1500,kind:'pass',cashOnly:true},
   {id:'starterBundle',icon:'🧧',tag:'新客體驗價',name:'新手大禮包',desc:'黃金工具特效＋彩虹泡泡紙＋清屏炸彈 x2＋雙倍卡，單買 1,300，組合只要 700。',price:700,kind:'bundle'},
   {id:'bombPack',icon:'🧨',tag:'組合包',name:'清屏炸彈 x5',desc:'一次補滿 5 顆清屏炸彈，單買 750，組合包 600，挑戰救命不求人。',price:600,kind:'bomb5'},
-  {id:'vipBadge',icon:'👑',tag:'💵賺錢限定',name:'VIP 尊榮徽章',desc:'頂部賺錢旁掛上 👑 VIP 金徽章，沉浸模式也看得到，排面拉滿。',price:1000,kind:'equip',cashOnly:true},
+  {id:'vipBadge',icon:'👑',tag:'💵賺錢限定',name:'VIP 尊榮徽章',desc:'頂部賺錢旁掛上 👑 VIP 金徽章，排面拉滿。',price:1000,kind:'equip',cashOnly:true},
   {id:'goldenTools',icon:'✨',tag:'工具皮膚',name:'黃金工具特效',desc:'所有工具鍍金發光，操作時噴出閃光粒子，擠起來超有排面。',price:500,kind:'equip',group:'toolSkin'},
   {id:'diamondTools',icon:'💎',tag:'💵賺錢限定',name:'鑽石工具皮膚',desc:'工具變鑽石冰藍光澤，閃到眼睛睜不開，頂級玩家專屬。',price:900,kind:'equip',group:'toolSkin',cashOnly:true},
   {id:'candyTools',icon:'🍬',tag:'工具皮膚',name:'糖果工具皮膚',desc:'工具變粉紅糖果色，擠痘痘都變甜甜的，少女心大爆發。',price:350,kind:'equip',group:'toolSkin'},
@@ -2626,16 +2577,14 @@ function uiSafeBand(){
   if(!sr.width||!sr.height) return {minY:6,maxY:80};
   var maxY=94;
   var stack=document.querySelector('.bottom-stack');
-  if(stack&&!document.body.classList.contains('immersive')){
+  if(stack){
     var st=stack.getBoundingClientRect();
     if(st.height>0&&st.top<sr.bottom) maxY=Math.min(maxY,(st.top-sr.top)/sr.height*100-3);
   }
-  if(document.body.classList.contains('immersive')) maxY=Math.min(maxY,80);
   return {minY:6,maxY:Math.max(45,maxY)};
 }
 /* v5.21 舞台高度依實際 UI 縮放：舞台底不鑽進工具列底下 */
 function fitStage(){
-  if(document.body.classList.contains('immersive')){ stage.style.height=''; return; }
   var stack=document.querySelector('.bottom-stack');
   var sr=stage.getBoundingClientRect();
   if(!stack||!sr.width) return;
@@ -2685,7 +2634,6 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
   if(!b) return facePoint(fx0,fx1,fy0,fy1);
   opt=opt||{};
   var hw0=(opt.hw||0)/b.w, up0=(opt.up||0)/b.h, dn0=(opt.dn||0)/b.h;
-  var immersive=document.body.classList.contains('immersive');
   var band=uiSafeBand();
   function vis(fx,fy){
     var sx=(b.x+fx*b.w)/b.sw*100, sy=(b.y+fy*b.h)/b.sh*100;
@@ -3305,7 +3253,7 @@ function squeezeVisual(el,active){
 function squeezeStart(el){
   if(el.classList.contains('popping')||_sq)return;
   showDent(el.offsetLeft,el.offsetTop);
-  if(_view.s<1.15&&!document.body.classList.contains('immersive')){
+  if(_view.s<1.15){
     var r=el.getBoundingClientRect();
     stage.style.transition='transform .45s ease';
     zoomAround(r.left+r.width/2,r.top+r.height/2,1.42);
@@ -3557,69 +3505,6 @@ function endPinch(popped){
   }
 }
 
-/* ===== v3.1 全螢幕沉浸模式：臉佔滿畫面＋極簡 HUD＋3D 視差（指標／陀螺儀） ===== */
-var _immersive=false, _gyroOn=false;
-function setImmersive(on){
-  _immersive=on; resetView(false);
-  document.body.classList.toggle('immersive',on);
-  if(on){
-    /* 滿版後臉放大溢出畫面：把跑到畫面外／工具列下的痘痘搬回可見皮膚 */
-    stage.querySelectorAll('.pimple,.bh').forEach(function(el){
-      var x=parseFloat(el.style.left), y=parseFloat(el.style.top);
-      if(!(x>4&&x<96&&y>6&&y<76)){
-        var fp=skinFacePoint(.12,.88,.10,.90,{hw:24,up:24,dn:24});
-        el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
-      }
-    });
-    if(_sceneZones){
-      _scenePlaced=[];
-      stage.querySelectorAll('.tartar,.fx-target,.hair').forEach(function(el){
-        var x=parseFloat(el.style.left), y=parseFloat(el.style.top);
-        if(!(x>6&&x<94&&y>7&&y<78)){
-          var fp=scenePoint(_sceneZones,9);
-          el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
-        } else { _scenePlaced.push({x:x,y:y}); }
-      });
-    }
-    updateProgress();
-    if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
-    if(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission && !_gyroOn){
-      DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') _gyroOn=true; }).catch(function(){});
-    } else if(window.DeviceOrientationEvent){ _gyroOn=true; }
-    showToast('沉浸模式：雙指捏擠，移動手機看 3D 深度');
-  }else{
-    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
-    var w=$('stageWrap'); w.style.removeProperty('--tiltX'); w.style.removeProperty('--tiltY');
-    stage.style.removeProperty('--parX'); stage.style.removeProperty('--parY');
-  }
-}
-$('immersiveBtn').addEventListener('click',function(){ setImmersive(true); });
-$('immersiveExit').addEventListener('click',function(){ setImmersive(false); });
-window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&_immersive) setImmersive(false); });
-document.addEventListener('fullscreenchange',function(){
-  if(!document.fullscreenElement && _immersive && window.innerWidth>900) setImmersive(false);
-});
-var _tiltAt=0;
-function applyTilt(nx,ny){ /* nx,ny: -1..1 */
-  if(!_immersive||_pinch) return;
-  var _now=performance.now(); if(_now-_tiltAt<50)return; _tiltAt=_now;
-  var w=$('stageWrap');
-  w.style.setProperty('--tiltY',(nx*2.4).toFixed(2)+'deg');
-  w.style.setProperty('--tiltX',(-ny*1.7).toFixed(2)+'deg');
-  stage.style.setProperty('--parX',(nx*7).toFixed(1)+'px');
-  stage.style.setProperty('--parY',(ny*5).toFixed(1)+'px');
-}
-window.addEventListener('pointermove',function(e){
-  if(!_immersive||e.pointerType==='touch') return;
-  applyTilt((e.clientX/window.innerWidth-.5)*2,(e.clientY/window.innerHeight-.5)*2);
-},{passive:true});
-window.addEventListener('deviceorientation',function(e){
-  if(!_immersive||!_gyroOn||e.gamma==null) return;
-  var nx=Math.max(-1,Math.min(1,e.gamma/22));
-  var ny=Math.max(-1,Math.min(1,((e.beta||45)-45)/22));
-  applyTilt(nx,ny);
-});
-
 function buildBlackhead(){
   stage.className='stage skin'; stage.innerHTML=''; applySkin();
   var lv=effLevel();
@@ -3830,7 +3715,7 @@ function pluckHair(el){
 }
 /* ===== v3.3 場景底圖：真實特寫照片＋目標落點對位 =====
    .scene 以 3/2 比例填滿舞台高度，落點用照片座標換算舞台 %，
-   並檢查可見範圍（沉浸模式避開 HUD／工具列）與目標間距。 */
+   並檢查可見範圍（避開工具列）與目標間距。 */
 var _scenePlaced=[], _sceneZones=null;
 function buildScene(img,extraCls){
   var blur=document.createElement('div'); blur.className='scene-blur';
@@ -4715,7 +4600,6 @@ function toyHit(){
 }
 function setZone(z){
   zone=z; dailyOverride=null; _toyCount=0;
-  $('immersiveBtn').style.display=z==='spa'?'':'none';
   document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone===z); });
   $('modeRow').style.display='flex'; /* free play covers all three zones */
   /* 在玩法頁選分區時留在玩法頁選細項，建置延後到回遊戲頁（舞台可見）才做 */
@@ -6002,7 +5886,7 @@ function requestInterstitialAd(){
   },1200);
 })();
 
-/* v4.5 PWA＋禪定環境音＋沉浸拖曳旋轉臉＋今日紀錄 */
+/* v4.5 PWA＋禪定環境音＋今日紀錄 */
 (function(){
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -6010,7 +5894,7 @@ function requestInterstitialAd(){
   /* 禪定環境音：柔和 pad 和弦循環，點音效鈕旁的 🎵 開關 */
   var bgmOn=false,bgmNodes=null;
   var bgmBtn=document.createElement('button');
-  bgmBtn.className='immersive-btn'; bgmBtn.style.top='96px'; bgmBtn.textContent='🎵 音樂';
+  bgmBtn.className='toolbar-btn'; bgmBtn.style.top='96px'; bgmBtn.textContent='🎵 音樂';
   bgmBtn.setAttribute('aria-label','背景音樂開關');
   var wrap=$('stageWrap'); if(wrap)wrap.appendChild(bgmBtn);
   bgmBtn.addEventListener('click',function(){
@@ -6035,27 +5919,6 @@ function requestInterstitialAd(){
       try{bgmNodes.gain.disconnect();}catch(e){}
       bgmNodes=null;
     }
-  });
-  /* 沉浸模式拖曳旋轉臉（未放大時）：左右拖轉頭、上下拖俯仰 */
-  var rot={x:0,y:0},dragStart=null;
-  stage.addEventListener('pointerdown',function(e){
-    if(!document.body.classList.contains('immersive')||_view.s>1.05)return;
-    if(e.target.closest&&e.target.closest('.pimple,.bh,button'))return;
-    dragStart={x:e.clientX,y:e.clientY,rx:rot.x,ry:rot.y};
-  });
-  window.addEventListener('pointermove',function(e){
-    if(!dragStart)return;
-    rot.y=Math.max(-20,Math.min(20,dragStart.ry+(e.clientX-dragStart.x)*0.09));
-    rot.x=Math.max(-12,Math.min(12,dragStart.rx-(e.clientY-dragStart.y)*0.06));
-    stage.style.transform='perspective(900px) rotateY('+rot.y+'deg) rotateX('+rot.x+'deg)';
-  });
-  window.addEventListener('pointerup',function(){
-    if(!dragStart)return;
-    dragStart=null;
-    stage.style.transition='transform .5s ease';
-    rot={x:0,y:0};
-    stage.style.transform='';
-    setTimeout(function(){stage.style.transition='';applyView();},520);
   });
   /* 今日紀錄：最高連擊＋最快清完，顯示在每日彈窗 */
   var best=$('dailyBest');
@@ -6089,12 +5952,12 @@ function requestInterstitialAd(){
   },{passive:false});
 })();
 
-/* v4.6 工具鈕移出遊戲畫面：沉浸/VR/音樂/還原改放畫面上方工具列，不擋臉 */
+/* v4.6 工具鈕移出遊戲畫面：音樂/還原改放畫面上方工具列，不擋臉 */
 (function(){
   var wrap=$('stageWrap'); if(!wrap)return;
   var bar=document.createElement('div'); bar.className='stage-toolbar';
   wrap.parentNode.insertBefore(bar,wrap);
-  ['immersiveBtn','viewReset'].forEach(function(id){
+  ['viewReset'].forEach(function(id){
     var b=$(id); if(b){b.removeAttribute('style');bar.appendChild(b);}
   });
   var bgm=[...wrap.querySelectorAll('button')].find(function(b){return b.textContent.indexOf('音樂')>=0;});
