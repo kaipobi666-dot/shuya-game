@@ -28,7 +28,8 @@
     { id: 'org.eu.daizuo.shuya.noads', type: 'non consumable', coins: 0 },
     { id: 'org.eu.daizuo.shuya.coins500', type: 'consumable', coins: 500 },
     { id: 'org.eu.daizuo.shuya.coins1800', type: 'consumable', coins: 1800 },
-    { id: 'org.eu.daizuo.shuya.coins4000', type: 'consumable', coins: 4000 }
+    { id: 'org.eu.daizuo.shuya.coins4000', type: 'consumable', coins: 4000 },
+    { id: 'org.eu.daizuo.shuya.coins9000', type: 'consumable', coins: 9000 }
   ];
   var COINS_BY_ID = {};
   PRODUCTS.forEach(function (p) { COINS_BY_ID[p.id] = p.coins; });

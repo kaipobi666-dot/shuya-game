@@ -1925,11 +1925,12 @@ if(!window.IS_NATIVE){
       <p style="margin:6px 0 10px;font-size:13px">移除橫幅與過關插頁廣告，舒壓不中斷。獎勵廣告保留，想賺金幣時自己決定看不看。</p>
       <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$90</button>
     </div>
-    <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍：每個賺錢包第一次買都 x2 入帳（小/中/大各一次）！</div>
+    <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍：每個賺錢包第一次買都 x2 入帳（小/中/大/特大各一次）！</div>
     <div class="shop-coins">
       <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💵 500 賺錢</span><span class="per">體驗儲值・買得起粉刺棒</span><span class="pr">NT$30</span></button>
       <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💵 1,800 賺錢</span><span class="per">最受歡迎・多送 20%・棉片＋外觀</span><span class="pr">NT$90</span></button>
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💵 4,000 賺錢</span><span class="per">最划算・多送 33%・全套工具</span><span class="pr">NT$180</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💵 4,000 賺錢</span><span class="per">多送 33%・全套工具</span><span class="pr">NT$180</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins9000"><span class="amt">💵 9,000 賺錢</span><span class="per">最划算・多送 50%・大額首選</span><span class="pr">NT$330</span></button>
     </div>
     <p class="pro-note" id="shopNote">💵 賺錢是花錢買的貨幣，可買限定外觀、特殊客人、雙倍卡、清屏炸彈與工具，購買時賺錢優先扣、不夠再扣金幣；🪙 金幣靠玩遊戲、看廣告、轉盤賺。購買由 App Store / Google Play 處理，本遊戲不經手付款資料；換手機或重裝後可用下方「恢復購買」拿回永久去廣告。</p>
     <button class="btn ghost" id="restoreBtn" style="width:100%;margin-top:8px">↩️ 恢復購買</button>
@@ -5014,7 +5015,7 @@ function applyCoinCosmetics(){
   document.body.classList.toggle('coin-galaxy-stage',coinEquipped('galaxyStage'));
   document.body.classList.toggle('coin-cat-ears',coinEquipped('catEars'));
   var vb=$('vipBadge'); if(vb){var vl=vipLevel(); vb.classList.toggle('on',coinEquipped('vipBadge')||vl>0); vb.textContent='👑 VIP'+Math.max(1,vl);}
-  var ft=$('firstTopupBanner'); if(ft)ft.style.display=(coinShop.firstDouble[500]&&coinShop.firstDouble[1800]&&coinShop.firstDouble[4000])?'none':'';
+  var ft=$('firstTopupBanner'); if(ft)ft.style.display=(coinShop.firstDouble[500]&&coinShop.firstDouble[1800]&&coinShop.firstDouble[4000]&&coinShop.firstDouble[9000])?'none':'';
   if(current==='bubble'){
     stage.querySelectorAll('.bubble:not(.popped)').forEach(function(b,i){
       var hue=(coinShop.owned.rainbowBubbles&&coinShop.equipped.rainbowBubbles)?((i*47)%360):205;
