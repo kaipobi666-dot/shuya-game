@@ -1,0 +1,16 @@
+{
+  "name": "啵啵舒壓館 · 遊戲舒壓 App",
+  "short_name": "啵啵舒壓館",
+  "description": "擠痘痘、清粉刺、拔腋毛、切肥皂、挖耳垢 — 慢慢擠，看膿流出來，超舒壓",
+  "lang": "zh-TW",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF3E4",
+  "theme_color": "#FF6B4A",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
