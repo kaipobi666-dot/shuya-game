@@ -192,6 +192,7 @@ if(!window.IS_NATIVE){
   .pimple.gross .pus-strand{background:linear-gradient(180deg,#F4FFC4,#C6D94A 60%,#9DB31F)}
   .paste-seg{position:absolute;width:34px;height:22px;opacity:0;transform:translate(-50%,-50%) scale(.2);border-radius:46% 54% 52% 48%/62% 58% 42% 38%;background:radial-gradient(circle at 34% 26%,#EFFFF4 0%,#9FE8C0 42%,#4FC98A 78%,#2E9E66 100%);box-shadow:inset 0 -4px 7px rgba(20,110,70,.4),inset 0 3px 5px rgba(255,255,255,.75);pointer-events:none;z-index:3}
   .paste-seg.golden{background:radial-gradient(circle at 34% 26%,#FFF6C4,#FFD93C 55%,#F0A81C)}
+  .fx-target.holding,.fx-target.holding .half,.tartar.holding{transition:none}
   .stage.face-clean .pimple .base{filter:saturate(.72) brightness(1.07)}
   .stage.face-clean .pimple .head{opacity:.92}
   .paste-press{position:absolute;inset:0;background:transparent;border:0;z-index:5;cursor:pointer;touch-action:none}
@@ -1184,7 +1185,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v4.0 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v4.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1432,7 +1433,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.0 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.1 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -2802,7 +2803,7 @@ function buildHair(){
   for(var i=0;i<total;i++){
     var thick=Math.random()<Math.min(.75,.5+effLevel()*.015), len=rnd(22,42), lean=rnd(-22,22);
     var el=document.createElement('div'); el.className='hair';
-    el.style.setProperty('--tilt',Math.round(rnd(-30,30))+'deg');
+    el._tilt=Math.round(rnd(-30,30)); el.style.setProperty('--tilt',el._tilt+'deg');
     var fp=scenePoint(legZones,8);
     var sh=stage.getBoundingClientRect().height;
     var lx=fp.x, ly=fp.y+((len+14)/2)/sh*100; el.style.left=lx+'%'; el.style.top=ly+'%';
@@ -2817,7 +2818,10 @@ function buildHair(){
       +'</svg>';
     el._thick=thick; el._lx=lx; el._ly=ly;
     (function(el){
-      el.addEventListener('pointerdown',function(e){ e.preventDefault(); pluckHair(el); });
+      el._clear=function(){ pluckHair(el); };
+      attachFxHold(el,function(){return el._thick?950:700;},function(el,prog){
+        el.style.transform='translate(-50%,-100%) rotate('+el._tilt+'deg) scaleY('+(1+prog*.55).toFixed(2)+') translateY('+(-prog*6)+'px)';
+      });
     })(el);
     stage.appendChild(el);
   }
@@ -2873,6 +2877,52 @@ function scenePoint(zones,minDist){
   return {x:50,y:45};
 }
 
+/* v4.1 全部慢慢來：剪指甲、挖耳垢、切肥皂、刮牙結石、拔腋毛都改按住施作，
+   過程看得見（指甲彎折、耳垢被掏出、肥皂兩半慢慢分開、牙結石碎屑掉落、毛被拉長），
+   做完才完成。放手進度退一點，輕點推進一截。 */
+var _fx=null;
+function attachFxHold(el,needMsFn,visualFn,gateFn){
+  el._prog=el._prog||0;
+  el.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    if(_fx||el.classList.contains('done')||el.classList.contains('plucked'))return;
+    if(gateFn&&!gateFn(el))return;
+    showTool(el.offsetLeft,el.offsetTop);
+    el.classList.add('holding'); sndPress();
+    _fx={el:el,t0:performance.now(),last:performance.now(),startProg:el._prog,needMs:needMsFn(el),visual:visualFn,sndAt:.55};
+    requestAnimationFrame(fxLoop);
+  });
+}
+function fxLoop(now){
+  if(!_fx)return;
+  var el=_fx.el, dt=Math.min(50,now-_fx.last); _fx.last=now;
+  el._prog=Math.min(1,el._prog+dt/_fx.needMs);
+  if(el._prog>=_fx.sndAt){_fx.sndAt+=.45;sndSqueeze();vib(10);}
+  if(_fx.visual)_fx.visual(el,el._prog);
+  var badge=el.querySelector('.need-badge');
+  if(badge&&el._prog>0)badge.textContent=Math.round(el._prog*100)+'%';
+  if(el._prog>=1){
+    var done=el._clear; _fx=null; el.classList.remove('holding');
+    if(done)done();
+    return;
+  }
+  requestAnimationFrame(fxLoop);
+}
+function fxEnd(){
+  if(!_fx)return;
+  var el=_fx.el, held=performance.now()-_fx.t0, startProg=_fx.startProg, visual=_fx.visual;
+  _fx=null; el.classList.remove('holding');
+  if(el._prog>=1)return;
+  if(held<200){
+    el._prog=Math.min(1,startProg+.45);
+    if(visual)visual(el,el._prog);
+    if(el._prog>=1){if(el._clear)el._clear();return;}
+  }
+  el._prog*=.8;
+  if(visual)visual(el,el._prog);
+}
+window.addEventListener('pointerup',fxEnd);
+window.addEventListener('pointercancel',fxEnd);
 function buildTartar(){
   stage.className='stage mouth'; stage.innerHTML=''; stage.style.background='';
   cleared=0; levelGain=0; revived=false;
@@ -2887,23 +2937,32 @@ function buildTartar(){
     c.style.width=s2+'px'; c.style.height=(s2*.8)+'px';
     var pos=scenePoint(zones,10);
     c.style.left=pos.x+'%'; c.style.top=pos.y+'%';
-    c.style.transform='translate(-50%,-50%) rotate('+Math.round(rnd(-24,24))+'deg)';
-    c._hp=3;
+    c._hp=3; c._prog=0; c._rot=Math.round(rnd(-24,24));
+    c.style.transform='translate(-50%,-50%) rotate('+c._rot+'deg)';
     (function(c){
-      c.addEventListener('pointerdown',function(e){
-        e.preventDefault();
+      c._clear=function(){
+        if(c.classList.contains('done'))return;
+        c.classList.add('done');
         var cx=c.offsetLeft, cy=c.offsetTop;
-        showTool(cx,cy);
-        var dmg=1+Math.min(toolPower(),2);
-        c._hp-=dmg; sndScrape();
-        c.classList.add(c._hp===2?'hit1':'hit2');
-        var nChips=c._hp<=0?7:3;
-        for(var j=0;j<nChips;j++){ var ch=document.createElement('span'); ch.className='chip'; var cs=3+Math.random()*(c._hp<=0?7:5); ch.style.width=cs+'px'; ch.style.height=cs+'px'; ch.style.left=cx+'px'; ch.style.top=cy+'px'; stage.appendChild(ch);
-          ch.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+rnd(-34,34)+'px,'+rnd(26,58)+'px) rotate('+rnd(90,260)+'deg)',opacity:0}],{duration:540,easing:'cubic-bezier(.3,.6,.4,1)'}); setTimeout(function(el){el.remove()},560,ch); }
-        burst(cx,cy,3,'#E8C766');
-        if(c._hp<=0){ sndChunk(); vib([14,26,36]); addScore(25,cx,cy-10); c.remove(); cleared++;
-          stats.tartar++; addCoins(2,true); claudeProgress(); updateProgress(); }
-        else { c.style.transform='translate(-50%,-50%) scale('+(0.74+c._hp*0.09)+') rotate('+(c._hp===1?-4:3)+'deg)'; addScore(5,cx,cy-10); }
+        sndChunk(); vib([14,26,36]); addScore(25,cx,cy-10);
+        stats.tartar++; addCoins(2,true); claudeProgress();
+        cleared++; updateProgress();
+        c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,30%) scale(.6) rotate(40deg)',opacity:0}],{duration:460,easing:'cubic-bezier(.3,.6,.4,1)'});
+        setTimeout(function(){c.remove()},480);
+      };
+      var chipAt=.25;
+      attachFxHold(c,function(){return 1500-Math.min(toolPower(),2)*260;},function(el,prog){
+        el.style.transform='translate(-50%,-50%) rotate('+(el._rot+Math.sin(prog*22)*3)+'deg) scale('+(1-prog*.38).toFixed(2)+')';
+        el.classList.toggle('hit1',prog>=.33);
+        el.classList.toggle('hit2',prog>=.66);
+        if(prog>=chipAt){
+          chipAt+=.25; sndScrape();
+          var cx=el.offsetLeft, cy=el.offsetTop;
+          for(var j=0;j<3;j++){var ch=document.createElement('span');ch.className='chip';var cs=3+Math.random()*5;ch.style.width=cs+'px';ch.style.height=cs+'px';ch.style.left=cx+'px';ch.style.top=cy+'px';stage.appendChild(ch);
+            ch.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+rnd(-34,34)+'px,'+rnd(26,58)+'px) rotate('+rnd(90,260)+'deg)',opacity:0}],{duration:540,easing:'cubic-bezier(.3,.6,.4,1)'});setTimeout(function(x){x.remove()},560,ch);}
+          burst(cx,cy,3,'#E8C766');
+        }
+        if(prog<.2)chipAt=.25;
       });
     })(c);
     stage.appendChild(c);
@@ -2971,18 +3030,10 @@ function buildSoap(){
     el._golden=golden; el._need=thick?2:1; el._done=0;
     (function(el){
       el._clear=function(){ clearFxTarget(el,'soaps',15,1,sndSlice); };
-      el.addEventListener('pointerdown',function(e){
-        e.preventDefault();
-        if(el.classList.contains('done'))return;
-        var need=Math.max(1,el._need-toolPower());
-        el._done++;
-        if(el._done<need){
-          showTool(el.offsetLeft,el.offsetTop); sndPress();
-          el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
-          var badge=el.querySelector('.need-badge'); if(badge)badge.textContent='×'+(need-el._done);
-          return;
-        }
-        el._clear();
+      attachFxHold(el,function(){return (el._need>1&&toolPower()<1)?1700:950;},function(el,prog){
+        var l=el.querySelector('.half.l'), r=el.querySelector('.half.r');
+        if(l)l.style.transform='translate('+(-prog*11)+'px,'+(prog*4)+'px) rotate('+(-prog*9)+'deg)';
+        if(r)r.style.transform='translate('+(prog*11)+'px,'+(prog*4)+'px) rotate('+(prog*9)+'deg)';
       });
     })(el);
     stage.appendChild(el);
@@ -3057,18 +3108,20 @@ function buildEar(){
     if(!golden)el.style.filter='hue-rotate('+Math.round(rnd(-14,10))+'deg) brightness('+rnd(.82,1.08).toFixed(2)+')';
     if(golden)el.style.background='radial-gradient(circle at 34% 28%,#FFF3B0,#FFD93C 55%,#E09A12)';
     if(deep)el.innerHTML='<span class="need-badge">深</span>';
-    el._golden=golden; el._deep=deep;
+    el._golden=golden; el._deep=deep; el._baseT=el.style.transform;
     (function(el){
-      el._clear=function(){
+      el._clear=function(){ clearFxTarget(el,'wax',el._deep?20:12,1,sndSqueeze); };
+      attachFxHold(el,function(){return el._deep?1550:1050;},function(el,prog){
+        el.style.transform=el._baseT+' translateY('+(-prog*16)+'px) scale('+(1+prog*.45).toFixed(2)+') rotate('+(Math.sin(prog*18)*4)+'deg)';
+      },function(el){
         if(el._deep&&toolPower()<1){
-          showTool(el.offsetLeft,el.offsetTop); sndPress();
+          sndPress();
           el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
-          showToast('太深了，手指挖不到 — 點下方工具欄換🤏鑷子'); nudgeTool('tweezer');
-          return;
+          showToast('太深了，手指挖不到 — 換🤏鑷子再挖'); nudgeTool('tweezer');
+          return false;
         }
-        clearFxTarget(el,'wax',el._deep?20:12,1,sndSqueeze);
-      };
-      el.addEventListener('pointerdown',function(e){ e.preventDefault(); el._clear(); });
+        return true;
+      });
     })(el);
     stage.appendChild(el);
   }
@@ -3092,7 +3145,10 @@ function buildNail(){
     el._golden=golden;
     (function(el){
       el._clear=function(){ clearFxTarget(el,'nails',12,1,sndClip); };
-      el.addEventListener('pointerdown',function(e){ e.preventDefault(); el._clear(); });
+      attachFxHold(el,function(){return 820;},function(el,prog){
+        el.style.transform='translate(-50%,-50%) rotate('+(prog*13)+'deg) translateY('+(prog*5)+'px) scaleY('+(1-prog*.28).toFixed(2)+')';
+        el.style.filter='brightness('+(1+prog*.12).toFixed(2)+')';
+      });
     })(el);
     stage.appendChild(el);
   }
