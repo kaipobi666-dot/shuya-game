@@ -1924,7 +1924,7 @@ if(!window.IS_NATIVE){
       <p style="margin:6px 0 10px;font-size:13px">移除橫幅與過關插頁廣告，舒壓不中斷。獎勵廣告保留，想賺金幣時自己決定看不看。</p>
       <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$90</button>
     </div>
-    <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍：第一次買賺錢包，賺錢直接 x2 入帳！</div>
+    <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍：每個賺錢包第一次買都 x2 入帳（小/中/大各一次）！</div>
     <div class="shop-coins">
       <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💵 500 賺錢</span><span class="per">體驗儲值・買得起粉刺棒</span><span class="pr">NT$30</span></button>
       <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💵 1,800 賺錢</span><span class="per">最受歡迎・多送 20%・棉片＋外觀</span><span class="pr">NT$90</span></button>
@@ -2073,6 +2073,7 @@ if(!window.IS_NATIVE){
 var IS_NATIVE=!!window.IS_NATIVE;
 if(IS_NATIVE)document.body.classList.add('native');
 function rewardWord(){ return IS_NATIVE?'獎勵廣告':'贊助訊息'; }
+function adCoinReward(){ return 15+Math.min(25,Math.floor(level/10)*5); } /* v5.14 廣告獎勵隨進度成長，後期不貶值 */
 
 /* ================= State & data ================= */
 var score=0, combo=0, relief=0, coins=0, cash=0, soundOn=true;
@@ -2088,10 +2089,11 @@ var unlockedSkins={peach:true,sakura:true,wheat:true,milktea:true,lavender:true,
 var unlockedToys={spin_red:true,spin_rainbow:true,spin_gold:true,spin_mint:true,spin_star:true,slime_mint:true,slime_berry:true,slime_star:true,slime_gold:true,slime_grape:true};
 var selectedSkin='peach', selectedSpin='spin_red', selectedSlime='slime_mint';
 /* v5.8 金幣商城狀態：永久外觀/客人可裝備切換，雙倍卡與炸彈為消耗道具 */
-var coinShop={owned:{},equipped:{},doubleUntil:0,bombs:0,firstTopupDone:false,monthUntil:0,monthLastClaim:'',dailyPackDate:'',vipPoints:0};
+var coinShop={owned:{},equipped:{},doubleUntil:0,bombs:0,firstTopupDone:false,firstDouble:{},monthUntil:0,monthLastClaim:'',dailyPackDate:'',vipPoints:0,passUntil:0,passBase:0,passClaimed:0}; /* v5.14 每檔首儲雙倍/通行證 */
 var COIN_SHOP_ITEMS=[
   {id:'dailyPack',icon:'🎁',tag:'每日加購',name:'每日禮包',desc:'今日加購限定，每天限買 1 次：清屏炸彈 x1＋雙倍卡 30 分鐘，單買要 350，禮包只要 100。',price:100,kind:'daily'},
-  {id:'monthCard',icon:'🗓️',tag:'療程卡・包套價',name:'舒壓療程卡（月卡）',desc:'包套邏輯：一次買 30 天療程，每天領 60 賺錢，總共領 1,800，包套價只要 800，單買現省 55%。',price:800,kind:'month',cashOnly:true},
+  {id:'monthCard',icon:'🗓️',tag:'療程卡・包套價',name:'舒壓療程卡（月卡）',desc:'包套邏輯：買下立即領 300 賺錢回本，之後每天領 50，30 天共領 1,800，包套價只要 800。',price:800,kind:'month',cashOnly:true},
+  {id:'seasonPass',icon:'🎫',tag:'通行證・30天',name:'舒壓通行證',desc:'30 天賽季：每過 2 關升 1 級（共 10 級）。免費軌領金幣，付費軌加領賺錢/炸彈/雙倍卡，滿級共領 800 賺錢＋道具，買了玩越多領越多。',price:1500,kind:'pass',cashOnly:true},
   {id:'starterBundle',icon:'🧧',tag:'新客體驗價',name:'新手大禮包',desc:'黃金工具特效＋彩虹泡泡紙＋清屏炸彈 x2＋雙倍卡，單買 1,300，組合只要 700。',price:700,kind:'bundle'},
   {id:'bombPack',icon:'🧨',tag:'組合包',name:'清屏炸彈 x5',desc:'一次補滿 5 顆清屏炸彈，單買 750，組合包 600，挑戰救命不求人。',price:600,kind:'bomb5'},
   {id:'vipBadge',icon:'👑',tag:'💵賺錢限定',name:'VIP 尊榮徽章',desc:'頂部賺錢旁掛上 👑 VIP 金徽章，沉浸模式也看得到，排面拉滿。',price:1000,kind:'equip',cashOnly:true},
@@ -2293,7 +2295,7 @@ function refreshStats(){
   $('relief').textContent=relief+'%';
   $('coins').textContent=coins.toLocaleString();
   var cashEl=$('cash'); if(cashEl)cashEl.textContent=cash.toLocaleString();
-  var ab=$('adCoinBtn'); if(ab)ab.textContent=adToday>=adCap()?'🎬 今日廣告已滿，明天再來':('🎬 看'+rewardWord()+' +15 金幣（今日剩 '+(adCap()-adToday)+' 次）');
+  var ab=$('adCoinBtn'); if(ab)ab.textContent=adToday>=adCap()?'🎬 今日廣告已滿，明天再來':('🎬 看'+rewardWord()+' +'+adCoinReward()+' 金幣（今日剩 '+(adCap()-adToday)+' 次）');
   var db=$('doubleBadge'); if(db)db.classList.toggle('on',coinDoubleActive());
   if(typeof refreshBombBtn==='function')refreshBombBtn();
 }
@@ -2700,9 +2702,9 @@ function toolPower(){ var t=toolById(selectedTool); return (t&&toolUsable(t))?t.
 var AD_COIN_REWARD=15;
 function watchAdForCoins(returnToTool){
   showRewardedAd(function(){
-    coins+=earnCoins(AD_COIN_REWARD); stats.adCoins++;
+    coins+=earnCoins(adCoinReward()); stats.adCoins++;
     refreshStats(); sndCoin(); renderTools(); checkAchievements(); saveGame();
-    showToast('🎬 '+rewardWord()+'獎勵 +'+AD_COIN_REWARD+' 金幣（共 '+coins+' 幣）');
+    showToast('🎬 '+rewardWord()+'獎勵 +'+adCoinReward()+' 金幣（共 '+coins+' 幣）');
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
   },function(){
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
@@ -4966,7 +4968,7 @@ function applyCoinCosmetics(){
   document.body.classList.toggle('coin-galaxy-stage',coinEquipped('galaxyStage'));
   document.body.classList.toggle('coin-cat-ears',coinEquipped('catEars'));
   var vb=$('vipBadge'); if(vb){var vl=vipLevel(); vb.classList.toggle('on',coinEquipped('vipBadge')||vl>0); vb.textContent='👑 VIP'+Math.max(1,vl);}
-  var ft=$('firstTopupBanner'); if(ft)ft.style.display=coinShop.firstTopupDone?'none':'';
+  var ft=$('firstTopupBanner'); if(ft)ft.style.display=(coinShop.firstDouble[500]&&coinShop.firstDouble[1800]&&coinShop.firstDouble[4000])?'none':'';
   if(current==='bubble'){
     stage.querySelectorAll('.bubble:not(.popped)').forEach(function(b,i){
       var hue=(coinShop.owned.rainbowBubbles&&coinShop.equipped.rainbowBubbles)?((i*47)%360):205;
@@ -4990,7 +4992,7 @@ function renderCoinShop(){
   var bal=$('coinShopBalance'); if(bal)bal.textContent=coins.toLocaleString();
   var cbal=$('cashShopBalance'); if(cbal)cbal.textContent=cash.toLocaleString();
   var st=$('coinShopStatus');
-  if(st)st.textContent=coinDoubleText()||((coinShop.monthUntil>Date.now()&&coinShop.monthLastClaim!==todayStr())?'🗓️ 月卡今日 60 賺錢還沒領！':('限定外觀永久擁有・清屏炸彈持有 '+coinShop.bombs+' 個'));
+  if(st)st.textContent=coinDoubleText()||((coinShop.monthUntil>Date.now()&&coinShop.monthLastClaim!==todayStr())?'🗓️ 月卡今日 50 賺錢還沒領！':('限定外觀永久擁有・清屏炸彈持有 '+coinShop.bombs+' 個'));
   var grid=$('coinShopGrid'); if(!grid)return;
   grid.innerHTML='';
   COIN_SHOP_ITEMS.forEach(function(item){
@@ -5010,9 +5012,14 @@ function renderCoinShop(){
       if(boughtToday)btnCls+=' cant';
     }else if(item.kind==='month'){
       var mActive=coinShop.monthUntil>Date.now(), mClaimed=coinShop.monthLastClaim===todayStr();
-      state=mActive?('月卡生效中・剩 '+Math.ceil((coinShop.monthUntil-Date.now())/86400000)+' 天'+(mClaimed?'・今日已領':'・今日可領 60 賺錢')):'30 天共領 1,800 賺錢';
-      btnText=mActive?(mClaimed?'今日已領':'💵 領今日 60 賺錢'):('💵 '+vipPrice(item)+' 賺錢 購買');
+      state=mActive?('月卡生效中・剩 '+Math.ceil((coinShop.monthUntil-Date.now())/86400000)+' 天'+(mClaimed?'・今日已領':'・今日可領 50 賺錢')):'30 天共領 1,800 賺錢';
+      btnText=mActive?(mClaimed?'今日已領':'💵 領今日 50 賺錢'):('💵 '+vipPrice(item)+' 賺錢 購買');
       if(mActive)btnCls+=' equip';
+    }else if(item.kind==='pass'){
+      var pt=passTier(), pClaim=coinShop.passClaimed<pt;
+      state=passActive()?('賽季進行中・'+pt+'/10 級・剩 '+Math.ceil((coinShop.passUntil-Date.now())/86400000)+' 天'+(pClaim?'・有獎勵可領！':'・再過關升級')):'免費軌人人可領・付費軌獎勵翻倍';
+      btnText=passActive()?(pClaim?'🎫 領第 '+(coinShop.passClaimed+1)+' 級獎勵':'🎫 '+pt+'/10 級，繼續過關'):('💵 '+vipPrice(item)+' 賺錢 開通');
+      if(passActive())btnCls+=' equip';
     }else if(item.kind==='bundle'){
       state='組合現省 600・內容永久擁有';
       btnText=payBreakdownText(vipPrice(item))+' 買禮包';
@@ -5037,15 +5044,32 @@ function renderCoinShop(){
     grid.appendChild(card);
   });
 }
+/* v5.14 通行證：過關進度分級，免費軌+付費軌（同主流手遊 NT$290-330/季，縮放至本遊戲貨幣） */
+var PASS_TIERS=[{free:30,prem:50},{free:40,prem:60},{free:50,prem:'bomb'},{free:60,prem:80},{free:70,prem:'double'},{free:80,prem:100},{free:90,prem:'bomb'},{free:100,prem:120},{free:120,prem:150},{free:150,prem:240}];
+function passTier(){ return Math.min(10,Math.floor(Math.max(0,stats.levelsCleared-coinShop.passBase)/2)); }
+function passActive(){ return coinShop.passUntil>Date.now(); }
+function claimPass(){
+  var t=passTier();
+  if(coinShop.passClaimed>=t){ showToast('🎫 通行證目前 '+t+'/10 級，再過 '+(2-(Math.max(0,stats.levelsCleared-coinShop.passBase)%2))+' 關升下一級'); return; }
+  var tier=PASS_TIERS[coinShop.passClaimed]; coinShop.passClaimed++;
+  coins+=tier.free; var msg='🎫 通行證第 '+coinShop.passClaimed+' 級：+'+tier.free+' 金幣';
+  if(passActive()){
+    if(tier.prem==='bomb'){coinShop.bombs++;msg+='、清屏炸彈 x1';}
+    else if(tier.prem==='double'){coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+1800000;msg+='、雙倍卡 30 分鐘';}
+    else{cash+=tier.prem;msg+='、+'+tier.prem+' 賺錢';}
+  }else msg+='（付費軌獎勵未領，買通行證可補領後續）';
+  sndCoin(); applyCoinCosmetics(); renderCoinShop(); refreshStats(); saveGame(); showToast(msg);
+}
 function buyCoinItem(id){
   var item=coinItemById(id); if(!item)return;
   if(item.kind==='month'&&coinShop.monthUntil>Date.now()){
-    if(coinShop.monthLastClaim===todayStr()){ showToast('🗓️ 月卡今日已領，明天再來領 60 賺錢'); return; }
-    coinShop.monthLastClaim=todayStr(); cash+=60;
+    if(coinShop.monthLastClaim===todayStr()){ showToast('🗓️ 月卡今日已領，明天再來領 50 賺錢'); return; }
+    coinShop.monthLastClaim=todayStr(); cash+=50;
     sndCoin(); applyCoinCosmetics(); renderCoinShop(); refreshStats(); saveGame();
-    showToast('🗓️ 月卡領取成功：+60 賺錢（目前 '+cash.toLocaleString()+'）');
+    showToast('🗓️ 月卡領取成功：+50 賺錢（目前 '+cash.toLocaleString()+'）');
     return;
   }
+  if(item.kind==='pass'&&passActive()){ claimPass(); return; }
   if(item.kind==='daily'&&coinShop.dailyPackDate===todayStr()){ showToast('🎁 每日禮包今日已買，明天再來'); return; }
   if(item.kind==='equip'&&coinShop.owned[id]){
     coinShop.equipped[id]=!coinShop.equipped[id];
@@ -5071,13 +5095,16 @@ function buyCoinItem(id){
     showToast(item.icon+' 買到了「'+item.name+'」，已自動裝備！');
     if(id==='grandma')showToast('👵 阿嬤解鎖！下一張臉就可能登場');
     if(id==='catEars')showToast('🐱 貓耳裝上了，下一張臉就看得到！');
+  }else if(item.kind==='pass'){
+    coinShop.passUntil=Date.now()+30*86400000; coinShop.passBase=stats.levelsCleared; coinShop.passClaimed=0;
+    showToast('🎫 舒壓通行證啟用！30 天內每過 2 關升 1 級，獎勵越領越多');
   }else if(item.kind==='daily'){
     coinShop.dailyPackDate=todayStr(); coinShop.bombs++;
     coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000;
     showToast('🎁 每日禮包到手：清屏炸彈 +1、雙倍卡 30 分鐘啟用！');
   }else if(item.kind==='month'){
-    coinShop.monthUntil=Date.now()+30*86400000; coinShop.monthLastClaim=todayStr(); cash+=60;
-    showToast('🗓️ 月卡啟用！今日 60 賺錢已入帳，之後每天來領');
+    coinShop.monthUntil=Date.now()+30*86400000; coinShop.monthLastClaim=todayStr(); cash+=350;
+    showToast('🗓️ 療程卡啟用！立即 300＋今日 50 賺錢入帳，之後每天來領 50');
   }else if(item.kind==='bundle'){
     ['goldenTools','rainbowBubbles'].forEach(function(k){ coinShop.owned[k]=true; coinShop.equipped[k]=true; });
     COIN_SHOP_ITEMS.forEach(function(x){ if(x.group==='toolSkin'&&x.id!=='goldenTools')coinShop.equipped[x.id]=false; });
@@ -5200,6 +5227,7 @@ function renderVipPanel(){
     +'<div style="height:9px;background:rgba(0,0,0,.14);border-radius:99px;margin:6px 0;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#FFD93C,#F0A81C);border-radius:99px"></div></div>'
     +'目前權益：'+info.perk+'<br/>'
     +(next?('下一級 VIP'+next.lv+'（'+next.need+' 點）：'+next.perk+'<br/>'):'')
+    +(next&&next.need-coinShop.vipPoints<=100?('<b style="color:#c0392b">🔥 只差 '+(next.need-coinShop.vipPoints)+' 點升 VIP'+next.lv+'！看 '+(Math.ceil((next.need-coinShop.vipPoints)/10))+' 支廣告或儲值 '+(Math.ceil((next.need-coinShop.vipPoints)*10))+' 賺錢就升級</b><br/>'):'')
     +'累積方式：看廣告 +10 點/支、儲值每 10 賺錢 +1 點、永久去廣告 +150 點（同美容院累積消費升 VIP，最高加購 8 折；療程卡/禮包為包套價不疊折）<br/>'
     +'🎬 今日已看 '+adToday+'/'+adCap()+' 支　每日階梯獎勵：'+ladder;
 }
@@ -5275,8 +5303,8 @@ window.__grantNoAds=function(){
 window.__grantCash=function(n){
   n=Math.floor(Number(n)||0); if(n<=0)return;
   addVipPoints(Math.floor(n/10),'topup'); /* 儲值累積 VIP（首儲雙倍不重複計點） */
-  var first=!coinShop.firstTopupDone;
-  if(first){ coinShop.firstTopupDone=true; n=n*2; }
+  var first=!coinShop.firstDouble[n]; /* v5.14 每個面額各有一次首儲雙倍（同主流手遊） */
+  if(first){ coinShop.firstDouble[n]=true; coinShop.firstTopupDone=true; n=n*2; }
   cash+=n; refreshStats(); sndCoin(); applyCoinCosmetics(); saveGame();
   showToast(first?('🎉 首儲雙倍！+'+n.toLocaleString()+' 賺錢入帳（目前 '+cash.toLocaleString()+'）'):('💵 +'+n.toLocaleString()+' 賺錢入帳！（目前賺錢 '+cash.toLocaleString()+'）'));
 };
@@ -5594,6 +5622,11 @@ function loadSave(){
       coinShop.monthLastClaim=typeof data.coinShop.monthLastClaim==='string'?data.coinShop.monthLastClaim:'';
       coinShop.dailyPackDate=typeof data.coinShop.dailyPackDate==='string'?data.coinShop.dailyPackDate:'';
       coinShop.vipPoints=Math.max(0,Math.floor(saveNum(data.coinShop.vipPoints,0)));
+      coinShop.firstDouble=isObj(data.coinShop.firstDouble)?data.coinShop.firstDouble:{};
+      if(coinShop.firstTopupDone&&!Object.keys(coinShop.firstDouble).length)coinShop.firstDouble={500:true};
+      coinShop.passUntil=Math.max(0,Number(data.coinShop.passUntil)||0);
+      coinShop.passBase=Math.max(0,Math.floor(saveNum(data.coinShop.passBase,0)));
+      coinShop.passClaimed=Math.max(0,Math.min(10,Math.floor(saveNum(data.coinShop.passClaimed,0))));
     }
     if(isObj(data.vs)){
       vs.you=Math.floor(saveNum(data.vs.you,0));
