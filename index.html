@@ -838,6 +838,23 @@ if(!window.IS_NATIVE){
     .sound-btn{bottom:calc(134px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     body.bottom-ad-on .sound-btn{bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
+  /* ===== v2.9：第一屏舞台完整落在工具列上方，痘痘不再被遮 =====
+     上方標題區壓緊一點，舞台高度依視窗高度縮放（上限 380px 不變）；
+     底部廣告出現時工具列變高，舞台再自動縮一點。 */
+  .wrap{padding-top:10px}
+  .stat{padding:7px 10px}
+  .zone{padding:7px 4px}
+  .mode-toggle button{padding:5px 4px}
+  .level-btn{padding:5px 14px}
+  .zones{margin-top:10px}
+  .mode-row{margin-top:8px}
+  .card{margin-top:10px}
+  .card-head{padding-top:12px}
+  .card-head h2{font-size:22px}
+  .card-head p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.55;margin-top:3px}
+  .progress-row{padding-top:6px}
+  .skin{height:clamp(250px,calc(100vh - 518px),380px);height:clamp(250px,calc(100dvh - 518px),380px);min-height:0}
+  body.bottom-ad-on .skin{height:clamp(235px,calc(100vh - 582px),380px);height:clamp(235px,calc(100dvh - 582px),380px)}
 </style>
 </head>
 <body>
@@ -930,7 +947,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v2.8 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v2.9 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1178,7 +1195,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v2.8 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v2.9 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1636,13 +1653,52 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
   var b=faceBox();
   if(!b) return facePoint(fx0,fx1,fy0,fy1);
   opt=opt||{};
-  var hw=(opt.hw||0)/b.w, up=(opt.up||0)/b.h, dn=(opt.dn||0)/b.h;
-  function okAt(fx,fy){
-    return skinOK(fx-hw,fy-up)&&skinOK(fx+hw,fy-up)&&skinOK(fx-hw,fy+dn)&&skinOK(fx+hw,fy+dn)&&skinOK(fx,fy);
+  var hw0=(opt.hw||0)/b.w, up0=(opt.up||0)/b.h, dn0=(opt.dn||0)/b.h;
+  function okAt(fx,fy,s){
+    /* 邊距框比元素本身大一圈，只查邊距框四角會漏掉「邊距角在禁區外、
+       元素角卻落在禁區裡」的情況（例如長毛髮下緣掃到眼睛），
+       所以由外而內查好幾圈角落。 */
+    var rings=[1,.85,.7,.55];
+    for(var r=0;r<rings.length;r++){
+      var hw=hw0*s*rings[r], up=up0*s*rings[r], dn=dn0*s*rings[r];
+      if(!(skinOK(fx-hw,fy-up)&&skinOK(fx+hw,fy-up)&&skinOK(fx-hw,fy+dn)&&skinOK(fx+hw,fy+dn))) return false;
+    }
+    return skinOK(fx,fy);
   }
-  var fx=(fx0+fx1)/2, fy=(fy0+fy1)/2;
-  for(var i=0;i<14;i++){ var tx=rnd(fx0,fx1), ty=rnd(fy0,fy1); if(okAt(tx,ty)){ fx=tx; fy=ty; break; } }
-  if(!okAt(fx,fy)){ fx=.5; fy=.5; }
+  var fx=(fx0+fx1)/2, fy=(fy0+fy1)/2, found=false;
+  /* v2.9：舞台變矮、臉變小後，大痘痘在單一分區裡更難找到整顆都落在皮膚上的位置。
+     先在分區裡多試，找不到就全臉掃描一個整顆都合格的位置，
+     真的都沒有才逐步放寬邊距，避免全部掉到臉中央疊在一起。 */
+  for(var i=0;i<200&&!found;i++){
+    var tx=rnd(fx0,fx1), ty=rnd(fy0,fy1);
+    if(okAt(tx,ty,1)){ fx=tx; fy=ty; found=true; }
+  }
+  if(!found){
+    var cands=[];
+    for(var gx=.10;gx<=.901;gx+=.04) for(var gy=.08;gy<=.921;gy+=.04)
+      if(okAt(gx,gy,1)) cands.push([gx,gy]);
+    if(cands.length){
+      var pick=cands[Math.floor(Math.random()*cands.length)];
+      fx=pick[0]; fy=pick[1];
+      var jx=fx+rnd(-.015,.015), jy=fy+rnd(-.015,.015);
+      if(okAt(jx,jy,1)){ fx=jx; fy=jy; }
+      found=true;
+    }
+  }
+  if(!found){
+    for(var i2=0;i2<60&&!found;i2++){
+      var tx2=rnd(fx0,fx1), ty2=rnd(fy0,fy1);
+      if(okAt(tx2,ty2,.6)){ fx=tx2; fy=ty2; found=true; }
+    }
+  }
+  if(!found){
+    var anchors=[[.23,.52],[.77,.52],[.5,.16],[.5,.83],[.5,.44],[.3,.68],[.7,.68]];
+    for(var a=0;a<anchors.length;a++){
+      var ax=anchors[a][0]+rnd(-.03,.03), ay=anchors[a][1]+rnd(-.03,.03);
+      if(skinOK(ax,ay)){ fx=ax; fy=ay; found=true; break; }
+    }
+    if(!found){ fx=.5; fy=.44; }
+  }
   return {x:(b.x+fx*b.w)/b.sw*100, y:(b.y+fy*b.h)/b.sh*100};
 }
 function faceZonePoint(weighted,opt){
