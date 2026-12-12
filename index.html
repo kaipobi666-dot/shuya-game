@@ -237,9 +237,9 @@ if(!window.IS_NATIVE){
   .bh.deep.out .plug{height:30px;width:11px;margin-left:-5.5px}
   @keyframes plugOut{18%{transform:translateY(-7px) rotate(-4deg)}100%{transform:translateY(-38px) rotate(24deg) scale(.92);opacity:0}}
   .bh.out .pore{background:radial-gradient(circle, rgba(96,48,20,.5) 0 42%, rgba(196,124,70,.35) 66%, transparent 76%)}
-  .hair{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:2;transform-origin:bottom center;transition:transform .12s;filter:drop-shadow(2px 3px 2px rgba(120,60,20,.30))}
+  .hair{position:absolute;transform:translate(-50%,-100%) rotate(var(--tilt,0deg));cursor:pointer;z-index:2;transform-origin:bottom center;transition:transform .12s;filter:drop-shadow(2px 3px 2px rgba(120,60,20,.30))}
   .hair svg{display:block;overflow:visible}
-  .hair.pressing{transform:translate(-50%,-100%) scaleY(1.22) scaleX(.94)}
+  .hair.pressing{transform:translate(-50%,-100%) rotate(var(--tilt,0deg)) scaleY(1.22) scaleX(.94)}
   .hair.plucked{pointer-events:none;animation:pluckFly .6s cubic-bezier(.3,.7,.4,1) forwards}
   @keyframes pluckFly{35%{transform:translate(-50%,-138%) scaleY(1.3) rotate(7deg)}100%{transform:translate(-36%,-280%) rotate(30deg);opacity:0}}
   .hole{position:absolute;width:9px;height:6px;border-radius:50%;background:radial-gradient(ellipse, rgba(96,46,16,.65), rgba(140,80,40,.30) 70%, transparent);transform:translate(-50%,-50%);pointer-events:none;box-shadow:inset 0 1px 2px rgba(80,35,8,.6)}
@@ -974,7 +974,8 @@ if(!window.IS_NATIVE){
   .scene{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:3/2;z-index:1;
     transform:translate(-50%,-50%);background:center/cover no-repeat;pointer-events:none}
   .scene.nail-scene{top:57%}
-  .stage.mouth,.stage.ear-stage,.stage.nail-stage,.stage.soap-stage,.stage.paste-stage{background:#241812}
+  .stage.mouth,.stage.ear-stage,.stage.nail-stage,.stage.soap-stage,.stage.paste-stage,.stage.hair-stage{background:#241812}
+  .stage.hair-stage{min-height:380px}
   /* 牙結石：粗糙黃褐色結晶塊，刮痕裂紋逐段出現 */
   .tartar{background:
       radial-gradient(rgba(110,76,18,.4) .9px,transparent 1.6px),
@@ -1175,7 +1176,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v3.6 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v3.7 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1423,7 +1424,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v3.6 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v3.7 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1548,7 +1549,7 @@ var ZONES={
 var GAMES={
   pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'雙指捏住痘痘兩側往內擠，一次擠爆！雙指張開放大、拖曳移動整張臉、雙擊縮放。大痘痘 30 分，黃金痘痘 100 分。',reset:'↺ 換一張臉'},
   blackhead:{icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'深色粉刺需要鑷子；連續擠中 5 顆以上連擊分數翻倍。',reset:'↺ 換一張臉'},
-  hair:{icon:'〰️',tab:'拔毛',sub:'連根拔起',title:'拔毛',desc:'雜毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'粗毛 20 分、細毛 10 分，全部拔完皮膚超光滑。',reset:'↺ 換一張臉'},
+  hair:{icon:'〰️',tab:'拔腿毛',sub:'連根拔起',title:'拔腿毛',desc:'小腿上的毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'粗毛 20 分、細毛 10 分，全部拔完小腿超光滑。',reset:'↺ 換一條腿'},
   tartar:{icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'同一塊結石連刮 3 下就會整塊掉下來。',reset:'↺ 換一排牙'},
   soap:{icon:'🧼',tab:'切肥皂',sub:'唰唰唰',title:'切肥皂',desc:'一刀一片，肥皂片整齊切開最療癒 — 厚片要多切一下，工具越好切得越俐落，還有黃金肥皂片。',hint:'黃金肥皂片 100 分；棉片可以一次清掉旁邊的。',reset:'↺ 換一塊肥皂'},
   paste:{icon:'🪥',tab:'擠牙膏',sub:'擠好擠滿',title:'擠牙膏',desc:'把薄荷牙膏一坨一坨擠到牙刷上 — 擠扁的瞬間最舒壓，黃金牙膏坨分數最高。',hint:'連續擠中觸發連擊，5 連擊分數翻倍。',reset:'↺ 換一條牙膏'},
@@ -2580,7 +2581,7 @@ function setImmersive(on){
   document.body.classList.toggle('immersive',on);
   if(on){
     /* 滿版後臉放大溢出畫面：把跑到畫面外／工具列下的痘痘搬回可見皮膚 */
-    stage.querySelectorAll('.pimple,.bh,.hair').forEach(function(el){
+    stage.querySelectorAll('.pimple,.bh').forEach(function(el){
       var x=parseFloat(el.style.left), y=parseFloat(el.style.top);
       if(!(x>4&&x<96&&y>6&&y<76)){
         var fp=skinFacePoint(.12,.88,.10,.90,{hw:24,up:24,dn:24});
@@ -2589,7 +2590,7 @@ function setImmersive(on){
     });
     if(_sceneZones){
       _scenePlaced=[];
-      stage.querySelectorAll('.tartar,.fx-target').forEach(function(el){
+      stage.querySelectorAll('.tartar,.fx-target,.hair').forEach(function(el){
         var x=parseFloat(el.style.left), y=parseFloat(el.style.top);
         if(!(x>6&&x<94&&y>7&&y<78)){
           var fp=scenePoint(_sceneZones,9);
@@ -2691,21 +2692,17 @@ function clearBlackhead(el){
   },120);
 }
 function buildHair(){
-  stage.className='stage skin'; stage.innerHTML=''; applySkin();
+  stage.className='stage hair-stage'; stage.innerHTML=''; stage.style.background='';
   total=dailyOverride?dailyOverride.total:Math.min(26,11+level);
   cleared=0; levelGain=0; revived=false;
-  buildFace(); decorateSkin();
-  var placedHair=[];
+  _fxReveal=null;
+  buildScene('leg.jpg');
+  var legZones=[[.15,.45,.50,.90],[.40,.70,.30,.80],[.65,.92,.12,.60]];
   for(var i=0;i<total;i++){
-    var thick=Math.random()<Math.min(.6,.3+effLevel()*.015), len=rnd(26,52), lean=rnd(-16,16);
+    var thick=Math.random()<Math.min(.6,.3+effLevel()*.015), len=rnd(24,46), lean=rnd(-14,14);
     var el=document.createElement('div'); el.className='hair';
-    var fp=faceZonePoint([['forehead',.20],['cheekL',.25],['cheekR',.25],['chin',.15],['jawL',.075],['jawR',.075]],{hw:18,up:(len+14)/2+4,dn:(len+14)/2+4});
-    for(var t=0;t<10;t++){
-      var tooClose=placedHair.some(function(p){var dx=(p.x-fp.x)*.75,dy=p.y-fp.y;return Math.sqrt(dx*dx+dy*dy)<8;});
-      if(!tooClose)break;
-      fp=faceZonePoint([['forehead',.20],['cheekL',.25],['cheekR',.25],['chin',.15],['jawL',.075],['jawR',.075]],{hw:18,up:(len+14)/2+4,dn:(len+14)/2+4});
-    }
-    placedHair.push(fp);
+    el.style.setProperty('--tilt',Math.round(rnd(-36,-12))+'deg');
+    var fp=scenePoint(legZones,8);
     var sh=stage.getBoundingClientRect().height;
     var lx=fp.x, ly=fp.y+((len+14)/2)/sh*100; el.style.left=lx+'%'; el.style.top=ly+'%';
     var w=thick?2.7:1.5, toneC=['#3A2417','#2A1A10','#4A2E1C'][Math.floor(Math.random()*3)];
