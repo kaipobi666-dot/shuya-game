@@ -62,7 +62,7 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      # 加入 AdMob App ID（目前是佔位符，見 scripts/patch-android-manifest.js）
+      # 加入 AdMob Android App ID（見 scripts/patch-android-manifest.js）
       - name: Patch AndroidManifest (AdMob App ID)
         run: node scripts/patch-android-manifest.js
 

@@ -1,21 +1,48 @@
-const CACHE='popo-shuya-v4.5';
-const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',
+const CACHE='popo-shuya-v5.6';
+const ASSETS=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png',
  './face.jpg','./face-pain.jpg','./face-blink.jpg','./face2.jpg','./face2-pain.jpg','./face2-blink.jpg',
  './teeth.jpg','./ear-canal.jpg','./nails-long.jpg','./soap.jpg','./paste-tube.jpg','./armpit.jpg',
  './cry1.mp3','./cry2.mp3','./cry3.mp3'];
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  e.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    // Precache each file independently: one failure must not sink the batch.
+    await Promise.all(ASSETS.map(async url=>{
+      try{
+        const res=await fetch(url,{cache:'reload'});
+        if(res.status===200)await cache.put(url,res);
+      }catch(err){/* skip this asset; network-first fetch will retry it live */}
+    }));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys()
+    .then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+    .then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
-  e.respondWith(
-    fetch(e.request).then(r=>{
-      const copy=r.clone();
-      caches.open(CACHE).then(c=>c.put(e.request,copy));
-      return r;
-    }).catch(()=>caches.match(e.request))
-  );
+  if(new URL(e.request.url).origin!==self.location.origin)return;
+  // Network-first: always try live, fall back to cache when offline.
+  e.respondWith((async()=>{
+    try{
+      const res=await fetch(e.request);
+      if(res.status===200){
+        try{
+          const cache=await caches.open(CACHE);
+          await cache.put(e.request,res.clone());
+        }catch(err){/* caching is best-effort; still serve the response */}
+      }
+      return res;
+    }catch(err){
+      const cached=await caches.match(e.request);
+      if(cached)return cached;
+      if(e.request.mode==='navigate'){
+        const shell=await caches.match('./index.html');
+        if(shell)return shell;
+      }
+      throw err;
+    }
+  })());
 });
