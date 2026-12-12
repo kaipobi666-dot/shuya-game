@@ -55,7 +55,7 @@ workflows:
       - name: Set build number
         script: |
           cd capacitor/ios/App
-          agvtool new-version -all $(($(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID" 2>/dev/null || echo 0) + 1)) || true
+          agvtool new-version -all $((BUILD_NUMBER + 100))
       - name: Set up code signing
         script: |
           keychain initialize
