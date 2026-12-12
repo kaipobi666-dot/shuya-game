@@ -855,6 +855,74 @@ if(!window.IS_NATIVE){
   .progress-row{padding-top:6px}
   .skin{height:clamp(250px,calc(100vh - 518px),380px);height:clamp(250px,calc(100dvh - 518px),380px);min-height:0}
   body.bottom-ad-on .skin{height:clamp(235px,calc(100vh - 582px),380px);height:clamp(235px,calc(100dvh - 582px),380px)}
+  /* ===== v3.0：寫實化 —— 痘痘是長在皮膚裡的組織，不是貼上去的圓球 =====
+     發炎紅暈由深到淺漸層融進膚色（次表面散射感）、毛孔質感、油光；
+     按壓時周圍皮膚發白、膿頭繃緊發亮；爆開膿液牽絲再滴落；
+     臉會呼吸、微晃、眨眼（JS 換 face-blink.jpg）；舞台加微距景深暗角。 */
+  .pimple{filter:none}
+  .pimple::before{content:"";position:absolute;left:50%;top:50%;width:185%;height:185%;
+    transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
+    background:radial-gradient(circle, transparent 30%, rgba(255,240,222,.50) 52%, rgba(255,240,222,.18) 68%, transparent 78%);
+    transition:opacity .12s ease-out}
+  .pimple.pressing::before{opacity:1}
+  .pimple .halo{background:radial-gradient(circle, rgba(120,38,16,.42) 0 30%, rgba(185,62,32,.30) 48%, rgba(200,92,52,.14) 66%, transparent 78%)}
+  .pimple .base{transform:rotate(var(--rot,0deg));
+    background:
+      radial-gradient(rgba(122,52,26,.14) 1px, transparent 1.7px),
+      radial-gradient(ellipse 58% 42% at 36% 24%, rgba(255,242,226,.55), rgba(255,242,226,0) 62%),
+      radial-gradient(circle at 50% 44%, rgba(192,58,34,.58) 0%, rgba(200,78,46,.50) 34%, rgba(206,108,68,.30) 58%, rgba(212,142,102,.10) 80%, rgba(212,142,102,0) 94%),
+      radial-gradient(circle at 42% 34%, #EDB18A 0%, #DF9D71 55%, rgba(212,142,102,0) 90%);
+    background-size:6px 6px,100% 100%,100% 100%,100% 100%;
+    -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 92%);
+    mask-image:radial-gradient(circle,#000 58%,transparent 92%);
+    box-shadow:inset 0 -9px 15px rgba(108,24,10,.42), inset 0 6px 11px rgba(255,226,202,.38), inset -5px -3px 9px rgba(138,30,12,.30)}
+  .pimple.gross .base{background:
+      radial-gradient(rgba(110,48,20,.22) 1px, transparent 1.7px),
+      radial-gradient(ellipse 58% 42% at 36% 24%, rgba(255,244,220,.55), rgba(255,244,220,0) 62%),
+      radial-gradient(circle at 50% 44%, rgba(158,30,20,.97) 0%, rgba(182,48,28,.92) 38%, rgba(196,80,44,.60) 62%, rgba(204,118,80,.22) 82%, rgba(204,118,80,0) 94%),
+      radial-gradient(circle at 42% 34%, #E29A72 0%, #D3845A 52%, rgba(198,122,84,0) 90%);
+    background-size:7px 7px,100% 100%,100% 100%,100% 100%}
+  .pimple .head{transform:translateY(-14%) scale(.88);
+    background:radial-gradient(circle at 42% 34%, #FFF7DA 0%, #F4E09C 42%, rgba(233,201,112,.88) 66%, rgba(222,172,92,0) 92%);
+    box-shadow:inset 0 -3px 6px rgba(146,104,20,.45), inset 0 2px 3px rgba(255,255,255,.85);
+    transition:transform .09s cubic-bezier(.34,1.56,.64,1),filter .09s}
+  .pimple.gross .head{background:radial-gradient(circle at 42% 34%, #F6F9C8 0%, #DCE89A 40%, rgba(186,205,96,.88) 66%, rgba(160,180,70,0) 92%)}
+  .pimple .head::after{left:24%;top:14%;width:30%;height:20%;background:rgba(255,255,255,.85);filter:blur(1.5px)}
+  .pimple.pressing .base{transform:rotate(var(--rot,0deg)) scale(1.16,.74)}
+  .pimple.pressing .head{transform:translateY(-8%) scale(1.12,.92);filter:brightness(1.14) saturate(1.12)}
+  .pimple.golden .base{-webkit-mask-image:none;mask-image:none}
+  .need-badge{background:rgba(38,28,22,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    color:#FFF3E4;font-size:11px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border:1px solid rgba(255,255,255,.22)}
+  .pus-drip{width:10px;height:20px;opacity:.94;
+    background:radial-gradient(circle at 36% 28%, #FFFBEF, #F1E2A6 52%, #D9BE6E 82%, #BE9F4E);
+    box-shadow:inset 0 -2px 4px rgba(150,110,30,.45), 0 2px 4px rgba(120,80,20,.25);
+    animation:dripViscous 1.35s ease-in forwards}
+  @keyframes dripViscous{
+    0%{transform:translate(-50%,-50%) translateY(-2px) scale(.75,.55);opacity:1}
+    28%{transform:translate(-50%,-50%) translateY(9px) scale(.82,1.65);opacity:1}
+    48%{transform:translate(-50%,-50%) translateY(24px) scale(1,1.18);opacity:.97}
+    74%{transform:translate(-52%,-50%) translateY(46px) scale(1.06,.94);opacity:.92}
+    100%{transform:translate(-50%,-50%) translateY(66px) scale(1.1,.88);opacity:0}}
+  .hole{background:
+      radial-gradient(circle at 50% 62%, rgba(255,214,190,.35) 0 18%, transparent 42%),
+      radial-gradient(circle, rgba(74,18,10,.92) 0 26%, rgba(146,38,22,.72) 48%, rgba(196,76,44,.38) 70%, rgba(205,110,70,.12) 84%, transparent 92%)}
+  .mark{background:radial-gradient(circle, rgba(198,72,44,.42) 0 34%, rgba(205,105,66,.22) 62%, transparent 80%)}
+  .splat{background:radial-gradient(circle at 42% 38%, rgba(246,232,170,.85), rgba(224,200,110,.5) 58%, rgba(205,175,85,.18) 78%, transparent 88%)}
+  .stage.skin::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+    background:radial-gradient(ellipse 74% 70% at 50% 46%, transparent 56%, rgba(66,28,12,.14) 84%, rgba(48,20,9,.30) 100%)}
+  @keyframes faceAlive{
+    0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}
+    50%{transform:translate(-50%,-50.18%) scale(1.006) rotate(.16deg)}}
+  .face3d{animation:faceAlive 5.4s ease-in-out infinite}
+  /* 雙指捏擠：--press 0→1 即時變形（基底壓扁、膿頭繃起發亮、周圍發白），鏡頭推近＋暗角加深 */
+  .stage.skin{touch-action:none}
+  .stage.pinch-zoom{transform:scale(1.055)}
+  .stage.skin.pinch-zoom::after{background:radial-gradient(ellipse 66% 62% at 50% 46%, transparent 46%, rgba(66,28,12,.22) 82%, rgba(48,20,9,.44) 100%)}
+  .pimple.pinching::before{opacity:calc(.3 + .7*var(--press,0))}
+  .pimple.pinching .base{transform:rotate(var(--rot,0deg)) scale(calc(1 + .20*var(--press,0)), calc(1 - .32*var(--press,0)))}
+  .pimple.pinching .head{transform:translateY(calc(-14% - 7%*var(--press,0))) scale(calc(.88 + .44*var(--press,0)), calc(.88 + .24*var(--press,0)));
+    filter:brightness(calc(1 + .16*var(--press,0))) saturate(calc(1 + .12*var(--press,0)))}
+  .dent.pinch-dent{animation:none;width:84px;height:84px}
 </style>
 </head>
 <body>
@@ -947,7 +1015,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v2.9 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v3.0 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1195,7 +1263,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v2.9 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v3.0 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1318,7 +1386,7 @@ var ZONES={
   toy:{games:['spinner','slime','popit','squish','keys','switches','spring']}
 };
 var GAMES={
-  pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'先擠最大顆的！大痘痘 30 分，黃金痘痘 100 分。',reset:'↺ 換一張臉'},
+  pimple:{icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'雙指捏住痘痘兩側往內擠，一次擠爆！點按也可以，大痘痘 30 分，黃金痘痘 100 分。',reset:'↺ 換一張臉'},
   blackhead:{icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'深色粉刺需要鑷子；連續擠中 5 顆以上連擊分數翻倍。',reset:'↺ 換一張臉'},
   hair:{icon:'〰️',tab:'拔毛',sub:'連根拔起',title:'拔毛',desc:'雜毛一根根冒出來，捏住連根拔起 — 帶著毛囊一起出來，乾淨溜溜超有成就感。',hint:'粗毛 20 分、細毛 10 分，全部拔完皮膚超光滑。',reset:'↺ 換一張臉'},
   tartar:{icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'同一塊結石連刮 3 下就會整塊掉下來。',reset:'↺ 換一排牙'},
@@ -2052,8 +2120,11 @@ function buildPimple(){
     var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'')+(gross?' gross':'');
     var fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]],{hw:size/2,up:size/2,dn:size/2});
     el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
-    el.innerHTML='<div class="halo" style="width:'+Math.round(size*1.9)+'px;height:'+Math.round(size*1.9)+'px"></div><div class="base" style="width:'+size+'px;height:'+size+'px"><div class="head" style="width:'+Math.round(size*(gross?.52:.44))+'px;height:'+Math.round(size*(gross?.52:.44))+'px"></div></div>'+
-      (need>1?'<span class="need-badge">💪x'+need+'</span>':'');
+    var br=function(){return Math.round(42+Math.random()*16)};
+    var baseStyle='width:'+size+'px;height:'+size+'px;border-radius:'+br()+'% '+br()+'% '+br()+'% '+br()+'%/'+br()+'% '+br()+'% '+br()+'% '+br()+'%'+(golden?'':';filter:hue-rotate('+Math.round(Math.random()*12-6)+'deg) saturate('+(0.92+Math.random()*0.16).toFixed(2)+')');
+    el.style.setProperty('--rot',Math.round(Math.random()*50-25)+'deg');
+    el.innerHTML='<div class="halo" style="width:'+Math.round(size*1.9)+'px;height:'+Math.round(size*1.9)+'px"></div><div class="base" style="'+baseStyle+'"><div class="head" style="width:'+Math.round(size*(gross?.52:.44))+'px;height:'+Math.round(size*(gross?.52:.44))+'px"></div></div>'+
+      (need>1?'<span class="need-badge">×'+need+'</span>':'');
     el._need=need; el._pts=pts; el._golden=golden; el._done=0;
     (function(el){
       el.addEventListener('pointerdown',function(e){
@@ -2100,8 +2171,20 @@ function playCry(){
   var a=new Audio(CRY_FILES[Math.floor(Math.random()*CRY_FILES.length)]);
   a.volume=.85; a.play().catch(function(){});
 }
+/* 眨眼：3D 臉每 2.6–6 秒自然眨一次（換 face-blink.jpg 150ms），痛的時候不眨 */
+var _blinkImg=new Image(); _blinkImg.src='face-blink.jpg';
+(function scheduleBlink(){
+  setTimeout(function(){
+    var f=stage.querySelector('.face3d.photo');
+    if(f && !f.classList.contains('pain')){
+      f.style.backgroundImage='url(face-blink.jpg)';
+      setTimeout(function(){ if(!f.classList.contains('pain')) f.style.backgroundImage=''; },150);
+    }
+    scheduleBlink();
+  },2600+Math.random()*3400);
+})();
 function popPimple(el,e){
-  if(el.classList.contains('popping')||el.classList.contains('pressing'))return;
+  if(el.classList.contains('popping')||el.classList.contains('pressing')||el.classList.contains('pinching'))return;
   var cx=el.offsetLeft, cy=el.offsetTop;
   showTool(cx,cy); showDent(cx,cy);
   var pressesNeeded=Math.max(1,el._need-toolPower());
@@ -2111,13 +2194,19 @@ function popPimple(el,e){
     el.classList.add(el._done===1?'shrink1':'shrink2');
     sndPress();
     var badge=el.querySelector('.need-badge');
-    if(badge)badge.textContent='💪x'+(pressesNeeded-el._done);
+    if(badge)badge.textContent='×'+(pressesNeeded-el._done);
     setTimeout(function(){ el.classList.remove('pressing'); },160);
     return;
   }
+  doPop(el);
+}
+/* 真正擠爆：點按擠滿次數、或雙指捏擠壓力到頂，都走這裡 */
+function doPop(el){
+  if(el.classList.contains('popping'))return;
+  var cx=el.offsetLeft, cy=el.offsetTop;
   sndPop(el._pts>=30);
   setTimeout(function(){
-    el.classList.remove('pressing'); el.classList.add('popping');
+    el.classList.remove('pressing','pinching'); el.style.removeProperty('--press'); el.classList.add('popping');
     burst(cx,cy,el._golden?18:(el._pts>=30?14:9),el._golden?'#FFD93C':'#D8C93A');
     splash(cx,cy,el._pts>=30);
     var hole=document.createElement('div'); hole.className='hole';
@@ -2139,6 +2228,70 @@ function popPimple(el,e){
     }
   },130);
 }
+/* ===== v3.0 雙指捏擠：兩根手指按在痘痘兩側往內推，壓力即時變形，捏到底一次擠爆 =====
+   單指點按照舊（大顆要按多次）；雙指捏是「真的用手擠」，壓力到頂直接爆。
+   捏的過程鏡頭推近＋景深暗角加深，震動隨壓力增強（支援的裝置）。 */
+var _pointers=new Map(), _pinch=null;
+function _stageXY(e){ var r=stage.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+stage.addEventListener('pointerdown',function(e){
+  _pointers.set(e.pointerId,_stageXY(e));
+  if(_pointers.size===2 && !_pinch) startPinch();
+});
+window.addEventListener('pointermove',function(e){
+  if(!_pointers.has(e.pointerId))return;
+  _pointers.set(e.pointerId,_stageXY(e));
+  if(_pinch) updatePinch();
+},{passive:true});
+function _pointerEnd(e){
+  _pointers.delete(e.pointerId);
+  if(_pinch && _pointers.size<2) endPinch(false);
+}
+window.addEventListener('pointerup',_pointerEnd);
+window.addEventListener('pointercancel',_pointerEnd);
+function startPinch(){
+  if(!stage.classList.contains('skin'))return;
+  var pts=[..._pointers.values()];
+  var mx=(pts[0].x+pts[1].x)/2, my=(pts[0].y+pts[1].y)/2;
+  var best=null, bestD=1e9;
+  stage.querySelectorAll('.pimple:not(.popping)').forEach(function(el){
+    var dx=el.offsetLeft-mx, dy=el.offsetTop-my, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<bestD){bestD=d;best=el;}
+  });
+  if(!best||bestD>120)return;
+  var dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+  var dents=pts.map(function(p){
+    var d=document.createElement('div'); d.className='dent pinch-dent';
+    d.style.left=p.x+'px'; d.style.top=p.y+'px'; stage.appendChild(d); return d;
+  });
+  _pinch={el:best,startDist:dist,dents:dents,ticks:0};
+  best.classList.remove('pressing'); best.classList.add('pinching');
+  best.style.setProperty('--press','0');
+  stage.classList.add('pinch-zoom');
+  sndPress();
+}
+function updatePinch(){
+  var pts=[..._pointers.values()];
+  if(pts.length<2)return;
+  var dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+  var denom=Math.max(38,_pinch.startDist*0.5);
+  var press=Math.max(0,Math.min(1,(_pinch.startDist-dist)/denom));
+  _pinch.el.style.setProperty('--press',press.toFixed(3));
+  _pinch.dents.forEach(function(d,i){ d.style.left=pts[i].x+'px'; d.style.top=pts[i].y+'px'; });
+  var tick=press>=.9?3:(press>=.65?2:(press>=.35?1:0));
+  if(tick>_pinch.ticks){ _pinch.ticks=tick; vib(tick*7); if(tick===2)sndPress(); }
+  if(press>=1) endPinch(true);
+}
+function endPinch(popped){
+  var p=_pinch; _pinch=null;
+  p.dents.forEach(function(d){ d.remove(); });
+  stage.classList.remove('pinch-zoom');
+  if(popped){ doPop(p.el); }
+  else{
+    p.el.classList.remove('pinching');
+    p.el.style.removeProperty('--press');
+  }
+}
+
 function buildBlackhead(){
   stage.className='stage skin'; stage.innerHTML=''; applySkin();
   var lv=effLevel();
@@ -2152,7 +2305,7 @@ function buildBlackhead(){
     var fp=faceZonePoint([['nose',.45],['cheekL',.15],['cheekR',.15],['forehead',.15],['chin',.10]],{hw:19,up:19,dn:19});
     var cx=fp.x, cy=fp.y;
     el.style.left=cx+'%'; el.style.top=cy+'%';
-    el.innerHTML='<div class="pore"><div class="dot"></div></div>'+(deep?'<span class="need-badge">🤏</span>':'');
+    el.innerHTML='<div class="pore"><div class="dot"></div></div>'+(deep?'<span class="need-badge">深</span>':'');
     el._deep=deep;
     (function(el){
       el.addEventListener('pointerdown',function(e){ e.preventDefault(); clearBlackhead(el); });
@@ -2318,7 +2471,7 @@ function buildSoap(){
     el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
     var c=golden?'#FFD93C':cols[i%cols.length];
     el.innerHTML='<span class="half l" style="background:linear-gradient(160deg,#FFFFFF,'+c+' 55%)"></span><span class="half r" style="background:linear-gradient(200deg,#FFFFFF,'+c+' 55%)"></span>'+
-      (thick?'<span class="need-badge">💪x2</span>':'');
+      (thick?'<span class="need-badge">×2</span>':'');
     el._golden=golden; el._need=thick?2:1; el._done=0;
     (function(el){
       el._clear=function(){ clearFxTarget(el,'soaps',15,1,sndSlice); };
@@ -2330,7 +2483,7 @@ function buildSoap(){
         if(el._done<need){
           showTool(el.offsetLeft,el.offsetTop); sndPress();
           el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
-          var badge=el.querySelector('.need-badge'); if(badge)badge.textContent='💪x'+(need-el._done);
+          var badge=el.querySelector('.need-badge'); if(badge)badge.textContent='×'+(need-el._done);
           return;
         }
         el._clear();
@@ -2376,7 +2529,7 @@ function buildEar(){
     el.style.left=(50+Math.cos(a)*25*r)+'%';
     el.style.top=(50+Math.sin(a)*33*r)+'%';
     if(golden)el.style.background='radial-gradient(circle at 34% 28%,#FFF3B0,#FFD93C 55%,#E09A12)';
-    if(deep)el.innerHTML='<span class="need-badge">🤏</span>';
+    if(deep)el.innerHTML='<span class="need-badge">深</span>';
     el._golden=golden; el._deep=deep;
     (function(el){
       el._clear=function(){
