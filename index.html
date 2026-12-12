@@ -193,6 +193,18 @@ if(!window.IS_NATIVE){
   .paste-seg{position:absolute;width:34px;height:22px;opacity:0;transform:translate(-50%,-50%) scale(.2);border-radius:46% 54% 52% 48%/62% 58% 42% 38%;background:radial-gradient(circle at 34% 26%,#EFFFF4 0%,#9FE8C0 42%,#4FC98A 78%,#2E9E66 100%);box-shadow:inset 0 -4px 7px rgba(20,110,70,.4),inset 0 3px 5px rgba(255,255,255,.75);pointer-events:none;z-index:3}
   .paste-seg.golden{background:radial-gradient(circle at 34% 26%,#FFF6C4,#FFD93C 55%,#F0A81C)}
   .fx-target.holding,.fx-target.holding .half,.tartar.holding{transition:none}
+  .residue{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);z-index:4;cursor:pointer;touch-action:none;
+    background:radial-gradient(circle at 50% 42%,rgba(242,208,107,.85) 0 18%,rgba(227,185,62,.5) 34%,rgba(200,120,60,.22) 55%,transparent 72%);
+    border-radius:48% 52% 55% 45%/52% 48% 45% 55%}
+  .residue::after{content:"🧻";position:absolute;right:-8px;top:-10px;font-size:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  .residue.wiped{transition:opacity .3s,transform .3s;opacity:0;transform:translate(-50%,-50%) scale(1.5);pointer-events:none}
+  body.vr-on .stage-wrap{transform:scale(.5) translateX(-50%);transform-origin:left center}
+  .vr-eye{position:fixed;top:50%;right:0;width:50vw;aspect-ratio:1;transform:translateY(-50%);overflow:hidden;z-index:60;pointer-events:none;background:#000;display:none}
+  body.vr-on .vr-eye{display:block}
+  .vr-eye .stage{position:absolute;inset:0}
+  .vr-exit{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:61;display:none}
+  body.vr-on .vr-exit{display:block}
+  .win-grade{font-size:15px;font-weight:900;color:#B5721F;margin:2px 0 6px}
   .stage.face-clean .pimple .base{filter:saturate(.72) brightness(1.07)}
   .stage.face-clean .pimple .head{opacity:.92}
   .paste-press{position:absolute;inset:0;background:transparent;border:0;z-index:5;cursor:pointer;touch-action:none}
@@ -983,6 +995,23 @@ if(!window.IS_NATIVE){
   .scene{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:3/2;z-index:1;
     transform:translate(-50%,-50%);background:center/cover no-repeat;pointer-events:none}
   .scene.nail-scene{top:57%}
+  .scene.tall{aspect-ratio:auto;width:100%;height:100%;background-position:center top}
+  .scene.tall-c{aspect-ratio:auto;width:100%;height:100%;background-position:center}
+  .nail-bed{position:absolute;width:58px;height:42px;opacity:0;transition:opacity .35s;transform:translate(-50%,-50%);border-radius:46% 46% 40% 40%/34% 34% 30% 30%;background:radial-gradient(ellipse 90% 70% at 50% 30%,#F6D9D2 0%,#EFC4BC 55%,#E2AFA6 100%);box-shadow:inset 0 6px 10px rgba(255,255,255,.55),inset 0 -8px 12px rgba(170,110,100,.35);z-index:2;pointer-events:none}
+  .nail-piece{position:absolute;width:78px;height:104px;transform:translate(-50%,-50%);transform-origin:50% 92%;border-radius:44% 44% 12% 12%/26% 26% 8% 8%;z-index:3;cursor:pointer;touch-action:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+  .nail-piece.done{transition:transform .45s cubic-bezier(.3,.7,.4,1),opacity .45s;transform:translate(-30%,-170%) rotate(-24deg)!important;opacity:0;pointer-events:none}
+  .wax2{position:absolute;width:30px;height:24px;z-index:3;cursor:pointer;touch-action:none;
+    background:
+      radial-gradient(ellipse 34% 28% at 30% 62%,rgba(84,46,10,.5),transparent 70%),
+      radial-gradient(ellipse 28% 24% at 68% 34%,rgba(255,216,150,.42),transparent 70%),
+      radial-gradient(ellipse 22% 20% at 55% 72%,rgba(70,38,8,.45),transparent 70%),
+      radial-gradient(ellipse 70% 60% at 38% 30%,#D99A44 0%,#B5721F 45%,#7E4C10 78%,#5C3608 100%);
+    box-shadow:inset 0 -5px 8px rgba(50,26,4,.65),inset 0 3px 5px rgba(255,220,160,.45),0 4px 7px rgba(30,16,4,.55);
+    -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 94%);mask-image:radial-gradient(circle,#000 62%,transparent 94%)}
+  .wax2.deep{filter:brightness(.72) saturate(1.15)}
+  .wax2.golden{background:radial-gradient(ellipse 30% 26% at 34% 64%,rgba(140,96,14,.45),transparent 70%),radial-gradient(ellipse 70% 60% at 38% 30%,#FFE9A8,#F5C542 55%,#C98F12)}
+  .wax2.done{transition:transform .4s cubic-bezier(.3,.7,.4,1),opacity .4s;opacity:0;pointer-events:none}
   .stage.mouth,.stage.ear-stage,.stage.nail-stage,.stage.soap-stage,.stage.paste-stage,.stage.hair-stage{background:#241812}
   .stage.hair-stage{min-height:380px}
   /* 牙結石：粗糙黃褐色結晶塊，刮痕裂紋逐段出現 */
@@ -1139,7 +1168,7 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
+    <div class="stage-wrap" id="stageWrap"><div class="immersive-bg"></div><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><button class="immersive-btn" id="vrBtn" aria-label="VR 雙眼模式" style="top:52px">🥽 VR</button><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
     <div class="actions">
       <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
       <button class="btn primary" id="hintBtn">💡 小提示</button>
@@ -1185,7 +1214,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v4.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v4.3 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1208,7 +1237,7 @@ if(!window.IS_NATIVE){
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="big">🎉</div>
-    <div class="win-stars" id="winStars"></div>
+    <div class="win-stars" id="winStars"></div><div class="win-grade" id="winGrade"></div><button class="btn ghost" id="beforeAfterBtn" style="width:100%;margin-bottom:8px;display:none">🔍 清潔前後對比</button>
     <h2 id="winTitle">全部清乾淨了！</h2>
     <p id="winText"></p>
     <div class="cliff" id="cliffBox" style="display:none">
@@ -1234,11 +1263,14 @@ if(!window.IS_NATIVE){
       <div class="sil"><span id="failToolIcon">🛠️</span></div>
       <div><b id="failToolTitle">卡關了？解鎖工具幫你過關</b><p id="failToolText"></p></div>
     </div>
-    <button class="btn gold" id="failToolCoinBtn" style="width:100%;margin-bottom:8px;display:none">🪙 解鎖工具並重玩本關</button>
-    <button class="btn primary" id="failToolAdBtn" style="width:100%;margin-bottom:8px;display:none">🎬 看贊助訊息試用工具並重玩</button>
     <button class="btn gold" id="reviveBtn" style="width:100%">🎬 看贊助訊息續命 +15 秒</button>
     <button class="btn primary" id="failRetryBtn" style="width:100%;margin-top:8px">💥 全部爆開，重玩本關</button>
+    <button class="btn ghost" id="failMoreBtn" style="width:100%;margin-top:8px">更多選項 ▾</button>
+    <div id="failMore" style="display:none">
+    <button class="btn gold" id="failToolCoinBtn" style="width:100%;margin-top:8px;display:none">🪙 解鎖工具並重玩本關</button>
+    <button class="btn primary" id="failToolAdBtn" style="width:100%;margin-top:8px;display:none">🎬 看贊助訊息試用工具並重玩</button>
     <button class="btn ghost" id="failZenBtn" style="width:100%;margin-top:8px">🧘 改玩禪定模式放鬆</button>
+    </div>
   </div>
 </div>
 
@@ -1433,7 +1465,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.1 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.3 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1866,6 +1898,7 @@ function buildFace(){
   if(selectedSkin==='peach')f.style.backgroundImage='url('+_curFace.img+')';
   stage.classList.toggle('face-clean',_curFace.name==='小美');
   if(mode==='challenge')showToast('🧖 新客人：'+_curFace.name+'，幫他清乾淨！');
+  _quality={wiped:0,residue:0,releases:0,pops:0}; _beforeSnapshot=[];
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
     +'<span class="eye l"></span><span class="eye r"></span>'
@@ -2160,9 +2193,13 @@ function winLevel(){
     $('cliffText').textContent='通過第 '+nx.level+' 關，免費解鎖'+nx.item.name.replace(/「.*」/,'「???」')+' — 卡關的話失敗畫面也能直接解鎖幫你過關。';
   }else $('cliffBox').style.display='none';
   $('nextBtn').textContent=isDaily?'▶ 回到闖關':(level>=30?'▶ 再次挑戰第 30 關':'▶ 下一關（第 '+(level+1)+' 關）');
+  var cleanPct=_quality.residue?Math.round(_quality.wiped/_quality.residue*100):100;
+  var grade=_quality.pops?((cleanPct>=70&&_quality.releases<=2)?'S':(cleanPct>=40||_quality.releases<=5)?'A':'B'):'';
+  $('winGrade').textContent=grade?('操作品質 '+grade+' 級 · 清潔完整度 '+cleanPct+'% · 中途放手 '+_quality.releases+' 次'):'';
+  $('beforeAfterBtn').style.display=_beforeSnapshot.length?'':'none';
   refreshLevelBtn(); renderTools(); checkAchievements(); refreshDailyDot(); refreshBestLabel(); saveGame();
   openOverlay('overlay');
-  requestInterstitialAd();
+  if(mode==='challenge'||isDaily)requestInterstitialAd();
   dailyOverride=null;
 }
 var failTool=null, failToolCost=0;
@@ -2404,6 +2441,8 @@ var _blinkImg=new Image(); _blinkImg.src='face-blink.jpg';
    凸起一點點消下去，擠乾淨才爆開留洞。放手進度會退一點，膿已流出的部分保留。
    輕點也有效（一次推進一截），雙指捏的壓力決定擠出速度。 */
 var _sq=null;
+var _quality={wiped:0,residue:0,releases:0,pops:0};
+var _beforeSnapshot=[];
 function squeezeNeedMs(el){
   var base=el._golden?3000:(el._size>=52?2400:(el._size>=38?1700:1150));
   return base*(1-Math.min(.45,toolPower()*.13));
@@ -2422,6 +2461,13 @@ function squeezeVisual(el){
 function squeezeStart(el){
   if(el.classList.contains('popping')||_sq)return;
   showTool(el.offsetLeft,el.offsetTop); showDent(el.offsetLeft,el.offsetTop);
+  if(_view.s<1.15&&!document.body.classList.contains('immersive')){
+    var r=el.getBoundingClientRect();
+    stage.style.transition='transform .45s ease';
+    zoomAround(r.left+r.width/2,r.top+r.height/2,1.42);
+    el._autoZoom=true;
+    setTimeout(function(){stage.style.transition='';},480);
+  }
   el.classList.add('pressing'); sndPress();
   _sq={el:el,t0:performance.now(),last:performance.now(),startProg:el._prog||0,s45:false,s68:false};
   requestAnimationFrame(squeezeLoop);
@@ -2433,6 +2479,7 @@ function squeezeLoop(now){
   el._prog=Math.min(1,(el._prog||0)+dt/squeezeNeedMs(el)*rate);
   if(el._prog>=.45&&!_sq.s45){_sq.s45=true;sndSqueeze();}
   if(el._prog>=.68&&!_sq.s68){_sq.s68=true;sndSquish(false);vib(14);}
+  if(now-(_sq.lastVib||0)>Math.max(60,260-el._prog*200)){_sq.lastVib=now;vib(4+Math.round(el._prog*8));}
   squeezeVisual(el);
   if(el._prog>=1){
     var wasPinch=_pinch&&_pinch.el===el;
@@ -2453,6 +2500,7 @@ function squeezeEnd(){
     squeezeVisual(el);
     if(el._prog>=1){doPop(el);return;}
   }
+  if(el._prog>.15)_quality.releases++;
   el._prog=el._prog>=.65?Math.max(.62,el._prog*.95):el._prog*.8;
   squeezeVisual(el);
 }
@@ -2478,7 +2526,21 @@ function doPop(el){
     setTimeout(function(){hole.remove()},6100);
     pusDrip(parseFloat(el.style.left)-2.5, parseFloat(el.style.top));
     pusDrip(parseFloat(el.style.left)+2.5, parseFloat(el.style.top));
-    grimace(); camPush(); playCry();
+    grimace(); camPush(); playCry(); vib([28,40,55]);
+    _quality.pops++;
+    if(el._autoZoom){el._autoZoom=false;setTimeout(function(){if(_view.s>1.05&&!_sq)resetView(true);},650);}
+    var res=document.createElement('div'); res.className='residue';
+    res.style.left=el.style.left; res.style.top=el.style.top; stage.appendChild(res);
+    _quality.residue++;
+    var wipeT=setTimeout(function(){res.classList.add('wiped');setTimeout(function(){res.remove();},320);},7000);
+    res.addEventListener('pointerdown',function(ev){
+      ev.preventDefault(); clearTimeout(wipeT);
+      vib([6,30,6,30,6,30,10]);
+      res.classList.add('wiped'); _quality.wiped++;
+      addScore(5,el.offsetLeft,el.offsetTop-16);
+      showToast('🧻 擦乾淨了 +5');
+      setTimeout(function(){res.remove();},320);
+    });
     addScore(el._pts,cx,cy-12);
     stats.pops++; addCoins(el._golden?10:(el._pts>=30?2:1),true); claudeProgress();
     var m=document.createElement('div'); m.className='mark'; m.style.left=el.style.left; m.style.top=el.style.top; stage.appendChild(m);
@@ -3095,64 +3157,115 @@ function buildEar(){
   stage.className='stage ear-stage'; stage.innerHTML=''; stage.style.background='';
   total=dailyOverride?dailyOverride.total:Math.min(20,11+level);
   cleared=0; levelGain=0; revived=false;
-  buildScene('ear.jpg');
+  _fxReveal=null;
+  buildScene('ear-canal.jpg','tall-c');
+  /* 耳垢嵌在耳道口邊緣的陰影裡，不是浮在耳朵表面 */
+  var spots=[[.40,.47],[.61,.43],[.43,.63],[.63,.61],[.50,.38],[.36,.55],[.66,.52],[.52,.68]];
   var goldenAt=Math.floor(Math.random()*total);
-  for(var i=0;i<total;i++){
-    var golden=i===goldenAt, deep=!golden&&effLevel()>=2&&Math.random()<.35;
-    var el=document.createElement('div');
-    el.className='fx-target wax'+(golden?' golden':'');
-    var pos=scenePoint([[.35,.47,.47,.65],[.47,.68,.36,.70],[.40,.60,.30,.46]],10);
-    el.style.left=pos.x+'%';
-    el.style.top=pos.y+'%';
-    el.style.transform='translate(-50%,-50%) rotate('+Math.round(rnd(-30,30))+'deg) scale('+rnd(.8,1.15).toFixed(2)+')';
-    if(!golden)el.style.filter='hue-rotate('+Math.round(rnd(-14,10))+'deg) brightness('+rnd(.82,1.08).toFixed(2)+')';
-    if(golden)el.style.background='radial-gradient(circle at 34% 28%,#FFF3B0,#FFD93C 55%,#E09A12)';
-    if(deep)el.innerHTML='<span class="need-badge">深</span>';
-    el._golden=golden; el._deep=deep; el._baseT=el.style.transform;
-    (function(el){
-      el._clear=function(){ clearFxTarget(el,'wax',el._deep?20:12,1,sndSqueeze); };
-      attachFxHold(el,function(){return el._deep?1550:1050;},function(el,prog){
-        el.style.transform=el._baseT+' translateY('+(-prog*16)+'px) scale('+(1+prog*.45).toFixed(2)+') rotate('+(Math.sin(prog*18)*4)+'deg)';
-      },function(el){
-        if(el._deep&&toolPower()<1){
-          sndPress();
-          el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
-          showToast('太深了，手指挖不到 — 換🤏鑷子再挖'); nudgeTool('tweezer');
-          return false;
-        }
-        return true;
-      });
-    })(el);
-    stage.appendChild(el);
+  var made=0;
+  function spawnRound(){
+    spots.forEach(function(sp,idx){
+      if(made>=total)return;
+      var golden=made===goldenAt, deep=!golden&&effLevel()>=2&&Math.random()<.35;
+      var el=document.createElement('div');
+      el.className='wax2'+(golden?' golden':'')+(deep?' deep':'');
+      var jx=sp[0]*100+rnd(-1.5,1.5), jy=sp[1]*100+rnd(-1.5,1.5);
+      el.style.left=jx+'%'; el.style.top=jy+'%';
+      var rot=Math.round(rnd(-40,40)), sc=rnd(.72,1.05);
+      el.style.borderRadius=Math.round(rnd(38,62))+'% '+Math.round(rnd(38,62))+'% '+Math.round(rnd(38,62))+'% '+Math.round(rnd(38,62))+'%/'+Math.round(rnd(40,60))+'% '+Math.round(rnd(40,60))+'% '+Math.round(rnd(40,60))+'% '+Math.round(rnd(40,60))+'%';
+      el._baseT='translate(-50%,-50%) rotate('+rot+'deg) scale('+sc.toFixed(2)+')';
+      el.style.transform=el._baseT;
+      if(deep)el.innerHTML='<span class="need-badge">深</span>';
+      el._golden=golden; el._deep=deep; el._prog=0;
+      (function(el){
+        el._clear=function(){
+          if(el.classList.contains('done'))return;
+          el.classList.add('done');
+          el.style.transform=el._baseT+' translateY(-46px) scale(1.25) rotate(20deg)';
+          sndSqueeze(); vib(12);
+          addScore(el._golden?100:(el._deep?20:12),el.offsetLeft,el.offsetTop-12);
+          stats.wax++; addCoins(el._golden?5:1,true); claudeProgress();
+          cleared++; updateProgress();
+          setTimeout(function(){el.remove();maybeRespawn();},430);
+        };
+        attachFxHold(el,function(){return el._deep?1550:1050;},function(el,prog){
+          el.style.transform=el._baseT+' translateY('+(-prog*18)+'px) scale('+(1+prog*.5).toFixed(2)+') rotate('+(Math.sin(prog*18)*4)+'deg)';
+          el.style.boxShadow='inset 0 -5px 8px rgba(50,26,4,.65),inset 0 3px 5px rgba(255,220,160,.45),0 '+(4+prog*10)+'px '+(7+prog*12)+'px rgba(30,16,4,.55)';
+        },function(el){
+          if(el._deep&&toolPower()<1){
+            sndPress();
+            el.classList.add('wobble'); setTimeout(function(){el.classList.remove('wobble')},320);
+            showToast('太深了，手指挖不到 — 換🤏鑷子再挖'); nudgeTool('tweezer');
+            return false;
+          }
+          return true;
+        });
+      })(el);
+      stage.appendChild(el);
+      made++;
+    });
   }
-  fxQueue(6);
+  function maybeRespawn(){
+    if(cleared<total&&!stage.querySelector('.wax2:not(.done)'))spawnRound();
+  }
+  spawnRound();
   updateProgress();
 }
 function buildNail(){
   stage.className='stage nail-stage'; stage.innerHTML=''; stage.style.background='';
-  total=dailyOverride?dailyOverride.total:Math.min(22,12+level);
+  total=dailyOverride?dailyOverride.total:Math.min(20,8+level);
   cleared=0; levelGain=0; revived=false;
-  buildScene('nails.jpg','nail-scene');
+  _fxReveal=null;
+  buildScene('nails-long.jpg','tall');
+  /* 目標就是照片裡真的長指甲白色前端：把那一塊照片切成可動的片，
+     對位貼回去時與原圖無縫；按住彎折、剪斷飛走後，露出底下的短甲床。 */
+  var nails=[{x:27},{x:55},{x:85},{x:6}];
   var goldenAt=Math.floor(Math.random()*total);
-  var nailZones=[.10,.29,.48,.68,.88].map(function(c){return [c-.04,c+.04,.008,.05];});
-  for(var i=0;i<total;i++){
-    var golden=i===goldenAt;
-    var el=document.createElement('div');
-    el.className='fx-target nail-tip'+(golden?' golden':'');
-    var pos=scenePoint(nailZones,7);
-    el.style.left=pos.x+'%'; el.style.top=pos.y+'%';
-    if(golden)el.style.background='linear-gradient(180deg,#FFF6C4 0%,#FFD93C 60%,rgba(240,168,28,.35) 100%)';
-    el._golden=golden;
-    (function(el){
-      el._clear=function(){ clearFxTarget(el,'nails',12,1,sndClip); };
-      attachFxHold(el,function(){return 820;},function(el,prog){
-        el.style.transform='translate(-50%,-50%) rotate('+(prog*13)+'deg) translateY('+(prog*5)+'px) scaleY('+(1-prog*.28).toFixed(2)+')';
-        el.style.filter='brightness('+(1+prog*.12).toFixed(2)+')';
-      });
-    })(el);
-    stage.appendChild(el);
+  var made=0;
+  function spawnHand(){
+    nails.forEach(function(n){
+      if(made>=total)return;
+      var golden=made===goldenAt;
+      var bed=document.createElement('div'); bed.className='nail-bed';
+      bed.style.left=n.x+'%'; bed.style.top='12%';
+      stage.appendChild(bed);
+      var el=document.createElement('div');
+      el.className='nail-piece'+(golden?' golden':'');
+      el.style.left=n.x+'%'; el.style.top='13.5%';
+      el._golden=golden; el._prog=0; el._bed=bed;
+      stage.appendChild(el);
+      /* 背景圖與場景同尺寸同位置，片子與原圖逐像素對齊 */
+      var sw=stage.offsetWidth, scale=sw/1120, rh=2240*scale;
+      el.style.backgroundImage='url(nails-long.jpg)';
+      el.style.backgroundSize=sw+'px '+Math.round(rh)+'px';
+      el.style.backgroundPosition=(-(el.offsetLeft-39))+'px '+(-(el.offsetTop-52))+'px';
+      if(golden)el.style.filter='sepia(.7) saturate(2.2) hue-rotate(8deg) brightness(1.08)';
+      (function(el){
+        el._clear=function(){
+          if(el.classList.contains('done'))return;
+          el.classList.add('done');
+          if(el._bed)el._bed.style.opacity='1';
+          sndClip(); vib(12);
+          addScore(el._golden?100:12,el.offsetLeft,el.offsetTop-10);
+          stats.nails++; addCoins(el._golden?5:1,true); claudeProgress();
+          cleared++; updateProgress();
+          setTimeout(function(){el.remove();maybeNextHand();},470);
+        };
+        attachFxHold(el,function(){return 820;},function(el,prog){
+          el.style.transform='translate(-50%,-50%) rotate('+(prog*11)+'deg) translateY('+(prog*4)+'px) scaleY('+(1-prog*.16).toFixed(2)+')';
+          el.style.filter=(el._golden?'sepia(.7) saturate(2.2) hue-rotate(8deg) ':'')+'brightness('+(1+prog*.1).toFixed(2)+') drop-shadow(0 '+(prog*6)+'px '+(prog*5)+'px rgba(90,50,40,.35))';
+        });
+      })(el);
+      made++;
+    });
   }
-  fxQueue(3);
+  function maybeNextHand(){
+    if(cleared<total&&!stage.querySelector('.nail-piece:not(.done)')){
+      stage.querySelectorAll('.nail-bed').forEach(function(b){b.remove();});
+      spawnHand();
+    }
+  }
+  spawnHand();
   updateProgress();
 }
 
@@ -3501,6 +3614,9 @@ function loadGame(key){
   $('resetBtn').textContent=GAMES[key].reset;
   renderTabs(); renderTools(); refreshLevelBtn(); refreshBestLabel();
   BUILDERS[key]();
+  _beforeSnapshot=[...stage.querySelectorAll('.pimple')].map(function(el){
+    return {x:parseFloat(el.style.left),y:parseFloat(el.style.top)};
+  });
   if(zone==='spa'&&(mode==='challenge'||dailyOverride)){
     startTimer(dailyOverride?dailyOverride.time:levelTime(total));
   }else hideTimer();
@@ -4325,6 +4441,64 @@ function requestInterstitialAd(){
   if(interstitialRequested) return; interstitialRequested=true;
   try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
 }
+
+/* v4.3 清潔前後對比／失敗彈窗簡化／VR 雙眼／首頁直達遊戲 */
+(function(){
+  var ba=$('beforeAfterBtn');
+  if(ba)ba.addEventListener('click',function(){
+    closeOverlay('overlay');
+    var layer=document.createElement('div');
+    layer.style.cssText='position:absolute;inset:0;z-index:6;pointer-events:none';
+    _beforeSnapshot.forEach(function(pt){
+      var d=document.createElement('div'); d.className='pimple';
+      d.style.left=pt.x+'%'; d.style.top=pt.y+'%';
+      d.innerHTML='<div class="base" style="width:34px;height:27px"><div class="head" style="width:13px;height:9px"></div></div>';
+      layer.appendChild(d);
+    });
+    var tag=document.createElement('div');
+    tag.textContent='清潔前（3 秒後顯示清潔後）';
+    tag.style.cssText='position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(38,28,22,.75);color:#fff;padding:5px 14px;border-radius:999px;font-size:14px;font-weight:800;z-index:7';
+    stage.appendChild(layer); stage.appendChild(tag);
+    setTimeout(function(){layer.remove();tag.textContent='清潔後 ✨ 乾淨溜溜';setTimeout(function(){tag.remove();},1600);},3000);
+  });
+  var fm=$('failMoreBtn');
+  if(fm)fm.addEventListener('click',function(){
+    var box=$('failMore'); var open=box.style.display!=='none';
+    box.style.display=open?'none':''; fm.textContent=open?'更多選項 ▾':'收起 ▴';
+  });
+  var vrTimer=null;
+  var vrBtn=$('vrBtn');
+  if(vrBtn)vrBtn.addEventListener('click',function(){
+    if(!document.body.classList.contains('immersive'))setImmersive(true);
+    document.body.classList.add('vr-on');
+    var eye=document.querySelector('.vr-eye');
+    if(!eye){
+      eye=document.createElement('div'); eye.className='vr-eye'; document.body.appendChild(eye);
+      var exit=document.createElement('button'); exit.className='btn primary vr-exit'; exit.textContent='✕ 離開 VR';
+      exit.addEventListener('click',function(){
+        document.body.classList.remove('vr-on');
+        if(vrTimer)clearInterval(vrTimer);
+        setImmersive(false);
+      });
+      document.body.appendChild(exit);
+    }
+    function syncEye(){
+      eye.innerHTML='';
+      var clone=stage.cloneNode(true);
+      clone.style.transform='translateX(7px) scale(1.02)';
+      eye.appendChild(clone);
+    }
+    syncEye();
+    if(vrTimer)clearInterval(vrTimer);
+    vrTimer=setInterval(syncEye,700);
+    showToast('🥽 VR 雙眼模式：把手機放進 VR 眼鏡盒，轉頭看、手指擠');
+  });
+  /* 首頁直達遊戲：開啟就捲到遊戲畫面，大廳功能收合 */
+  setTimeout(function(){
+    var play=$('play');
+    if(play)play.scrollIntoView({behavior:'smooth',block:'start'});
+  },600);
+})();
 </script>
 </body>
 </html>
