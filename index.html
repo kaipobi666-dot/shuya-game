@@ -1277,6 +1277,18 @@ if(!window.IS_NATIVE){
   .cat-section .vs-card{margin-top:12px}
   .section-label{display:none}
   @media (prefers-color-scheme: dark){.cat-section{background:rgba(36,28,24,.8)}}
+
+  /* ===== v5.0 大方向分類固定底部導覽 ===== */
+  .cat-nav{max-width:720px;margin:0 auto;padding:0 10px 8px;pointer-events:none}
+  .cat-nav-inner{pointer-events:auto;display:flex;background:rgba(43,33,24,.94);border:2px solid var(--ink);
+    border-radius:20px;box-shadow:3px 3px 0 rgba(43,33,24,.9);padding:5px;gap:2px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .cat-nav button{flex:1;border:none;background:transparent;color:#EAD9C4;border-radius:15px;
+    padding:6px 0 5px;font-size:11px;font-weight:900;cursor:pointer;line-height:1.25;min-height:0}
+  .cat-nav button .ic{display:block;font-size:19px;line-height:1.1}
+  .cat-nav button.on{background:linear-gradient(160deg,#FF8A5C,#FF5A3C);color:#fff}
+  .wrap{padding-bottom:196px}
+  body.immersive .cat-nav{display:none}
 </style>
 </head>
 <body>
@@ -1369,7 +1381,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v4.9 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1620,7 +1632,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.9 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v5.1 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -4921,6 +4933,73 @@ function requestInterstitialAd(){
   ];
   secs.forEach(function(sec){ wrap.insertBefore(sec,placeholder); });
   placeholder.remove();
+})();
+
+/* v5.0 大方向分類固定在下方 */
+(function(){
+  var stack=document.querySelector('.bottom-stack'); if(!stack)return;
+  var items=[
+    {ic:'🏠',label:'遊戲',target:function(){window.scrollTo({top:0,behavior:'smooth'});}},
+    {ic:'🎮',label:'玩法',idx:0},
+    {ic:'⏱',label:'模式',idx:1},
+    {ic:'🎁',label:'獎勵',idx:2},
+    {ic:'⚔️',label:'對決',idx:3},
+    {ic:'📊',label:'紀錄',idx:4}
+  ];
+  var nav=document.createElement('nav'); nav.className='cat-nav';
+  nav.setAttribute('aria-label','大方向分類');
+  var inner=document.createElement('div'); inner.className='cat-nav-inner';
+  var btns=items.map(function(it,i){
+    var b=document.createElement('button');
+    b.innerHTML='<span class="ic">'+it.ic+'</span>'+it.label;
+    if(i===0)b.classList.add('on');
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      if(it.target){it.target();return;}
+      var sec=document.querySelectorAll('.cat-section')[it.idx];
+      if(sec){
+        var y=sec.getBoundingClientRect().top+window.scrollY-64;
+        window.scrollTo({top:y,behavior:'smooth'});
+      }
+    });
+    inner.appendChild(b);
+    return b;
+  });
+  nav.appendChild(inner);
+  var dock=stack.querySelector('.tool-dock');
+  if(dock&&dock.nextSibling)stack.insertBefore(nav,dock.nextSibling);
+  else stack.appendChild(nav);
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking)return; ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var secs=document.querySelectorAll('.cat-section');
+      var cur=0;
+      secs.forEach(function(sec,i){
+        if(sec.getBoundingClientRect().top<window.innerHeight*0.45)cur=i+1;
+      });
+      btns.forEach(function(b,i){b.classList.toggle('on',i===cur);});
+    });
+  },{passive:true});
+})();
+
+/* v5.1 意見回饋入口 */
+(function(){
+  var secs=document.querySelectorAll('.cat-section');
+  var last=secs[secs.length-1]; if(!last)return;
+  var a=document.createElement('a');
+  a.href='https://docs.google.com/forms/d/e/1FAIpQLScUsRD1Rw7j80WBqECVQj6xtj_4uyTmEm9NG3ftOFBWeGq38A/viewform';
+  a.target='_blank'; a.rel='noopener';
+  a.className='btn primary';
+  a.style.cssText='display:block;text-align:center;text-decoration:none;margin-top:14px;color:#fff';
+  a.textContent='💬 意見回饋（Bug / 建議 / 想要新玩法）';
+  last.appendChild(a);
+  var note=document.createElement('p');
+  note.style.cssText='margin:8px 2px 0;font-size:12px;color:var(--muted);font-weight:700;text-align:center';
+  note.textContent='每一則回饋我們都會看，好的建議會做進遊戲裡';
+  last.appendChild(note);
 })();
 </script>
 </body>
