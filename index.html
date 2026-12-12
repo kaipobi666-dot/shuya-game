@@ -236,7 +236,15 @@ if(!window.IS_NATIVE){
   @keyframes goldFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
   .coach-ring{position:absolute;width:86px;height:86px;transform:translate(-50%,-50%);border:4px solid #FFD93C;border-radius:50%;z-index:9;pointer-events:none;animation:coachPulse 1s ease-in-out infinite;box-shadow:0 0 0 6px rgba(255,217,60,.3)}
   @keyframes coachPulse{0%,100%{scale:1;opacity:1}50%{scale:1.18;opacity:.65}}
-  .coach-tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;background:rgba(38,28,22,.88);color:#fff;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:900;white-space:nowrap;pointer-events:none}
+  .coach-tip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:31;background:rgba(38,28,22,.92);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;text-align:center;max-width:96%;pointer-events:none}
+  /* v5.27 新手教學提示與手勢標籤同在舞台底部會重疊、還蓋住下巴目標：教學期間先藏手勢標籤，提示貼齊底部 */
+  .stage:has(.coach-tip) #gestureBadge{opacity:0}
+  .daily-pick{margin-top:12px;background:linear-gradient(135deg,#FFF3D6,#FFE3EC);border:2px solid #2B2118;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 #2B2118}
+  .daily-pick .dp-ic{font-size:34px;line-height:1}
+  .daily-pick .dp-txt{flex:1;text-align:left}
+  .daily-pick .dp-txt b{display:block;font-size:15px;white-space:nowrap}
+  .daily-pick .dp-txt small{color:#7A5A3A;font-weight:700}
+  .daily-pick button{background:#FF7A59;color:#fff;border:2px solid #2B2118;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #2B2118;white-space:nowrap}
   .col-bar{height:12px;background:rgba(0,0,0,.1);border-radius:999px;overflow:hidden;margin:8px 0}
   .col-bar i{display:block;height:100%;background:linear-gradient(90deg,#F5C542,#FF8A5C);border-radius:999px;transition:width .4s}
   .stage.face-clean .pimple .base{filter:saturate(.72) brightness(1.07)}
@@ -2584,6 +2592,7 @@ function uiSafeBand(){
   return {minY:6,maxY:Math.max(45,maxY)};
 }
 /* v5.21 舞台高度依實際 UI 縮放：舞台底不鑽進工具列底下 */
+var _prevFaceBox=null;
 function fitStage(){
   var stack=document.querySelector('.bottom-stack');
   var sr=stage.getBoundingClientRect();
@@ -2591,6 +2600,28 @@ function fitStage(){
   var st=stack.getBoundingClientRect();
   var avail=st.top-sr.top-8;
   if(avail>260) stage.style.height=Math.round(avail)+'px';
+  /* v5.27 舞台高度在建置後還會變（工具列收合、load 後重量測 556→610px），
+     目標用舞台 % 定位、臉卻置中位移不同，痘痘會滑到額頭外/下巴下不在皮膚上。
+     尺寸變動時把所有 % 定位的目標按舊臉框→新臉框比例重定位，進度不中斷。 */
+  var fb=(typeof faceBox==='function')?faceBox():null;
+  if(fb&&_prevFaceBox&&(Math.abs(fb.y-_prevFaceBox.y)>2||Math.abs(fb.h-_prevFaceBox.h)>2||Math.abs(fb.x-_prevFaceBox.x)>2||Math.abs(fb.w-_prevFaceBox.w)>2)){
+    var old=_prevFaceBox;
+    [...stage.children].forEach(function(el){
+      if(el.classList&&el.classList.contains('coach-tip'))return;
+      var L=el.style&&el.style.left,T=el.style&&el.style.top;
+      if(L&&L.slice(-1)==='%'){
+        var fx=(parseFloat(L)/100*old.sw-old.x)/old.w;
+        el.style.left=((fb.x+fx*fb.w)/fb.sw*100)+'%';
+        if(el._lx!==undefined)el._lx=parseFloat(el.style.left);
+      }
+      if(T&&T.slice(-1)==='%'){
+        var fy=(parseFloat(T)/100*old.sh-old.y)/old.h;
+        el.style.top=((fb.y+fy*fb.h)/fb.sh*100)+'%';
+        if(el._ly!==undefined)el._ly=parseFloat(el.style.top);
+      }
+    });
+  }
+  _prevFaceBox=fb;
 }
 window.addEventListener('resize',function(){ fitStage(); });
 window.addEventListener('load',function(){ setTimeout(fitStage,350); setTimeout(fitStage,1000); });
@@ -4584,6 +4615,7 @@ function loadGame(key,opts){ if(typeof collapseDock==='function')collapseDock();
   stage.style.background='';
   fitStage(); /* v5.21 先量 UI 再建置，目標不落工具列下 */
   BUILDERS[key]();
+  _prevFaceBox=faceBox(); /* v5.27 記下建置當下臉框，之後舞台變高才有基準重定位目標 */
   var gb=document.createElement('div');gb.id='gestureBadge';gb.textContent=GAMES[key].gesture||'';stage.appendChild(gb);
   applyCoinCosmetics();
   _beforeSnapshot=[...stage.querySelectorAll('.pimple')].map(function(el){
@@ -5865,7 +5897,7 @@ function requestInterstitialAd(){
     var ring=document.createElement('div'); ring.className='coach-ring';
     ring.style.left=big.style.left; ring.style.top=big.style.top;
     var tip=document.createElement('div'); tip.className='coach-tip';
-    tip.textContent='👆 按住這顆大白頭，慢慢擠不要放';
+    tip.textContent='👆 按住大白頭，慢慢擠不要放';
     stage.appendChild(ring); stage.appendChild(tip);
     var step=1;
     var iv=setInterval(function(){
@@ -6034,6 +6066,18 @@ function requestInterstitialAd(){
   ];
   secs.forEach(function(sec){ wrap.insertBefore(sec,placeholder); });
   placeholder.remove();
+  /* v5.27 今日推薦：玩法頁下半部原本大片空白，改放每日輪替推薦玩法，給回訪玩家一個今天先玩什麼的理由 */
+  try{
+    var picks=['pimple','blackhead','hair','tartar','soap','paste','ear','nail'];
+    var now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+    var key=picks[doy%picks.length], g=GAMES[key];
+    var card=document.createElement('div'); card.className='daily-pick';
+    card.innerHTML='<div class="dp-ic">'+g.icon+'</div><div class="dp-txt"><b>🎯 今日推薦：'+g.tab+'</b><small>'+g.sub+' · 每天換一種，明天再來看看</small></div>';
+    var btn=document.createElement('button'); btn.textContent='開始玩 ▶';
+    btn.addEventListener('click',function(){ zone='spa'; dailyOverride=null; document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); }); loadGame(key); });
+    card.appendChild(btn);
+    secs[0].appendChild(card);
+  }catch(e){}
 })();
 
 /* v5.0 大方向分類固定在下方 */
