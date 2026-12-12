@@ -13,6 +13,9 @@ workflows:
     integrations:
       app_store_connect: CodemagicShuya
     environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: org.eu.daizuo.shuya
       vars:
         XCODE_WORKSPACE: "capacitor/ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
