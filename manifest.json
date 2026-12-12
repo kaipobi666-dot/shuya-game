@@ -1,7 +1,7 @@
 {
   "name": "啵啵舒壓館 · 遊戲舒壓 App",
   "short_name": "啵啵舒壓館",
-  "description": "擠痘痘、清粉刺、拔鬍子、切肥皂、挖耳垢 — 慢慢擠，看膿流出來，超舒壓",
+  "description": "擠痘痘清粉刺、拔鬍子、切肥皂、挖耳垢 — 慢慢擠，看膿流出來，超舒壓",
   "lang": "zh-TW",
   "start_url": "./index.html",
   "scope": "./",

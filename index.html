@@ -239,6 +239,17 @@ if(!window.IS_NATIVE){
   .coach-tip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:31;background:rgba(38,28,22,.92);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;text-align:center;max-width:96%;pointer-events:none}
   /* v5.27 新手教學提示與手勢標籤同在舞台底部會重疊、還蓋住下巴目標：教學期間先藏手勢標籤，提示貼齊底部 */
   .stage:has(.coach-tip) #gestureBadge{opacity:0}
+  /* v5.32 牙齒髒黃污漬層：整排牙黃褐色斑駁＋牙齦溝深色沉積，pointer-events none 不擋操作 */
+  .teeth-stain{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .6s;
+    background:
+      radial-gradient(ellipse 52% 24% at 50% 19%,rgba(110,72,10,.78),transparent 74%),
+      radial-gradient(ellipse 52% 24% at 50% 84%,rgba(110,72,10,.78),transparent 74%),
+      radial-gradient(ellipse 24% 40% at 36% 50%,rgba(140,94,18,.55),transparent 72%),
+      radial-gradient(ellipse 24% 40% at 64% 50%,rgba(140,94,18,.55),transparent 72%),
+      radial-gradient(ellipse 16% 22% at 50% 34%,rgba(120,80,14,.5),transparent 70%),
+      radial-gradient(ellipse 16% 22% at 50% 69%,rgba(120,80,14,.5),transparent 70%),
+      linear-gradient(180deg,rgba(205,158,48,.52),rgba(178,130,32,.46) 45%,rgba(205,158,48,.52));
+    mix-blend-mode:multiply}
   .daily-pick{margin-top:12px;background:linear-gradient(135deg,#FFF3D6,#FFE3EC);border:2px solid #2B2118;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 #2B2118}
   .daily-pick .dp-ic{font-size:34px;line-height:1}
   .daily-pick .dp-txt{flex:1;text-align:left}
@@ -608,6 +619,24 @@ if(!window.IS_NATIVE){
   .tool-fx .steam{position:absolute;top:-60px;width:9px;height:24px;border-left:3.5px solid rgba(255,122,69,.85);border-radius:50%;filter:blur(.6px);animation:steamUp .46s ease-out forwards}
   @keyframes steamUp{from{transform:translateY(7px);opacity:0}45%{opacity:1}to{transform:translateY(-11px);opacity:0}}
   .tool-fx .cotton{position:absolute;left:-35px;top:-25px;width:70px;height:50px;border-radius:50%;background:radial-gradient(ellipse at 38% 30%,#FFFFFF,#FFF6EC 55%,#EFDCBE);border:2px dashed #E4C794;box-shadow:inset 0 -9px 15px rgba(180,140,90,.28),0 9px 17px rgba(120,60,0,.26);transform:rotate(-8deg)}
+  /* v5.32 每個工具專屬表現（持續施作中）：鑷子夾拔/粉刺棒圈壓/熱敷巾敷軟化/棉片擦拭/電動儀吸/雷射光 */
+  .tool-hold{position:absolute;z-index:9;pointer-events:none;width:0;height:0}
+  .tool-hold .prong{position:absolute;left:-3px;top:-72px;width:6px;height:74px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#8E9AA6,#EDF2F5 45%,#A9B6C0 72%,#6E7B86);box-shadow:0 3px 7px rgba(60,40,20,.35);transform-origin:50% 100%}
+  .tool-hold.gold .prong{background:linear-gradient(90deg,#B87708,#FFE9A8 45%,#F5C542 72%,#96600A);box-shadow:0 0 12px rgba(245,197,66,.8),0 3px 7px rgba(60,40,20,.35)}
+  .tool-hold .shaft{position:absolute;left:-3px;top:-78px;width:6px;height:70px;border-radius:3px;background:linear-gradient(90deg,#7C8894,#F2F6F8 45%,#9AA7B1 72%,#66727D);box-shadow:0 3px 7px rgba(60,40,20,.35);transform:rotate(34deg);transform-origin:50% 100%}
+  .tool-hold .loop{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:5px solid #C7D2DA;border-radius:50%;box-shadow:0 2px 6px rgba(60,40,20,.35),inset 0 1px 3px rgba(255,255,255,.8),inset 0 0 0 3px rgba(120,60,30,.25)}
+  .tool-hold .cloth{position:absolute;left:-46px;top:-31px;width:92px;height:62px;border-radius:16px;background:repeating-linear-gradient(0deg,#FFF7EA 0 8px,#FFD9A8 8px 16px);border:2px solid #F0C184;box-shadow:inset 0 -11px 17px rgba(200,120,50,.30),inset 0 6px 10px rgba(255,255,255,.75),0 9px 17px rgba(120,60,0,.28);opacity:.94}
+  .tool-hold .steam{position:absolute;top:-66px;width:9px;height:26px;border-left:3.5px solid rgba(255,122,69,.9);border-radius:50%;filter:blur(.6px);animation:steamUp .8s ease-out infinite}
+  .tool-hold .cotton{position:absolute;left:-37px;top:-26px;width:74px;height:52px;border-radius:50%;background:radial-gradient(ellipse at 38% 30%,#FFFFFF,#FFF6EC 55%,#EFDCBE);border:2px dashed #E4C794;box-shadow:inset 0 -9px 15px rgba(180,140,90,.28),0 9px 17px rgba(120,60,0,.26)}
+  .tool-hold .cup{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:7px solid rgba(140,220,255,.9);background:radial-gradient(circle,rgba(180,235,255,.18) 30%,rgba(90,180,240,.35) 78%);box-shadow:0 0 18px rgba(90,190,255,.75),inset 0 0 16px rgba(90,190,255,.55)}
+  .tool-hold .suck-ring{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:3px dashed rgba(140,220,255,.85);animation:suckSpin .7s linear infinite}
+  @keyframes suckSpin{from{transform:rotate(0) scale(1.15);opacity:.9}to{transform:rotate(120deg) scale(.55);opacity:.15}}
+  .tool-hold .beam{position:absolute;left:-2px;top:-118px;width:4px;height:118px;border-radius:3px;background:linear-gradient(180deg,rgba(255,80,200,0),#FF4FD8 55%,#FFF0FB);box-shadow:0 0 14px 4px rgba(255,79,216,.75);transform:rotate(16deg);transform-origin:50% 100%}
+  .tool-hold .laser-dot{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 22%,#FF8FE6 45%,rgba(255,79,216,0) 74%);box-shadow:0 0 22px 8px rgba(255,79,216,.65)}
+  .tool-fx .cup{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:7px solid rgba(140,220,255,.9);background:radial-gradient(circle,rgba(180,235,255,.18) 30%,rgba(90,180,240,.35) 78%);box-shadow:0 0 18px rgba(90,190,255,.75)}
+  .tool-fx .beam{position:absolute;left:-2px;top:-118px;width:4px;height:118px;border-radius:3px;background:linear-gradient(180deg,rgba(255,80,200,0),#FF4FD8 55%,#FFF0FB);box-shadow:0 0 14px 4px rgba(255,79,216,.75);transform:rotate(16deg);transform-origin:50% 100%}
+  .tool-fx .laser-dot{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 22%,#FF8FE6 45%,rgba(255,79,216,0) 74%);box-shadow:0 0 22px 8px rgba(255,79,216,.65)}
+  .tool-fx.gold .prong{background:linear-gradient(90deg,#B87708,#FFE9A8 45%,#F5C542 72%,#96600A)}
   /* new spa games */
   .soap-stage{min-height:380px;background:linear-gradient(165deg,#EAF7FF,#CDEBFF 55%,#A9D9F7);box-shadow:inset 0 0 46px rgba(50,120,180,.22)}
   .paste-stage{min-height:380px;background:linear-gradient(165deg,#E9FFF4,#C8F5DE 55%,#9FE8C4);box-shadow:inset 0 0 46px rgba(30,150,100,.20)}
@@ -1325,6 +1354,11 @@ if(!window.IS_NATIVE){
   .tool-cursor[data-tool="clipper"].on .tc-in{animation:tcClip .42s ease-in-out infinite}
   .tool-cursor[data-tool="earpick"].on .tc-in{animation:tcScoop .46s ease-in-out infinite}
   .tool-cursor[data-tool="tweezer"].on .tc-in{animation:tcPinch .5s ease-in-out infinite}
+  .tool-cursor[data-tool="goldTweezer"].on .tc-in{animation:tcPinch .5s ease-in-out infinite}
+  .tool-cursor[data-tool="vacuum"].on .tc-in{animation:tcSuck .4s ease-in-out infinite}
+  .tool-cursor[data-tool="laser"].on .tc-in{animation:tcLaser .3s ease-in-out infinite}
+  @keyframes tcSuck{0%,100%{transform:scale(1)}50%{transform:scale(.93) translateY(2px)}}
+  @keyframes tcLaser{0%,100%{opacity:1}50%{opacity:.72}}
   @keyframes tcScrape{0%,100%{transform:translate(-4px,0) rotate(-3deg)}50%{transform:translate(5px,2px) rotate(3deg)}}
   @keyframes tcCut{0%,100%{transform:translate(-7px,-3px) rotate(-4deg)}50%{transform:translate(7px,4px) rotate(2deg)}}
   @keyframes tcClip{0%,100%{transform:rotate(0deg) scale(1)}45%{transform:rotate(-5deg) scale(.94,.9)}}
@@ -2184,13 +2218,12 @@ var earnedAch={};
 var COMBO_TITLES=[[100,'👑 神之手指'],[75,'🌌 巔峰造極'],[50,'✨ 傳說之手'],[35,'🌋 連擊狂人'],[20,'🧘 舒壓大師'],[10,'🎯 擠痘高手'],[5,'🔥 漸入佳境'],[3,'👆 手感來了']];
 
 var ZONES={
-  spa:{games:['pimple','blackhead','hair','tartar','soap','paste','ear','nail']},
+  spa:{games:['pimple','hair','tartar','soap','paste','ear','nail']},
   bubble:{games:['bubble']},
   toy:{games:['spinner','slime','popit','squish','keys','switches','spring']}
 };
 var GAMES={
-  pimple:{gesture:'👆 長按擠壓',icon:'🫧',tab:'擠痘痘',sub:'啵！啵！啵！',title:'擠痘痘',desc:'用你的手指捏住痘痘擠爆它 — 白頭越大顆分數越高，連續擠中觸發連擊。關卡越後面痘痘越大、越難擠，還會出現黃金痘痘。',hint:'像真人擠痘痘：兩根手指慢慢施壓，看皮膚變紅腫起、膿慢慢流出來，最後爆開流血。雙指捏擠更快。',reset:'↺ 換一張臉'},
-  blackhead:{gesture:'👆 長按推擠',icon:'🕳️',tab:'清粉刺',sub:'整根拔起',title:'清粉刺',desc:'鼻頭和臉頰佈滿黑頭粉刺，雙指一擠把整根粉刺栓擠出來。深色的大粉刺太深了，要用鑷子以上的工具。',hint:'兩指按住粉刺兩側慢慢推，粉刺栓會一點點被擠長出來。深色粉刺需要鑷子。',reset:'↺ 換一張臉'},
+  pimple:{gesture:'👆 長按擠痘・推粉刺',icon:'🫧',tab:'擠痘痘清粉刺',sub:'啵！整根拔起',title:'擠痘痘清粉刺',desc:'同一張臉痘痘粉刺一起清 — 長按慢慢擠爆痘痘、推擠把粉刺栓整根擠出來，工具共用。白頭越大顆分數越高，深色大粉刺要用鑷子以上的工具，關卡越後面還會出現黃金痘痘。',hint:'痘痘：兩指慢慢施壓，看皮膚變紅腫起、膿流出來爆開。粉刺：按住兩側慢慢推，粉刺栓一點點被擠長出來，深色粉刺需要鑷子。',reset:'↺ 換一張臉'},
   hair:{gesture:'↔️ 拖曳拉拔',icon:'🧔',tab:'拔鬍子',sub:'連根拔起',title:'拔鬍子',desc:'大叔鬍子濃密粗硬，一根根捏住連根拔起 — 帶著毛囊一起出來，臉變乾淨超有成就感。',hint:'捏住鬍鬚往外慢慢拖拉，鬍子粗硬阻力大，皮膚被拉起、毛根拉出才算拔掉。粗鬍要拉更遠。',reset:'↺ 換一張臉'},
   tartar:{gesture:'🦷 按住黃色結石・拖曳挑除',icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'像洗牙：長按水柱沖洗軟化結石，再拖曳挑除，髒污一塊塊掉下來。',reset:'↺ 換一排牙'},
   soap:{gesture:'🧼 按住肥皂片・來回拖切',icon:'🧼',tab:'切肥皂',sub:'唰唰唰',title:'切肥皂',desc:'一刀一片，肥皂片整齊切開最療癒 — 厚片要多切一下，工具越好切得越俐落，還有黃金肥皂片。',hint:'按住肥皂片來回拖切，刀口慢慢深入，切開最療癒。',reset:'↺ 換一塊肥皂'},
@@ -2508,17 +2541,69 @@ function splash(x,y,big){
 /* Show the SELECTED tool acting at (x,y) — fingers only when finger is selected.
    (Bug fix: this used to draw two fingertips no matter which tool was chosen,
    so switching tools never changed anything on screen.) */
+function curToolId(){ var t=toolById(selectedTool); return (t&&toolUsable(t))?t.id:'finger'; }
+/* v5.32 每個工具專屬音效：手指擠壓/鑷子金屬夾/粉刺棒圈壓/熱敷蒸氣/棉片擦拭/電動儀馬達吸/雷射滋滋 */
+function sndTool(id,phase){
+  if(id==='tweezer'||id==='goldTweezer'){ tone(id==='goldTweezer'?2400:1900,900,.07,'triangle',.16); noiseBurst(.03,3600,.10); }
+  else if(id==='needle'){ tone(520,300,.12,'sine',.14); noiseBurst(.06,1500,.10); }
+  else if(id==='towel'){ noiseSweep(.5,3200,5200,.07); }
+  else if(id==='pad'){ noiseSweep(.28,900,420,.12); }
+  else if(id==='vacuum'){ tone(120,95,.4,'sawtooth',.07); noiseSweep(.4,600,1500,.06); }
+  else if(id==='laser'){ tone(2800,700,.16,'square',.06); noiseBurst(.08,4200,.08); }
+  if(phase==='clear')vib(id==='laser'?[6,20,6,20,14]:id==='vacuum'?[18,30,18]:[10,22,16]);
+}
+/* v5.32 施作中專屬動畫（取代一律雙指擠）：依工具與進度 p 變形 */
+function toolHoldVisual(el,p){
+  if(!el.isConnected)return;
+  var id=curToolId();
+  if(id==='finger'){ if(el._toolFx){el._toolFx.remove();el._toolFx=null;} fingerPads(el,p); return; }
+  clearFingerPads(el);
+  stage.querySelectorAll('.finger-pad').forEach(function(d){d.remove();}); /* 非手指工具不留指腹 */
+  if(!el._toolFx||el._toolFx.dataset.tool!==id){
+    if(el._toolFx)el._toolFx.remove();
+    var f=document.createElement('div'); f.className='tool-hold'+(id==='goldTweezer'?' gold':''); f.dataset.tool=id;
+    if(id==='tweezer'||id==='goldTweezer')f.innerHTML='<span class="prong l"></span><span class="prong r"></span>';
+    else if(id==='needle')f.innerHTML='<span class="shaft"></span><span class="loop"></span>';
+    else if(id==='towel')f.innerHTML='<span class="steam" style="left:-28px"></span><span class="steam" style="left:-5px;animation-delay:.25s"></span><span class="steam" style="left:18px;animation-delay:.5s"></span><span class="cloth"></span>';
+    else if(id==='pad')f.innerHTML='<span class="cotton"></span>';
+    else if(id==='vacuum')f.innerHTML='<span class="suck-ring"></span><span class="cup"></span>';
+    else if(id==='laser')f.innerHTML='<span class="beam"></span><span class="laser-dot"></span>';
+    stage.appendChild(f); el._toolFx=f;
+  }
+  var f2=el._toolFx, now=performance.now();
+  f2.style.left=el.offsetLeft+'px'; f2.style.top=el.offsetTop+'px';
+  if(id==='tweezer'||id==='goldTweezer'){ /* 夾拔：兩片慢慢夾緊、往上提 */
+    var ang=17-14*p, lift=-16*p;
+    f2.querySelector('.prong.l').style.transform='translateY('+lift+'px) rotate('+(-ang)+'deg)';
+    f2.querySelector('.prong.r').style.transform='translateY('+lift+'px) rotate('+ang+'deg)';
+  }else if(id==='needle'){ /* 圈壓：鋼圈套住往下壓，皮膚從圈中隆起 */
+    f2.querySelector('.loop').style.transform='scale('+(1.25-.45*p).toFixed(2)+')';
+    f2.querySelector('.shaft').style.transform='rotate(34deg) translateY('+(8*p)+'px)';
+  }else if(id==='towel'){ /* 敷軟化：毛巾覆蓋輕壓呼吸、蒸氣上升 */
+    f2.querySelector('.cloth').style.transform='scale('+(1+.05*Math.sin(now/260)).toFixed(3)+','+(1-.07*p).toFixed(3)+') rotate(-2deg)';
+  }else if(id==='pad'){ /* 擦拭：棉片左右來回抹 */
+    f2.querySelector('.cotton').style.transform='translateX('+(Math.sin(now/150)*17).toFixed(1)+'px) rotate('+(Math.sin(now/150)*9).toFixed(1)+'deg)';
+  }else if(id==='vacuum'){ /* 吸：吸杯脈動收縮、旋渦環吸入 */
+    f2.querySelector('.cup').style.transform='scale('+(1-.16*p-.05*Math.sin(now/90)).toFixed(3)+')';
+  }else if(id==='laser'){ /* 光：光束閃爍、光點隨進度變亮 */
+    f2.querySelector('.beam').style.opacity=(0.65+0.35*Math.sin(now/45)).toFixed(2);
+    f2.querySelector('.laser-dot').style.transform='scale('+(0.8+0.7*p).toFixed(2)+')';
+  }
+}
+function clearToolFx(el){ if(el._toolFx){el._toolFx.remove();el._toolFx=null;} }
 function showTool(x,y){
-  var t=toolById(selectedTool);
-  var id=(t&&toolUsable(t))?t.id:'finger';
+  var id=curToolId();
   if(id==='finger'){ showFingers(x,y); return; }
   var f=document.createElement('div');
-  f.className='tool-fx'+((id==='towel'||id==='pad')?' press':'');
+  f.className='tool-fx'+((id==='towel'||id==='pad')?' press':'')+(id==='goldTweezer'?' gold':'');
+  sndTool(id,'clear');
   f.style.left=x+'px'; f.style.top=y+'px';
-  if(id==='tweezer') f.innerHTML='<span class="prong l"></span><span class="prong r"></span>';
+  if(id==='tweezer'||id==='goldTweezer') f.innerHTML='<span class="prong l"></span><span class="prong r"></span>';
   else if(id==='needle') f.innerHTML='<span class="shaft"></span><span class="loop"></span>';
   else if(id==='towel') f.innerHTML='<span class="steam" style="left:-26px"></span><span class="steam" style="left:-5px;animation-delay:.07s"></span><span class="steam" style="left:16px;animation-delay:.14s"></span><span class="cloth"></span>';
   else if(id==='pad') f.innerHTML='<span class="cotton"></span>';
+  else if(id==='vacuum') f.innerHTML='<span class="cup"></span>';
+  else if(id==='laser') f.innerHTML='<span class="beam"></span><span class="laser-dot"></span>';
   stage.appendChild(f);
   setTimeout(function(){f.remove()},480);
 }
@@ -2581,9 +2666,10 @@ var FACES=[
   zones:{forehead:[.28,.72,.16,.24],nose:[.44,.56,.43,.55],cheekL:[.15,.31,.48,.66],cheekR:[.69,.85,.48,.66],chin:[.42,.58,.80,.90],jawL:[.23,.33,.66,.82],jawR:[.67,.77,.66,.82]}}
 ];
 var _faceTurn=0, _curFace=FACES[0];
-function buildFace(){
+function buildFace(forceIdx){
   var pool=FACES.slice(0,(coinShop.owned.grandma&&coinShop.equipped.grandma)?3:2);
-  _curFace=pool[_faceTurn%pool.length]; _faceTurn++;
+  if(forceIdx!=null){ _curFace=FACES[forceIdx]; } /* v5.32 拔鬍子只給大叔，女生/阿嬤不進 */
+  else { _curFace=pool[_faceTurn%pool.length]; _faceTurn++; }
   FACE_ZONES=_curFace.zones;
   var isPhoto=selectedSkin==='peach'&&!!_curFace.img;
   var f=document.createElement('div'); f.className='face3d'+(isPhoto?' photo':'')+(_curFace.cls?' '+_curFace.cls:'');
@@ -2998,8 +3084,7 @@ function winLevel(){ expireTrials();
 var failTool=null, failToolCost=0;
 function recommendedTool(){
   var pref={
-    pimple:['needle','towel','goldTweezer','pad','vacuum','laser'],
-    blackhead:['tweezer','needle','towel','pad','vacuum','laser'],
+    pimple:['tweezer','needle','towel','goldTweezer','pad','vacuum','laser'], /* v5.32 工具共用：深粉刺先推鑷子 */
     hair:['tweezer','pad','towel','needle','vacuum','laser'],
     tartar:['needle','towel','pad','vacuum','laser'],
     soap:['needle','towel','pad','vacuum','laser'],
@@ -3132,7 +3217,11 @@ function areaClear(cx,cy,radius,selector,fn){
 function buildPimple(){
   stage.className='stage skin'; stage.innerHTML=''; applySkin();
   var lv=effLevel();
-  total=dailyOverride?dailyOverride.total:Math.min(26,9+level)+bossBonus();
+  /* v5.32 痘痘粉刺同一張臉同一模式：總目標拆成痘痘+粉刺（黑頭專場主題粉刺佔多數） */
+  var _theme0=levelTheme();
+  var pimpleCount=dailyOverride?Math.ceil(dailyOverride.total*(_theme0.id==='blackhead'?.35:.6)):Math.min(26,9+level)+bossBonus();
+  var bhCount=dailyOverride?(dailyOverride.total-pimpleCount):Math.min(20,(_theme0.id==='blackhead'?13:8)+level);
+  total=pimpleCount+bhCount;
   cleared=0; levelGain=0; revived=false;
   buildFace(); decorateSkin();
   var placedPts=[];
@@ -3152,7 +3241,7 @@ function buildPimple(){
     }
     return null;
   }
-  for(var i=0;i<total;i++){
+  for(var i=0;i<pimpleCount;i++){
     var r=Math.random(), size;
     var bigP=Math.min(.7,.18+lv*.012+(isBossLevel(lv)?.18:0)), medP=.38;
     if(r<bigP)size=52; else if(r<bigP+medP)size=38; else size=26;
@@ -3185,6 +3274,7 @@ function buildPimple(){
     })(el);
     stage.appendChild(el);
   }
+  spawnBlackheads(bhCount,placedPts); /* v5.32 同臉粉刺，避開痘痘位置 */
   updateProgress();
 }
 /* 擠壓時皮膚凹下去：指尖壓進皮膚的凹痕（暗圈＋受壓皮膚的亮邊），450ms 後自動消失 */
@@ -3263,7 +3353,7 @@ var _sq=null;
 var _quality={wiped:0,residue:0,releases:0,pops:0};
 var LEVEL_THEMES=[
  {id:'outbreak',name:'🌋 青春痘大爆發',desc:'膿包特別多，擠到手軟'},
- {id:'blackhead',name:'⚫ 黑頭專場',desc:'粉刺模式加倍爽'},
+ {id:'blackhead',name:'⚫ 黑頭專場',desc:'這張臉粉刺特別多，整根拔起加倍爽'},
  {id:'golden',name:'🌟 黃金痘挑戰',desc:'黃金痘出現率大增'},
  {id:'deep',name:'🔬 深層清潔',desc:'慢慢擠，清到最乾淨'},
  {id:'oily',name:'✨ 油光滿面',desc:'客人今天特別油'}
@@ -3276,6 +3366,7 @@ function squeezeNeedMs(el){
 }
 var _padOwner=null;
 function fingerPads(el,p){
+  if(!el||!el.isConnected)return; /* v5.32 舊目標已移除，手指不殘留到新畫面 */
   /* v5.12 兩根手指指腹從痘痘兩側慢慢靠攏施壓；全域只留一組 */
   if(_padOwner&&_padOwner!==el)clearFingerPads(_padOwner);
   _padOwner=el;
@@ -3291,10 +3382,10 @@ function fingerPads(el,p){
   el._pads[1].style.transform='rotate(-26deg) scale('+sq+',1)';
   el._pads.forEach(function(d){d.style.opacity=p>0.02?'0.96':'0';});
 }
-function clearFingerPads(el){ if(el._pads){el._pads.forEach(function(d){d.remove();});el._pads=null;} if(_padOwner===el)_padOwner=null; }
+function clearFingerPads(el){ if(el._pads){el._pads.forEach(function(d){d.remove();});el._pads=null;} if(_padOwner===el)_padOwner=null; if(typeof clearToolFx==='function')clearToolFx(el); }
 function squeezeVisual(el,active){
   var p=el._prog||0;
-  if(active)fingerPads(el,p); else clearFingerPads(el);
+  if(active)toolHoldVisual(el,p); else {clearFingerPads(el);clearToolFx(el);}
   var halo=el.querySelector('.halo');
   if(halo){ /* 皮膚越擠越紅、紅暈擴大 */
     halo.style.opacity=(0.55+0.45*p).toFixed(2);
@@ -3313,18 +3404,19 @@ function squeezeStart(el){
   if(el.classList.contains('popping')||_sq)return;
   showDent(el.offsetLeft,el.offsetTop);
   /* v5.28 使用者要求畫面固定：擠痘痘不再自動放大，只保留雙指手動縮放 */
-  el.classList.add('pressing'); sndPress();
+  el.classList.add('pressing'); sndPress(); sndTool(curToolId(),'start');
   _sq={el:el,t0:performance.now(),last:performance.now(),startProg:el._prog||0,s45:false,s68:false};
   requestAnimationFrame(squeezeLoop);
 }
 function squeezeLoop(now){
-  if(!_sq)return;
+  if(!_sq||!_sq.el.isConnected){_sq=null;return;}
   var el=_sq.el, dt=Math.min(50,now-_sq.last); _sq.last=now;
   var rate=(_pinch&&_pinch.el===el)?(0.35+(_pinch.press||0)*1.35):1;
   el._prog=Math.min(1,(el._prog||0)+dt/squeezeNeedMs(el)*rate);
   if(el._prog>=.45&&!_sq.s45){_sq.s45=true;sndSqueeze();grimace(500);}
   if(el._prog>=.68&&!_sq.s68){_sq.s68=true;sndSquish(false);vib(14);grimace(700);playCry();}
   if(now-(_sq.lastVib||0)>Math.max(60,260-el._prog*200)){_sq.lastVib=now;vib(4+Math.round(el._prog*8));}
+  if(now-(_sq.lastToolSnd||0)>460){_sq.lastToolSnd=now;var _tid=curToolId();if(_tid!=='finger')sndTool(_tid,'loop');}
   squeezeVisual(el,true);
   if(el._prog>=1){
     var wasPinch=_pinch&&_pinch.el===el;
@@ -3357,10 +3449,11 @@ function popPimple(el,e){
 }
 /* 真正擠爆：點按擠滿次數、或雙指捏擠壓力到頂，都走這裡 */
 function doPop(el){
-  if(el.classList.contains('popping'))return;
+  if(el.classList.contains('popping')||!el.isConnected)return;
+  var _gen=_stageGen;
   var cx=el.offsetLeft, cy=el.offsetTop;
   sndPop(el._golden?3:(el._size>=52?2:(el._size>=38?1:0)));
-  setTimeout(function(){
+  setTimeout(function(){ if(_gen!==_stageGen||!el.isConnected)return; /* v5.32 已切換，舊爆開特效不殘留 */
     el.classList.remove('pressing','pinching'); el.style.removeProperty('--press'); el.classList.add('popping');
     burst(cx,cy,el._golden?42:(el._pts>=30?22:13),el._golden?'#FFD93C':'#EFE3B8');
     if(el._golden){
@@ -3390,7 +3483,7 @@ function doPop(el){
         setTimeout(function(){bd.remove()},1600);
       },delay);
     });
-    grimace(); camPush(); playCry(); vib([28,40,55]);
+    grimace(); camPush(); playCry(); sndTool(curToolId(),'clear'); vib([28,40,55]);
     _quality.pops++;
     var res=document.createElement('div'); res.className='residue';
     res.style.left=el.style.left; res.style.top=el.style.top; stage.appendChild(res);
@@ -3557,20 +3650,16 @@ function endPinch(popped){
   }
 }
 
-function buildBlackhead(){
-  stage.className='stage skin'; stage.innerHTML=''; applySkin();
+function spawnBlackheads(count,placedPts){ /* v5.32 粉刺併入擠痘痘清粉刺模式，與痘痘同臉共用工具 */
   var lv=effLevel();
-  total=dailyOverride?dailyOverride.total:Math.min(30,14+level)+bossBonus();
-  cleared=0; levelGain=0; revived=false;
-  buildFace(); decorateSkin();
   var deepP=lv>=2?Math.min(.5,.08+lv*.02):0;
-  var placedBh=[];
-  for(var i=0;i<total;i++){
+  var placedBh=placedPts||[];
+  for(var i=0;i<count;i++){
     var deep=Math.random()<deepP;
     var el=document.createElement('div'); el.className='bh'+(deep?' deep':'');
     var fp=faceZonePoint([['nose',.32],['cheekL',.20],['cheekR',.20],['forehead',.16],['chin',.12]],{hw:19,up:19,dn:19});
     for(var t=0;t<10;t++){
-      var tooClose=placedBh.some(function(p){var dx=(p.x-fp.x)*.75,dy=p.y-fp.y;return Math.sqrt(dx*dx+dy*dy)<8.5;});
+      var tooClose=placedBh.some(function(p){var dx=(p.x-fp.x)*.75,dy=p.y-fp.y;return Math.sqrt(dx*dx+dy*dy)<7;});
       if(!tooClose)break;
       fp=faceZonePoint([['nose',.32],['cheekL',.20],['cheekR',.20],['forehead',.16],['chin',.12]],{hw:19,up:19,dn:19});
     }
@@ -3586,13 +3675,12 @@ function buildBlackhead(){
     })(el);
     stage.appendChild(el);
   }
-  updateProgress();
 }
 /* v4.0 粉刺慢慢擠：按住施壓，粉刺栓一點點被擠出毛孔、拉長，最後整條出來 */
 var _bh=null;
 function bhVisual(el,active){
   var p=el._prog||0, dot=el.querySelector('.dot'), pore=el.querySelector('.pore');
-  if(active)fingerPads(el,p*.85); else clearFingerPads(el); /* v5.12 兩指慢慢推擠 */
+  if(active)toolHoldVisual(el,p*.85); else {clearFingerPads(el);clearToolFx(el);} /* v5.32 依工具表現：手指推/鑷子夾/圈壓/敷/擦/吸/雷射 */
   if(dot)dot.style.transform='translateY('+(-p*14).toFixed(1)+'px) scale('+(1+p*.5).toFixed(2)+','+(1+p*1.5).toFixed(2)+')'; /* 粉刺栓慢慢被推長出來 */
   if(pore){pore.style.transform='scale('+(1+p*.35).toFixed(2)+')';
     pore.style.boxShadow='0 0 0 '+(p*7).toFixed(1)+'px rgba(205,70,45,'+(p*.38).toFixed(2)+')';} /* 周圍皮膚泛紅 */
@@ -3603,14 +3691,15 @@ function bhStart(el){
   if(el.classList.contains('out')||_bh)return;
   if(el._deep&&toolPower()<1){clearBlackhead(el);return;}
   showDent(el.offsetLeft,el.offsetTop);
-  sndPress();
+  sndPress(); sndTool(curToolId(),'start');
   _bh={el:el,t0:performance.now(),last:performance.now(),startProg:el._prog||0};
   requestAnimationFrame(bhLoop);
 }
 function bhLoop(now){
-  if(!_bh)return;
+  if(!_bh||!_bh.el.isConnected){_bh=null;return;}
   var el=_bh.el, dt=Math.min(50,now-_bh.last); _bh.last=now;
   el._prog=Math.min(1,(el._prog||0)+dt/(el._deep?1350:950));
+  if(now-(_bh.lastToolSnd||0)>460){_bh.lastToolSnd=now;var _tid2=curToolId();if(_tid2!=='finger')sndTool(_tid2,'loop');}
   bhVisual(el,true);
   if(el._prog>=1){_bh=null;clearBlackhead(el);return;}
   requestAnimationFrame(bhLoop);
@@ -3626,7 +3715,8 @@ function bhEnd(){
 window.addEventListener('pointerup',bhEnd);
 window.addEventListener('pointercancel',bhEnd);
 function clearBlackhead(el){
-  if(el.classList.contains('out')||el.classList.contains('pressing'))return;
+  if(el.classList.contains('out')||el.classList.contains('pressing')||!el.isConnected)return;
+  var _gen=_stageGen;
   var cx=el.offsetLeft, cy=el.offsetTop;
   showTool(cx,cy); showDent(cx,cy);
   if(el._deep&&toolPower()<1){
@@ -3636,7 +3726,7 @@ function clearBlackhead(el){
     return;
   }
   el.classList.add('pressing'); sndSqueeze();
-  setTimeout(function(){
+  setTimeout(function(){ if(_gen!==_stageGen||!el.isConnected)return;
     el.classList.remove('pressing'); el.classList.add('out');
     var plug=document.createElement('div'); plug.className='plug'; el.appendChild(plug);
     el.querySelector('.dot').style.opacity='0';
@@ -3646,7 +3736,7 @@ function clearBlackhead(el){
     wb2.style.width='16px'; wb2.style.height='16px';
     wb2.style.left=el.style.left; wb2.style.top=el.style.top; stage.appendChild(wb2);
     setTimeout(function(){wb2.remove()},2600);
-    grimace(450); playCry(); camPush(); /* v5.6 粉刺也痛叫，痛臉較短不過誇張 */
+    grimace(450); playCry(); camPush(); sndTool(curToolId(),'clear'); /* v5.6 粉刺也痛叫，痛臉較短不過誇張 */
     addScore(el._deep?20:10,cx,cy-8);
     stats.blackheads++; addCoins(el._deep?2:1,true); claudeProgress();
     cleared++; updateProgress(); setTimeout(function(){el.remove()},980); /* 栓體拉長拔出停留再消失 */
@@ -3662,7 +3752,7 @@ function buildHair(){ /* v5.22 拔鬍子取代拔腋毛：大叔臉下巴/下顎
   total=dailyOverride?dailyOverride.total:Math.min(26,11+level)+bossBonus();
   cleared=0; levelGain=0; revived=false;
   _fxReveal=null;
-  buildFace();
+  buildFace(0); /* v5.32 鬍子只給油膩大叔 */
   var legZones=[[.38,.62,.76,.94],[.16,.34,.60,.86],[.66,.84,.60,.86],[.38,.62,.76,.94]]; /* 下巴/下顎鬍鬚區(臉部座標) */
   for(var i=0;i<total;i++){
     var thick=Math.random()<Math.min(.85,.65+effLevel()*.015), len=rnd(22,38), lean=rnd(-22,22);
@@ -3745,11 +3835,12 @@ function buildHair(){ /* v5.22 拔鬍子取代拔腋毛：大叔臉下巴/下顎
   updateProgress();
 }
 function pluckHair(el){
-  if(el.classList.contains('plucked')||el.classList.contains('pressing'))return;
+  if(el.classList.contains('plucked')||el.classList.contains('pressing')||!el.isConnected)return;
+  var _gen=_stageGen;
   var cx=el.offsetLeft;
   showTool(cx,el.offsetTop-6);
   el.classList.add('pressing'); sndPluck();
-  setTimeout(function(){
+  setTimeout(function(){ if(_gen!==_stageGen||!el.isConnected)return;
     el.classList.remove('pressing'); el.classList.add('plucked');
     if(el._tent){el._tent.remove();el._tent=null;}
     if(el._bulb){el._bulb.remove();el._bulb=null;}
@@ -3829,7 +3920,7 @@ function attachFxHold(el,needMsFn,visualFn,gateFn){
   });
 }
 function fxLoop(now){
-  if(!_fx)return;
+  if(!_fx||!_fx.el.isConnected){_fx=null;return;}
   var el=_fx.el, dt=Math.min(50,now-_fx.last); _fx.last=now;
   /* v5.12 有 _dragRate 的目標：靜止長按只慢慢進（沖洗/軟化），拖曳移動才快速施作（挑除/挖出/切開） */
   var rate=el._dragRate?0.6:1; /* v5.31 靜止長按也明顯進展，不再感覺沒反應 */
@@ -3888,12 +3979,14 @@ function buildTartar(){
   cleared=0; levelGain=0; revived=false;
   _fxReveal=null;
   buildScene('teeth.jpg');
+  /* v5.32 牙齒明顯髒黃：黃褐污漬/牙菌斑覆蓋層，結石清越多越乾淨 */
+  var stain=document.createElement('div'); stain.className='teeth-stain'; stage.appendChild(stain);
   var sheen=document.createElement('div'); sheen.className='rinse-sheen'; sheen.style.opacity='1'; stage.appendChild(sheen);
   var lv=effLevel();
   var chunks=dailyOverride?dailyOverride.total:Math.min(24,10+level+Math.floor(lv/3));
   var zones=[[.36,.64,.17,.215],[.36,.64,.17,.215],[.36,.64,.815,.855],[.36,.64,.815,.855],[.38,.44,.175,.22],[.56,.62,.175,.22],[.38,.44,.81,.85],[.56,.62,.81,.85]]; /* 沿牙齦溝／牙縫邊緣 */
   for(var i=0;i<chunks;i++){
-    var s2=rnd(20,38);
+    var s2=rnd(28,50); /* v5.32 結石加大塊、明顯髒黃 */
     var c=document.createElement('div'); c.className='tartar';
     c.style.width=s2+'px'; c.style.height=(s2*rnd(.5,.68))+'px';
     c.style.borderRadius=Math.round(rnd(34,64))+'% '+Math.round(rnd(34,64))+'% '+Math.round(rnd(34,64))+'% '+Math.round(rnd(34,64))+'%/'+Math.round(rnd(40,66))+'% '+Math.round(rnd(40,66))+'% '+Math.round(rnd(40,66))+'% '+Math.round(rnd(40,66))+'%';
@@ -3910,6 +4003,7 @@ function buildTartar(){
         sndChunk(); vib([14,26,36]); addScore(25,cx,cy-10);
         stats.tartar++; addCoins(2,true); claudeProgress();
         cleared++; updateProgress();
+        var _st=stage.querySelector('.teeth-stain'); if(_st)_st.style.opacity=(1-(total?cleared/total:0)*.92).toFixed(2); /* 清越多牙越白 */
         c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,30%) scale(.6) rotate(40deg)',opacity:0}],{duration:460,easing:'cubic-bezier(.3,.6,.4,1)'});
         setTimeout(function(){c.remove()},480);
       };
@@ -4629,7 +4723,7 @@ function buildSpring(){
 }
 
 /* ================= Navigation: zones, modes, games ================= */
-var BUILDERS={pimple:buildPimple,blackhead:buildBlackhead,hair:buildHair,tartar:buildTartar,soap:buildSoap,paste:buildPaste,ear:buildEar,nail:buildNail,bubble:buildBubble,spinner:buildSpinner,slime:buildSlime,popit:buildPopit,squish:buildSquish,keys:buildKeys,switches:buildSwitches,spring:buildSpring};
+var BUILDERS={pimple:buildPimple,hair:buildHair,tartar:buildTartar,soap:buildSoap,paste:buildPaste,ear:buildEar,nail:buildNail,bubble:buildBubble,spinner:buildSpinner,slime:buildSlime,popit:buildPopit,squish:buildSquish,keys:buildKeys,switches:buildSwitches,spring:buildSpring};
 function renderTabs(){
   var tabs=$('tabs'); tabs.innerHTML='';
   var games=ZONES[zone].games;
@@ -4657,7 +4751,10 @@ window.__flushPendingBuild=function(){
   var k=_pendingBuild; _pendingBuild=null;
   requestAnimationFrame(function(){ if(current===k)loadGame(k); });
 };
+var _stageGen=0; /* v5.32 切換模式/客人世代號，舊延遲特效不得再往新舞台塞元素（殘影） */
 function loadGame(key,opts){ if(typeof collapseDock==='function')collapseDock();
+  _stageGen++; _sq=null; _bh=null; _fx=null; _pinch=null; if(typeof _pointers!=='undefined')_pointers.clear();
+  if(_padOwner)clearFingerPads(_padOwner);
   opts=opts||{};
   current=key; combo=0; refreshStats(); resetView(false);
   $('gameTitle').textContent=GAMES[key].title;
@@ -4884,10 +4981,10 @@ function dailyTaskProgress(t){
   }
 })();
 function dailyChallengeDef(){
-  var games=['pimple','blackhead','hair','tartar','soap','paste','ear','nail'];
+  var games=['pimple','hair','tartar','soap','paste','ear','nail'];
   var g=games[dayOfYear()%games.length];
   var lv=4+(dayOfYear()%8);
-  var tot=g==='pimple'?Math.min(26,9+lv):g==='blackhead'?Math.min(30,14+lv):g==='hair'?Math.min(26,11+lv):g==='tartar'?14:Math.min(20,11+lv);
+  var tot=g==='pimple'?Math.min(34,17+lv):g==='hair'?Math.min(26,11+lv):g==='tartar'?14:Math.min(20,11+lv);
   var time=Math.max(25,Math.round((tot*3.2-lv*0.8)*0.9));
   return {game:g,level:lv,total:tot,time:time};
 }
@@ -6132,7 +6229,7 @@ function requestInterstitialAd(){
   placeholder.remove();
   /* v5.27 今日推薦：玩法頁下半部原本大片空白，改放每日輪替推薦玩法，給回訪玩家一個今天先玩什麼的理由 */
   try{
-    var picks=['pimple','blackhead','hair','tartar','soap','paste','ear','nail'];
+    var picks=['pimple','hair','tartar','soap','paste','ear','nail'];
     var now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
     var key=picks[doy%picks.length], g=GAMES[key];
     var card=document.createElement('div'); card.className='daily-pick';
@@ -6444,6 +6541,9 @@ function requestInterstitialAd(){
     scaler:'<svg viewBox="0 0 74 74"><path d="M56 4 L36 44" stroke="#8A909C" stroke-width="7" stroke-linecap="round"/><path d="M56 4 L36 44" stroke="#C9CDD6" stroke-width="3" stroke-linecap="round"/><path d="M36 44 q-3 12 -13 15 q9 4 16-3 q5-5 4-12" fill="none" stroke="#7C828E" stroke-width="4.4" stroke-linecap="round"/><rect x="48" y="0" width="17" height="11" rx="5" transform="rotate(42 56 5)" fill="#4A90C2"/></svg>',
     knife:'<svg viewBox="0 0 74 74"><path d="M14 58 L46 26 q14-13 22-20 q-2 12-12 24 L30 58 q-9 5-16 0Z" fill="#D7DBE2" stroke="#8A909C" stroke-width="2"/><path d="M20 54 L48 28" stroke="rgba(255,255,255,.8)" stroke-width="3"/><rect x="4" y="52" width="26" height="10" rx="5" transform="rotate(-38 17 57)" fill="#B07A4A" stroke="#8A5A30" stroke-width="1.6"/></svg>',
     earpick:'<svg viewBox="0 0 74 74"><path d="M54 4 L34 50" stroke="#C79A5B" stroke-width="6" stroke-linecap="round"/><path d="M54 4 L34 50" stroke="#E8C88F" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="58" rx="10" ry="7" transform="rotate(-38 29 58)" fill="#DDB57E" stroke="#A87C3E" stroke-width="2"/><ellipse cx="29" cy="58" rx="5.5" ry="3.6" transform="rotate(-38 29 58)" fill="#B98F4E"/></svg>',
+    goldTweezer:'<svg viewBox="0 0 74 74"><path d="M30 6 L36 62 L39 62 L37 6 Z" fill="#F5C542" stroke="#96600A" stroke-width="1.6"/><path d="M44 6 L38 62 L35 62 L37 6 Z" fill="#E09A12" stroke="#96600A" stroke-width="1.6"/><rect x="28" y="2" width="18" height="9" rx="4" fill="#B87708"/><path d="M33 20 L35 44 M41 20 L39 44" stroke="rgba(255,255,255,.8)" stroke-width="2"/></svg>',
+    vacuum:'<svg viewBox="0 0 74 74"><rect x="26" y="2" width="22" height="30" rx="9" fill="#7CC7FF" stroke="#3E8FE0" stroke-width="2.2"/><rect x="31" y="8" width="12" height="7" rx="3.5" fill="#E8F6FF"/><path d="M37 32 L37 46" stroke="#3E8FE0" stroke-width="6" stroke-linecap="round"/><circle cx="37" cy="58" r="13" fill="rgba(180,235,255,.35)" stroke="#5AB4F0" stroke-width="5"/><path d="M20 50 q4 6 0 12 M54 50 q-4 6 0 12" stroke="rgba(90,180,240,.8)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+    laser:'<svg viewBox="0 0 74 74"><rect x="24" y="2" width="26" height="24" rx="8" fill="#3A3F4A" stroke="#171A20" stroke-width="2.2"/><circle cx="37" cy="14" r="6" fill="#FF4FD8"/><path d="M37 26 L37 62" stroke="#FF4FD8" stroke-width="4" stroke-linecap="round"/><path d="M37 26 L37 62" stroke="#FFF0FB" stroke-width="1.6" stroke-linecap="round"/><circle cx="37" cy="66" r="6" fill="rgba(255,143,230,.85)"/><path d="M24 58 l-5 5 M50 58 l5 5 M37 52 v-6" stroke="#FF8FE6" stroke-width="2.6" stroke-linecap="round"/></svg>',
     clipper:'<svg viewBox="0 0 74 74"><path d="M22 62 L30 30 L44 30 L50 62 q-14 6-28 0Z" fill="#C9CDD6" stroke="#7C828E" stroke-width="2.2"/><path d="M28 30 q9-7 18 0 l-2 7 H30Z" fill="#9AA0AC" stroke="#7C828E" stroke-width="1.8"/><path d="M37 24 L58 6 q6 8-2 14 L40 30Z" fill="#AEB4C0" stroke="#7C828E" stroke-width="2"/><circle cx="37" cy="34" r="3.4" fill="#7C828E"/></svg>'
   };
   var MODE_CURSOR={hair:'tweezer',tartar:'scaler',soap:'knife',ear:'earpick',nail:'clipper',paste:'finger'};
