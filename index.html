@@ -197,7 +197,7 @@ if(!window.IS_NATIVE){
   .pimple.golden .halo{background:radial-gradient(circle, rgba(245,197,66,.55) 0 45%, rgba(245,197,66,.18) 68%, transparent 76%)}
   .pimple.popping{pointer-events:none;animation:popOut .5s cubic-bezier(.2,.8,.3,1) forwards}
   .pimple.popping .base{animation:baseBurst .5s forwards}
-  @keyframes popOut{22%{transform:translate(-50%,-50%) scale(1.28,.82)}55%{transform:translate(-50%,-50%) scale(.92)}100%{transform:translate(-50%,-50%) scale(.15);opacity:0}}
+  @keyframes popOut{22%{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(1.28,.82)}55%{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.92)}100%{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.15);opacity:0}}
   @keyframes baseBurst{40%{transform:scale(1.35,.6);opacity:1}100%{transform:scale(.3);opacity:0}}
   .ring{position:absolute;border:2px solid rgba(255,240,200,.85);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;animation:ringOut .45s ease-out forwards}
   @keyframes ringOut{from{width:10px;height:10px;opacity:.9}to{width:74px;height:74px;opacity:0}}
@@ -923,6 +923,40 @@ if(!window.IS_NATIVE){
   .pimple.pinching .head{transform:translateY(calc(-14% - 7%*var(--press,0))) scale(calc(.88 + .44*var(--press,0)), calc(.88 + .24*var(--press,0)));
     filter:brightness(calc(1 + .16*var(--press,0))) saturate(calc(1 + .12*var(--press,0)))}
   .dent.pinch-dent{animation:none;width:84px;height:84px}
+  /* ===== v3.1：全螢幕沉浸模式（第一人稱微距）＋3D 視差 =====
+     臉佔滿整個畫面、極簡 HUD（清潔進度／剩餘顆數）、底部工具列保留；
+     指標／陀螺儀帶動舞台 3D 傾斜，痘痘層視差位移比臉多，像真的有深度。 */
+  .immersive-btn{position:absolute;top:22px;right:24px;z-index:11;border:1px solid rgba(255,255,255,.35);
+    background:rgba(43,33,24,.72);color:#FFF6EC;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;
+    cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(60,30,0,.28)}
+  .immersive-btn:active{transform:scale(.94)}
+  .immersive-hud{display:none}
+  body.immersive{overflow:hidden}
+  body.immersive .stage-wrap{position:fixed;inset:0;z-index:55;
+    background:radial-gradient(ellipse 90% 70% at 50% 38%, #4A3226 0%, #2E1E16 55%, #1C120C 100%);
+    transform:perspective(950px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg)) scale(1.045);
+    transition:transform .22s ease-out}
+  body.immersive .stage{margin:0;border-radius:0;height:100vh;height:100dvh;min-height:0;box-shadow:none}
+  body.immersive .stage.skin{background:radial-gradient(ellipse 88% 66% at 50% 40%, #5C4232 0%, #38271C 58%, #21150E 100%)}
+  body.immersive .face3d{height:97%;max-width:97%}
+  body.immersive .tool-chip,body.immersive .immersive-btn{display:none}
+  body.immersive .bottom-ad{display:none}
+  body.immersive .immersive-hud{display:flex;position:absolute;top:0;left:0;right:0;z-index:12;
+    align-items:center;justify-content:space-between;gap:10px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 32px 26px;
+    background:linear-gradient(180deg,rgba(24,14,8,.72),rgba(24,14,8,0));color:#FFF3E4;pointer-events:none}
+  .hud-left{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.03em}
+  .hud-title{font-size:11px;letter-spacing:.22em;opacity:.75;font-weight:900}
+  #hudProg{color:#FFC98A}
+  .hud-exit{pointer-events:auto;border:1px solid rgba(255,255,255,.35);background:rgba(43,33,24,.66);
+    color:#FFF6EC;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:900;cursor:pointer;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hud-exit:active{transform:scale(.94)}
+  /* 痘痘／粉刺層視差：比臉多移一點，製造深度（--parX/--parY 由 JS 設定，沉浸模式外為 0） */
+  .pimple{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px)));transition:transform .2s ease-out}
+  .pimple.shrink1{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.9)}
+  .pimple.shrink2{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px))) scale(.8)}
+  .bh{transform:translate(calc(-50% + var(--parX,0px)),calc(-50% + var(--parY,0px)));transition:transform .2s ease-out}
 </style>
 </head>
 <body>
@@ -969,7 +1003,7 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap"><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div></div>
+    <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div><div class="tool-chip" id="toolChip"></div><button class="immersive-btn" id="immersiveBtn" aria-label="全螢幕沉浸模式">⛶ 沉浸</button><div class="immersive-hud" id="immersiveHud"><div class="hud-left"><span class="hud-title">ACNE STUDIO</span><span id="hudProg">清潔 0%</span><span id="hudLeft">剩 0 顆</span></div><button class="hud-exit" id="immersiveExit" aria-label="離開沉浸模式">✕ 離開</button></div></div>
     <div class="actions">
       <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
       <button class="btn primary" id="hintBtn">💡 小提示</button>
@@ -1015,7 +1049,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  遊戲舒壓 v3.0 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  遊戲舒壓 v3.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1263,7 +1297,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v3.0 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v3.1 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -1876,6 +1910,9 @@ function refreshLevelBtn(){
 }
 function updateProgress(){
   $('progBar').style.width=(total?Math.round(cleared/total*100):0)+'%';
+  var hp=$('hudProg'), hl=$('hudLeft');
+  if(hp) hp.textContent='清潔 '+(total?Math.round(cleared/total*100):0)+'%';
+  if(hl) hl.textContent='剩 '+Math.max(0,total-cleared)+' 顆';
   if(zone==='spa') $('progLabel').textContent='已清除 '+cleared+' / '+total;
   if(zone==='spa'&&total>0&&cleared>=total){
     if(mode==='free'&&!dailyOverride) setTimeout(freeComplete,450);
@@ -2108,6 +2145,7 @@ function buildPimple(){
   total=dailyOverride?dailyOverride.total:Math.min(26,9+level);
   cleared=0; levelGain=0; revived=false;
   buildFace(); decorateSkin();
+  var placedPts=[];
   for(var i=0;i<total;i++){
     var r=Math.random(), size;
     var bigP=Math.min(.55,.18+lv*.02), medP=.38;
@@ -2119,6 +2157,12 @@ function buildPimple(){
     var need=golden?3:(size===52?(2+(lv>=10?1:0)):(size===38&&lv>=6?2:1));
     var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'')+(gross?' gross':'');
     var fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]],{hw:size/2,up:size/2,dn:size/2});
+    for(var t=0;t<10;t++){
+      var tooClose=placedPts.some(function(p){ var dx=(p.x-fp.x)*.75, dy=p.y-fp.y; return Math.sqrt(dx*dx+dy*dy)<8.5; });
+      if(!tooClose) break;
+      fp=faceZonePoint([['forehead',.25],['nose',.20],['cheekL',.20],['cheekR',.20],['chin',.15]],{hw:size/2,up:size/2,dn:size/2});
+    }
+    placedPts.push(fp);
     el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
     var br=function(){return Math.round(42+Math.random()*16)};
     var baseStyle='width:'+size+'px;height:'+size+'px;border-radius:'+br()+'% '+br()+'% '+br()+'% '+br()+'%/'+br()+'% '+br()+'% '+br()+'% '+br()+'%'+(golden?'':';filter:hue-rotate('+Math.round(Math.random()*12-6)+'deg) saturate('+(0.92+Math.random()*0.16).toFixed(2)+')');
@@ -2291,6 +2335,49 @@ function endPinch(popped){
     p.el.style.removeProperty('--press');
   }
 }
+
+/* ===== v3.1 全螢幕沉浸模式：臉佔滿畫面＋極簡 HUD＋3D 視差（指標／陀螺儀） ===== */
+var _immersive=false, _gyroOn=false;
+function setImmersive(on){
+  _immersive=on;
+  document.body.classList.toggle('immersive',on);
+  if(on){
+    updateProgress();
+    if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+    if(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission && !_gyroOn){
+      DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') _gyroOn=true; }).catch(function(){});
+    } else if(window.DeviceOrientationEvent){ _gyroOn=true; }
+    showToast('沉浸模式：雙指捏擠，移動手機看 3D 深度');
+  }else{
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    var w=$('stageWrap'); w.style.removeProperty('--tiltX'); w.style.removeProperty('--tiltY');
+    stage.style.removeProperty('--parX'); stage.style.removeProperty('--parY');
+  }
+}
+$('immersiveBtn').addEventListener('click',function(){ setImmersive(true); });
+$('immersiveExit').addEventListener('click',function(){ setImmersive(false); });
+window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&_immersive) setImmersive(false); });
+document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement && _immersive && window.innerWidth>900) setImmersive(false);
+});
+function applyTilt(nx,ny){ /* nx,ny: -1..1 */
+  if(!_immersive||_pinch) return;
+  var w=$('stageWrap');
+  w.style.setProperty('--tiltY',(nx*2.4).toFixed(2)+'deg');
+  w.style.setProperty('--tiltX',(-ny*1.7).toFixed(2)+'deg');
+  stage.style.setProperty('--parX',(nx*7).toFixed(1)+'px');
+  stage.style.setProperty('--parY',(ny*5).toFixed(1)+'px');
+}
+window.addEventListener('pointermove',function(e){
+  if(!_immersive||e.pointerType==='touch') return;
+  applyTilt((e.clientX/window.innerWidth-.5)*2,(e.clientY/window.innerHeight-.5)*2);
+},{passive:true});
+window.addEventListener('deviceorientation',function(e){
+  if(!_immersive||!_gyroOn||e.gamma==null) return;
+  var nx=Math.max(-1,Math.min(1,e.gamma/22));
+  var ny=Math.max(-1,Math.min(1,((e.beta||45)-45)/22));
+  applyTilt(nx,ny);
+});
 
 function buildBlackhead(){
   stage.className='stage skin'; stage.innerHTML=''; applySkin();
