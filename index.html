@@ -1258,6 +1258,25 @@ if(!window.IS_NATIVE){
     .hud-bar{background:rgba(23,18,16,.88)}
     .hud-pill{background:var(--card)}
   }
+
+  /* ===== v4.9 分類歸納：下方功能分五區，不再擠成一團 ===== */
+  .cat-section{margin:22px 14px 0;background:rgba(255,251,244,.75);border:2px solid rgba(43,33,24,.85);
+    border-radius:24px;padding:14px 14px 16px;box-shadow:3.5px 3.5px 0 rgba(43,33,24,.85)}
+  .cat-head{display:flex;align-items:baseline;gap:8px;margin:0 2px 12px}
+  .cat-head h3{margin:0;font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:18px;font-weight:800}
+  .cat-head small{color:var(--muted);font-size:12px;font-weight:700}
+  .cat-section .stats,.cat-section .zones,.cat-section .mode-row,.cat-section .tabs,
+  .cat-section .action-row,.cat-section .fun-row,.cat-section .vs-card,.cat-section .ad-banner{
+    margin-left:0;margin-right:0}
+  .cat-section .stats{margin-top:0}
+  .cat-section .zones{margin-top:0}
+  .cat-section .tabs{margin-top:12px}
+  .cat-section .mode-row{margin-top:0}
+  .cat-section .action-row{margin-top:0}
+  .cat-section .fun-row{margin-top:10px}
+  .cat-section .vs-card{margin-top:12px}
+  .section-label{display:none}
+  @media (prefers-color-scheme: dark){.cat-section{background:rgba(36,28,24,.8)}}
 </style>
 </head>
 <body>
@@ -1350,7 +1369,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v4.8 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v4.9 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1601,7 +1620,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v4.8 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v4.9 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -4872,6 +4891,36 @@ function requestInterstitialAd(){
     if(cn)$('hudCoins').textContent=cn.textContent;
   },400);
   window.scrollTo(0,0);
+})();
+
+/* v4.9 把下方功能分項目歸類 */
+(function(){
+  var wrap=document.querySelector('.wrap'); if(!wrap)return;
+  function section(title,sub,nodes){
+    var sec=document.createElement('section'); sec.className='cat-section';
+    sec.innerHTML='<div class="cat-head"><h3>'+title+'</h3><small>'+sub+'</small></div>';
+    nodes.forEach(function(n){ if(n)sec.appendChild(n); });
+    return sec;
+  }
+  var stats=document.querySelector('.stats');
+  var ad=document.querySelector('.ad-banner');
+  var zones=$('zones'), modeRow=$('modeRow'), tabs=$('tabs');
+  var actions=document.querySelector('.action-row');
+  var fun=document.querySelector('.fun-row');
+  var vs=document.querySelector('.vs-card');
+  var anchor=stats||zones;
+  if(!anchor)return;
+  var placeholder=document.createElement('div');
+  wrap.insertBefore(placeholder,anchor);
+  var secs=[
+    section('🎮 玩法分區','想玩哪一種', [zones,tabs]),
+    section('⏱ 模式與關卡','自由玩 / 禪定 / 挑戰', [modeRow]),
+    section('🎁 每日與獎勵','任務、轉盤、活動', [actions,fun]),
+    section('⚔️ 對決','跟 Muse 比誰先集滿幣', [vs]),
+    section('📊 我的紀錄','分數、連擊、舒壓值、幣', [stats,ad])
+  ];
+  secs.forEach(function(sec){ wrap.insertBefore(sec,placeholder); });
+  placeholder.remove();
 })();
 </script>
 </body>
