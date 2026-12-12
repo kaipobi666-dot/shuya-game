@@ -60,12 +60,7 @@ if(!window.IS_NATIVE){
   .zone small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px}
   .zone.active{border-color:var(--accent);background:linear-gradient(180deg,#FFE9DC,#FFF3E4);box-shadow:0 6px 18px rgba(255,107,74,.20)}
   @media (prefers-color-scheme: dark){.zone.active{background:#33221B}}
-  .mode-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}
-  .mode-toggle{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px;flex:1}
-  .mode-toggle button{flex:1;border:none;background:transparent;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted);padding:7px 4px}
-  .mode-toggle button.on{background:var(--accent);color:#fff}
-  .mode-toggle button.on.zen{background:var(--green)}
-  .mode-toggle button.on.free{background:#7C5CD6}
+  .mode-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}.mode-row .level-btn{flex:1}
   .level-btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
   .level-btn .stars{color:var(--gold);letter-spacing:1px}
   .tabs{display:grid;gap:8px;margin-top:10px}
@@ -575,9 +570,6 @@ if(!window.IS_NATIVE){
   .zone:active{transform:scale(.97)}
   .zone.active{background:linear-gradient(160deg,#FFE9DC,#FFD9C4);box-shadow:0 10px 22px rgba(255,107,74,.24)}
   @media (prefers-color-scheme: dark){.zone.active{background:linear-gradient(160deg,#3D2A1E,#33221B)}}
-  .mode-toggle{padding:4px;box-shadow:var(--shadow)}
-  .mode-toggle button{padding:9px 4px;font-size:14px;transition:background .15s,color .15s}
-  .mode-toggle button.on{box-shadow:0 6px 14px rgba(255,107,74,.30)}
   .level-btn{padding:9px 16px;font-size:14px;box-shadow:var(--shadow)}
   .tab{border-radius:18px;padding:9px 3px 8px;transition:transform .12s,box-shadow .12s,border-color .12s}
   .tab:active{transform:scale(.96)}
@@ -774,11 +766,6 @@ if(!window.IS_NATIVE){
 
   /* 模式切換 */
   .mode-row{gap:10px;margin-top:12px}
-  .mode-toggle{background:var(--card-grad);border:1px solid var(--line);box-shadow:var(--raise)}
-  .mode-toggle button{font-size:14.5px;font-weight:900;color:var(--muted);padding:10px 4px;border-radius:999px}
-  .mode-toggle button.on{background:linear-gradient(145deg,#F0562F,#DE3A63);color:#fff;box-shadow:0 8px 18px rgba(222,58,99,.34)}
-  .mode-toggle button.on.zen{background:linear-gradient(145deg,#17B98A,#0E8A68);box-shadow:0 8px 18px rgba(20,158,119,.34)}
-  .mode-toggle button.on.free{background:linear-gradient(145deg,#7C5CD6,#5B3BC4);box-shadow:0 8px 18px rgba(109,75,208,.36)}
   .level-btn{background:var(--card-grad);border:1px solid var(--line);font-size:14.5px;font-weight:900;color:var(--ink);padding:10px 18px;box-shadow:var(--raise)}
   .level-btn .stars{color:var(--gold-bright)}
 
@@ -890,7 +877,6 @@ if(!window.IS_NATIVE){
     .tool-dock-head .cur{font-size:11.5px}
     .ad-coin-btn{font-size:11px;padding:6px 9px;flex:none}
     .sound-btn{bottom:calc(218px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .mode-toggle button{font-size:13.5px}
     .level-btn{font-size:13.5px;padding:9px 14px}
     .tab .ic{font-size:22px}
     .tab span{font-size:13px}
@@ -973,7 +959,6 @@ if(!window.IS_NATIVE){
   .wrap{padding-top:10px}
   .stat{padding:7px 10px}
   .zone{padding:7px 4px}
-  .mode-toggle button{padding:5px 4px}
   .level-btn{padding:5px 14px}
   .zones{margin-top:10px}
   .mode-row{margin-top:8px}
@@ -1233,9 +1218,6 @@ if(!window.IS_NATIVE){
   .zone.active{background:linear-gradient(160deg,#FF8A5C,#FF5A3C);color:#fff;border-color:var(--ink);
     transform:rotate(-1deg) translateY(-2px);box-shadow:4.5px 5px 0 rgba(43,33,24,.95)}
   .zone.active small{color:rgba(255,255,255,.88)}
-  .mode-toggle{border:2.5px solid var(--ink);box-shadow:3px 3px 0 rgba(43,33,24,.9);padding:4px}
-  .mode-toggle button{font-size:14px;padding:8px 4px}
-  .mode-toggle button.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
   .level-btn{border:2.5px solid var(--ink);box-shadow:3px 3px 0 rgba(43,33,24,.9);font-size:14px}
   .tab{border:2.5px solid var(--ink);border-radius:18px 22px 16px 24px;box-shadow:3px 3px 0 rgba(43,33,24,.85);
     transition:transform .12s,box-shadow .12s;padding:11px 4px 9px}
@@ -1269,7 +1251,7 @@ if(!window.IS_NATIVE){
   @media (prefers-color-scheme: dark){
     .stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3),.stat:nth-child(4){background:var(--card)}
     .brand-tag{box-shadow:2.5px 2.5px 0 rgba(0,0,0,.8)}
-    .stat,.zone,.mode-toggle,.level-btn,.tab,.act,.card,.stage,.btn,.tool-dock-inner{border-color:#0E0A08}
+    .stat,.zone,.level-btn,.tab,.act,.card,.stage,.btn,.tool-dock-inner{border-color:#0E0A08}
   }
 
   /* ===== v4.8 遊戲優先版面：打開就是臉，不是介面 =====
@@ -1760,11 +1742,6 @@ if(!window.IS_NATIVE){
 
   <!-- Mode + level -->
   <div class="mode-row" id="modeRow">
-    <div class="mode-toggle" id="modeToggle">
-      <button data-mode="free" class="free on">🎈 自由玩</button>
-      <button data-mode="zen" class="zen">🧘 禪定</button>
-      <button data-mode="challenge">⏱ 挑戰</button>
-    </div>
     <button class="level-btn" id="levelBtn">第 1 關 <span class="stars" id="levelStars"></span> ▾</button>
   </div>
 
@@ -1824,8 +1801,8 @@ if(!window.IS_NATIVE){
     iOS App Store 與 Google Play 雙平台版本正在準備上架，永久去廣告與賺錢包將在 App 版開放購買。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
   </div>
 
-  <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.34 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
+  啵啵舒壓館 v5.35 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1881,7 +1858,6 @@ if(!window.IS_NATIVE){
     <div id="failMore" style="display:none">
     <button class="btn gold" id="failToolCoinBtn" style="width:100%;margin-top:8px;display:none">🪙 解鎖工具並重玩本關</button>
     <button class="btn primary" id="failToolAdBtn" style="width:100%;margin-top:8px;display:none">🎬 看贊助訊息試用工具並重玩</button>
-    <button class="btn ghost" id="failZenBtn" style="width:100%;margin-top:8px">🧘 改玩禪定模式放鬆</button>
     </div>
   </div>
 </div>
@@ -1891,7 +1867,7 @@ if(!window.IS_NATIVE){
   <div class="modal">
     <button class="close-x" data-close="levelOverlay">✕</button>
     <h2>🗺️ 闖關地圖</h2>
-    <p>共 30 關、4 個章節，全部開放、隨便挑著玩，不用一關一關解鎖。挑戰模式拚 3 星；卡關時解鎖工具就能過關。</p>
+    <p>全部關卡開放、隨便挑著玩，不用一關一關解鎖。每關計時清乾淨拚 3 星；卡關時解鎖工具就能過關。</p>
     <div id="levelMap"></div>
   </div>
 </div>
@@ -1950,7 +1926,7 @@ if(!window.IS_NATIVE){
       <p class="best-note" id="leaderBestNote"></p>
     </div>
     <div class="league-box" id="leagueBox"></div>
-    <button class="btn primary" id="leaderChallengeBtn" style="width:100%;margin-top:14px">⏱ 去挑戰模式刷紀錄</button>
+    <button class="btn primary" id="leaderChallengeBtn" style="width:100%;margin-top:14px">⏱ 去闖關刷紀錄</button>
   </div>
 </div>
 
@@ -2147,7 +2123,7 @@ var adToday=0, AD_DAILY_CAP=10; /* v5.10 廣告免費但慢：每日獎勵廣告
 var streak=1, lastLoginDate='', dailyComboMax=0;
 var LOGIN_REWARDS=[30,40,50,60,80,100,150];
 function loginRewardToday(){ return LOGIN_REWARDS[(Math.max(1,streak)-1)%7]; }
-var zone='spa', current='pimple', mode='free', level=1, maxLevelReached=30;
+var zone='spa', current='pimple', level=1, maxLevelReached=30; /* v5.35 一種模式：打開直接玩，計時/懲罰是關卡變化，不再選自由/禪定/挑戰 */
 var total=0, cleared=0, levelGain=0, levelCoins=0, doubled=false, revived=false;
 var stars={}, proTrial=false, selectedTool='finger', trialTools={};
 var unlockedTools={finger:true,tweezer:true};
@@ -2498,12 +2474,12 @@ function renderBestInto(listId,noteId){
     var done=stats.challengeWins+stats.challengeCleared;
     note.textContent=done>0
       ? '已完成計時挑戰 '+done+' 次 · 最高連擊 '+stats.comboMax+' · 目前總分 '+score.toLocaleString()+'。剩餘時間越多，紀錄越好。'
-      : '還沒有紀錄 — 切到挑戰模式（或完成今日挑戰）清完一關，就會留下你的最佳剩餘時間。';
+      : '還沒有紀錄 — 清完一關（或完成今日挑戰），就會留下你的最佳剩餘時間。';
   }
 }
 function refreshBestLabel(){
   var el=$('bestLabel'); if(!el)return;
-  var show=zone==='spa'&&(mode==='challenge'||dailyOverride);
+  var show=zone==='spa';
   el.style.display=show?'block':'none';
   if(!show)return;
   var best=bestChallenge[current];
@@ -2542,8 +2518,7 @@ $('dailyLeaderBtn').addEventListener('click',openLeaderboard);
 $('leaderChallengeBtn').addEventListener('click',function(){
   closeOverlay('leaderOverlay'); closeOverlay('dailyOverlay');
   dailyOverride=null;
-  if(zone!=='spa') setZone('spa');
-  setMode('challenge');
+  if(zone!=='spa') setZone('spa'); else loadGame(current);
   $('play').scrollIntoView();
 });
 function burst(x,y,n,color){
@@ -2712,7 +2687,7 @@ function buildFace(forceIdx){
   var f=document.createElement('div'); f.className='face3d'+(isPhoto?' photo':'')+(_curFace.cls?' '+_curFace.cls:'');
   if(isPhoto)f.style.backgroundImage='url('+_curFace.img+')';
   stage.classList.toggle('face-clean',_curFace.name==='小美'||_curFace.name==='阿嬤');
-  if(mode==='challenge')showToast(isBossLevel(level)?('👑 Boss 臉登場：'+_curFace.name+' · 目標更多更大，清完 +50 金幣！'):('🧖 新客人：'+_curFace.name+' · '+levelTheme().name));
+  showToast(isBossLevel(level)?('👑 Boss 臉登場：'+_curFace.name+' · 目標更多更大，清完 +50 金幣！'):('🧖 新客人：'+_curFace.name+' · '+levelTheme().name));
   _quality={wiped:0,residue:0,releases:0,pops:0,irritations:0,misses:0}; _beforeSnapshot=[];
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
@@ -2720,7 +2695,7 @@ function buildFace(forceIdx){
     +'<span class="stubble"></span>'
     +'<span class="nose"></span><span class="lips"></span>'
     +(_curFace.cssFace?'<span class="guest-hair"></span><span class="guest-wrinkles"></span><span class="guest-glasses"><i></i></span>':'')
-    +'<span class="cat-ears"></span>'+((!dailyOverride&&isBossLevel(level)&&mode==='challenge')?'<span class="boss-crown">👑</span>':'');
+    +'<span class="cat-ears"></span>'+((!dailyOverride&&isBossLevel(level))?'<span class="boss-crown">👑</span>':'');
   stage.appendChild(f);
   return f;
 }
@@ -2992,8 +2967,8 @@ function refreshLevelBtn(){
   var st=stars[level]||0;
   $('levelStars').textContent=st?('★'.repeat(st)+'☆'.repeat(3-st)):'';
   $('levelLabel').textContent=zone!=='spa'
-    ? (mode==='free'?'🎈 自由玩全開放':'')
-    : chapterOf(level).name.split(' · ')[0]+' · 第 '+level+' 關'+(mode==='free'?' · 🎈 自由玩':'');
+    ? '🎈 隨便玩'
+    : chapterOf(level).name.split(' · ')[0]+' · 第 '+level+' 關';
 }
 function updateProgress(){
   $('progBar').style.width=(total?Math.round(cleared/total*100):0)+'%';
@@ -3005,28 +2980,8 @@ function updateProgress(){
   if(zone==='spa'&&total>0&&cleared>=total){
     stage.classList.add('cleared-shine');
     setTimeout(function(){ stage.classList.remove('cleared-shine'); },950);
-    if(mode==='free'&&!dailyOverride) setTimeout(freeComplete,450);
-    else setTimeout(winLevel,450);
+    setTimeout(winLevel,450);
   }
-}
-function freeComplete(){
-  if(mode!=='free'||zone!=='spa'||total<=0||cleared<total) return;
-  var key=current, doneTotal=total, before=_beforeSnapshot.length;
-  sndWin(); vib([20,40,20,40,60]); addCoins(10,true); claudeProgress();
-  cleared=0; /* guard against re-entry while the ceremony shows */
-  /* v5.31 自由玩結算儀式：星星＋前後對比＋獎勵，點一下或 3 秒後下一輪 */
-  var cer=document.createElement('div'); cer.className='free-ceremony';
-  cer.innerHTML='<div class="card"><div class="stars"><span>★</span><span>★</span><span>★</span></div>'
-    +'<h3>🎉 全部清乾淨！</h3>'
-    +'<p class="ba">清潔前 '+(before||doneTotal)+' 個目標 → 清潔後 ✨ 乾淨溜溜</p>'
-    +'<p>🎈 自由玩完成一輪　+10 金幣</p><p class="ba">點一下繼續下一輪</p></div>';
-  stage.appendChild(cer);
-  burst(stage.offsetWidth/2,stage.offsetHeight/3,26,'#FFD93C');
-  var advanced=false;
-  function next(){ if(advanced)return; advanced=true; cer.remove();
-    if(mode==='free'&&zone==='spa'&&current===key) loadGame(key); }
-  cer.addEventListener('pointerdown',next);
-  setTimeout(next,3200);
 }
 function startTimer(secs){
   stopTimer(); timeTotal=secs; timeLeft=secs;
@@ -3067,20 +3022,20 @@ function winLevel(){ expireTrials();
   stopTimer(); sndWin();
   var isDaily=!!dailyOverride;
   var starCount=0, isNewBest=false;
-  if(mode==='challenge'||isDaily){
+  {
     var frac=timeTotal?timeLeft/timeTotal:0;
-    starCount=frac>=.4?3:(frac>=.15?2:1);
+    starCount=timeTotal?(frac>=.4?3:(frac>=.15?2:1)):3;
     if(!isDaily){ stars[level]=Math.max(stars[level]||0,starCount); stats.challengeWins++; }
     var prevBest=bestChallenge[current];
     if(prevBest===undefined||Math.ceil(timeLeft)>prevBest){ bestChallenge[current]=Math.ceil(timeLeft); isNewBest=true; }
   }
   $('winStars').innerHTML=starCount?('★'.repeat(starCount)+'<span class="off">'+'☆'.repeat(3-starCount)+'</span>'):'';
-  if(mode==='challenge'||isDaily){
+  if(timeTotal){
     var used=Math.round(timeTotal-timeLeft);
     var prevFast=parseInt(localStorage.getItem('dailyFastClear')||'9999',10);
     if(used<prevFast)localStorage.setItem('dailyFastClear',String(used));
   }
-  var bonus=15+(starCount*5)+(isDaily?50:0)+((mode==='challenge'||isDaily)?Math.min(20,Math.floor(timeLeft/10)):0)+((!isDaily&&isBossLevel(level))?50:0);
+  var bonus=15+(starCount*5)+(isDaily?50:0)+Math.min(20,Math.floor(timeLeft/10))+((!isDaily&&isBossLevel(level))?50:0);
   levelCoins=bonus; doubled=false;
   $('doubleBtn').disabled=false;
   $('doubleBtn').textContent='🎬 看'+rewardWord()+'，本關金幣 x2（+'+bonus+' 幣）';
@@ -3096,7 +3051,7 @@ function winLevel(){ expireTrials();
   }
   $('winTitle').textContent=isDaily?'今日挑戰完成！':(isBossLevel(level)?'👑 Boss 臉清乾淨了！+50 金幣':['全部清乾淨了！','乾淨溜溜，超舒壓！','亮晶晶 ✨ 完成！'][level%3]);
   var txt=(isDaily?'今日挑戰':('第 '+level+' 關'))+'共獲得 '+levelGain+' 分、'+bonus+' 金幣，目前總分 '+score.toLocaleString()+'。';
-  if(mode==='challenge'||isDaily) txt+=' 剩餘 '+Math.ceil(timeLeft)+' 秒，個人最佳剩餘 '+(bestChallenge[current]||0)+' 秒。'+(isNewBest?' 🎉 新紀錄！':'');
+  if(timeTotal) txt+=' 剩餘 '+Math.ceil(timeLeft)+' 秒，個人最佳剩餘 '+(bestChallenge[current]||0)+' 秒。'+(isNewBest?' 🎉 新紀錄！':'');
   if(newUnlocks.length) txt+=' 🎉 新工具開放購買：'+newUnlocks.map(function(u){return u.name}).join('、')+'，去工具欄買斷永久使用！';
   $('winText').textContent=txt;
   /* cliffhanger: next unlock half-revealed */
@@ -3114,7 +3069,7 @@ function winLevel(){ expireTrials();
   $('beforeAfterBtn').style.display=_beforeSnapshot.length?'':'none';
   refreshLevelBtn(); renderTools(); checkAchievements(); refreshDailyDot(); refreshBestLabel(); saveGame();
   openOverlay('overlay'); startAutoNext(isDaily);
-  if(mode==='challenge'||isDaily)requestInterstitialAd();
+  requestInterstitialAd();
   maybeShowBridgeInterstitial(); /* 結算畫面才呼叫，含頻率控制 */
   dailyOverride=null;
 }
@@ -3221,10 +3176,6 @@ $('reviveBtn').addEventListener('click',function(){
 $('failRetryBtn').addEventListener('click',function(){
   closeOverlay('failOverlay'); burstRemaining();
   setTimeout(function(){ loadGame(current); },750);
-});
-$('failZenBtn').addEventListener('click',function(){
-  closeOverlay('failOverlay'); burstRemaining();
-  setMode('zen');
 });
 /* v5.33 結算後自動下一關（6 秒倒數；按其他按鈕取消）。修 level<30 舊上限 bug（MAX 60） */
 var _autoNextId=null,_autoNextDaily=false;
@@ -3424,7 +3375,6 @@ var _beforeSnapshot=[];
 /* v5.33 懲罰/失敗可能性：按著不放不再保證成功，要判斷時機放手 */
 var _lastWarnAt=0;
 function penalize(el,pts,msg,cryTimes){
-  if(mode==='zen')return; /* v5.34 禪定說好無失敗無懲罰：原本切禪定照樣扣分斷連擊，文案與玩法不一致 */
   score=Math.max(0,score-pts); levelGain=Math.max(0,levelGain-pts);
   combo=0; relief=Math.max(0,relief-3); _quality.irritations++;
   var w=$('stageWrap'); if(w)w.classList.remove('combo-glow');
@@ -3452,7 +3402,6 @@ function toolMatch(kind,el){ /* v5.33 工具用錯效率差（不至於卡死）
   return {tweezer:.8,goldTweezer:.9,needle:1.25,towel:1.1,pad:.55,vacuum:1.15,laser:1.3}[t]||1;
 }
 function overpressCheck(el,t0){ /* 回傳 true=已紅腫懲罰並強制放手 */
-  if(mode==='zen')return false; /* 禪定想按多久就按多久，不警告不強制放手 */
   var held=performance.now()-t0, lim=holdLimitMs(el);
   if(held>lim*.68&&held<=lim){
     el.classList.add('overpress');
@@ -4906,9 +4855,9 @@ function loadGame(key,opts){ if(typeof collapseDock==='function')collapseDock();
   _beforeSnapshot=[...stage.querySelectorAll('.pimple,.bh,.hair,.tartar,.fx-target,.wax2,.nail-piece')].filter(function(el){return el.style.display!=='none';}).map(function(el){
     return {x:parseFloat(el.style.left),y:parseFloat(el.style.top)};
   });
-  if(zone==='spa'&&(mode==='challenge'||dailyOverride)){
+  if(zone==='spa'&&!friendChallenge){
     startTimer(dailyOverride?dailyOverride.time:levelTime(total));
-  }else hideTimer();
+  }else{ hideTimer(); timeTotal=0; timeLeft=0; }
 }
 var _toyCount=0;
 function toyHit(){
@@ -4918,27 +4867,12 @@ function toyHit(){
 function setZone(z){
   zone=z; dailyOverride=null; _toyCount=0;
   document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone===z); });
-  $('modeRow').style.display='flex'; /* free play covers all three zones */
+  $('modeRow').style.display='flex';
   /* 在玩法頁選分區時留在玩法頁選細項，建置延後到回遊戲頁（舞台可見）才做 */
   loadGame(ZONES[z].games[0],{keepView:document.body.getAttribute('data-view')==='play'});
 }
 document.querySelectorAll('.zone').forEach(function(b){
   b.addEventListener('click',function(){ setZone(b.dataset.zone); });
-});
-function setMode(m){
-  mode=m;
-  if(m!=='challenge') dailyOverride=null;
-  ensureUsableTool();
-  document.querySelectorAll('#modeToggle button').forEach(function(b){ b.classList.toggle('on',b.dataset.mode===m); });
-  if(zone==='spa') loadGame(current); else refreshLevelBtn();
-  showToast(m==='free'
-    ? '🎈 自由玩：全部關卡與工具直接可用，點下方工具欄切換！'
-    : m==='zen'
-      ? '🧘 禪定模式：無計時、無失敗，純放鬆'
-      : '⏱ 挑戰模式：計時拚星星，卡關可解鎖工具幫你過關！');
-}
-document.querySelectorAll('#modeToggle button').forEach(function(b){
-  b.addEventListener('click',function(){ setMode(b.dataset.mode); });
 });
 $('resetBtn').addEventListener('click',function(){
   if(current==='spinner'){ spinState.vel=0; showToast('陀螺停下來了'); return; }
@@ -4952,7 +4886,7 @@ $('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textCo
 /* v5.33 按空/按偏：皮膚紅一下、連擊中斷、-2分（拖曳平移/雙指不算） */
 var _missCand=null;
 stage.addEventListener('pointerdown',function(e){
-  if(zone!=='spa'||current!=='pimple'||_pointers.size>1||mode==='zen') {_missCand=null;return;} /* v5.34 禪定按空不罰 */
+  if(zone!=='spa'||current!=='pimple'||_pointers.size>1) {_missCand=null;return;}
   if(e.target.closest&&e.target.closest('.pimple,.bh,.residue,button')){_missCand=null;return;}
   var pt=_stageXY(e), near=false;
   stage.querySelectorAll('.pimple:not(.popping),.bh:not(.out)').forEach(function(el){
@@ -5085,7 +5019,7 @@ function renderCollection(){
       grid.appendChild(d);
     });
   }
-  $('collectionSummary').textContent='已收集 '+owned+' / '+all+' — 主題、關卡、皮膚與玩具造型全部開放；工具在自由玩與禪定直接可用，挑戰卡關時可解鎖幫忙過關。';
+  $('collectionSummary').textContent='已收集 '+owned+' / '+all+' — 主題、關卡、皮膚與玩具造型全部開放；工具買斷永久擁有，卡關時可解鎖幫忙過關。';
 }
 document.querySelectorAll('#colTabs button').forEach(function(b){
   b.addEventListener('click',function(){
@@ -5198,8 +5132,6 @@ $('dailyChallengeBtn').addEventListener('click',function(){
   zone='spa';
   document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); });
   $('modeRow').style.display='flex';
-  mode='challenge';
-  document.querySelectorAll('#modeToggle button').forEach(function(b){ b.classList.toggle('on',b.dataset.mode==='challenge'); });
   dailyOverride=dc;
   loadGame(dc.game);
   showToast('🏆 今日挑戰開始：'+dc.time+' 秒清完！');
@@ -5499,7 +5431,7 @@ function useClearBomb(){
   if(coinShop.bombs<=0){ showToast('💣 沒有清屏炸彈，去商店買一個'); return; }
   _bombBusy=true; coinShop.bombs--;
   closeOverlay('failOverlay');
-  var wasTimed=(mode==='challenge'||!!dailyOverride);
+  var wasTimed=(zone==='spa'&&!friendChallenge);
   stopTimer(); /* 炸彈救命期間暫停計時，避免清到一半時間到 */
   var flash=document.createElement('div'); flash.className='bomb-flash'; stage.appendChild(flash);
   setTimeout(function(){flash.remove()},760);
@@ -5754,9 +5686,8 @@ $('friendAcceptBtn').addEventListener('click',function(){
     return;
   }
   var key=games[+m[1]];
-  level=Math.max(1,Math.min(30,+m[2]));
-  mode='free';
-  document.querySelectorAll('#modeToggle button').forEach(function(b){ b.classList.toggle('on',b.dataset.mode==='free'); });
+  level=Math.max(1,Math.min(MAX_LEVEL,+m[2]));
+  dailyOverride=null;
   friendChallenge={target:+m[3],start:score,game:key};
   closeOverlay('friendOverlay');
   goSpaGame(key);
@@ -6228,12 +6159,12 @@ function requestInterstitialAd(){
   },1200);
 })();
 
-/* v4.5 PWA＋禪定環境音＋今日紀錄 */
+/* v4.5 PWA＋環境音＋今日紀錄 */
 (function(){
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
-  /* 禪定環境音：柔和 pad 和弦循環，點音效鈕旁的 🎵 開關 */
+  /* 環境音：柔和 pad 和弦循環，點音效鈕旁的 🎵 開關 */
   var bgmOn=false,bgmNodes=null;
   var bgmBtn=document.createElement('button');
   bgmBtn.className='toolbar-btn'; bgmBtn.style.top='96px'; bgmBtn.textContent='🎵 音樂';
@@ -6369,7 +6300,7 @@ function requestInterstitialAd(){
   wrap.insertBefore(placeholder,anchor);
   var secs=[
     section('🎮 玩法分區','想玩哪一種', [zones,tabs]),
-    section('⏱ 模式與關卡','自由玩 / 禪定 / 挑戰', [modeRow]),
+    section('🗺️ 關卡','打開直接玩 · 每關計時拚星星', [modeRow]),
     section('🎁 每日與獎勵','任務、轉盤、活動', [actions,fun]),
     section('⚔️ 對決','跟 Muse 比誰先集滿幣', [vs]),
     section('📊 我的紀錄','分數、連擊、舒壓值、幣', [stats,ad])
@@ -6388,17 +6319,13 @@ function requestInterstitialAd(){
     card.appendChild(btn);
     secs[0].appendChild(card);
   }catch(e){}
-  /* v5.34 模式頁原本只有切換鈕、70%空白：補三種模式說明卡（點了直接開玩）+闖關進度，給玩家選模式的理由與下一步目標 */
+  /* v5.35 一種模式：關卡頁只放玩法說明卡+闖關進度，不再選模式 */
   try{
     var mc=document.createElement('div'); mc.className='mode-cards';
-    [['free','🎈','自由玩','全部關卡與工具直接可用，隨便清、隨便換臉，純舒壓不計時。'],
-     ['zen','🧘','禪定','無計時、無失敗、無懲罰，慢慢清到乾淨，睡前放鬆最適合。'],
-     ['challenge','⏱','挑戰','計時拚星星與操作評級，卡關時解鎖工具幫你過關，獎勵最多。']].forEach(function(m){
-      var b=document.createElement('button'); b.className='mode-card';
-      b.innerHTML='<span class="mc-ic">'+m[1]+'</span><span><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="mc-go">開始 ▶</span>';
-      b.addEventListener('click',function(){ setMode(m[0]); var f=document.querySelector('.cat-nav button'); if(f)f.click(); });
-      mc.appendChild(b);
-    });
+    var b=document.createElement('button'); b.className='mode-card';
+    b.innerHTML='<span class="mc-ic">🧖</span><span><b>直接玩</b><small>每關計時清乾淨拚星星；擠太久會紅腫、按空扣分，判斷時機放手。卡關可解鎖工具幫你過關，玩具區隨便玩。</small></span><span class="mc-go">開始 ▶</span>';
+    b.addEventListener('click',function(){ var f=document.querySelector('.cat-nav button'); if(f)f.click(); });
+    mc.appendChild(b);
     secs[1].appendChild(mc);
     var mp=document.createElement('div'); mp.className='mode-progress'; mp.id='modeProgress';
     secs[1].appendChild(mp);
@@ -6416,7 +6343,7 @@ function requestInterstitialAd(){
   var items=[
     {ic:'🏠',label:'遊戲',target:function(){window.scrollTo({top:0,behavior:'smooth'});}},
     {ic:'🎮',label:'玩法',idx:0},
-    {ic:'⏱',label:'模式',idx:1},
+    {ic:'🗺️',label:'關卡',idx:1},
     {ic:'🎁',label:'獎勵',idx:2},
     {ic:'⚔️',label:'對決',idx:3},
     {ic:'📊',label:'紀錄',idx:4}
