@@ -1908,7 +1908,7 @@ if(!window.IS_NATIVE){
     </div>
     <div id="vipPanel" style="background:linear-gradient(135deg,rgba(255,214,64,.22),rgba(255,150,60,.14));border:1.5px solid rgba(240,168,28,.55);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55"></div>
     <div class="ad-vs-cash" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:12px;line-height:1.5">
-      <div style="background:rgba(120,180,255,.14);border-radius:12px;padding:8px"><b>🎬 免費慢慢玩</b><br/>看廣告 +15 金幣＋VIP 點數<br/>每日階梯：第1支金幣・第3支雙倍卡<br/>第5支炸彈・第10支賺錢</div>
+      <div style="background:rgba(120,180,255,.14);border-radius:12px;padding:8px"><b>🎬 免費慢慢玩</b><br/>看廣告 +15 金幣＋VIP 點數<br/>每日階梯：第1支金幣・第3支雙倍卡<br/>第5支炸彈+賺錢・第10支賺錢</div>
       <div style="background:rgba(255,200,60,.18);border-radius:12px;padding:8px"><b>💵 儲值立刻爽</b><br/>賺錢買頂級棉片・限定外觀<br/>儲值累積 VIP、權益全開<br/>永久去廣告、不中斷</div>
     </div>
     <div id="coinShopPanel">
@@ -2132,12 +2132,12 @@ function bossBonus(){ return (!dailyOverride&&isBossLevel(level))?6:0; }
 var TOOLS=[
   {id:'finger',icon:'👆',name:'手指',power:0,unlockLevel:0,cost:0,desc:'最原始的舒壓手感，雙指一捏就爆。'},
   {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
-  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:5,cost:80,tier:'進階',desc:'擠壓速度 +26%、大顆痘痘少按 2 下，黃金痘痘也輕鬆，卡關時最實用。'},
-  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:10,cost:200,tier:'高階',desc:'毛孔全開：擠壓速度 +39%，幾乎全部一壓搞定，刷關速度明顯變快。'},
-  {id:'goldTweezer',icon:'🥢',name:'黃金鑷子',power:3,unlockLevel:15,cost:350,tier:'高階',coinBonus:true,desc:'黃金打造：擠壓速度 +39%，而且用它玩金幣收益 +20%，邊擠邊賺。'},
-  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:20,cost:400,tier:'頂級',cashOnly:true,desc:'頂級工具・賺錢限定：範圍清除，連旁邊的一起自動清掉，擠壓速度 +52%，卡關救星。'},
-  {id:'vacuum',icon:'🌀',name:'電動粉刺儀',power:5,unlockLevel:30,cost:700,tier:'傳說',cashOnly:true,desc:'傳說工具・賺錢限定：電動吸力範圍清除（範圍更大），擠壓速度 +65%，Boss 臉剋星。'},
-  {id:'laser',icon:'🔦',name:'雷射淨膚',power:6,unlockLevel:40,cost:1200,tier:'神話',cashOnly:true,desc:'神話工具・賺錢限定：雷射大範圍清除，擠壓速度 +78%，整片毛孔一次淨空。'}
+  {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:5,cost:300,tier:'進階',desc:'擠壓速度 +26%、大顆痘痘少按 2 下，黃金痘痘也輕鬆，卡關時最實用。'},
+  {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:10,cost:900,tier:'高階',desc:'毛孔全開：擠壓速度 +39%，幾乎全部一壓搞定，刷關速度明顯變快。'},
+  {id:'goldTweezer',icon:'🥢',name:'黃金鑷子',power:3,unlockLevel:15,cost:1800,tier:'高階',coinBonus:true,desc:'黃金打造：擠壓速度 +39%，而且用它玩金幣收益 +20%，邊擠邊賺。'},
+  {id:'pad',icon:'🩹',name:'棉片',power:4,unlockLevel:20,cost:300,tier:'頂級',cashOnly:true,desc:'頂級工具・賺錢限定：範圍清除，連旁邊的一起自動清掉，擠壓速度 +52%，卡關救星。'},
+  {id:'vacuum',icon:'🌀',name:'電動粉刺儀',power:5,unlockLevel:30,cost:600,tier:'傳說',cashOnly:true,desc:'傳說工具・賺錢限定：電動吸力範圍清除（範圍更大），擠壓速度 +65%，Boss 臉剋星。'},
+  {id:'laser',icon:'🔦',name:'雷射淨膚',power:6,unlockLevel:40,cost:1000,tier:'神話',cashOnly:true,desc:'神話工具・賺錢限定：雷射大範圍清除，擠壓速度 +78%，整片毛孔一次淨空。'}
 ];
 var SKINS=[
   {id:'peach',name:'蜜桃肌',c1:'#FFE7C6',c2:'#FFD9B3',c3:'#FFC48F',unlockLevel:0},
@@ -2710,6 +2710,24 @@ function watchAdForCoins(returnToTool){
     if(returnToTool&&pendingTool) openToolLock(pendingTool);
   });
 }
+
+/* v5.15 經濟平衡對照：免費路線要看多少廣告/玩多少關，儲值多少立刻買 */
+function toolEffortText(t){
+  if(t.cost<=0)return '';
+  if(t.cashOnly){
+    var short=Math.max(0,t.cost-cash);
+    var days=Math.ceil(short/40); /* 每日階梯賺錢上限 40（第5支+10、第10支+30） */
+    var pack=short<=500?'NT$30 賺錢包（500 賺錢，首儲雙倍 1,000）':(short<=1800?'NT$90 賺錢包（1,800 賺錢，首儲雙倍 3,600）':'NT$180 賺錢包（4,000 賺錢）');
+    return short<=0?'💵 賺錢已足夠，立刻可買！':('🎬 免費路線：每天看滿 10 支廣告領 40 賺錢，約 '+days+' 天可買；💵 儲值 '+pack+' 立刻跳階買下。');
+  }
+  var short2=Math.max(0,t.cost-cash-coins);
+  if(short2<=0)return '🪙 金幣＋賺錢已足夠，立刻可買！';
+  var perAd=adCoinReward(), ads=Math.ceil(short2/perAd);
+  var adDays=Math.max(1,Math.ceil(ads/Math.max(1,adCap())));
+  var levels=Math.ceil(short2/45); /* 每關約 45 金幣（目標+過關獎勵） */
+  var pack2=short2<=500?'NT$30（500 賺錢，首儲雙倍 1,000）':(short2<=1800?'NT$90（1,800 賺錢，首儲雙倍 3,600）':'NT$180（4,000 賺錢）');
+  return '🎬 免費路線：還差 '+short2+'，約看 '+ads+' 支廣告（每支 +'+perAd+' 金幣、每日上限 '+adCap()+' 支，約 '+adDays+' 天）或玩約 '+levels+' 關；💵 儲值 '+pack2+' 立刻買。';
+}
 function buyTool(t){
   if(unlockedTools[t.id]){ selectedTool=t.id; renderTools(); saveGame(); return true; }
   if(level<t.unlockLevel){ showToast('🔒 「'+t.name+'」要通過第 '+t.unlockLevel+' 關才開放購買（你目前第 '+level+' 關）'); return false; }
@@ -2754,7 +2772,7 @@ function openToolLock(t){
   $('toolLockIcon').textContent=t.icon;
   $('toolLockTitle').textContent=t.name+' 未解鎖';
   var lvOk=level>=t.unlockLevel;
-  $('toolLockDesc').textContent=t.desc+' 通過第 '+t.unlockLevel+' 關開放購買，買斷永久解鎖（'+(t.cashOnly?'頂級工具只能用賺錢':'賺錢優先扣，不夠扣金幣')+'；你目前第 '+level+' 關）。也可看'+rewardWord()+'免費試用一局：';
+  $('toolLockDesc').textContent=t.desc+' 通過第 '+t.unlockLevel+' 關開放購買，買斷永久解鎖（'+(t.cashOnly?'頂級工具只能用賺錢':'賺錢優先扣，不夠扣金幣')+'；你目前第 '+level+' 關）。也可看'+rewardWord()+'免費試用一局。 '+toolEffortText(t);
   $('toolCoinBtn').disabled=!lvOk||!toolCanAfford(t);
   $('toolCoinBtn').textContent=!lvOk
     ? '🔒 通過第 '+t.unlockLevel+' 關才開放購買（目前第 '+level+' 關）'
@@ -4693,7 +4711,7 @@ function renderCollection(){
       all++; var usable=toolUsable(t); if(usable)owned++;
       var d=document.createElement('div'); d.className='col-item'+(usable?'':' locked')+(selectedTool===t.id?' sel':'');
       var owned=!!unlockedTools[t.id];
-      d.innerHTML='<span class="ic">'+t.icon+'</span><b>'+t.name+'</b><small>'+(owned?t.desc:(t.desc+'<br/>🪙 '+t.cost+' 幣購買 · 自由玩／禪定直接可用'))+'</small>';
+      d.innerHTML='<span class="ic">'+t.icon+'</span><b>'+t.name+'</b><small>'+(owned?t.desc:(t.desc+'<br/>'+(t.cashOnly?'💵 ':'🪙💵 ')+t.cost+' 購買<br/>'+toolEffortText(t)))+'</small>';
       if(usable&&selectedTool!==t.id){
         var btn=document.createElement('button'); btn.textContent='使用';
         btn.addEventListener('click',function(){ selectedTool=t.id; renderTools(); renderCollection(); saveGame(); });
@@ -4883,8 +4901,8 @@ window.__adRewardDone=function(){
   addVipPoints(10,'ad');
   if(adToday===1){ addCoins(10,true,true); showToast('🎬 今日第 1 支廣告獎勵：+10 金幣（VIP +10 點）'); }
   else if(adToday===3){ coinShop.doubleUntil=Math.max(coinShop.doubleUntil,Date.now())+30*60000; showToast('🎬 今日第 3 支廣告獎勵：雙倍金幣卡 30 分鐘！'); }
-  else if(adToday===5){ coinShop.bombs++; showToast('🎬 今日第 5 支廣告獎勵：清屏炸彈 x1！'); }
-  else if(adToday===10){ cash+=20; showToast('🎬 今日第 10 支廣告獎勵：+20 💵賺錢！'); }
+  else if(adToday===5){ coinShop.bombs++; cash+=10; showToast('🎬 今日第 5 支廣告獎勵：清屏炸彈 x1＋10 💵賺錢！'); }
+  else if(adToday===10){ cash+=30; showToast('🎬 今日第 10 支廣告獎勵：+30 💵賺錢！'); }
   refreshStats(); saveGame();
 };
 function showRewardedAd(cb,onUnavailable){
@@ -5218,7 +5236,7 @@ function renderVipPanel(){
   var el=$('vipPanel'); if(!el)return;
   var lv=vipLevel(), info=VIP_LEVELS[lv], next=VIP_LEVELS[lv+1];
   var pct=next?Math.min(100,Math.round((coinShop.vipPoints-info.need)/(next.need-info.need)*100)):100;
-  var ladder=[[1,'+10 金幣'],[3,'雙倍卡30分'],[5,'清屏炸彈'],[10,'+20 賺錢']].map(function(m){
+  var ladder=[[1,'+10 金幣'],[3,'雙倍卡30分'],[5,'清屏炸彈+10賺錢'],[10,'+30 賺錢']].map(function(m){
     var done=adToday>=m[0];
     return '<span style="opacity:'+(done?1:.55)+'">'+(done?'✅':'🎬')+' 第'+m[0]+'支 '+m[1]+'</span>';
   }).join('　');
