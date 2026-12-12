@@ -1415,7 +1415,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.4 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.5 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1666,7 +1666,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v5.4 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v5.5 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -5173,6 +5173,72 @@ function requestInterstitialAd(){
   });
   row.appendChild(exp); row.appendChild(imp); row.appendChild(file);
   last.appendChild(row);
+})();
+
+/* v5.5 App 必備補齊：綁定入口、存檔碼、通知、刪除帳號、恢復購買 */
+(function(){
+  var secs=document.querySelectorAll('.cat-section');
+  var last=secs[secs.length-1]; if(!last)return;
+  function btn(text,cls,fn){
+    var b=document.createElement('button');
+    b.className='btn '+(cls||'ghost'); b.textContent=text;
+    b.style.cssText='display:block;width:100%;margin-top:10px';
+    b.addEventListener('click',fn);
+    last.appendChild(b);
+    return b;
+  }
+  btn('🔗 綁定 Google / Apple 帳號','primary',function(){
+    showToast('📱 App 版上架後開放綁定，現在的遊客進度會完整保留');
+  });
+  btn('☁️ 複製雲端存檔碼','ghost',function(){
+    saveGame();
+    var raw=localStorage.getItem('shuya_save_v1')||'{}';
+    var code=btoa(unescape(encodeURIComponent(raw)));
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(function(){
+        showToast('☁️ 存檔碼已複製，貼到新裝置的「貼上存檔碼」即可同步');
+      },function(){ prompt('複製你的存檔碼：',code); });
+    }else prompt('複製你的存檔碼：',code);
+  });
+  btn('📥 貼上存檔碼還原','ghost',function(){
+    var code=prompt('貼上存檔碼：');
+    if(!code)return;
+    try{
+      var raw=decodeURIComponent(escape(atob(code.trim())));
+      var data=JSON.parse(raw);
+      if(!data||typeof data.coins!=='number')throw new Error('bad');
+      localStorage.setItem('shuya_save_v1',raw);
+      showToast('✅ 存檔還原成功，重新載入中…');
+      setTimeout(function(){location.reload();},800);
+    }catch(e){ showToast('⚠️ 存檔碼不正確'); }
+  });
+  btn('🔔 每日任務提醒','ghost',function(){
+    if(!('Notification' in window)){ showToast('這個瀏覽器不支援通知'); return; }
+    if(Notification.permission==='granted'){
+      localStorage.setItem('notifyDaily','1');
+      showToast('🔔 已開啟，每日任務更新時提醒你');
+      return;
+    }
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){
+        localStorage.setItem('notifyDaily','1');
+        new Notification('啵啵舒壓館',{body:'提醒已開啟，明天記得回來擠痘痘 🧖'});
+      }else showToast('通知未開啟，之後想開再點一次');
+    });
+  });
+  btn('🧾 恢復購買（Pro 訂閱）','ghost',function(){
+    showToast('📱 App 版訂閱後，可在此恢復已購買的 Pro');
+  });
+  btn('🗑️ 刪除帳號與所有資料','ghost',function(){
+    if(!confirm('確定要刪除遊客帳號與全部遊戲資料嗎？此動作無法復原。'))return;
+    if(!confirm('再確認一次：分數、舒壓幣、收藏、紀錄全部刪除？'))return;
+    Object.keys(localStorage).forEach(function(k){
+      if(k.indexOf('shuya')===0||['guestId','playSeconds','vibOn','notifyDaily','coachDone','colReward50','colReward100','dailyFastClear'].indexOf(k)>=0)
+        localStorage.removeItem(k);
+    });
+    showToast('🗑️ 資料已刪除，重新開始');
+    setTimeout(function(){location.reload();},900);
+  });
 })();
 </script>
 </body>
