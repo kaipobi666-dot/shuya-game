@@ -75,6 +75,7 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # 內部測試不需要 beta review；submit_to_testflight=true 會送外部審查（缺測試資訊會失敗）
+        submit_to_testflight: false
         beta_groups:
           - Internal Testers
