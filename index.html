@@ -1293,6 +1293,19 @@ if(!window.IS_NATIVE){
   /* v5.2 工具列只在玩的時候出現 */
   .tool-dock{transition:transform .32s ease,opacity .32s ease}
   .tool-dock.dock-hidden{transform:translateY(120%);opacity:0;pointer-events:none!important}
+
+  /* ===== v5.3 分頁切換：一次只看一區，不長捲動 ===== */
+  body[data-view="game"] .cat-section{display:none}
+  body:not([data-view="game"]) #play{display:none}
+  body[data-view="play"] .cat-section:not(:nth-of-type(1)){display:none}
+  .cat-section.view-off{display:none!important}
+  .wrap>.native-ad,.wrap>.store-card{margin:22px 14px 0}
+  body:not([data-view="record"]) .wrap>.native-ad,
+  body:not([data-view="record"]) .wrap>.store-card{display:none}
+  body:not([data-view="record"]) .foot-note{display:none}
+  .foot-note{margin:18px 18px 0;text-align:center}
+  .cat-section{animation:viewIn .25s ease}
+  @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1385,7 +1398,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🎈 自由玩與禪定：三個主題、全部關卡與工具直接可用，隨便玩；挑戰模式計時拚星星，工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.2 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.3 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1636,7 +1649,7 @@ if(!window.IS_NATIVE){
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 11 日（v5.2 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 11 日（v5.3 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
@@ -5017,6 +5030,41 @@ function requestInterstitialAd(){
     });
   },{threshold:0.12});
   io.observe(stage);
+})();
+
+/* v5.3 分頁切換（取代捲動） */
+(function(){
+  var views=['game','play','mode','reward','vs','record'];
+  document.body.setAttribute('data-view','game');
+  function show(i){
+    document.body.setAttribute('data-view',views[i]);
+    var secs=document.querySelectorAll('.cat-section');
+    secs.forEach(function(sec,j){
+      sec.classList.toggle('view-off',i===0||j!==i-1);
+    });
+    window.scrollTo(0,0);
+  }
+  var btns=document.querySelectorAll('.cat-nav button');
+  btns.forEach(function(b,i){
+    var clone=b.cloneNode(true);
+    b.parentNode.replaceChild(clone,b);
+    clone.addEventListener('click',function(){
+      document.querySelectorAll('.cat-nav button').forEach(function(x){x.classList.remove('on');});
+      clone.classList.add('on');
+      show(i);
+    });
+  });
+  /* 選玩法後自動回遊戲頁 */
+  var tabs=$('tabs'), zones=$('zones');
+  function backToGame(){
+    setTimeout(function(){
+      var first=document.querySelector('.cat-nav button');
+      if(first)first.click();
+    },60);
+  }
+  if(tabs)tabs.addEventListener('click',function(e){ if(e.target.closest('.tab'))backToGame(); });
+  if(zones)zones.addEventListener('click',function(e){ if(e.target.closest('.zone')){ /* 留在玩法頁選細項 */ } });
+  show(0);
 })();
 </script>
 </body>
