@@ -47,9 +47,9 @@ if(!window.IS_NATIVE){
   *{box-sizing:border-box} html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .wrap{max-width:720px;margin:0 auto;padding:14px 14px 96px}
-  .stats{display:flex;gap:8px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .stat{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);min-width:0}
-  .stat b{font-size:19px;display:block;line-height:1.15;white-space:nowrap} .stat span{font-size:10px;color:var(--muted);letter-spacing:.05em}
+  .stat b{font-size:18px;display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .stat span{font-size:10px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
   .stat .flame{color:var(--accent)}
   .combo-title{font-size:10px;font-weight:800;color:var(--gold);display:block;min-height:12px;white-space:nowrap}
   .ad-banner{margin-top:10px;background:var(--ad-bg);border:1.5px solid var(--ad-line);border-radius:14px;padding:8px 12px;display:flex;align-items:flex-start;gap:10px;min-height:56px;overflow:hidden}
@@ -517,8 +517,8 @@ if(!window.IS_NATIVE){
   @media (prefers-color-scheme: dark){body{background:radial-gradient(900px 520px at 12% -6%,#3A2418 0,transparent 60%),radial-gradient(820px 500px at 96% 0%,#33202E 0,transparent 55%),linear-gradient(180deg,#1B1410,#171210 55%,#120E0C)}}
   .wrap{padding:16px 14px 230px}
   .stats{gap:10px}
-  .stat{border-radius:18px;padding:10px 12px}
-  .stat b{font-size:21px;letter-spacing:.01em}
+  .stat{border-radius:18px;padding:12px}
+  .stat b{font-size:20px;letter-spacing:.01em}
   .stat span{white-space:nowrap}
   .ad-banner{border-radius:16px}
   .zone{border-radius:20px;padding:12px 4px 10px;font-size:16px;transition:transform .12s,box-shadow .12s,border-color .12s}
@@ -2222,6 +2222,11 @@ var GAMES={
 /* ================= Sound (WebAudio synth, no files) ================= */
 var AC=null;
 function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+/* iOS WKWebView：AudioContext 必須在使用者手勢內建立/resume，否則永遠 suspended 無聲 */
+function unlockAudio(){ var c=ac(); if(!c)return; if(c.state==='suspended')c.resume();
+  try{ var b=c.createBuffer(1,1,22050), src=c.createBufferSource(); src.buffer=b; src.connect(c.destination); src.start(0); }catch(e){} }
+['pointerdown','touchend','click'].forEach(function(ev){ window.addEventListener(ev,unlockAudio,{passive:true}); });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&AC&&AC.state==='suspended')AC.resume(); });
 function tone(f0,f1,dur,type,vol){
   if(!soundOn) return; var c=ac(); if(!c)return;
   var o=c.createOscillator(), g=c.createGain();
@@ -3198,8 +3203,11 @@ function squeezeNeedMs(el){
   var base=el._golden?3000:(el._size>=52?2400:(el._size>=38?1700:1150));
   return base*(1-Math.min(.78,toolPower()*.13)); /* v5.11 工具階級拉長：每階+13%，雷射淨膚+78% */
 }
+var _padOwner=null;
 function fingerPads(el,p){
-  /* v5.12 兩根手指指腹從痘痘兩側慢慢靠攏施壓 */
+  /* v5.12 兩根手指指腹從痘痘兩側慢慢靠攏施壓；全域只留一組 */
+  if(_padOwner&&_padOwner!==el)clearFingerPads(_padOwner);
+  _padOwner=el;
   if(!el._pads){
     el._pads=[document.createElement('div'),document.createElement('div')];
     el._pads.forEach(function(d){d.className='finger-pad';stage.appendChild(d);});
@@ -3212,10 +3220,10 @@ function fingerPads(el,p){
   el._pads[1].style.transform='rotate(-26deg) scale('+sq+',1)';
   el._pads.forEach(function(d){d.style.opacity=p>0.02?'0.96':'0';});
 }
-function clearFingerPads(el){ if(el._pads){el._pads.forEach(function(d){d.remove();});el._pads=null;} }
-function squeezeVisual(el){
+function clearFingerPads(el){ if(el._pads){el._pads.forEach(function(d){d.remove();});el._pads=null;} if(_padOwner===el)_padOwner=null; }
+function squeezeVisual(el,active){
   var p=el._prog||0;
-  fingerPads(el,p);
+  if(active)fingerPads(el,p); else clearFingerPads(el);
   var halo=el.querySelector('.halo');
   if(halo){ /* 皮膚越擠越紅、紅暈擴大 */
     halo.style.opacity=(0.55+0.45*p).toFixed(2);
@@ -3252,7 +3260,7 @@ function squeezeLoop(now){
   if(el._prog>=.45&&!_sq.s45){_sq.s45=true;sndSqueeze();grimace(500);}
   if(el._prog>=.68&&!_sq.s68){_sq.s68=true;sndSquish(false);vib(14);grimace(700);playCry();}
   if(now-(_sq.lastVib||0)>Math.max(60,260-el._prog*200)){_sq.lastVib=now;vib(4+Math.round(el._prog*8));}
-  squeezeVisual(el);
+  squeezeVisual(el,true);
   if(el._prog>=1){
     var wasPinch=_pinch&&_pinch.el===el;
     _sq=null; el.classList.remove('pressing');
@@ -3481,7 +3489,7 @@ function endPinch(popped){
   if(_sq&&_sq.el===p.el)_sq=null;
   if(p.el._prog<1){
     p.el._prog=p.el._prog>=.65?Math.max(.62,p.el._prog*.95):p.el._prog*.8;
-    squeezeVisual(p.el);
+    squeezeVisual(p.el,true);
   }
 }
 
@@ -3581,9 +3589,9 @@ function buildBlackhead(){
 }
 /* v4.0 粉刺慢慢擠：按住施壓，粉刺栓一點點被擠出毛孔、拉長，最後整條出來 */
 var _bh=null;
-function bhVisual(el){
+function bhVisual(el,active){
   var p=el._prog||0, dot=el.querySelector('.dot'), pore=el.querySelector('.pore');
-  fingerPads(el,p*.85); /* v5.12 兩指慢慢推擠 */
+  if(active)fingerPads(el,p*.85); else clearFingerPads(el); /* v5.12 兩指慢慢推擠 */
   if(dot)dot.style.transform='translateY('+(-p*14).toFixed(1)+'px) scale('+(1+p*.5).toFixed(2)+','+(1+p*1.5).toFixed(2)+')'; /* 粉刺栓慢慢被推長出來 */
   if(pore){pore.style.transform='scale('+(1+p*.35).toFixed(2)+')';
     pore.style.boxShadow='0 0 0 '+(p*7).toFixed(1)+'px rgba(205,70,45,'+(p*.38).toFixed(2)+')';} /* 周圍皮膚泛紅 */
@@ -3602,7 +3610,7 @@ function bhLoop(now){
   if(!_bh)return;
   var el=_bh.el, dt=Math.min(50,now-_bh.last); _bh.last=now;
   el._prog=Math.min(1,(el._prog||0)+dt/(el._deep?1350:950));
-  bhVisual(el);
+  bhVisual(el,true);
   if(el._prog>=1){_bh=null;clearBlackhead(el);return;}
   requestAnimationFrame(bhLoop);
 }
