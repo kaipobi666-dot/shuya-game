@@ -1909,19 +1909,59 @@ details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C
 body.pressing-ui #play .progress-row,body.pressing-ui .stage-toolbar,
 body.pressing-ui #gestureBadge,body.pressing-ui .coach-tip,body.pressing-ui .coach-ring{opacity:.12!important}
 body.pressing-ui .toast{opacity:.12!important}
+/* ===== v5.53 少即是多：3 資源・沉浸讓位・推薦放大・導航選中・主按鈕高對比 ===== */
+.hud-bar{transition:opacity .3s}
+.hud-pill{padding:5px 12px;font-size:13px}
+.hud-pill b{font-size:15.5px;font-variant-numeric:tabular-nums}
+.hud-combo{color:#FFB35C;font-weight:900}
+body.pressing-ui .hud-bar{opacity:.1}
+body.idle-ui .hud-bar,body.idle-ui .bottom-stack{opacity:.3;transition:opacity .6s}
+.bottom-stack{transition:opacity .3s}
+.cat-nav button{opacity:.72;transition:transform .18s,opacity .18s,background .18s;position:relative}
+.cat-nav button .ic{transition:transform .18s}
+.cat-nav button.on{opacity:1;color:#fff;font-weight:900;transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(255,90,60,.45)}
+.cat-nav button.on .ic{transform:scale(1.18)}
+.cat-nav button.on::after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;
+  border-radius:50%;background:#fff;transform:translateX(-50%)}
+.btn.primary{background:linear-gradient(150deg,#F04E23,#C21847);color:#fff;
+  box-shadow:0 12px 26px rgba(194,24,71,.38);font-size:16px;letter-spacing:.04em}
+.btn.primary:active{transform:scale(.97)}
+.coin-buy{font-size:15px;padding:12px 6px}
+.daily-pick{padding:18px;gap:14px;border-radius:22px}
+.daily-pick .dp-ic{font-size:46px}
+.daily-pick .dp-txt b{font-size:17.5px}
+.daily-pick button{padding:13px 20px;font-size:15.5px;background:linear-gradient(150deg,#F04E23,#C21847);
+  box-shadow:0 10px 22px rgba(194,24,71,.35)}
+.today-card{padding:17px 16px;border-radius:22px}
+.today-card .tc-ic{font-size:38px}
+.today-card .tc-main b{font-size:16.5px}
+.today-card .tc-go{font-size:14.5px;color:#C21847}
+.coin-item.rec-hero{grid-column:1/-1;padding:20px 16px 16px;border-radius:24px;
+  background:linear-gradient(150deg,#FFF1D6,#FFE3EC);box-shadow:0 12px 28px rgba(240,120,40,.28)}
+.coin-item.rec-hero .coin-icon{font-size:50px}
+.coin-item.rec-hero b{font-size:19px}
+.coin-item.rec-hero .coin-buy{font-size:16px;padding:14px 6px}
+.rec-badge{position:absolute;top:10px;right:42px;background:linear-gradient(150deg,#F04E23,#C21847);
+  color:#fff;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;
+  box-shadow:0 6px 14px rgba(194,24,71,.35)}
+.owned-divider{grid-column:1/-1;margin:8px 2px 0;font-size:12.5px;font-weight:900;color:var(--muted)}
+.coin-item.owned{opacity:.85}
+.coin-item.owned .coin-icon{font-size:30px}
+.stat b{font-size:21px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <!-- Stats -->
   <div class="stats">
-    <div class="stat"><span>總分 SCORE</span><b id="score">0</b></div>
-    <div class="stat"><span>連擊 COMBO</span><b><span class="flame">🔥</span> <span id="combo">0</span></b><span class="combo-title" id="comboTitle"></span></div>
-    <div class="stat"><span>舒壓值 RELIEF</span><b id="relief">0%</b></div>
-    <div class="stat"><span>金幣 COINS</span><b>🪙 <span id="coins">0</span><small id="doubleBadge">收益 x2</small></b></div>
-    <div class="stat"><span>鑽石 DIAMOND</span><b>💎 <span id="cash">0</span><small id="crownBadge">👑</small></b></div>
+    <div class="stat"><span>⭐ 總分</span><b id="score">0</b></div>
+    <div class="stat"><span>🔥 連擊</span><b><span class="flame">🔥</span> <span id="combo">0</span></b><span class="combo-title" id="comboTitle"></span></div>
+    <div class="stat"><span>😌 舒壓值</span><b id="relief">0%</b></div>
+    <div class="stat"><span>🪙 金幣</span><b>🪙 <span id="coins">0</span><small id="doubleBadge">收益 x2</small></b></div>
+    <div class="stat"><span>💎 鑽石</span><b>💎 <span id="cash">0</span><small id="crownBadge">👑</small></b></div>
   </div>
-  <button class="btn ghost" id="leaderBtn" style="width:100%;margin-top:10px">🏆 個人最佳・聯賽</button>
+  <button class="btn ghost" id="leaderBtn" style="width:100%;margin-top:10px">🏆 排行榜・聯賽</button>
 
   <!-- Top banner — AdSense -->
   <div class="ad-banner" role="complementary" aria-label="廣告">
@@ -1987,7 +2027,7 @@ body.pressing-ui .toast{opacity:.12!important}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.52 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.53 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2260,9 +2300,11 @@ body.pressing-ui .toast{opacity:.12!important}
       </div>
       <h1>隱私權政策</h1>
       <div class="privacy">
-        <p>生效日期：2026 年 12 月 13 日（v5.45 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
+        <p>生效日期：2026 年 12 月 13 日（v5.53 更新）。本政策說明「遊戲舒壓 App」（以下稱本遊戲，包含網頁版與 iOS / Android App 版）如何處理資訊。</p>
         <h3>不需註冊帳號</h3>
-        <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
+        <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置，開遊戲就能直接玩。</p>
+        <h3>綁定 Google / Apple 帳號（選用）</h3>
+        <p>你可以在紀錄頁主動把遊客帳號綁定 Google 或 Apple 帳號，換手機時一鍵登入還原進度，不需填表或設定密碼。綁定時，Google / Apple 會提供你的電子郵件（Apple 可選擇隱藏、改用轉寄信箱）與該平台的帳號識別碼給本遊戲，儲存在 Google Firebase Authentication，僅用於辨識你的帳號與還原雲端存檔，不會用於行銷，也不會出售給第三方。你可以在遊戲內「刪除帳號與所有資料」刪除綁定帳號與雲端存檔。</p>
         <h3>遊戲進度與雲端存檔</h3>
         <p>遊戲分數、關卡星星、收藏、成就、聯賽與個人最佳進度、金幣、鑽石與每日任務狀態，儲存在你裝置本機的 localStorage，並會以匿名帳號自動備份到 Google Firebase（Firestore）雲端存檔，方便換裝置還原；匿名帳號不含姓名、Email 或電話。</p>
         <h3>排行榜</h3>
@@ -2698,7 +2740,8 @@ function lbAuth(){
     .then(function(r){ if(!r.ok)throw new Error('auth '+r.status); return r.json(); })
     .then(function(d){
       var a={uid:d.localId||d.user_id,idToken:d.idToken||d.id_token,refreshToken:d.refreshToken||d.refresh_token,
-             exp:Date.now()+(parseInt(d.expiresIn||d.expires_in||'3600',10)*1000)};
+             exp:Date.now()+(parseInt(d.expiresIn||d.expires_in||'3600',10)*1000),
+             providers:(cached&&cached.providers)||[],email:(cached&&cached.email)||''}; /* v5.53 刷新不洗掉綁定狀態 */
       try{ localStorage.setItem('lbAuth',JSON.stringify(a)); }catch(e){}
       return a;
     });
@@ -2788,6 +2831,283 @@ function cloudRestore(){
     return false;
   }).catch(function(e){ window.__cloudErr=String(e&&e.message||e); return false; });
 }
+/* ================= v5.53 帳號綁定：匿名升級綁 Google / Apple（link 保留同一 uid） =================
+   開遊戲直接玩（匿名自動雲端存）；綁定 = Identity Toolkit accounts:signInWithIdp
+   帶現有匿名 idToken，把 Google/Apple 憑證 link 到同一個 uid，雲端存檔不搬家。
+   換手機：signInWithIdp 不帶匿名 token 登入同一帳號，再拉雲端存檔還原。
+   憑證來源：App 版走原生 plugin @capgo/capacitor-social-login（Capacitor.Plugins.SocialLogin）；
+   網頁版 Google 走 Google Identity Services、Apple 走 Sign in with Apple JS。
+   下列常數必須由 Firebase / Apple 後台取得後填入（勿編造）；未填時按鈕會誠實提示尚未啟用。
+   後台步驟（DEV_LOG v5.53 有完整版）：
+   1) Firebase console → 專案 popo-shuya → Authentication → Sign-in method：
+      啟用 Google（支援信箱填 torotyas@gmail.com）與 Apple。
+   2) Google 啟用後在該 provider 的「Web SDK 設定」複製 Web client ID → googleWebClientId；
+      專案設定新增 iOS App（Bundle ID org.eu.daizuo.shuya）下載 GoogleService-Info.plist，
+      其 CLIENT_ID → googleIosClientId，REVERSED_CLIENT_ID 要加進 Info.plist URL Schemes；
+      新增 Android App（org.eu.daizuo.shuya + SHA-1）下載 google-services.json。
+   3) Apple：Apple Developer → Certificates, Identifiers & Profiles → Identifiers 建 Services ID
+      （勾 Sign In with Apple，Return URL 填 Firebase 提供的 auth handler 網址）→ appleServicesId；
+      Firebase Apple provider 填 Services ID + Team ID + Key ID + .p8 私鑰；
+      Xcode 專案 Signing & Capabilities 加 Sign in with Apple capability（entitlement）。
+   4) 網頁版授權來源：Google Cloud console 該 Web client 的 Authorized JavaScript origins
+      加 https://kaipobi666-dot.github.io；Apple Services ID 的 Domains 加同網域、
+      Return URLs 加遊戲網址 → appleRedirectUri 填同一網址。 */
+var AUTH_CONFIG={
+  googleWebClientId:'',   /* Firebase Google provider 的 Web client ID（Android/網頁用） */
+  googleIosClientId:'',   /* GoogleService-Info.plist 的 CLIENT_ID（iOS 用） */
+  appleServicesId:'',     /* Apple Services ID（網頁/Android Apple 登入用；iOS 原生不用） */
+  appleRedirectUri:''     /* Apple 網頁登入 Return URL，須與 Apple 後台登記一致 */
+};
+var _authBusy=false,_authEls=null,_nativeAuthInit=null;
+function authCached(){ try{ return JSON.parse(localStorage.getItem('lbAuth')||'null'); }catch(e){ return null; } }
+function authProviders(){ var a=authCached(); return (a&&a.providers)||[]; }
+function authSave(d,providerId){
+  var prev=authCached()||{};
+  var providers=prev.providers||[];
+  if(providerId&&providers.indexOf(providerId)<0)providers=providers.concat([providerId]);
+  var a={uid:d.localId,idToken:d.idToken,refreshToken:d.refreshToken,
+         exp:Date.now()+(parseInt(d.expiresIn||'3600',10)*1000),
+         providers:providers,email:d.email||prev.email||''};
+  try{ localStorage.setItem('lbAuth',JSON.stringify(a)); }catch(e){}
+  return a;
+}
+function authErr(code,providerName){
+  var m={
+    'OPERATION_NOT_ALLOWED':providerName+' 登入尚未在 Firebase 後台啟用（Authentication → Sign-in method），目前無法綁定，進度仍會匿名雲端備份。',
+    'FEDERATED_USER_ID_ALREADY_LINKED':'這個 '+providerName+' 帳號已經綁過另一個遊戲帳號。',
+    'EMAIL_EXISTS':'這個 Email 已綁過另一個遊戲帳號。',
+    'INVALID_IDP_RESPONSE':providerName+' 憑證驗證失敗，請再試一次。',
+    'CREDENTIAL_TOO_OLD_LOGIN_AGAIN':'登入憑證已過期，請重新點一次綁定。',
+    'USER_DISABLED':'此帳號已被停用，請聯絡我們。',
+    'TOO_MANY_ATTEMPTS_TRY_LATER':'嘗試太頻繁，請稍後再試。'
+  };
+  return m[code]||('綁定失敗（'+code+'），進度未受影響，請稍後再試。');
+}
+/* 核心：signInWithIdp。link=true 帶匿名 idToken 升級綁定（同一 uid）；false = 換裝置登入還原。 */
+function idpSignIn(providerId,cred,link){
+  var post='providerId='+encodeURIComponent(providerId)+'&'+
+    (cred.idToken?('id_token='+encodeURIComponent(cred.idToken)):('access_token='+encodeURIComponent(cred.accessToken)));
+  var body={requestUri:location.origin+location.pathname,postBody:post,
+            returnSecureToken:true,returnIdpCredential:true};
+  var prep=link?lbAuth().then(function(a){ body.idToken=a.idToken; }):Promise.resolve();
+  return prep.then(function(){
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+LEADERBOARD_CONFIG.apiKey,
+      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  }).then(function(r){
+    return r.json().then(function(d){
+      if(!r.ok||d.error){
+        var code=((d.error&&d.error.message)||('HTTP '+r.status)).split(' :')[0].trim();
+        var e=new Error(code); e.code=code; throw e;
+      }
+      return d;
+    });
+  });
+}
+function loadScriptOnce(src){
+  return new Promise(function(resolve,reject){
+    if(document.querySelector('script[src="'+src+'"]'))return resolve();
+    var s=document.createElement('script'); s.src=src; s.async=true;
+    s.onload=function(){resolve();}; s.onerror=function(){reject(new Error('script load fail'));};
+    document.head.appendChild(s);
+  });
+}
+function nativeSocialPlugin(){
+  try{ return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SocialLogin)||null; }
+  catch(e){ return null; }
+}
+function nativePlatform(){
+  try{ return window.Capacitor.getPlatform(); }catch(e){ return 'web'; }
+}
+function configMissing(provider){
+  if(provider==='google'){
+    if(IS_NATIVE&&nativePlatform()==='ios')return AUTH_CONFIG.googleIosClientId?'':'Google 綁定尚未啟用：缺 iOS Client ID（需在 Firebase 註冊 iOS App 後填入）。進度仍會匿名雲端備份。';
+    return AUTH_CONFIG.googleWebClientId?'':'Google 綁定尚未啟用：缺 Web Client ID（需在 Firebase 後台啟用 Google 登入後填入）。進度仍會匿名雲端備份。';
+  }
+  if(IS_NATIVE&&nativePlatform()==='ios')return ''; /* iOS 原生 Apple 登入只需 entitlement + Firebase 啟用 Apple */
+  if(!AUTH_CONFIG.appleServicesId)return 'Apple 綁定尚未啟用：缺 Apple Services ID（需在 Apple Developer 建立並在 Firebase 啟用 Apple 登入後填入）。進度仍會匿名雲端備份。';
+  return '';
+}
+function nativeCred(provider){
+  var plugin=nativeSocialPlugin();
+  if(!plugin)return Promise.reject(new Error('原生登入 plugin 未載入，請更新 App 後再試。'));
+  if(!_nativeAuthInit){
+    var opts={};
+    if(AUTH_CONFIG.googleWebClientId||AUTH_CONFIG.googleIosClientId)
+      opts.google={webClientId:AUTH_CONFIG.googleWebClientId||undefined,
+                   iOSClientId:AUTH_CONFIG.googleIosClientId||undefined,
+                   iOSServerClientId:AUTH_CONFIG.googleWebClientId||undefined,mode:'online'};
+    if(AUTH_CONFIG.appleServicesId||nativePlatform()==='ios')
+      opts.apple={clientId:AUTH_CONFIG.appleServicesId||'org.eu.daizuo.shuya',
+                  redirectUrl:AUTH_CONFIG.appleRedirectUri||undefined};
+    _nativeAuthInit=plugin.initialize(opts);
+  }
+  return _nativeAuthInit.then(function(){
+    return plugin.login({provider:provider,options:provider==='apple'?{scopes:['email','name']}:{}});
+  }).then(function(res){
+    var r=(res&&res.result)||res||{};
+    if(!r.idToken)throw new Error('沒有取得登入憑證，請再試一次。');
+    return {idToken:r.idToken};
+  });
+}
+function webGoogleCred(){
+  return loadScriptOnce('https://accounts.google.com/gsi/client').then(function(){
+    return new Promise(function(resolve,reject){
+      var tc=google.accounts.oauth2.initTokenClient({
+        client_id:AUTH_CONFIG.googleWebClientId,scope:'openid email profile',
+        callback:function(resp){
+          if(resp&&resp.access_token)resolve({accessToken:resp.access_token});
+          else reject(new Error('Google 登入未完成，請再試一次。'));
+        },
+        error_callback:function(){ reject(new Error('Google 登入已取消。')); }
+      });
+      tc.requestAccessToken();
+    });
+  });
+}
+function webAppleCred(){
+  return loadScriptOnce('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js')
+  .then(function(){
+    AppleID.auth.init({clientId:AUTH_CONFIG.appleServicesId,scope:'name email',
+      redirectURI:AUTH_CONFIG.appleRedirectUri||(location.origin+location.pathname),usePopup:true});
+    return AppleID.auth.signIn();
+  }).then(function(res){
+    var t=res&&res.authorization&&res.authorization.id_token;
+    if(!t)throw new Error('沒有取得 Apple 登入憑證，請再試一次。');
+    return {idToken:t};
+  });
+}
+function getCred(provider){
+  var miss=configMissing(provider);
+  if(miss)return Promise.reject(new Error(miss));
+  if(IS_NATIVE)return nativeCred(provider);
+  return provider==='google'?webGoogleCred():webAppleCred();
+}
+var PROVIDER_ID={google:'google.com',apple:'apple.com'};
+var PROVIDER_NAME={google:'Google',apple:'Apple'};
+function afterAuthSync(restored){
+  saveGame();
+  if(restored){
+    return cloudRestore().then(function(hit){
+      if(!hit&&score>0)cloudUpload(); /* 雲端沒存檔或本機較多：以本機為準上傳 */
+      return hit;
+    });
+  }
+  cloudUpload(); /* 綁定成功立即同步雲端存檔 */
+  return Promise.resolve(false);
+}
+function bindProvider(provider){
+  if(_authBusy)return; _authBusy=true; renderAuthState();
+  var name=PROVIDER_NAME[provider];
+  getCred(provider).then(function(cred){
+    return idpSignIn(PROVIDER_ID[provider],cred,true).then(function(d){
+      authSave(d,PROVIDER_ID[provider]);
+      return afterAuthSync(false).then(function(){
+        showToast('✅ 已綁定 '+name+'，換手機一鍵還原進度');
+      });
+    }).catch(function(e){
+      if(e.code==='FEDERATED_USER_ID_ALREADY_LINKED'||e.code==='EMAIL_EXISTS'){
+        if(confirm(authErr(e.code,name)+'\n要改用這個 '+name+' 帳號登入並還原它的雲端進度嗎？（目前這台的遊客進度會被雲端進度取代，雲端較少時保留本機）'))
+          return restoreWithCred(provider,cred);
+        return;
+      }
+      throw e;
+    });
+  }).catch(function(e){
+    alert(e.code?authErr(e.code,name):(e.message||'綁定失敗，請稍後再試。'));
+  }).then(function(){ _authBusy=false; renderAuthState(); });
+}
+function restoreWithCred(provider,cred){
+  return idpSignIn(PROVIDER_ID[provider],cred,false).then(function(d){
+    var prev=authCached()||{};
+    try{ localStorage.removeItem('lbAuth'); }catch(e){}
+    authSave(d,PROVIDER_ID[provider]);
+    return afterAuthSync(true).then(function(hit){
+      showToast(hit?'☁️ 已登入並還原雲端進度':'✅ 已登入 '+PROVIDER_NAME[provider]+' 帳號');
+    });
+  });
+}
+function restoreProvider(provider){
+  if(_authBusy)return; _authBusy=true; renderAuthState();
+  var name=PROVIDER_NAME[provider];
+  getCred(provider).then(function(cred){ return restoreWithCred(provider,cred); })
+  .catch(function(e){ alert(e.code?authErr(e.code,name):(e.message||'登入失敗，請稍後再試。')); })
+  .then(function(){ _authBusy=false; renderAuthState(); });
+}
+/* 向 Firebase 查目前帳號實際綁了什麼（accounts:lookup），更新顯示；沒登入過就不建匿名帳號 */
+function refreshBindingState(){
+  var a=authCached(); if(!a||!a.idToken)return;
+  lbAuth().then(function(auth){
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+LEADERBOARD_CONFIG.apiKey,
+      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:auth.idToken})});
+  }).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+    var u=d&&d.users&&d.users[0]; if(!u)return;
+    var cur=authCached()||{};
+    cur.providers=(u.providerUserInfo||[]).map(function(p){return p.providerId;});
+    if(u.email)cur.email=u.email;
+    try{ localStorage.setItem('lbAuth',JSON.stringify(cur)); }catch(e){}
+    renderAuthState();
+  }).catch(function(){});
+}
+function renderAuthState(){
+  if(!_authEls)return;
+  var ps=authProviders(), a=authCached()||{};
+  var bound=[];
+  if(ps.indexOf('google.com')>=0)bound.push('Google');
+  if(ps.indexOf('apple.com')>=0)bound.push('Apple');
+  _authEls.status.textContent=_authBusy?'處理中…':
+    bound.length?('✅ 已綁定 '+bound.join('＋')+(a.email?('（'+a.email+'）'):'')+'・換手機一鍵還原')
+                :'👤 遊客模式・進度自動雲端備份，綁定後換手機也能還原';
+  [['google',_authEls.googleBtn],['apple',_authEls.appleBtn]].forEach(function(pair){
+    var done=ps.indexOf(PROVIDER_ID[pair[0]])>=0;
+    pair[1].disabled=done||_authBusy;
+    pair[1].textContent=done?('✅ 已綁定 '+PROVIDER_NAME[pair[0]])
+                             :('🔗 綁定 '+PROVIDER_NAME[pair[0]]+' 帳號');
+    pair[1].style.opacity=done?'.65':'1';
+  });
+}
+function renderAuthInto(container){
+  var status=document.createElement('p');
+  status.style.cssText='margin:14px 0 0;font-weight:800;font-size:14px';
+  container.appendChild(status);
+  function mkBtn(provider){
+    var b=document.createElement('button');
+    b.className='btn primary'; b.style.cssText='display:block;width:100%;margin-top:10px';
+    b.addEventListener('click',function(){ bindProvider(provider); });
+    container.appendChild(b); return b;
+  }
+  var g=mkBtn('google'), ap=mkBtn('apple');
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;gap:10px;margin-top:8px';
+  [['google','已綁過？用 Google 登入還原'],['apple','用 Apple 登入還原']].forEach(function(pair){
+    var b=document.createElement('button');
+    b.className='btn ghost'; b.style.cssText='flex:1;font-size:12.5px;padding:8px 4px';
+    b.textContent=pair[1];
+    b.addEventListener('click',function(){ restoreProvider(pair[0]); });
+    row.appendChild(b);
+  });
+  container.appendChild(row);
+  _authEls={status:status,googleBtn:g,appleBtn:ap};
+  renderAuthState();
+  refreshBindingState();
+}
+/* 刪除帳號：雲端存檔＋排行榜文件＋Firebase 帳號一併刪（本機由呼叫端清） */
+function deleteCloudAccount(){
+  return lbAuth().then(function(a){
+    var h={'Authorization':'Bearer '+a.idToken};
+    var jobs=[
+      fetch(cloudDocUrl(a.uid),{method:'DELETE',headers:h}).catch(function(){}),
+      fetch(lbDocUrl(a.uid),{method:'DELETE',headers:h}).catch(function(){})
+    ];
+    return Promise.all(jobs).then(function(){
+      return fetch('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+LEADERBOARD_CONFIG.apiKey,
+        {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:a.idToken})});
+    });
+  }).catch(function(){});
+}
+window.ShuyaAuth={renderInto:renderAuthInto,bind:bindProvider,restore:restoreProvider,
+  deleteAccount:deleteCloudAccount,refresh:refreshBindingState,providers:authProviders,
+  idpSignIn:idpSignIn,config:AUTH_CONFIG};
+
 function openLeaderboard(){ renderLeaderboard(); openOverlay('leaderOverlay'); }
 $('leaderBtn').addEventListener('click',openLeaderboard);
 $('dailyLeaderBtn').addEventListener('click',openLeaderboard);
@@ -5801,7 +6121,7 @@ function showRewardedAd(cb,onUnavailable){
          var reward=await AdMob.showRewardVideoAd();
          if(reward) cb();
        在插件與版位 ID 接通之前，不發放任何獎勵。 */
-    showToast('獎勵廣告將於 App 版接通 AdMob 後開放');
+    showToast('🎬 廣告載入中，請稍後再試一次');
     if(onUnavailable)onUnavailable();
     return;
   }
@@ -6047,6 +6367,23 @@ function renderCoinShop(){
     sec.appendChild(card);
     });
   });
+  /* v5.53 商城層級：已擁有沉底分區（縮小退後），推薦排序時第一張未擁有放大成 hero */
+  grid.querySelectorAll('.coin-shop-grid').forEach(function(sec){
+    var ownedCards=[].slice.call(sec.querySelectorAll('.coin-item.owned'));
+    if(ownedCards.length&&ownedCards.length<sec.children.length){
+      var div=document.createElement('div'); div.className='owned-divider';
+      div.textContent='✅ 已擁有';
+      sec.appendChild(div);
+      ownedCards.forEach(function(c){ sec.appendChild(c); });
+    }
+  });
+  if(_shopSort==='rec'){
+    var hero=[].slice.call(grid.querySelectorAll('.coin-item:not(.owned)')).filter(function(c){var b=c.querySelector('.coin-buy');return b&&!b.classList.contains('cant');})[0]; /* 只推薦現在買得起/已解鎖的 */
+    if(hero){ hero.classList.add('rec-hero');
+      if(_shopCat==='all')grid.insertBefore(hero,grid.firstChild); /* 總覽時推薦放最頂，一眼看到 */
+      var badge=document.createElement('span'); badge.className='rec-badge';
+      badge.textContent='⭐ 推薦'; hero.appendChild(badge); }
+  }
 }
 /* v5.14 通行證：過關進度分級，免費軌+付費軌（同主流手遊 NT$290-330/季，縮放至本遊戲貨幣） */
 var PASS_TIERS=[{free:30,prem:50},{free:40,prem:60},{free:50,prem:'bomb'},{free:60,prem:80},{free:70,prem:'double'},{free:80,prem:100},{free:90,prem:'bomb'},{free:100,prem:120},{free:120,prem:150},{free:150,prem:240}];
@@ -6818,7 +7155,7 @@ function maybeShowBridgeInterstitial(){
   else if(window.AdMobBridge&&typeof window.AdMobBridge.showInterstitialIfReady==='function')fn=function(){window.AdMobBridge.showInterstitialIfReady();};
   else if(window.AdMobBridge&&typeof window.AdMobBridge.showInterstitial==='function')fn=function(){window.AdMobBridge.showInterstitial();};
   if(!fn)return false; /* bridge 未就緒：不重置計數，下次結算再試 */
-  try{ fn(); }catch(e){ return false; }
+  try{ if(fn()===false) return false; }catch(e){ return false; } /* v5.53 bridge 未就緒不重置計數，下次結算再試 */
   _settlementsSinceAd=0; _lastInterstitialAt=now;
   return true;
 }
@@ -7015,8 +7352,7 @@ function requestInterstitialAd(){
   var hud=document.createElement('div'); hud.className='hud-bar';
   hud.innerHTML='<div class="hud-logo">啵啵<em>舒壓館</em></div>'+
     '<div class="hud-stats">'+
-    '<span class="hud-pill">⭐ <b id="hudScore">0</b></span>'+
-    '<span class="hud-pill">🔥 <b id="hudCombo">0</b></span>'+
+    '<span class="hud-pill">⭐ <b id="hudScore">0</b><span class="hud-combo" id="hudComboWrap" style="display:none"> 🔥<b id="hudCombo">0</b></span></span>'+
     '<span class="hud-pill">🪙 <b id="hudCoins">0</b></span>'+
     '<span class="hud-pill" id="hudCashPill" role="button" aria-label="鑽石餘額，點開商店儲值" style="cursor:pointer">💎 <b id="hudCash">0</b> ＋</span>'+
     '</div>';
@@ -7029,7 +7365,8 @@ function requestInterstitialAd(){
   setInterval(function(){
     var sc=$('score'),cb=$('combo'),cn=$('coins'),cs=$('cash');
     if(sc)$('hudScore').textContent=sc.textContent;
-    if(cb)$('hudCombo').textContent=cb.textContent;
+    if(cb){ $('hudCombo').textContent=cb.textContent;
+      $('hudComboWrap').style.display=(parseInt(cb.textContent,10)>=2)?'':'none'; } /* v5.53 頂部最多3資源，連擊併入分數 */
     if(cn)$('hudCoins').textContent=cn.textContent;
     if(cs&&$('hudCash'))$('hudCash').textContent=cs.textContent;
   },400);
@@ -7075,7 +7412,7 @@ function requestInterstitialAd(){
     var now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
     var key=picks[doy%picks.length], g=GAMES[key];
     var card=document.createElement('div'); card.className='daily-pick';
-    card.innerHTML='<div class="dp-ic">'+g.icon+'</div><div class="dp-txt"><b>🎯 今日推薦：'+g.tab+'</b><small>'+g.sub+' · 每天換一種，明天再來看看</small></div>';
+    card.innerHTML='<div class="dp-ic">'+g.icon+'</div><div class="dp-txt"><b>🎯 今日推薦：'+g.tab+'</b><small>'+g.sub+'</small></div>';
     var btn=document.createElement('button'); btn.textContent='開始玩 ▶';
     btn.addEventListener('click',function(){ zone='spa'; dailyOverride=null; document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); }); loadGame(key); });
     card.appendChild(btn);
@@ -7249,7 +7586,7 @@ function requestInterstitialAd(){
   },5000);
   var card=document.createElement('div'); card.className='account-card';
   card.innerHTML='<h4>👤 遊客帳號 '+gid+'</h4><p id="recordTitle"></p>'+
-    '<p>免登入・進度存在這台裝置</p>';
+    '<p>免登入・進度自動雲端備份</p>';
   last.appendChild(card);
   var grid=document.createElement('div'); grid.className='record-grid'; grid.id='recordGrid';
   last.appendChild(grid);
@@ -7335,9 +7672,9 @@ function requestInterstitialAd(){
     last.appendChild(b);
     return b;
   }
-  btn('🔗 綁定 Google / Apple 帳號','primary',function(){
-    showToast('📱 App 版上架後開放綁定，現在的遊客進度會完整保留');
-  });
+  /* v5.53 真綁定：匿名升級 link Google/Apple（同一 uid、雲端存檔保留）＋換裝置登入還原 */
+  var authBox=document.createElement('div'); last.appendChild(authBox);
+  if(window.ShuyaAuth)ShuyaAuth.renderInto(authBox);
   btn('☁️ 複製雲端存檔碼','ghost',function(){
     saveGame();
     var raw=localStorage.getItem('shuya_save_v1')||'{}';
@@ -7381,12 +7718,15 @@ function requestInterstitialAd(){
   btn('🗑️ 刪除帳號與所有資料','ghost',function(){
     if(!confirm('確定要刪除遊客帳號與全部遊戲資料嗎？此動作無法復原。'))return;
     if(!confirm('再確認一次：分數、金幣、收藏、紀錄全部刪除？'))return;
-    Object.keys(localStorage).forEach(function(k){
-      if(k.indexOf('shuya')===0||['guestId','playSeconds','vibOn','notifyDaily','coachDone','colReward50','colReward100','dailyFastClear'].indexOf(k)>=0)
-        localStorage.removeItem(k);
-    });
-    showToast('🗑️ 資料已刪除，重新開始');
-    setTimeout(function(){location.reload();},900);
+    var wipe=function(){
+      Object.keys(localStorage).forEach(function(k){
+        if(k.indexOf('shuya')===0||['guestId','playSeconds','vibOn','notifyDaily','coachDone','colReward50','colReward100','dailyFastClear','lbAuth','leaderName','noAdsOwned'].indexOf(k)>=0)
+          localStorage.removeItem(k);
+      });
+      showToast('🗑️ 資料已刪除，重新開始');
+      setTimeout(function(){location.reload();},900);
+    };
+    if(window.ShuyaAuth)ShuyaAuth.deleteAccount().then(wipe,wipe); else wipe(); /* v5.53 雲端存檔/排行榜/Firebase 帳號一併刪 */
   });
 })();
 
@@ -7497,6 +7837,25 @@ function requestInterstitialAd(){
       +' 🎬廣告 '+adToday+'/20 🎡轉盤'+(wheelFreeUsed?'已轉':'免費');
   }
   setInterval(render,1200); render();
+})();
+
+/* v5.53 沉浸模式：遊戲頁閒置 4.5 秒 UI 淡出讓位給臉，碰一下立刻回來 */
+(function(){
+  var timer=null;
+  function arm(){
+    document.body.classList.remove('idle-ui');
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(document.body.getAttribute('data-view')!=='game')return;
+      if(document.querySelector('.overlay.show'))return;
+      if(document.body.classList.contains('pressing-ui'))return;
+      document.body.classList.add('idle-ui');
+    },4500);
+  }
+  ['pointerdown','pointermove','wheel','keydown','touchstart'].forEach(function(ev){
+    window.addEventListener(ev,arm,{passive:true});
+  });
+  arm();
 })();
 </script>
 </body>

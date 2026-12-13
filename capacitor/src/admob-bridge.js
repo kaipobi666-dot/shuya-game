@@ -58,9 +58,31 @@
   var platform = detectPlatform();
   var CONFIG = AD_UNITS[platform] || AD_UNITS.android;
 
+  /* v5.53 測試廣告模式（ad-bridge-fix patch 1）：開啟時改用 Google 官方 demo 單元
+     （不綁帳號、不計報表、不會 invalid traffic），在 app 未過 AdMob 審查前驗證
+     bridge→SDK→顯示全鏈路。開啟：localStorage.setItem('shuyaTestAds','1') 後重開 App，
+     或把 TEST_ADS_DEFAULT 改 true 打內部測試版。正式上架版必須關閉（預設 false）。 */
+  var TEST_ADS_DEFAULT = false;
+  var testAds = TEST_ADS_DEFAULT;
+  try { testAds = testAds || localStorage.getItem('shuyaTestAds') === '1'; } catch (e) {}
+  if (testAds) {
+    var DEMO_UNITS = {
+      android: { bannerAdId: 'ca-app-pub-3940256099942544/9214589741',
+                 interstitialAdId: 'ca-app-pub-3940256099942544/1033173712',
+                 rewardAdId: 'ca-app-pub-3940256099942544/5224354917' },
+      ios:     { bannerAdId: 'ca-app-pub-3940256099942544/2435281174',
+                 interstitialAdId: 'ca-app-pub-3940256099942544/4411468910',
+                 rewardAdId: 'ca-app-pub-3940256099942544/1712485313' }
+    };
+    var demo = DEMO_UNITS[platform] || DEMO_UNITS.android;
+    CONFIG = { appId: CONFIG.appId, bannerAdId: demo.bannerAdId,
+               interstitialAdId: demo.interstitialAdId, rewardAdId: demo.rewardAdId };
+  }
+
   /* 對外狀態：給遊戲本體與除錯用 */
   var ShuyaAdMob = {
     platform: platform,
+    testAds: testAds,
     config: CONFIG,
     ready: false, // AdMob 插件初始化完成且可用
     canRequestAds: null, // UMP 結果；null = 尚未跑完
@@ -220,6 +242,7 @@
     }
     return AdMob.showBanner({
       adId: CONFIG.bannerAdId,
+      isTesting: testAds,
       adSize: 'ADAPTIVE_BANNER',
       position: 'BOTTOM_CENTER',
       margin: margin
@@ -236,7 +259,7 @@
     if (ShuyaAdMob.noAds) return Promise.resolve(); // 已買永久去廣告
     if (interstitialLoading || ShuyaAdMob.interstitialReady) return Promise.resolve();
     interstitialLoading = true;
-    return AdMob.prepareInterstitial({ adId: CONFIG.interstitialAdId })
+    return AdMob.prepareInterstitial({ adId: CONFIG.interstitialAdId, isTesting: testAds })
       .then(function () { ShuyaAdMob.interstitialReady = true; })
       .catch(function (e) {
         ShuyaAdMob.interstitialReady = false;
@@ -279,7 +302,7 @@
   function prepareReward(AdMob) {
     if (rewardLoading) return Promise.resolve();
     rewardLoading = true;
-    return AdMob.prepareRewardVideoAd({ adId: CONFIG.rewardAdId })
+    return AdMob.prepareRewardVideoAd({ adId: CONFIG.rewardAdId, isTesting: testAds })
       .catch(function (e) { console.log('[ShuyaAdMob] 獎勵廣告預載失敗', e); })
       .then(function () { rewardLoading = false; });
   }
