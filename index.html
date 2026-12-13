@@ -3560,13 +3560,13 @@ function mechMult(el){ /* 膚質機制：用對工具快、用錯打滑/硬化�
 var FACES=[
  {name:'油膩大叔',img:'face.jpg',pain:'face-pain.jpg',blink:'face-blink.jpg',cry:true,
   eye:[.20,.38],brow:[.175,.245],mouth:[.55,.73],cy:.50,ry:.49,
-  zones:{forehead:[.30,.70,.12,.20],nose:[.44,.56,.38,.50],cheekL:[.16,.30,.45,.60],cheekR:[.70,.84,.45,.60],chin:[.43,.57,.78,.88],jawL:[.24,.32,.64,.80],jawR:[.68,.76,.64,.80]}},
+  zones:{forehead:[.18,.82,.10,.24],nose:[.40,.60,.36,.54],cheekL:[.10,.42,.42,.68],cheekR:[.58,.90,.42,.68],chin:[.34,.66,.74,.94],jawL:[.14,.40,.60,.88],jawR:[.60,.86,.60,.88]}},
  {name:'小美',img:'face2.jpg',pain:'face2-pain.jpg',blink:'face2-blink.jpg',cry:false,
   eye:[.26,.42],brow:[.21,.285],mouth:[.69,.87],cy:.52,ry:.48,
-  zones:{forehead:[.08,.17,.20,.28],nose:[.44,.56,.48,.58],cheekL:[.14,.30,.50,.68],cheekR:[.70,.86,.50,.68],chin:[.42,.58,.84,.93],jawL:[.22,.34,.70,.86],jawR:[.66,.78,.70,.86]}},
+  zones:{forehead:[.16,.84,.14,.30],nose:[.40,.60,.44,.62],cheekL:[.10,.42,.46,.74],cheekR:[.58,.90,.46,.74],chin:[.34,.66,.80,.96],jawL:[.14,.40,.66,.92],jawR:[.60,.86,.66,.92]}},
  {name:'阿嬤',img:'',pain:'',blink:'',cry:false,cssFace:true,cls:'guest-grandma',
   eye:[.25,.40],brow:[.20,.27],mouth:[.65,.82],cy:.52,ry:.48,
-  zones:{forehead:[.28,.72,.16,.24],nose:[.44,.56,.43,.55],cheekL:[.15,.31,.48,.66],cheekR:[.69,.85,.48,.66],chin:[.42,.58,.80,.90],jawL:[.23,.33,.66,.82],jawR:[.67,.77,.66,.82]}}
+  zones:{forehead:[.16,.84,.12,.28],nose:[.40,.60,.40,.58],cheekL:[.10,.42,.44,.72],cheekR:[.58,.90,.44,.72],chin:[.34,.66,.76,.94],jawL:[.14,.40,.62,.90],jawR:[.60,.86,.62,.90]}}
 ];
 var _faceTurn=0, _curFace=FACES[0];
 function buildFace(forceIdx){
@@ -4249,16 +4249,19 @@ function buildPimple(){
   /* v5.45 目標間距：依實際半徑算像素距離，多試取間距最大者，不擠在一起 */
   function spacedPoint(gen,rPx){
     var best=null,bestScore=-1e9;
-    for(var t=0;t<48;t++){
+    for(var t=0;t<72;t++){ /* v5.55 全候選評分：間距+象限平衡，自然散布全臉不排成一條 */
       var fp=gen(); if(!fp) continue;
-      var score=1e9;
+      var score=1e9,quad=0,row=0;
       for(var j=0;j<placedPts.length;j++){
         var q=placedPts[j],dx=(q.x-fp.x)/100*_sw,dy=(q.y-fp.y)/100*_sh;
-        var need=(q.r||24)+rPx+16;
+        var need=(q.r||24)+rPx+10;
         score=Math.min(score,Math.sqrt(dx*dx+dy*dy)-need);
+        if((q.x<50)===(fp.x<50)&&(q.y<50)===(fp.y<50))quad++;
+        if(Math.abs(q.y-fp.y)<7)row++;
       }
+      score=score-quad*7-row*5;
       if(score>bestScore){bestScore=score;best=fp;}
-      if(score>=0) break;
+      if(score>46) break;
     }
     if(bestScore<0){ /* 隨機都擠：全臉格點掃描找間距最大處 */
       var b=faceBox(),band=uiSafeBand(),_grid=[];
@@ -4288,8 +4291,8 @@ function buildPimple(){
     var a=clusterAnchors[Math.floor(Math.random()*clusterAnchors.length)];
     var b=faceBox(); if(!b) return null;
     for(var t=0;t<24;t++){
-      var x=a.x+(Math.random()+Math.random()-1)*11;
-      var y=a.y+(Math.random()+Math.random()-1)*10;
+      var x=a.x+(Math.random()+Math.random()-1)*19;
+      var y=a.y+(Math.random()+Math.random()-1)*16;
       if(x<4||x>96||y<5||y>95) continue;
       var fx=(x/100*b.sw-b.x)/b.w, fy=(y/100*b.sh-b.y)/b.h;
       var hw=(size*.62)/b.w, hh=(size*.55)/b.h;
@@ -4312,7 +4315,7 @@ function buildPimple(){
     if(_curClient.mech==='milia'){size=32;need=1;} /* 粟粒腫小顆彈射 */
     var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'')+(gross?' gross':'')+(sensitive?' sensitive':'');
     var fp=spacedPoint(function(){
-      if(!golden&&Math.random()<.25){ var cp=clusterPoint(size); if(cp)return cp; }
+      if(!golden&&Math.random()<.07) /* v5.55 叢集降至7%，自然散布 */{ var cp=clusterPoint(size); if(cp)return cp; }
       return faceZonePoint([['forehead',.18],['nose',.14],['cheekL',.22],['cheekR',.22],['chin',.12],['jawL',.06],['jawR',.06]],{hw:size*.58,up:size*.58,dn:size*.58}); /* v5.48 身體含光暈比 size/2 大 */
     },size*.62);
     el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
@@ -8075,6 +8078,303 @@ function requestInterstitialAd(){
   /* 標籤點擊才顯示 */
   if(stage)stage.addEventListener('pointerdown',function(e){var t=e.target.closest('.pimple,.bh,.fx-target');if(t){t.classList.add('show-badge');setTimeout(function(){t.classList.remove('show-badge');},1600);}},{passive:true});
 })();
+/* ===== v5.55 細膩實體層：微粒粉刺/毛孔/雙指皮膚變形/膿條捲曲堆積；各玩法實體擠出拔出刮下挖出堆積 ===== */
+(function(){
+var stage=document.getElementById('stage'); if(!stage)return;
+var cv=null,ctx=null,pieces=[],granules=[],lastEl=null,lastProg=0,seed=7;
+function rnd(a,b){seed=(seed*1103515245+12345)%2147483648;return a+(seed/2147483648)*(b-a);}
+var MAT={
+ pimple:{kind:'worm',c1:'#F7ECD2',c2:'#E3C98F',c3:'#B08D4E',w:3.6},
+ hair:{kind:'strand',c1:'#4A3220',c2:'#2E1D10',c3:'#6B4A2A',w:2.4},
+ tartar:{kind:'flake',c1:'#E8C96A',c2:'#C79A35',c3:'#8A6414',w:4},
+ soap:{kind:'curl',c1:'#FFFFFF',c2:'#DCEFF8',c3:'#9CC4DC',w:4.5},
+ paste:{kind:'worm',c1:'#EFFFF4',c2:'#8FE3B4',c3:'#2E9E66',w:7},
+ ear:{kind:'crumb',c1:'#C98A3D',c2:'#9A5F1E',c3:'#5E380C',w:5},
+ nail:{kind:'crescent',c1:'#FFF6EC',c2:'#F0D9C4',c3:'#C4A284',w:3.5}
+};
+var ZONES={
+ pimple:[[50,36,15,9],[30,52,13,11],[70,52,13,11],[50,80,17,8],[50,16,20,7]],
+ hair:[[50,72,34,20]],tartar:[[50,48,34,24]],soap:[[50,50,40,32]],
+ paste:[[50,55,36,26]],ear:[[50,50,26,30]],nail:[[50,55,36,30]]
+};
+function buildGranules(){
+ granules=[];seed=1234+pieces.length;
+ var mode=window.current||'pimple',zones=ZONES[mode]||ZONES.pimple;
+ var n=mode==='pimple'?620:380;
+ for(var i=0;i<n;i++){
+  var z=zones[Math.floor(rnd(0,zones.length))];
+  var a=rnd(0,6.283),r=Math.pow(rnd(0,1),.55);
+  var x=z[0]+Math.cos(a)*r*z[2],y=z[1]+Math.sin(a)*r*z[3];
+  var t=rnd(0,1);
+  if(mode==='pimple'&&((y>23&&y<35&&x>12&&x<88)||(y>56&&y<67&&x>32&&x<68)))continue; /* 避眼嘴 */
+  granules.push({x:x,y:y,s:rnd(.5,1.5),t:t,ph:rnd(0,6.28)});
+ }
+ /* 全臉毛孔 */
+ for(var j=0;j<260;j++)granules.push({x:rnd(8,92),y:rnd(6,94),s:rnd(.5,1.1),t:-1,ph:rnd(0,6.28)});
+}
+function initFine(){
+ pieces=[];lastEl=null;lastProg=0;
+ if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);
+ cv=document.createElement('canvas');cv.id='fineFx';
+ cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none';
+ stage.appendChild(cv);ctx=cv.getContext('2d');
+ buildGranules();resize();
+}
+function resize(){
+ if(!cv)return;
+ var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+ var d=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=w*d;cv.height=h*d;}
+}
+function spawn(mode,x,y,prog){
+ var m=MAT[mode]||MAT.pimple;
+ var pileY=y+rnd(14,38),pileX=x+rnd(-26,26);
+ pieces.push({kind:m.kind,c1:m.c1,c2:m.c2,c3:m.c3,w:m.w*(0.8+prog*0.7),
+  x:x,y:y,px:pileX,py:pileY,rot:rnd(0,6.28),len:rnd(8,16)+prog*12,
+  curl:rnd(1.6,3.4),t:0,seed:rnd(0,100)});
+ if(pieces.length>460)pieces.splice(0,pieces.length-460);
+}
+function drawPiece(g,p,now){
+ p.t=Math.min(1,p.t+.045);
+ var e=1-Math.pow(1-p.t,3);
+ var x=p.x+(p.px-p.x)*e, y=p.y+(p.py-p.y)*e-Math.sin(e*Math.PI)*10;
+ g.save();g.translate(x,y);g.rotate(p.rot+e*.6);g.lineCap='round';
+ if(p.kind==='worm'){
+  /* 膿條/牙膏：捲曲螺旋，一條條堆積，帶高光與陰影 */
+  for(var pass=0;pass<3;pass++){
+   g.beginPath();
+   var turns=p.curl,steps=26;
+   for(var i=0;i<=steps;i++){
+    var f=i/steps,a=f*turns*6.28+p.seed;
+    var rr=(1-f*.55)*p.len*.32;
+    var xx=Math.cos(a)*rr+(f-.5)*p.len*.5,yy=Math.sin(a)*rr*.62;
+    if(i===0)g.moveTo(xx,yy);else g.lineTo(xx,yy);
+   }
+   g.strokeStyle=pass===0?p.c3:(pass===1?p.c2:p.c1);
+   g.lineWidth=p.w*(pass===0?1.25:(pass===1?.95:.42));
+   g.globalAlpha=pass===0?.55:1;g.stroke();
+  }
+ }else if(p.kind==='strand'){
+  g.beginPath();g.moveTo(0,0);
+  g.quadraticCurveTo(p.len*.3,-p.len*.5,p.len*.75,-p.len*.85);
+  g.strokeStyle=p.c2;g.lineWidth=p.w;g.stroke();
+  g.beginPath();g.ellipse(0,1,3.4,4.6,.4,0,6.29);g.fillStyle='#E8D8C0';g.fill();
+  g.beginPath();g.ellipse(-1,0,1.4,2,.4,0,6.29);g.fillStyle='#FFF6E6';g.fill();
+ }else if(p.kind==='flake'||p.kind==='crumb'){
+  g.beginPath();
+  for(var k=0;k<7;k++){var aa=k/7*6.28,rr=p.len*.28*(0.65+((p.seed+k*37)%10)/22);
+   var vx=Math.cos(aa)*rr,vy=Math.sin(aa)*rr*.75;
+   if(k===0)g.moveTo(vx,vy);else g.lineTo(vx,vy);}
+  g.closePath();g.fillStyle=p.c2;g.fill();
+  g.beginPath();g.ellipse(-2,-2,p.len*.14,p.len*.09,-.5,0,6.29);g.fillStyle=p.c1;g.fill();
+ }else if(p.kind==='curl'){
+  g.beginPath();g.arc(0,0,p.len*.34,p.seed,p.seed+4.4);
+  g.strokeStyle=p.c3;g.lineWidth=p.w*1.2;g.globalAlpha=.5;g.stroke();
+  g.beginPath();g.arc(0,0,p.len*.34,p.seed,p.seed+4.4);
+  g.strokeStyle=p.c1;g.lineWidth=p.w;g.globalAlpha=.96;g.stroke();
+ }else if(p.kind==='crescent'){
+  g.beginPath();g.arc(0,0,p.len*.42,.25,2.9);g.strokeStyle=p.c3;g.lineWidth=p.w*1.5;g.stroke();
+  g.beginPath();g.arc(0,-1,p.len*.42,.25,2.9);g.strokeStyle=p.c1;g.lineWidth=p.w;g.stroke();
+ }
+ g.restore();g.globalAlpha=1;
+}
+function drawGranules(g,W,H,mode){
+ for(var i=0;i<granules.length;i++){
+  var q=granules[i],x=q.x/100*W,y=q.y/100*H;
+  if(q.t<0){g.fillStyle='rgba(110,60,35,.16)';g.beginPath();g.arc(x,y,q.s,0,6.29);g.fill();continue;}
+  if(mode==='pimple'){
+   if(q.t<.62){ /* 黑頭微粒：深孔+顆粒高光 */
+    g.fillStyle='rgba(52,34,20,.82)';g.beginPath();g.arc(x,y,q.s,0,6.29);g.fill();
+    g.fillStyle='rgba(255,240,215,.5)';g.beginPath();g.arc(x-q.s*.35,y-q.s*.4,q.s*.36,0,6.29);g.fill();
+   }else if(q.t<.86){ /* 白頭小丘 */
+    var gr=g.createRadialGradient(x-q.s,y-q.s,0,x,y,q.s*2.1);
+    gr.addColorStop(0,'rgba(255,250,232,.8)');gr.addColorStop(.6,'rgba(244,222,182,.5)');gr.addColorStop(1,'rgba(220,150,110,0)');
+    g.fillStyle=gr;g.beginPath();g.arc(x,y,q.s*2.1,0,6.29);g.fill();
+   }else{ /* 紅腫底 */
+    var gr2=g.createRadialGradient(x,y,0,x,y,q.s*3.4);
+    gr2.addColorStop(0,'rgba(226,92,72,.42)');gr2.addColorStop(1,'rgba(226,92,72,0)');
+    g.fillStyle=gr2;g.beginPath();g.arc(x,y,q.s*3.4,0,6.29);g.fill();
+   }
+  }else{
+   var cols={hair:'rgba(46,29,16,.75)',tartar:'rgba(150,105,30,.55)',soap:'rgba(255,255,255,.65)',
+    paste:'rgba(120,220,170,.5)',ear:'rgba(122,74,24,.6)',nail:'rgba(255,244,230,.6)'};
+   g.fillStyle=cols[mode]||'rgba(0,0,0,.4)';
+   g.beginPath();g.arc(x,y,q.s,0,6.29);g.fill();
+  }
+ }
+}
+function activeInfo(){
+ var el=null,prog=0;
+ try{
+  if(window._sq&&_sq.el){el=_sq.el;prog=el._prog||0;}
+  else if(window._bh&&_bh.el){el=_bh.el;prog=el._prog||0;}
+  else if(window._fx&&_fx.el){el=_fx.el;prog=el._prog||0;}
+ }catch(e){}
+ return{el:el,prog:prog};
+}
+function frame(now){
+ requestAnimationFrame(frame);
+ if(!cv||!cv.isConnected||!stage.clientWidth)return;
+ resize();
+ var W=stage.clientWidth,H=stage.clientHeight,d=cv.width/W;
+ var g=ctx;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ var mode=window.current||'pimple';
+ drawGranules(g,W,H,mode);
+ var ai=activeInfo();
+ if(ai.el&&ai.el.isConnected){
+  var cx=ai.el.offsetLeft,cy=ai.el.offsetTop,p=ai.prog;
+  /* 實體擠出：進度每跨一階就擠出一條/一塊，堆積保留 */
+  if(ai.el!==lastEl){lastEl=ai.el;lastProg=p;}
+  var thresh=mode==='pimple'?.42:.3,step=mode==='pimple'?.085:.075;
+  while(p>thresh&&lastProg+step<=p){
+   lastProg+=step;
+   spawn(mode,cx+rnd(-4,4),cy+rnd(-3,3),p);
+   if(mode==='pimple'&&p>.72)spawn(mode,cx+rnd(-7,7),cy,p);
+  }
+  if(p<lastProg)lastProg=p;
+  /* 雙指擠壓皮膚變形：紅腫漸變擴散+皮膚向中心隆起+兩側壓痕 */
+  var R=30+p*52;
+  var rg=g.createRadialGradient(cx,cy,2,cx,cy,R);
+  rg.addColorStop(0,'rgba(255,236,214,'+(.10+.22*p)+')');
+  rg.addColorStop(.45,'rgba(232,96,74,'+(.14+.34*p)+')');
+  rg.addColorStop(1,'rgba(210,70,55,0)');
+  g.fillStyle=rg;g.beginPath();g.ellipse(cx,cy,R,R*.82,0,0,6.29);g.fill();
+  g.save();g.translate(cx,cy);
+  g.beginPath();g.ellipse(0,0,26*(1-.34*p)+8,20*(1+.42*p)+6,0,0,6.29);
+  g.strokeStyle='rgba(255,226,200,'+(.25+.5*p)+')';g.lineWidth=2.2;g.stroke();
+  [-1,1].forEach(function(s){
+   var px=s*(44-20*p);
+   var pg=g.createRadialGradient(px,0,2,px,0,30);
+   pg.addColorStop(0,'rgba(255,222,196,'+(.20+.34*p)+')');pg.addColorStop(1,'rgba(255,222,196,0)');
+   g.fillStyle=pg;g.beginPath();g.ellipse(px,0,17,30,0,0,6.29);g.fill();
+   g.beginPath();g.ellipse(px-s*13,0,5,22,0,0,6.29);
+   g.fillStyle='rgba(150,70,45,'+(.10+.24*p)+')';g.fill();
+  });
+  /* 受壓毛孔拉伸 */
+  for(var i=0;i<26;i++){
+   var a=i/26*6.28,rr=16+p*20+((i*53)%13);
+   g.fillStyle='rgba(120,62,35,'+(.18+.3*p)+')';
+   g.beginPath();g.ellipse(Math.cos(a)*rr*(1-.25*p),Math.sin(a)*rr*.8*(1+.25*p),1.5,1, a,0,6.29);g.fill();
+  }
+  g.restore();
+ }else{lastEl=null;}
+ /* 拔毛/擠牙膏：完成數增加就堆一根實體 */
+ var _doneN=mode==='hair'?stage.querySelectorAll('.hair.plucked').length:
+   mode==='paste'?[...stage.querySelectorAll('.paste-seg')].filter(function(e){return e.style.opacity==='1';}).length:-1;
+ if(_doneN>=0){
+  if(window._fineDoneMode!==mode){window._fineDoneMode=mode;window._fineDoneN=_doneN;}
+  while(window._fineDoneN<_doneN){window._fineDoneN++;
+   spawn(mode,W*rnd(.38,.62),H*rnd(.62,.8),.8);}
+ }
+ for(var j=0;j<pieces.length;j++)drawPiece(g,pieces[j],now);
+}
+var _origLoad=window.loadGame;
+if(typeof _origLoad==='function'){
+ window.loadGame=function(){var r=_origLoad.apply(this,arguments);setTimeout(initFine,30);return r;};
+}
+setTimeout(initFine,120);
+requestAnimationFrame(frame);
+window._finePieces=function(){return pieces.length;};
+})();
+
+/* ===== v5.56 健檢全套：壓力曲線/病灶阻力/聲音層次/前後對比桿/工具對應/關卡類型/存檔衝突/效能降級/付費時機 ===== */
+(function(){
+/* 效能：低階機降粒子與模糊 */
+var lowEnd=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=3);
+if(lowEnd){document.body.classList.add('low-end');
+ var st=document.createElement('style');st.textContent='.low-end *{backdrop-filter:none!important}.low-end .halo{filter:none!important}';
+ document.head.appendChild(st);}
+/* 不同痘阻力：深層/敏感/大顆更難擠、爆法不同（膿量隨體積） */
+if(typeof window.squeezeNeedMs==='function'){
+ var _origNeed=window.squeezeNeedMs;
+ window.squeezeNeedMs=function(el){
+  var base=_origNeed(el),f=1;
+  if(el.classList.contains('gross'))f*=1.35;
+  if(el.classList.contains('sensitive'))f*=1.2;
+  if(el._size>=64)f*=1.25;else if(el._size<=32)f*=.8;
+  return base*f;
+ };
+}
+/* 聲音層次：壓力累積低鳴→臨界高頻→釋放 */
+var _lastStage=0;
+setInterval(function(){
+ try{
+  if(window._sq&&_sq.el){
+   var p=_sq.el._prog||0,s=p>.85?3:p>.6?2:p>.3?1:0;
+   if(s>_lastStage&&typeof tone==='function'){
+    tone(90+s*60,140+s*90,.16,'sine',.05+s*.02);
+    if(s===3)tone(880,1320,.08,'triangle',.05);
+   }
+   _lastStage=s;
+   /* 工具病灶對應：用錯工具提示一次 */
+   if(p>.2&&typeof mechMult==='function'&&mechMult(_sq.el)<.8&&!_sq.el._toolHinted){
+    _sq.el._toolHinted=true;
+    if(typeof showToast==='function')showToast('🧰 這種病灶換對工具更快（看客戶提示）');
+   }
+  }else _lastStage=0;
+ }catch(e){}
+},180);
+/* 關卡類型變化標籤 */
+var TYPES=['⏱ 限時','🎯 精準','🕳 深層','✋ 無工具','⭐ 完美','🎲 隨機'];
+function levelType(){
+ try{
+  if(typeof isBossLevel==='function'&&isBossLevel(level))return '👑 BOSS';
+  return TYPES[(level-1)%TYPES.length];
+ }catch(e){return '';}
+}
+var _origLoad2=window.loadGame;
+if(typeof _origLoad2==='function'){
+ window.loadGame=function(){
+  var r=_origLoad2.apply(this,arguments);
+  setTimeout(function(){
+   var stage=document.getElementById('stage');if(!stage)return;
+   var chip=document.createElement('div');
+   chip.textContent=levelType()+' · 第'+(window.level||1)+'關';
+   chip.style.cssText='position:absolute;left:10px;top:44px;z-index:30;background:rgba(20,16,12,.72);color:#F3E2C7;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;pointer-events:none';
+   stage.appendChild(chip);setTimeout(function(){chip.style.transition='opacity .8s';chip.style.opacity='0';},3600);
+   /* 付費出現時機：前3關不跳付費牆/廣告幣鈕 */
+   var ad=document.getElementById('adCoinBtn');
+   if(ad)ad.style.display=(window.level||1)<3?'none':'';
+  },60);
+  return r;
+ };
+}
+/* 前後滑動對比桿 */
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==='beforeAfterBtn'){
+  setTimeout(function(){
+   if(document.getElementById('baSlider'))return;
+   var wrap=document.createElement('div');wrap.id='baSlider';
+   wrap.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(16,12,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#FFF7EC;padding:20px';
+   var dots='';
+   try{(window._beforeSnapshot||[]).forEach(function(p){
+    dots+='<span style="position:absolute;left:'+p.x+'%;top:'+p.y+'%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3C4,#E8A13C 55%,#C6452E)"></span>';
+   });}catch(err){}
+   wrap.innerHTML='<h3 style="margin:0">清潔前 ↔ 清潔後</h3>'+
+    '<div id="baStage" style="position:relative;width:min(88vw,360px);height:min(62vh,460px);border-radius:20px;overflow:hidden;background:url(face.jpg) center/cover">'+
+    '<div id="baBefore" style="position:absolute;inset:0;overflow:hidden;width:50%"><div style="position:absolute;inset:0;width:min(88vw,360px)">'+dots+'</div></div>'+
+    '<div id="baLine" style="position:absolute;top:0;bottom:0;left:50%;width:3px;background:#FF7453"></div></div>'+
+    '<input id="baRange" type="range" min="0" max="100" value="50" style="width:min(88vw,360px)">'+
+    '<button id="baClose" style="background:#FF7453;color:#fff;border:0;padding:10px 26px;border-radius:999px;font-weight:900">關閉</button>';
+   document.body.appendChild(wrap);
+   var range=wrap.querySelector('#baRange');
+   range.addEventListener('input',function(){
+    wrap.querySelector('#baBefore').style.width=range.value+'%';
+    wrap.querySelector('#baLine').style.left=range.value+'%';
+   });
+   wrap.querySelector('#baClose').addEventListener('click',function(){wrap.remove();});
+  },50);
+ }
+},true);
+/* 存檔衝突提示：其他分頁改了存檔 */
+window.addEventListener('storage',function(e){
+ if(e.key&&/shuya|save|game/i.test(e.key)&&e.oldValue!==e.newValue){
+  if(typeof showToast==='function')showToast('⚠️ 偵測到其他分頁更新存檔，重新整理可載入最新進度');
+ }
+});
+window._healthCheck={lowEnd:!!lowEnd,levelType:levelType};
+})();
+
 </script>
 </body>
 </html>
