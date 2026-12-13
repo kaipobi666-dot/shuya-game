@@ -1719,6 +1719,102 @@ if(!window.IS_NATIVE){
 .tool-dock.collapsed .tool-dock-head>span:first-of-type{display:none}
 
 .ad-coin-btn{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== v5.39 原生遊戲感：全版舞台＋浮動圖示＋少文字（不要網頁感） ===== */
+body{background:linear-gradient(180deg,#241610,#160E0A 60%,#120B08)}
+.wrap{max-width:720px}
+/* HUD：浮動玻璃條，不再是網頁表頭 */
+.hud-bar{background:linear-gradient(180deg,rgba(26,16,11,.92),rgba(26,16,11,.55) 78%,transparent);
+  border-bottom:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-bottom:14px}
+.hud-logo{color:#FFF3E4;text-shadow:0 2px 8px rgba(0,0,0,.55);font-size:15px}
+.hud-pill{background:rgba(20,12,8,.55);border:1px solid rgba(255,243,228,.28);color:#FFF3E4;
+  box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px 10px}
+.hud-bar .sound-btn{background:rgba(20,12,8,.55);border:1px solid rgba(255,243,228,.28);color:#FFF3E4;box-shadow:none}
+/* 舞台全版：進度/計時/工具鈕全部浮在臉上，舞台上方不再有文字條 */
+#play{position:relative;margin-top:-6px}
+#play .progress{position:absolute;top:8px;left:14px;right:14px;margin:0;height:7px;z-index:24;
+  background:rgba(20,12,8,.45);border:none;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+#play .timerbar{position:absolute;top:19px;left:14px;right:14px;margin:0;height:5px;z-index:24;
+  background:rgba(20,12,8,.45);border:none}
+#play .progress-row{position:absolute;top:28px;left:14px;right:14px;padding:0;z-index:24;
+  color:#FFF3E4;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
+#play .best-label{display:none!important}
+.stage{margin:0}
+.stage-toolbar{position:absolute;top:54px;left:10px;right:10px;padding:0;z-index:25;
+  display:flex;align-items:center;gap:8px;pointer-events:none}
+.stage-toolbar>*{pointer-events:auto}
+.stage-toolbar .tool-chip.in-toolbar{margin-right:auto;background:rgba(20,12,8,.55);
+  border:1px solid rgba(255,243,228,.28);color:#FFF3E4;box-shadow:none;border-radius:999px;
+  padding:6px 12px;font-size:12.5px;font-weight:900;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stage-toolbar .toolbar-btn,.stage-toolbar .view-reset,.stage-toolbar .btn{
+  width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:19px;line-height:1;
+  background:rgba(20,12,8,.55);border:1px solid rgba(255,243,228,.28);color:#FFF3E4;box-shadow:none;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stage-toolbar .btn:active{transform:scale(.92);box-shadow:none}
+/* 關卡區：深色底上的精簡列，少文字 */
+#levelBox{margin:12px 14px 0;color:#FFF3E4}
+#levelBox .level-btn{background:rgba(255,243,228,.10);border:1px solid rgba(255,243,228,.30);
+  color:#FFF3E4;box-shadow:none}
+#levelBox .mode-card{background:rgba(255,243,228,.08);border:1px solid rgba(255,243,228,.18);
+  color:#FFF3E4;box-shadow:none;border-radius:18px;padding:10px 14px}
+#levelBox .mode-card small{display:none}
+#levelBox .mode-progress{background:rgba(255,243,228,.06);border:1px solid rgba(255,243,228,.14);
+  color:#EAD9C4;box-shadow:none;font-size:12.5px}
+#levelBox .mode-progress small{color:#C9B299!important}
+/* 工具 dock：浮動深色玻璃膠囊 */
+.tool-dock-inner{background:rgba(26,16,11,.88);border:1px solid rgba(255,243,228,.20);
+  box-shadow:0 10px 28px rgba(0,0,0,.45);border-radius:22px;color:#FFF3E4;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tool-dock-head .cur{color:#FFC94D}
+.dock-toggle{color:#FFF3E4}
+.tool{background:rgba(255,243,228,.08);border:1px solid rgba(255,243,228,.16);color:#FFF3E4;box-shadow:none}
+.tool.on{background:linear-gradient(160deg,#FF8A5C,#FF5A3C);border-color:transparent;color:#fff}
+/* 底部導航：精簡圖示膠囊 */
+.cat-nav{padding:0 12px 10px}
+.cat-nav-inner{background:rgba(26,16,11,.92);border:1px solid rgba(255,243,228,.16);
+  border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.5);padding:6px}
+.cat-nav button{font-size:10px;color:#C9B299;border-radius:20px;padding:5px 0 4px}
+.cat-nav button .ic{font-size:22px}
+.cat-nav button.on{background:linear-gradient(160deg,#FF8A5C,#FF5A3C);color:#fff}
+/* 其他分頁：原生 bottom-sheet 風，扁平大圖示、少邊框少陰影 */
+.cat-section{margin:0;border:none;box-shadow:none;border-radius:28px 28px 0 0;background:#FFF8EE;
+  min-height:calc(100dvh - 150px);padding:20px 14px 36px}
+.cat-head h3{font-size:20px}
+.cat-head small{display:none}
+.zone,.tab,.act,.fun{border:none;box-shadow:none;background:#fff;border-radius:20px}
+.zone small,.fun small{display:none}
+.zone{padding:16px 4px;font-size:16px}
+.tab{padding:14px 4px 12px}
+.tab .ic{font-size:30px}
+.act{padding:14px 2px;font-size:12.5px}
+.act .ic{font-size:26px}
+.fun{padding:16px 2px}
+.zone.active,.tab.active{transform:none;box-shadow:0 8px 20px rgba(255,90,60,.30)}
+#proOverlay .big{font-size:36px;line-height:1.1}
+#proOverlay h2{font-size:22px;margin:2px 0 6px}
+.coin-item{border:none;box-shadow:0 4px 14px rgba(120,70,20,.10)}
+.shop-cat,.shop-ov{border:none;box-shadow:0 3px 10px rgba(120,70,20,.08)}
+.stat,.record-cell,.setting-row,.account-card{border:none;box-shadow:0 4px 14px rgba(120,70,20,.10)}
+.daily-pick{border:none;box-shadow:0 6px 18px rgba(255,140,60,.25)}
+@media (prefers-color-scheme: dark){
+  .cat-section{background:#241A14}
+  .zone,.tab,.act,.fun{background:#2E211A;color:#FFF3E4}
+}
+
+/* v5.39b 浮動層避開 HUD、工具鈕純圖示、dock 開關透明 */
+#play .progress{top:60px}
+#play .timerbar{top:71px}
+#play .progress-row{top:80px}
+.stage-toolbar{top:106px}
+.stage-toolbar .btn,.stage-toolbar .toolbar-btn,.stage-toolbar .view-reset{font-size:0}
+#resetBtn::after{content:"🔄";font-size:19px}
+.stage-toolbar .toolbar-btn::after{content:"🎵";font-size:19px}
+#viewReset::after{content:"⌂";font-size:20px}
+.dock-toggle{background:transparent;border:none}
+
+/* v5.39c dock 不透光、商城去重複標題 */
+.tool-dock-inner{background:rgba(26,16,11,.97)}
+#proOverlay.shop-embedded .big,#proOverlay.shop-embedded h2{display:none}
 </style>
 </head>
 <body>
@@ -1762,9 +1858,9 @@ if(!window.IS_NATIVE){
     <div class="progress"><i id="progBar"></i></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
-    <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂ 還原</button></div>
+    <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂</button></div>
     <div class="actions">
-      <button class="btn ghost" id="resetBtn">↺ 換一張臉</button>
+      <button class="btn ghost" id="resetBtn" aria-label="換一張臉">🔄</button>
       
     </div>
   </section>
@@ -1799,7 +1895,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.38 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.39 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2783,7 +2879,7 @@ function fitStage(){
   var sr=stage.getBoundingClientRect();
   if(!stack||!sr.width) return;
   var st=stack.getBoundingClientRect();
-  var avail=st.top-sr.top-8;
+  var avail=Math.min(st.top-sr.top-8,sr.width*1.30); /* v5.39 舞台貼合臉比例，不留上下黑帶 */
   if(avail>260) stage.style.height=Math.round(avail)+'px';
   /* v5.27 舞台高度在建置後還會變（工具列收合、load 後重量測 556→610px），
      目標用舞台 % 定位、臉卻置中位移不同，痘痘會滑到額頭外/下巴下不在皮膚上。
@@ -6357,12 +6453,12 @@ function requestInterstitialAd(){
   /* 環境音：柔和 pad 和弦循環，點音效鈕旁的 🎵 開關 */
   var bgmOn=false,bgmNodes=null;
   var bgmBtn=document.createElement('button');
-  bgmBtn.className='toolbar-btn'; bgmBtn.style.top='96px'; bgmBtn.textContent='🎵 音樂';
+  bgmBtn.className='toolbar-btn'; bgmBtn.style.top='96px'; bgmBtn.textContent='🎵';
   bgmBtn.setAttribute('aria-label','背景音樂開關');
   var wrap=$('stageWrap'); if(wrap)wrap.appendChild(bgmBtn);
   bgmBtn.addEventListener('click',function(){
     bgmOn=!bgmOn;
-    bgmBtn.textContent=bgmOn?'🎵 音樂開':'🎵 音樂';
+    bgmBtn.textContent=bgmOn?'🎶':'🎵';
     if(bgmOn){
       try{
         var ctx=ac();
@@ -6423,7 +6519,7 @@ function requestInterstitialAd(){
   ['viewReset'].forEach(function(id){
     var b=$(id); if(b){b.removeAttribute('style');bar.appendChild(b);}
   });
-  var bgm=[...wrap.querySelectorAll('button')].find(function(b){return b.textContent.indexOf('音樂')>=0;});
+  var bgm=[...wrap.querySelectorAll('button')].find(function(b){return b.classList.contains('toolbar-btn'); /* v5.39 圖示鈕無文字，改用 class 找 */});
   if(bgm){bgm.removeAttribute('style');bar.insertBefore(bgm,bar.children[2]||null);}
   var chip=$('toolChip');
   if(chip){chip.classList.add('in-toolbar');bar.insertBefore(chip,bar.firstChild);}
