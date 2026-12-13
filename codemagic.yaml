@@ -42,6 +42,7 @@ workflows:
           cp ../*.jpg ../*.mp3 ../*.png www/ 2>/dev/null || true
           cp -r ../voices www/ 2>/dev/null || true
           cp ../three.min.js www/ 2>/dev/null || true
+          cp ../GLTFLoader.js ../head-cc0.glb www/ 2>/dev/null || true
           cp ../privacy.html www/ 2>/dev/null || true
       - name: Capacitor sync iOS
         script: |
