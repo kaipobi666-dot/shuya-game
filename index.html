@@ -2139,6 +2139,10 @@ body.in-game .pause-btn{top:calc(46px + env(safe-area-inset-top,0px))}
 .shop-sort button.active,.sort-btn.active,.shop-sort .on{background:#FF7453!important;color:#FFF7EC!important;border-color:#FF7453!important}
 .coin-state{color:#D9B77E!important}
 .coin-tag{background:#FF7453!important;color:#FFF7EC!important}
+
+/* v5.68 全幅舞台:in-game已隱藏HUD/導覽/廣告,舞台不再扣336px預留(原下方273px死空白,32%螢幕浪費) */
+body.in-game .wrap{padding-top:0}
+body.in-game .stage.nose3d-stage{height:calc(100dvh - 8px);min-height:0;margin-top:0} /* 3D鼻頭工具列在舞台內,真全幅 */
 </style>
 </head>
 <body>
@@ -2217,7 +2221,7 @@ body.in-game .pause-btn{top:calc(46px + env(safe-area-inset-top,0px))}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.67 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.68 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -3659,6 +3663,8 @@ function fitStage(){
   if(!stack||!sr.width) return;
   var st=stack.getBoundingClientRect();
   var avail=Math.min(st.top-sr.top-8,sr.width*1.30); /* v5.39 舞台貼合臉比例，不留上下黑帶 */
+  if(document.body.classList.contains('in-game')&&stage.classList.contains('nose3d-stage'))
+    avail=window.innerHeight-sr.top-8; /* v5.68 3D鼻頭真全幅:工具列在舞台內,不受1.30比例上限(原下方273px死空白) */
   if(avail>260) stage.style.height=Math.round(avail)+'px';
   /* v5.27 舞台高度在建置後還會變（工具列收合、load 後重量測 556→610px），
      目標用舞台 % 定位、臉卻置中位移不同，痘痘會滑到額頭外/下巴下不在皮膚上。
@@ -8062,7 +8068,7 @@ function requestInterstitialAd(){
   var hero=document.createElement('section'); hero.className='home-hero';
   hero.innerHTML='<img src="face.jpg" alt="客人預覽"><div><h1>啵啵舒壓館</h1><p>👃 3D 鼻頭粉刺 · 逐根擠出黃條，工具收集戰利品</p><button class="home-start" id="homeStart">▶ 開始遊戲</button><br><button class="home-more" id="homeMore">☰ 更多玩法</button></div>';
   play.parentNode.insertBefore(hero,play); if('scrollRestoration' in history)history.scrollRestoration='manual'; window.scrollTo(0,0);
-  function startGame(){ document.body.classList.add('in-game'); play.scrollIntoView({behavior:'smooth',block:'start'}); }
+  function startGame(){ document.body.classList.add('in-game'); if(typeof fitStage==='function')fitStage(); /* v5.68 進遊戲才全幅(首頁建置時非in-game,高度507) */ play.scrollIntoView({behavior:'smooth',block:'start'}); }
   function goMode(key,zn){ try{ zone=zn; dailyOverride=null;
       document.querySelectorAll('.zone').forEach(function(b){b.classList.toggle('active',b.dataset.zone===zn);});
       if(window.current!==key||key!=='nose3d')loadGame(key); }catch(e){} startGame(); }
@@ -8104,7 +8110,7 @@ function requestInterstitialAd(){
   document.getElementById('pmMusic').addEventListener('click',function(){var b=document.querySelector('.stage-toolbar .toolbar-btn')||document.getElementById('soundBtn');if(b)b.click();menu.classList.remove('show');});
   document.getElementById('pmReset').addEventListener('click',function(){var b=document.getElementById('resetBtn');if(b)b.click();menu.classList.remove('show');});
   document.getElementById('pmModes').addEventListener('click',function(){menu.classList.remove('show');if(window.__openModes)window.__openModes();});
-  document.getElementById('pmExit').addEventListener('click',function(){menu.classList.remove('show');document.body.classList.remove('in-game');window.scrollTo({top:0,behavior:'smooth'});});
+  document.getElementById('pmExit').addEventListener('click',function(){menu.classList.remove('show');document.body.classList.remove('in-game');if(typeof fitStage==='function')fitStage();window.scrollTo({top:0,behavior:'smooth'});});
   /* 標籤點擊才顯示 */
   if(stage)stage.addEventListener('pointerdown',function(e){var t=e.target.closest('.pimple,.bh,.fx-target');if(t){t.classList.add('show-badge');setTimeout(function(){t.classList.remove('show-badge');},1600);}},{passive:true});
 })();
@@ -8529,7 +8535,7 @@ function bakedSkinMaps(){
 }
 function buildNose3D(){
   stop(); var myGen=gen;
-  stage.className='stage nose3d-stage'; stage.innerHTML='';
+  stage.className='stage nose3d-stage'; stage.innerHTML=''; if(typeof fitStage==='function')fitStage(); /* v5.68 class設定後重算全幅高度,renderer才拿到正確H */
   stage.style.background='radial-gradient(120% 90% at 65% 35%,#3a2a22 0%,#1d1512 55%,#120d0b 100%)';
   cleared=0; levelGain=0; revived=false; extracted=0; coinTick=0; tool='loop'; longestMm=0; collected={tray:0,tube:0,wipe:0,strip:0,scraper:0}; vacLevel=1; hotUntil=0; stripState=0; beforeShot=null; album=[];
   total=dailyOverride?dailyOverride.total:Math.min(280,190+level*10)+bossBonus()*4;
@@ -8685,7 +8691,7 @@ function buildNose3D(){
         verts.push({pos:v,dir:n}); }
       var tip=null; verts.forEach(function(v){ if(Math.abs(v.pos.x)<.25&&v.pos.y>-.7&&v.pos.y<.2&&(!tip||v.pos.z>tip.pos.z))tip=v; });
       if(tip){ sampledTip=tip; sampled=verts.filter(function(v){ var d=v.pos.distanceTo(tip.pos);
-          return d<.58&&v.dir.z>.55&&v.pos.y<tip.pos.y+.40&&v.pos.y>tip.pos.y-.21; })
+          return d<.58&&v.dir.z>.55&&v.pos.y<tip.pos.y+.40&&v.pos.y>tip.pos.y-.14&&(v.pos.y>tip.pos.y-.05||Math.abs(v.pos.x-tip.pos.x)<.24); /* v5.68 粉刺只在鼻頭鼻翼,不散到人中上唇 */ })
         .sort(function(a,b){ return a.pos.distanceTo(tip.pos)-b.pos.distanceTo(tip.pos); })
         .filter(function(v,i){ return Math.random()<(i<300?.92:i<700?.5:.18); }); /* 密度梯度 */
         /* v5.65 鏡像對稱採樣池:原頂點密度偏一邊導致粉刺全擠右鼻翼(截圖實證) */
@@ -8714,15 +8720,19 @@ function buildNose3D(){
   /* 堆積托盤＋吸引器透明管 */
   var tray=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.3,.14,36),
     new THREE.MeshStandardMaterial({color:0x8a97a3,roughness:.3,metalness:.75}));
-  tray.position.set(-1.42,-1.92,.9); tray.scale.setScalar(.42); scene.add(tray);
+  var trayX=-1.42,glassX=1.54;
+  function placeCollectors(){ var hw=Math.tan(.2618)*7.6*((stage.clientWidth||390)/(stage.clientHeight||507));
+    trayX=-(hw-.30); glassX=hw-.26; tray.position.x=trayX; glass.position.x=glassX; cap.position.x=glassX;
+    if(pileGroup)pileGroup.position.x=trayX; if(tubePile)tubePile.position.x=glassX; } /* v5.68 全幅窄aspect下托盤/濾杯移入畫面,堆積看得見 */
+  tray.position.set(trayX,-1.78,1.6); /* v5.68 z拉到臉前方,全幅下不被臉頰遮住 */ tray.scale.setScalar(.42); scene.add(tray);
   pileGroup=new THREE.Group(); scene.add(pileGroup);
   var glass=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,2.5,28,1,true),
     new THREE.MeshStandardMaterial({color:0xcfe8f2,transparent:true,opacity:.16,roughness:.12,metalness:.1,side:THREE.DoubleSide}));
-  glass.position.set(1.54,-.95,.8); glass.scale.set(.72,.58,.72); scene.add(glass);
+  glass.position.set(glassX,-1.62,1.6); glass.scale.set(.5,.3,.5); /* v5.68 收集器收底部角落不擋臉 */ scene.add(glass);
   var cap=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.16,28),
     new THREE.MeshStandardMaterial({color:0x5b6a75,roughness:.35,metalness:.7}));
-  cap.position.set(1.54,-.2,.8); cap.scale.setScalar(.72); scene.add(cap);
-  tubePile=new THREE.Group(); scene.add(tubePile);
+  cap.position.set(glassX,-1.22,1.6); cap.scale.setScalar(.5); scene.add(cap);
+  tubePile=new THREE.Group(); tubePile.position.z=.8; pileGroup.position.z=.7; scene.add(tubePile); placeCollectors();
   /* 工具模型（跟隨手指） */
   toolGroup=new THREE.Group(); toolGroup.visible=false; scene.add(toolGroup);
   var metal=new THREE.MeshStandardMaterial({color:0xd7dde2,roughness:.22,metalness:.92});
@@ -8834,10 +8844,10 @@ function buildNose3D(){
     var m=new THREE.Mesh(pileGeos[Math.floor(Math.random()*3)],pileMats[Math.floor(Math.random()*3)]);
     m.scale.set(.75+Math.random()*.7,.55+Math.random()*.6,.75+Math.random()*.7);
     if(intoTube){ var n=tubePile.children.length;
-      m.position.set(1.54+(Math.random()-.5)*.18,-1.62+Math.min(1.25,n*.008),.8+(Math.random()-.5)*.2);
+      m.position.set((Math.random()-.5)*.14,-1.92+Math.min(.55,n*.005),.8+(Math.random()-.5)*.16);
       tubePile.add(m);
     }else{ var k=pileGroup.children.length;
-      m.position.set(-1.42+(Math.random()-.5)*.5,-1.86+Math.min(.26,k*.005),.9+(Math.random()-.5)*.3);
+      m.position.set((Math.random()-.5)*.5,-1.72+Math.min(.26,k*.005),.9+(Math.random()-.5)*.3);
       pileGroup.add(m); }
     m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
   }
@@ -8911,7 +8921,7 @@ function buildNose3D(){
       renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); renderer.setSize(stage.clientWidth,stage.clientHeight); _slowN=0; }
     var w=stage.clientWidth,h=stage.clientHeight;
     if(w&&h&&(Math.abs(w-renderer.domElement.clientWidth)>2||Math.abs(h-renderer.domElement.clientHeight)>2)){
-      renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+      renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); placeCollectors(); }
     if(pointerS){ var _r0=cv.getBoundingClientRect(); /* 每幀以目前版面重算觸點:首按觸發in-game/scroll使舞台位移64px,舊NDC會讓工具落在鼻下 */
       pointerNDC={x:((pointerS.x-_r0.left)/_r0.width)*2-1,y:-((pointerS.y-_r0.top)/_r0.height)*2+1};
       pointerW=rayAt(pointerNDC.x,pointerNDC.y,2.0); }
