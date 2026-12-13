@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>125267755432-nc36facf3692mm298vigp4ptk2vd1k4e.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.125267755432-nc36facf3692mm298vigp4ptk2vd1k4e</string>
+	<key>API_KEY</key>
+	<string>AIzaSyD95DrWORWaJqqIlHmz-m6IG4sxXq9ZUI8</string>
+	<key>GCM_SENDER_ID</key>
+	<string>125267755432</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>org.eu.daizuo.shuya</string>
+	<key>PROJECT_ID</key>
+	<string>popo-shuya</string>
+	<key>STORAGE_BUCKET</key>
+	<string>popo-shuya.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:125267755432:ios:781d6a0edcb060f1ecdd9d</string>
+</dict>
+</plist>

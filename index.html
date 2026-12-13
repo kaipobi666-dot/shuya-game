@@ -1949,6 +1949,185 @@ body.idle-ui .hud-bar,body.idle-ui .bottom-stack{opacity:.3;transition:opacity .
 .coin-item.owned{opacity:.85}
 .coin-item.owned .coin-icon{font-size:30px}
 .stat b{font-size:21px}
+
+/* ===== v5.54 深色醫美臨床風：#141A21 毛玻璃・青藍/琥珀金・滿版臉・醫療HUD ===== */
+:root{--bg:#141A21;--card:rgba(24,32,42,.78);--card2:rgba(31,42,54,.85);--ink:#E8F1F5;--ink2:#C3D2DB;--muted:#8FA3B0;--line:rgba(45,212,191,.18);--accent:#2DD4BF;--accent2:#38BDF8;--gold:#F59E0B;--gold-bright:#F59E0B;--ad-bg:rgba(24,32,42,.78);--ad-line:rgba(56,189,248,.25);--shadow:0 14px 34px rgba(0,0,0,.45);--card-grad:linear-gradient(180deg,rgba(31,42,54,.88),rgba(24,32,42,.78));--raise:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow)}
+body{background:radial-gradient(900px 520px at 12% -6%,rgba(45,212,191,.10),transparent 60%),radial-gradient(820px 500px at 96% 0%,rgba(56,189,248,.08),transparent 55%),#141A21!important;background-attachment:fixed;color:var(--ink)}
+.wrap{padding-left:0;padding-right:0}
+.hud-bar{background:rgba(20,26,33,.82)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(45,212,191,.16);padding-left:12px;padding-right:12px}
+.hud-pill{background:rgba(24,32,42,.78)!important;border:1px solid rgba(45,212,191,.22)!important;color:#E8F1F5!important}
+#play{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0;margin-top:0}
+#play .card-head{display:none}
+.stage{margin:0!important;border-radius:0!important;box-shadow:none!important}
+.cat-ears{display:none!important}
+#play .progress-row{top:calc(6px + env(safe-area-inset-top,0px));background:rgba(24,32,42,.78);border:1px solid rgba(45,212,191,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 18px rgba(45,212,191,.18);padding:5px 12px}
+#play .progress{background:rgba(56,189,248,.18)}
+#play .progress i{background:linear-gradient(90deg,#2DD4BF,#38BDF8);box-shadow:0 0 10px rgba(45,212,191,.8)}
+#progLabel{color:#2DD4BF;font-weight:900;letter-spacing:.04em}
+#play .progress-row .time{color:#E8F1F5;font-variant-numeric:tabular-nums}
+.ecg{flex:none;width:52px;height:18px;overflow:hidden}
+.ecg svg{width:104px;height:18px;animation:ecgScroll 1.6s linear infinite}
+.ecg polyline{fill:none;stroke:#2DD4BF;stroke-width:1.8;filter:drop-shadow(0 0 4px rgba(45,212,191,.9))}
+@keyframes ecgScroll{from{transform:translateX(0)}to{transform:translateX(-52px)}}
+body.pressing-ui .ecg svg{animation-duration:.45s}
+body.pressing-ui .ecg polyline{stroke:#F59E0B}
+/* 痘痘標籤：細線引導半透明 callout，不遮皮膚 */
+.need-badge,.sens-badge,.prog-badge{background:rgba(20,26,33,.62)!important;border:1px solid rgba(255,255,255,.55);color:#E8F1F5!important;font-size:10px!important;font-weight:800;padding:1px 6px;border-radius:4px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.need-badge::before,.sens-badge::before{content:"";position:absolute;left:-9px;top:50%;width:8px;height:1px;background:rgba(255,255,255,.6)}
+.sens-badge{border-color:rgba(245,158,11,.8);color:#F59E0B!important}
+/* 底部無菌器械托盤 */
+.tool-dock-inner{background:rgba(24,32,42,.88)!important;border:1px solid rgba(45,212,191,.28)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.tool-dock-head .cur{color:#2DD4BF}
+.tool{background:rgba(31,42,54,.85)!important;border:1px solid rgba(56,189,248,.20)!important;color:#E8F1F5!important}
+.tool.on{background:rgba(245,158,11,.16)!important;border:1.5px solid #F59E0B!important;color:#FBBF24!important;box-shadow:0 0 16px rgba(245,158,11,.45);transform:translateY(-4px)}
+.ad-coin-btn{background:linear-gradient(180deg,#FBBF24,#F59E0B);color:#231400}
+.cat-nav-inner{background:rgba(20,26,33,.92)!important;border:1px solid rgba(45,212,191,.22)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cat-nav button{color:#8FA3B0}
+.cat-nav button.on{background:rgba(45,212,191,.16)!important;color:#2DD4BF!important;box-shadow:0 8px 18px rgba(45,212,191,.30)}
+/* 商城/紀錄/各分頁：病歷檔案化深色毛玻璃 */
+.cat-section{background:#141A21!important;color:var(--ink)}
+.cat-head h3{color:#E8F1F5;letter-spacing:.03em}
+.zone,.tab,.act,.fun,.coin-item,.shop-cat,.shop-ov,.stat,.record-cell,.setting-row,.account-card,.mode-card,.daily-pick,.today-card,.league-box,.perfect-box,.cliff{background:rgba(24,32,42,.78)!important;border:1px solid rgba(45,212,191,.18)!important;color:#E8F1F5!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.40)!important}
+.zone.active,.tab.active{background:rgba(45,212,191,.16)!important;border-color:#2DD4BF!important;color:#2DD4BF!important;box-shadow:0 0 18px rgba(45,212,191,.30)!important}
+.zone small,.tab small,.fun small,.stat span,.coin-desc,.today-card .tc-main small{color:#8FA3B0!important}
+.today-card .tc-main b,.daily-pick .dp-txt b{color:#E8F1F5!important}
+.today-card .tc-go{color:#F59E0B!important}
+.coin-item.rec-hero{background:linear-gradient(150deg,rgba(245,158,11,.22),rgba(24,32,42,.85))!important;border-color:rgba(245,158,11,.55)!important}
+.rec-badge{background:#F59E0B;color:#231400;box-shadow:0 6px 14px rgba(245,158,11,.4)}
+.btn.primary,.daily-pick button{background:linear-gradient(150deg,#2DD4BF,#0E9F8A);color:#04211C;box-shadow:0 12px 26px rgba(45,212,191,.35)}
+.coin-buy{background:linear-gradient(180deg,#FBBF24,#F59E0B)!important;color:#231400!important}
+.shop-fold{background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.4);color:#E8F1F5}
+details.fold{background:rgba(24,32,42,.78);border-color:rgba(45,212,191,.18);color:#C3D2DB}
+details.fold .fold-body{color:#8FA3B0}
+#levelBox{margin-left:12px;margin-right:12px}
+.toast,.coach-tip,#gestureBadge{background:rgba(24,32,42,.82)!important;border:1px solid rgba(45,212,191,.30);color:#E8F1F5!important}
+.modal{background:rgba(24,32,42,.92)!important;color:#E8F1F5!important;border:1px solid rgba(45,212,191,.25)}
+.section-label{color:#8FA3B0;padding-left:14px;padding-right:14px}
+.stats,.zones,.tabs,.action-row,.fun-row,.ad-banner,.native-ad{margin-left:12px;margin-right:12px}
+
+/* ===== v5.54b 混合：首頁暖色工作室＋遊戲中深色沉浸；P0-P2 細節 ===== */
+.home-hero{margin:10px 12px 4px;border-radius:28px;padding:18px;background:linear-gradient(160deg,#FFF6EA,#FFE7CE 60%,#FFD9BE);color:#3A2415;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:14px;align-items:center}
+.home-hero img{width:104px;height:128px;object-fit:cover;border-radius:20px;box-shadow:0 12px 26px rgba(120,60,20,.35)}
+.home-hero h1{margin:0;font-size:24px;letter-spacing:.02em}
+.home-hero p{margin:4px 0 10px;font-size:12.5px;color:#8A6752;font-weight:700}
+.home-start{background:linear-gradient(150deg,#F0562F,#DE3A63);color:#fff;border:none;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:900;box-shadow:0 14px 30px rgba(222,58,99,.4);cursor:pointer}
+.home-challenge{margin-top:10px;font-size:12px;font-weight:900;color:#B3541E}
+.home-covers{display:flex;gap:8px;margin:10px 12px 2px}
+.home-cover{flex:1;border:none;border-radius:18px;padding:12px 6px;font-weight:900;cursor:pointer;color:#3A2415;background:linear-gradient(160deg,#FFF1DE,#FFE0C2)}
+.home-cover.big{flex:1.7;background:linear-gradient(150deg,#F59E0B,#F0562F);color:#fff;font-size:16px;padding:18px 6px}
+.home-cover small{display:block;font-size:10px;opacity:.75;margin-top:2px}
+body[data-view="game"] .home-hero,body[data-view="game"] .home-covers{display:flex}
+body:not([data-view="game"]) .home-hero,body:not([data-view="game"]) .home-covers{display:none}
+body.in-game .home-hero,body.in-game .home-covers{display:none!important}
+/* P0 遊戲中隱藏貨幣/導覽/商城，只留進度時間COMBO工具 */
+body.in-game .hud-bar,body.in-game .cat-nav,body.in-game .ad-coin-btn,body.in-game .bottom-ad,body.in-game .sound-btn{display:none!important}
+body.in-game #levelBox{display:none!important}
+.combo-hud{color:#F59E0B;font-weight:900;font-size:12px;white-space:nowrap}
+.pause-btn{position:absolute;top:calc(40px + env(safe-area-inset-top,0px));right:12px;z-index:32;width:38px;height:38px;border-radius:50%;background:rgba(24,32,42,.78);border:1px solid rgba(45,212,191,.4);color:#E8F1F5;font-size:15px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stage-toolbar{display:none!important} /* 音樂/重置收進暫停選單 */
+.pause-menu{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(10,14,18,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pause-menu.show{display:grid}
+.pause-card{background:rgba(24,32,42,.95);border:1px solid rgba(45,212,191,.3);border-radius:24px;padding:22px;width:min(84vw,320px);color:#E8F1F5;text-align:center}
+.pause-card h3{margin:0 0 14px}
+.pause-card button{display:block;width:100%;margin:8px 0;padding:13px;border-radius:14px;border:1px solid rgba(56,189,248,.3);background:rgba(31,42,54,.9);color:#E8F1F5;font-weight:900;font-size:15px;cursor:pointer}
+.pause-card button.primary{background:linear-gradient(150deg,#2DD4BF,#0E9F8A);color:#04211C;border:none}
+/* 標籤點擊/按壓才顯示，只顯示可操作目標 */
+.need-badge,.sens-badge,.prog-badge{opacity:0;transition:opacity .18s}
+.pimple.pressing .need-badge,.pimple.pressing .sens-badge,.bh.pressing .need-badge,.bh.pressing .sens-badge,.fx-target.pressing .need-badge,.show-badge .need-badge,.show-badge .sens-badge{opacity:1}
+.done .need-badge,.done .sens-badge,.done .prog-badge{display:none!important}
+/* 商城卡重做：已擁有/目前裝備/價格、分類橫列、餘額不重複、圖示統一質感 */
+.coin-shop-head{display:none!important}
+.shop-cats{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.shop-cats::-webkit-scrollbar{display:none}
+.shop-cat{flex:none}
+.coin-item{border-radius:20px;padding:16px 12px 14px}
+.coin-item .coin-icon{font-size:44px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)) saturate(1.15)}
+.coin-item.equipped{border:1.5px solid #F59E0B!important;box-shadow:0 0 20px rgba(245,158,11,.35)!important}
+.coin-item.equipped .coin-state{color:#F59E0B;font-weight:900}
+.coin-item.owned:not(.equipped){opacity:.82}
+.coin-item.owned:not(.equipped) .coin-state{color:#2DD4BF}
+.coin-buy.cant{background:rgba(31,42,54,.9)!important;color:#8FA3B0!important}
+.coin-buy.equip{background:rgba(45,212,191,.18)!important;color:#2DD4BF!important;border:1px solid #2DD4BF}
+.coin-buy.unequip{background:rgba(245,158,11,.18)!important;color:#F59E0B!important;border:1px solid #F59E0B}
+/* 粉刺皮膚凹陷清除動畫：洞加深凹陷陰影 */
+.hole{box-shadow:inset 0 3px 7px rgba(60,20,8,.85),inset 0 -2px 4px rgba(255,220,190,.35),0 1px 2px rgba(255,235,210,.25)}
+.pimple.pressing .base{box-shadow:inset 0 -14px 20px rgba(120,40,15,.55),inset 0 8px 14px rgba(255,230,205,.7),0 3px 8px rgba(90,40,20,.4)}
+/* HUD 不被頂欄遮：遊戲中進度列在臉上，首頁時下移 */
+#play .progress-row{z-index:31}
+.coach-tip{top:calc(86px + env(safe-area-inset-top,0px))}
+
+/* ===== v5.54c 色票定案：深咖啡#281A14 70% / 奶油白#FFF7EC 20% / 珊瑚橘#FF7453+香檳金#D9B77E 10% ===== */
+:root{--bg:#281A14;--card:rgba(255,247,236,.06);--card2:rgba(255,247,236,.10);--ink:#FFF7EC;--ink2:#EAD9C4;--muted:#B8A08A;--line:rgba(217,183,126,.28);--accent:#FF7453;--accent2:#D9B77E;--gold:#D9B77E;--gold-bright:#D9B77E;--ad-line:rgba(217,183,126,.35)}
+body{background:radial-gradient(900px 520px at 12% -6%,rgba(255,116,83,.10),transparent 60%),radial-gradient(820px 500px at 96% 0%,rgba(217,183,126,.08),transparent 55%),#281A14!important}
+.wrap{padding-top:64px}
+.home-hero{background:linear-gradient(160deg,#FFF7EC,#FFE9D2 60%,#FFDCC0);margin-top:6px}
+.hud-bar{background:rgba(40,26,20,.86)!important;border-bottom:1px solid rgba(217,183,126,.35)}
+.hud-pill{background:rgba(255,247,236,.08)!important;border:1px solid rgba(217,183,126,.45)!important;color:#FFF7EC!important}
+#play .progress-row{background:rgba(40,26,20,.55);border:1px solid rgba(217,183,126,.65);box-shadow:0 0 16px rgba(217,183,126,.22)}
+#play .progress{background:rgba(255,247,236,.20)}
+#play .progress i{background:linear-gradient(90deg,#FF7453,#D9B77E);box-shadow:0 0 10px rgba(255,116,83,.8)}
+#progLabel{color:#FFF7EC}
+.ecg polyline{stroke:#D9B77E;filter:drop-shadow(0 0 4px rgba(217,183,126,.9))}
+body.pressing-ui .ecg polyline{stroke:#FF7453}
+.combo-hud{color:#FF7453}
+.pause-btn{background:rgba(40,26,20,.6);border:1px solid rgba(217,183,126,.65);color:#FFF7EC}
+.pause-card{background:rgba(40,26,20,.96);border-color:rgba(217,183,126,.5);color:#FFF7EC}
+.pause-card button{background:rgba(255,247,236,.08);border-color:rgba(217,183,126,.4);color:#FFF7EC}
+.pause-card button.primary{background:linear-gradient(150deg,#FF7453,#E85A3C);color:#FFF7EC}
+.tool-dock-inner{background:rgba(40,26,20,.92)!important;border:1px solid rgba(217,183,126,.45)!important}
+.tool-dock-head .cur{color:#D9B77E}
+.tool{background:linear-gradient(180deg,rgba(255,247,236,.10),rgba(255,247,236,.04))!important;border:1px solid rgba(217,183,126,.35)!important;color:#FFF7EC!important;border-radius:14px}
+.tool .tic{filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)) saturate(.92)}
+.tool.on{background:rgba(217,183,126,.18)!important;border:1.5px solid #D9B77E!important;color:#EFD9AC!important;box-shadow:0 0 16px rgba(217,183,126,.45)}
+.ad-coin-btn{background:linear-gradient(180deg,#E8CD97,#D9B77E);color:#3A2415}
+.cat-nav-inner{background:rgba(40,26,20,.94)!important;border:1px solid rgba(217,183,126,.4)!important}
+.cat-nav button{color:#B8A08A}
+.cat-nav button.on{background:rgba(255,116,83,.20)!important;color:#FF7453!important;box-shadow:0 8px 18px rgba(255,116,83,.32)}
+.cat-section{background:#281A14!important}
+.cat-head h3{color:#FFF7EC}
+.zone,.tab,.act,.fun,.coin-item,.shop-cat,.shop-ov,.stat,.record-cell,.setting-row,.account-card,.mode-card,.daily-pick,.today-card,.league-box,.perfect-box,.cliff{background:rgba(255,247,236,.06)!important;border:1px solid rgba(217,183,126,.28)!important;color:#FFF7EC!important}
+.zone.active,.tab.active{background:rgba(255,116,83,.18)!important;border-color:#FF7453!important;color:#FF9A82!important;box-shadow:0 0 18px rgba(255,116,83,.3)!important}
+.zone small,.tab small,.fun small,.stat span,.coin-desc,.today-card .tc-main small{color:#B8A08A!important}
+.today-card .tc-main b,.daily-pick .dp-txt b{color:#FFF7EC!important}
+.today-card .tc-go{color:#FF7453!important}
+.coin-item.rec-hero{background:linear-gradient(150deg,rgba(217,183,126,.24),rgba(255,247,236,.06))!important;border-color:rgba(217,183,126,.65)!important}
+.rec-badge{background:#FF7453;color:#FFF7EC;box-shadow:0 6px 14px rgba(255,116,83,.4)}
+.btn.primary,.daily-pick button,.home-start{background:linear-gradient(150deg,#FF7453,#E85A3C);color:#FFF7EC;box-shadow:0 12px 26px rgba(255,116,83,.38)}
+.coin-buy{background:linear-gradient(180deg,#FF8A6B,#FF7453)!important;color:#FFF7EC!important}
+.coin-buy.cant{background:rgba(255,247,236,.08)!important;color:#B8A08A!important}
+.coin-buy.equip{background:rgba(217,183,126,.18)!important;color:#D9B77E!important;border:1px solid #D9B77E}
+.coin-buy.unequip{background:rgba(255,116,83,.18)!important;color:#FF7453!important;border:1px solid #FF7453}
+.coin-item.equipped{border:1.5px solid #D9B77E!important;box-shadow:0 0 20px rgba(217,183,126,.35)!important}
+.coin-item.equipped .coin-state{color:#D9B77E}
+.coin-item.owned:not(.equipped) .coin-state{color:#FF9A82}
+.shop-fold{background:rgba(217,183,126,.12);border-color:rgba(217,183,126,.45);color:#FFF7EC}
+details.fold{background:rgba(255,247,236,.06);border-color:rgba(217,183,126,.28);color:#EAD9C4}
+details.fold .fold-body{color:#B8A08A}
+.toast,.coach-tip,#gestureBadge{background:rgba(40,26,20,.82)!important;border:1px solid rgba(217,183,126,.5);color:#FFF7EC!important}
+.modal{background:rgba(40,26,20,.96)!important;color:#FFF7EC!important;border:1px solid rgba(217,183,126,.45)}
+.section-label{color:#B8A08A}
+.sens-badge{border-color:rgba(255,116,83,.85);color:#FF9A82!important}
+/* 皮膚減塑膠油亮：降飽和/對比、毛孔細毛泛紅覆蓋 */
+.stage.photo-face,.face3d.photo{filter:saturate(.88) contrast(.96) brightness(.99)}
+.skin::before{opacity:.9}
+.blotch{opacity:.85}
+/* 粉刺分型：黑頭小深孔、白頭圓潤奶白、膿皰大黃綠、深層大紅腫埋 */
+.bh .dot{background:radial-gradient(circle at 36% 28%,#3A2A1A 0%,#140C05 55%,#050302 100%)}
+.bh.deep .pore{box-shadow:inset 0 4px 9px rgba(50,25,10,.9),0 0 0 6px rgba(200,90,60,.18)}
+.pimple .head{background:radial-gradient(circle at 36% 28%,#FFFDF4 0%,#F7EBC8 45%,#E3C98F 80%,#C4A25E 100%)}
+.pimple.gross .head{background:radial-gradient(circle at 36% 28%,#F6FFC9 0%,#DCEB6B 45%,#A8BC2E 80%,#7A8F18 100%)}
+.pimple.gross .base{filter:saturate(1.15)}
+.stage{min-height:58dvh}
+
+/* v5.54d 全力打磨修正：首頁置頂、HUD不重疊、商城排序/綠字修正 */
+#play .progress-row{top:calc(72px + env(safe-area-inset-top,0px))}
+body.in-game #play .progress-row{top:calc(6px + env(safe-area-inset-top,0px))}
+.pause-btn{top:calc(112px + env(safe-area-inset-top,0px))}
+body.in-game .pause-btn{top:calc(46px + env(safe-area-inset-top,0px))}
+.shop-sort button,.sort-btn{background:rgba(255,247,236,.06)!important;color:#FFF7EC!important;border:1px solid rgba(217,183,126,.35)!important}
+.shop-sort button.active,.sort-btn.active,.shop-sort .on{background:#FF7453!important;color:#FFF7EC!important;border-color:#FF7453!important}
+.coin-state{color:#D9B77E!important}
+.coin-tag{background:#FF7453!important;color:#FFF7EC!important}
 </style>
 </head>
 <body>
@@ -1987,7 +2166,7 @@ body.idle-ui .hud-bar,body.idle-ui .bottom-stack{opacity:.3;transition:opacity .
       <h2 id="gameTitle">擠痘痘</h2>
       <p id="gameDesc"></p>
     </div>
-    <div class="progress-row"><span id="progLabel"></span><div class="progress"><i id="progBar"></i></div><span class="time" id="timeLabel"></span><span id="levelLabel" style="display:none"></span></div>
+    <div class="progress-row"><span id="progLabel"></span><div class="progress"><i id="progBar"></i></div><span class="ecg" aria-hidden="true"><svg viewBox="0 0 104 18" preserveAspectRatio="none"><polyline points="0,9 10,9 14,9 17,3 20,15 23,9 32,9 36,9 39,3 42,15 45,9 52,9 62,9 66,9 69,3 72,15 75,9 84,9 88,9 91,3 94,15 97,9 104,9"/></svg></span><span class="combo-hud" id="comboHud"></span><span class="time" id="timeLabel"></span><span id="levelLabel" style="display:none"></span></div>
     <div class="timerbar" id="timerBar"><i id="timerFill"></i></div>
     <div class="best-label" id="bestLabel" style="display:none"></div>
     <div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"></div><button class="bomb-btn" id="bombBtn" aria-label="使用一鍵清屏炸彈">💣 清屏 x0</button><div class="tool-chip" id="toolChip"></div><button class="view-reset" id="viewReset" aria-label="還原畫面大小">⌂</button></div>
@@ -2853,8 +3032,8 @@ function cloudRestore(){
       加 https://kaipobi666-dot.github.io；Apple Services ID 的 Domains 加同網域、
       Return URLs 加遊戲網址 → appleRedirectUri 填同一網址。 */
 var AUTH_CONFIG={
-  googleWebClientId:'',   /* Firebase Google provider 的 Web client ID（Android/網頁用） */
-  googleIosClientId:'',   /* GoogleService-Info.plist 的 CLIENT_ID（iOS 用） */
+  googleWebClientId:'125267755432-bqfvnd5sg5j550ee8lq7lml93lg6frb2.apps.googleusercontent.com',   /* Firebase Google provider 的 Web client ID（Android/網頁用） */
+  googleIosClientId:'125267755432-nc36facf3692mm298vigp4ptk2vd1k4e.apps.googleusercontent.com',   /* GoogleService-Info.plist 的 CLIENT_ID（iOS 用） */
   appleServicesId:'',     /* Apple Services ID（網頁/Android Apple 登入用；iOS 原生不用） */
   appleRedirectUri:''     /* Apple 網頁登入 Return URL，須與 Apple 後台登記一致 */
 };
@@ -7856,6 +8035,45 @@ function requestInterstitialAd(){
     window.addEventListener(ev,arm,{passive:true});
   });
   arm();
+})();
+</script>
+
+<script>
+/* v5.54b 混合首頁＋沉浸隱藏＋暫停選單 */
+(function(){
+  var play=document.getElementById('play'); if(!play)return;
+  var hero=document.createElement('section'); hero.className='home-hero';
+  hero.innerHTML='<img src="face.jpg" alt="客人預覽"><div><h1>啵啵舒壓館</h1><p>高級舒壓工作室 · 慢慢擠，看膿流出來</p><button class="home-start" id="homeStart">▶ 開始遊戲</button><div class="home-challenge" id="homeChallenge">🎯 今日挑戰：完成一關三星</div></div>';
+  play.parentNode.insertBefore(hero,play); if('scrollRestoration' in history)history.scrollRestoration='manual'; window.scrollTo(0,0);
+  var covers=document.createElement('div'); covers.className='home-covers';
+  covers.innerHTML='<button class="home-cover big" data-go="pimple">🫧 擠痘痘清粉刺<small>主打玩法</small></button><button class="home-cover" data-go="beard">🧔 拔鬍子<small>連根拔起</small></button><button class="home-cover" data-go="tartar">🦷 清牙結石<small>刮到發亮</small></button>';
+  play.parentNode.insertBefore(covers,play);
+  function startGame(){ document.body.classList.add('in-game'); play.scrollIntoView({behavior:'smooth',block:'start'}); }
+  document.getElementById('homeStart').addEventListener('click',startGame);
+  covers.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){
+    if(typeof loadGame==='function'){ try{loadGame(b.dataset.go);}catch(e){} } startGame(); }); });
+  /* 觸碰舞台＝進入遊戲沉浸；結算/切頁退出 */
+  var stage=document.getElementById('stage');
+  if(stage)stage.addEventListener('pointerdown',function(){document.body.classList.add('in-game');},{passive:true});
+  setInterval(function(){
+    var cb=document.getElementById('combo'),ch=document.getElementById('comboHud');
+    if(cb&&ch){var n=parseInt(cb.textContent,10)||0;ch.textContent=n>=2?('🔥 COMBO ×'+n):'';}
+    if(document.querySelector('#overlay.show,#failOverlay.show'))document.body.classList.remove('in-game');
+  },400);
+  /* 暫停選單：音樂/重置/離開 */
+  var pb=document.createElement('button'); pb.className='pause-btn'; pb.textContent='⏸'; pb.setAttribute('aria-label','暫停選單');
+  var wrap=document.getElementById('stageWrap'); if(wrap)wrap.appendChild(pb);
+  var menu=document.createElement('div'); menu.className='pause-menu';
+  menu.innerHTML='<div class="pause-card"><h3>⏸ 暫停</h3><button class="primary" id="pmResume">▶ 繼續遊戲</button><button id="pmMusic">🎵 音樂開／關</button><button id="pmReset">🔄 換一張臉（重置）</button><button id="pmExit">🏠 回首頁</button></div>';
+  document.body.appendChild(menu);
+  pb.addEventListener('click',function(){menu.classList.add('show');});
+  menu.addEventListener('click',function(e){if(e.target===menu)menu.classList.remove('show');});
+  document.getElementById('pmResume').addEventListener('click',function(){menu.classList.remove('show');});
+  document.getElementById('pmMusic').addEventListener('click',function(){var b=document.querySelector('.stage-toolbar .toolbar-btn')||document.getElementById('soundBtn');if(b)b.click();menu.classList.remove('show');});
+  document.getElementById('pmReset').addEventListener('click',function(){var b=document.getElementById('resetBtn');if(b)b.click();menu.classList.remove('show');});
+  document.getElementById('pmExit').addEventListener('click',function(){menu.classList.remove('show');document.body.classList.remove('in-game');window.scrollTo({top:0,behavior:'smooth'});});
+  /* 標籤點擊才顯示 */
+  if(stage)stage.addEventListener('pointerdown',function(e){var t=e.target.closest('.pimple,.bh,.fx-target');if(t){t.classList.add('show-badge');setTimeout(function(){t.classList.remove('show-badge');},1600);}},{passive:true});
 })();
 </script>
 </body>
