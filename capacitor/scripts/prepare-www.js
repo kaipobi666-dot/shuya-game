@@ -70,6 +70,10 @@ fs.cpSync(voicesSrc, path.join(wwwDir, 'voices'), { recursive: true });
 const voiceCount = fs.readdirSync(path.join(wwwDir, 'voices')).filter(f => f.endsWith('.mp3')).length;
 if (voiceCount < 120) fail('voices/ 語音檔不足 120：' + voiceCount);
 
+// v5.57 Three.js 本機檔（3D 鼻頭粉刺）必須跟著進 App，離線可用
+const threeSrc = path.join(path.dirname(srcIndex), 'three.min.js');
+if (!fs.existsSync(threeSrc)) fail('找不到 three.min.js：' + threeSrc);
+fs.copyFileSync(threeSrc, path.join(wwwDir, 'three.min.js'));
 const out = fs.statSync(path.join(wwwDir, 'index.html'));
 console.log('[prepare-www] 完成：www/index.html ' + out.size + ' bytes（來源 ' + srcIndex + '）');
 console.log('[prepare-www] 已複製 admob-plugin.js / purchase-marker.js / purchase-plugin.js / admob-bridge.js / store-bridge.js，已注入 bridge script。');
