@@ -440,17 +440,6 @@ if(!window.IS_NATIVE){
   .btn:disabled{opacity:.5;cursor:default}
   .combo-pop{position:absolute;z-index:9;font-weight:900;color:var(--accent);text-shadow:0 2px 0 #fff;pointer-events:none;animation:floatUp .7s forwards;font-size:18px}
   @keyframes floatUp{to{transform:translateY(-36px);opacity:0}}
-  /* vs board */
-  .vs-card{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
-  .vs-card h3{margin:0 0 4px;font-size:15px}
-  .vs-card p{margin:0 0 10px;font-size:12px;color:var(--muted)}
-  .vs-row{display:flex;align-items:center;gap:10px;margin-top:7px;font-size:13px;font-weight:800}
-  .vs-row .who{width:64px;flex:none}
-  .vs-bar{flex:1;height:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .vs-bar i{display:block;height:100%;width:0%;border-radius:999px;transition:width .4s}
-  .vs-bar.you i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
-  .vs-bar.claude i{background:linear-gradient(90deg,#7C5CD6,#4A7DD6)}
-  .vs-row .num{width:74px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
   /* native ad (AdSense) */
   .native-ad{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:flex-start;overflow:hidden}
   .bottom-ad{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1.5px solid var(--line);padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;align-items:flex-start;gap:10px;max-height:110px;overflow:hidden}
@@ -601,7 +590,7 @@ if(!window.IS_NATIVE){
   .btn{padding:13px;font-size:15px;transition:transform .12s,box-shadow .12s}
   .btn:active{transform:scale(.97)}
   .btn.primary{background:linear-gradient(160deg,#FF8A5C,#FF5A5A);box-shadow:0 10px 20px rgba(255,90,80,.30)}
-  .vs-card,.store-card,.native-ad{border-radius:22px}
+  .store-card,.native-ad{border-radius:22px}
   .modal{border-radius:26px}
   /* fixed bottom stack: tool dock above the ad banner, always reachable while playing */
   .bottom-stack{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none}
@@ -815,15 +804,8 @@ if(!window.IS_NATIVE){
   .btn.ghost{background:var(--card2);border:1.5px solid var(--line);color:var(--ink)}
   .btn.gold{background:linear-gradient(180deg,#FFD93C,#F0A81C);color:#5C3D00;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px rgba(240,168,28,.32)}
 
-  /* 對決卡與說明卡 */
-  .vs-card,.store-card,.native-ad{background:var(--card-grad);border:1px solid var(--line);border-radius:24px;box-shadow:var(--raise)}
-  .vs-card{padding:18px 20px}
-  .vs-card h3{font-size:17px;font-weight:900;letter-spacing:.02em}
-  .vs-card p{font-size:13px;color:var(--muted);line-height:1.65}
-  .vs-row{font-size:14px}
-  .vs-bar{height:16px}
-  .vs-bar.you i{background:linear-gradient(90deg,#F59E0B,#DE3A63)}
-  .vs-bar.Muse i{background:linear-gradient(90deg,#7C5CD6,#4A7DD6)}
+  /* 說明卡 */
+  .store-card,.native-ad{background:var(--card-grad);border:1px solid var(--line);border-radius:24px;box-shadow:var(--raise)}
   .store-card{padding:16px 20px;font-size:13.5px;color:var(--ink2);line-height:1.75}
   .store-card b{font-size:15px;color:var(--ink)}
   .foot-note{font-size:12.5px;color:var(--muted);line-height:1.9}
@@ -1278,7 +1260,7 @@ if(!window.IS_NATIVE){
   .stage{margin:8px 0 0;border:none;border-radius:0;box-shadow:none;
     height:calc(100dvh - 252px);min-height:400px;background:linear-gradient(180deg,#D99E72,#C98A5E)}
   #play .actions{padding:12px 14px 2px;display:flex;gap:10px}
-  .stats,.zones,.mode-row,.tabs,.action-row,.fun-row,.vs-card,.ad-banner{margin-left:14px;margin-right:14px}
+  .stats,.zones,.mode-row,.tabs,.action-row,.fun-row,.ad-banner{margin-left:14px;margin-right:14px}
   .stats{margin-top:16px}
   .section-label{margin:20px 16px 2px;font-family:"Baloo 2","Noto Sans TC",sans-serif;
     font-size:17px;font-weight:800}
@@ -1295,7 +1277,7 @@ if(!window.IS_NATIVE){
   .cat-head h3{margin:0;font-family:"Baloo 2","Noto Sans TC",sans-serif;font-size:18px;font-weight:800}
   .cat-head small{color:var(--muted);font-size:12px;font-weight:700}
   .cat-section .stats,.cat-section .zones,.cat-section .mode-row,.cat-section .tabs,
-  .cat-section .action-row,.cat-section .fun-row,.cat-section .vs-card,.cat-section .ad-banner{
+  .cat-section .action-row,.cat-section .fun-row,.cat-section .ad-banner{
     margin-left:0;margin-right:0}
   .cat-section .stats{margin-top:0}
   .cat-section .zones{margin-top:0}
@@ -1303,7 +1285,6 @@ if(!window.IS_NATIVE){
   .cat-section .mode-row{margin-top:0}
   .cat-section .action-row{margin-top:0}
   .cat-section .fun-row{margin-top:10px}
-  .cat-section .vs-card{margin-top:12px}
   .section-label{display:none}
   @media (prefers-color-scheme: dark){.cat-section{background:rgba(36,28,24,.8)}}
 
@@ -1324,6 +1305,11 @@ if(!window.IS_NATIVE){
 
   /* ===== v5.3 分頁切換：一次只看一區，不長捲動 ===== */
   body[data-view="game"] .cat-section{display:none}
+  /* v5.38 遊戲＋關卡合併：關卡列/進度直接放在遊戲頁舞台下方 */
+  #levelBox{margin:14px 14px 0}
+  body:not([data-view="game"]) #levelBox{display:none}
+  #levelBox .mode-row{margin:0}
+  #levelBox .mode-cards{margin-top:10px}
   body:not([data-view="game"]) #play{display:none}
   /* v5.9 修玩法頁空白：nth-of-type 會把 #play(SECTION.card) 算進去，
      玩法區永遠被藏；分頁顯示只靠 .view-off 控制 */
@@ -1588,6 +1574,10 @@ if(!window.IS_NATIVE){
   /* v5.37 商城專屬介面：分類/排序/總覽 */
   #proOverlay .modal{max-width:580px;text-align:left}
   #proOverlay h2,#proOverlay .big{text-align:center}
+  /* v5.38 商城專屬分頁：商城介面嵌入分頁，不再是彈窗 */
+  #proOverlay.shop-embedded{position:static;display:block;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;overflow:visible;z-index:auto}
+  #proOverlay.shop-embedded .modal{max-width:none;box-shadow:none;border:none;background:transparent;padding:0}
+  #proOverlay.shop-embedded .close-x,#proOverlay.shop-embedded [data-close="proOverlay"]{display:none}
   .shop-cats{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 8px}
   .shop-cat{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
   .shop-cat small{opacity:.65;font-weight:800}
@@ -1741,6 +1731,7 @@ if(!window.IS_NATIVE){
     <div class="stat"><span>金幣 COINS</span><b>🪙 <span id="coins">0</span><small id="doubleBadge">收益 x2</small></b></div>
     <div class="stat"><span>鑽石 DIAMOND</span><b>💎 <span id="cash">0</span><small id="vipBadge">👑 VIP</small></b></div>
   </div>
+  <button class="btn ghost" id="leaderBtn" style="width:100%;margin-top:10px">🏆 個人最佳・聯賽</button>
 
   <!-- Top banner — AdSense -->
   <div class="ad-banner" role="complementary" aria-label="廣告">
@@ -1787,24 +1778,15 @@ if(!window.IS_NATIVE){
     <button class="act" id="dailyBtn"><span class="dot"></span><span class="ic">📅</span>每日任務</button>
     <button class="act" id="collectionBtn"><span class="ic">🏆</span>收藏圖鑑</button>
     <button class="act" id="shareBtn"><span class="ic">📤</span>分享成績</button>
-    <button class="act pro" id="proBtn"><span class="ic">🛒</span>商店</button>
+    <button class="act pro" id="proBtn"><span class="ic">🛒</span>商城</button>
   </div>
   <div class="fun-row">
     <button class="fun hot" id="wheelBtn"><span class="ic">🎡</span>幸運轉盤<small>免費轉一次</small></button>
-    <button class="fun" id="friendBtn"><span class="ic">⚔️</span>好友挑戰<small>挑戰碼對決</small></button>
+    <button class="fun" id="friendBtn"><span class="ic">🎯</span>好友挑戰<small>挑戰碼比高分</small></button>
     <button class="fun" id="eventBtn"><span class="ic">🎉</span>限時活動<small>今日限定獎勵</small></button>
     <button class="fun" id="noAdsBtn"><span class="ic">🚫</span>永久去廣告<small>首週特價 NT$90</small></button>
   </div>
 
-  <!-- You vs Muse -->
-  <section class="vs-card">
-    <h3>⚔️ 你 vs Muse 跨主題對決</h3>
-    <p>三個主題區賺到的金幣都算數，先集滿 300 幣贏一局，勝者獎勵 100 幣。</p>
-    <div class="vs-row"><span class="who">🙋 你</span><div class="vs-bar you"><i id="vsYouBar"></i></div><span class="num"><span id="vsYou">0</span> / 300</span></div>
-    <div class="vs-row"><span class="who">🤖 Muse</span><div class="vs-bar Muse"><i id="vsClaudeBar"></i></div><span class="num"><span id="vsClaude">0</span> / 300</span></div>
-    <p style="margin-top:8px" id="vsWins">勝場 — 你 0：0 Muse</p>
-    <button class="btn ghost" id="leaderBtn" style="width:100%;margin-top:10px">🏆 排行榜・聯賽・個人最佳</button>
-  </section>
 
   <!-- Native / in-feed — AdSense -->
   <div class="native-ad" role="complementary" aria-label="廣告">
@@ -1817,7 +1799,7 @@ if(!window.IS_NATIVE){
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.37 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.38 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -1882,7 +1864,7 @@ if(!window.IS_NATIVE){
   <div class="modal">
     <button class="close-x" data-close="levelOverlay">✕</button>
     <h2>🗺️ 闖關地圖</h2>
-    <p>全部關卡開放、隨便挑著玩，不用一關一關解鎖。每關計時清乾淨拚 3 星；卡關時解鎖工具就能過關。</p>
+    <p>闖關解鎖：通關才開下一關，已通關的關卡可重玩拚 3 星。每關計時清乾淨；卡關時解鎖工具就能過關。</p>
     <div id="levelMap"></div>
   </div>
 </div>
@@ -1922,19 +1904,24 @@ if(!window.IS_NATIVE){
       <div id="dailyBest"></div>
       <p class="best-note" id="dailyBestNote"></p>
     </div>
-    <button class="btn ghost" id="dailyLeaderBtn" style="width:100%;margin-top:10px">🏆 查看排行榜（你 vs Muse）</button>
+    <button class="btn ghost" id="dailyLeaderBtn" style="width:100%;margin-top:10px">🏆 查看個人最佳與聯賽</button>
     <button class="chest-btn" id="chestBtn">🎁 開啟每日寶箱</button>
   </div>
 </div>
 
-<!-- Leaderboard + personal best -->
+<!-- Personal best + league (+ real leaderboard when backend configured) -->
 <div class="overlay" id="leaderOverlay">
   <div class="modal">
     <button class="close-x" data-close="leaderOverlay">✕</button>
-    <h2>🏆 排行榜與聯賽</h2>
-    <p>你 vs Muse 跨主題總分對決 — 三個主題區賺到的金幣都算數，先集滿 300 幣贏一局。</p>
-    <div id="rankList"></div>
-    <p id="rankGap" style="margin-top:10px"></p>
+    <h2>🏆 個人最佳與聯賽</h2>
+    <p id="leaderSummary"></p>
+    <div id="realLeaderBox" style="display:none">
+      <h3 style="margin:12px 0 6px">🌍 全球排行榜（總分）</h3>
+      <div id="rankList"></div>
+      <p id="rankStatus" style="margin-top:8px;font-size:12.5px;font-weight:800;color:var(--muted)"></p>
+      <input class="code-input" id="leaderName" maxlength="12" placeholder="排行榜暱稱（最多 12 字）" autocomplete="off"/>
+      <button class="btn gold" id="leaderSubmitBtn" style="width:100%">📤 上傳我的總分到排行榜</button>
+    </div>
     <div class="best-box">
       <h3>⏱ 計時挑戰個人最佳</h3>
       <div id="leaderBest"></div>
@@ -2095,7 +2082,7 @@ if(!window.IS_NATIVE){
         <h3>不需註冊帳號</h3>
         <p>本遊戲不需要註冊帳號，也不蒐集你的姓名、電子郵件、電話或精確位置。</p>
         <h3>遊戲進度只存在你的裝置上</h3>
-        <p>遊戲分數、關卡星星、收藏、成就、對決與排行榜進度、金幣、鑽石與每日任務狀態，只儲存在你裝置本機的 localStorage 裡，不會傳送到伺服器；本遊戲沒有後端伺服器。清除瀏覽器網站資料或移除 App，就會一併刪除這些本機進度。</p>
+        <p>遊戲分數、關卡星星、收藏、成就、聯賽與個人最佳進度、金幣、鑽石與每日任務狀態，只儲存在你裝置本機的 localStorage 裡，不會傳送到伺服器；本遊戲沒有後端伺服器。清除瀏覽器網站資料或移除 App，就會一併刪除這些本機進度。</p>
         <h3>廣告（網頁版 AdSense／App 版 AdMob）</h3>
         <p>網頁版使用 Google AdSense 顯示廣告；Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。</p>
         <p>App 版（iOS / Android）將使用 Google AdMob 顯示廣告，包含橫幅、插頁與獎勵廣告。Google / AdMob 可能蒐集裝置識別碼、廣告 ID、概略位置等資訊，用於投放與衡量廣告。</p>
@@ -2151,10 +2138,10 @@ var SPA_GAMES=['pimple','hair','tartar','soap','paste','ear','nail'];
 var levelProgress={};
 SPA_GAMES.forEach(function(k){ levelProgress[k]={level:1,max:1,stars:{}}; });
 function progOf(key){ if(!levelProgress[key])levelProgress[key]={level:1,max:1,stars:{}}; return levelProgress[key]; }
-function syncLevelFromMode(key){ var pr=progOf(key); level=pr.level; maxLevelReached=pr.max; stars=pr.stars; }
+function syncLevelFromMode(key){ var pr=progOf(key); pr.level=Math.max(1,Math.min(pr.level,pr.max)); level=pr.level; maxLevelReached=pr.max; stars=pr.stars; }
 function persistCurrentLevel(){
   if(SPA_GAMES.indexOf(current)<0||dailyOverride||friendChallenge)return;
-  var pr=progOf(current); pr.level=level; pr.max=Math.max(pr.max,maxLevelReached,level); pr.stars=stars;
+  var pr=progOf(current); pr.max=Math.max(pr.max,maxLevelReached); pr.level=Math.max(1,Math.min(level,pr.max)); pr.stars=stars; /* v5.38 闖關解鎖：max 只由通關推進，跳關/挑戰碼不解鎖 */
 }
 function totalLevelProgress(){ var m=1; SPA_GAMES.forEach(function(k){ m=Math.max(m,progOf(k).max); }); return m; }
 function totalStars(){ var n=0; SPA_GAMES.forEach(function(k){ var st=progOf(k).stars; Object.keys(st).forEach(function(l){n+=st[l]||0;}); }); return n; }
@@ -2186,8 +2173,7 @@ var COIN_SHOP_ITEMS=[
   {id:'doubleCard',icon:'⏰',tag:'熱賣',name:'雙倍金幣卡',desc:'啟用後 30 分鐘，所有遊戲金幣收益 x2；重複買會延長效期。',price:200,kind:'double'},
   {id:'clearBomb',icon:'💣',tag:'救命',name:'一鍵清屏炸彈',desc:'挑戰快來不及就按下去，剩餘目標全部清掉，直接過關。',price:150,kind:'bomb'}
 ];
-var stats={pops:0,blackheads:0,plucks:0,tartar:0,bubbles:0,slimePokes:0,spinnerTurns:0,squishes:0,keyPresses:0,switchFlips:0,springPulls:0,comboMax:0,levelsCleared:0,chestOpened:0,vsWins:0,challengeCleared:0,challengeWins:0,soaps:0,pastes:0,wax:0,nails:0,wheelSpins:0,adCoins:0,toolsBought:0,friendWins:0,eventClaims:0,shares:0};
-var vs={you:0,Muse:0,youWins:0,claudeWins:0,target:300};
+var stats={pops:0,blackheads:0,plucks:0,tartar:0,bubbles:0,slimePokes:0,spinnerTurns:0,squishes:0,keyPresses:0,switchFlips:0,springPulls:0,comboMax:0,levelsCleared:0,chestOpened:0,challengeCleared:0,challengeWins:0,soaps:0,pastes:0,wax:0,nails:0,wheelSpins:0,adCoins:0,toolsBought:0,friendWins:0,eventClaims:0,shares:0};
 var timerId=null, timeLeft=0, timeTotal=0, comboDecayId=null;
 var dailyOverride=null, dailyChallengeDone=false, loginClaimed=false, chestClaimed=false;
 var bestChallenge={}; /* personal best seconds-left per game, this session */
@@ -2247,7 +2233,6 @@ var ACHIEVEMENTS=[
   {id:'a7',icon:'🏔️',name:'闖關高手',desc:'通過第 10 關',check:function(){return stats.levelsCleared>=10}},
   {id:'a8',icon:'👑',name:'舒壓之王',desc:'任一玩法通過第 60 關',check:function(){return totalLevelProgress()>=60&&stats.levelsCleared>=60}},
   {id:'a9',icon:'🎁',name:'寶箱獵人',desc:'開啟每日寶箱',check:function(){return stats.chestOpened>=1}},
-  {id:'a10',icon:'⚔️',name:'擊敗 Muse',desc:'贏下一次跨主題對決',check:function(){return stats.vsWins>=1}},
   {id:'a11',icon:'🧸',name:'玩具收藏家',desc:'新玩具累計玩 40 下（紓壓球／按鍵盤／開關盒／彩虹彈簧）',check:function(){return stats.squishes+stats.keyPresses+stats.switchFlips+stats.springPulls>=40}},
   {id:'a12',icon:'🧼',name:'切皂高手',desc:'切開 20 片肥皂',check:function(){return stats.soaps>=20}},
   {id:'a13',icon:'🪥',name:'牙膏大師',desc:'擠出 20 坨牙膏',check:function(){return stats.pastes>=20}},
@@ -2256,7 +2241,7 @@ var ACHIEVEMENTS=[
   {id:'a16',icon:'🎡',name:'幸運兒',desc:'轉動幸運轉盤 3 次',check:function(){return stats.wheelSpins>=3}},
   {id:'a17',icon:'🛠️',name:'工具收藏家',desc:'用金幣購買 1 件工具',check:function(){return stats.toolsBought>=1}},
   {id:'a18',icon:'🎬',name:'獎勵達人',desc:'看贊助訊息／獎勵廣告賺金幣 3 次',check:function(){return stats.adCoins>=3}},
-  {id:'a19',icon:'⚔️',name:'好友剋星',desc:'贏下一次好友挑戰',check:function(){return stats.friendWins>=1}},
+  {id:'a19',icon:'🎯',name:'好友剋星',desc:'贏下一次好友挑戰',check:function(){return stats.friendWins>=1}},
   {id:'a20',icon:'🎉',name:'活動玩家',desc:'領取一次限時活動獎勵',check:function(){return stats.eventClaims>=1}}
 ];
 var earnedAch={};
@@ -2443,8 +2428,8 @@ function addVipPoints(n,why){
 }
 function addCoins(n,quiet,raw){
   if(n>0&&!raw)n=earnCoins(n);
-  coins+=n; if(n>0){ vs.you+=n; }
-  refreshStats(); refreshVs();
+  coins+=n;
+  refreshStats();
   if(!quiet&&n>0) sndCoin();
   saveGame();
 }
@@ -2467,21 +2452,6 @@ function payBreakdownText(price){
   if(cashUsed>0)parts.push('💎 '+cashUsed+' 鑽石');
   if(coinUsed>0)parts.push('🪙 '+coinUsed+' 金幣');
   return parts.join('＋')||('🪙 '+price+' 金幣');
-}
-function refreshVs(){
-  $('vsYou').textContent=Math.min(vs.you,vs.target);
-  $('vsClaude').textContent=Math.min(vs.Muse,vs.target);
-  $('vsYouBar').style.width=Math.min(100,vs.you/vs.target*100)+'%';
-  $('vsClaudeBar').style.width=Math.min(100,vs.Muse/vs.target*100)+'%';
-  $('vsWins').textContent='勝場 — 你 '+vs.youWins+'：'+vs.claudeWins+' Muse';
-  if($('leaderOverlay').classList.contains('show')) renderLeaderboard();
-  if(vs.you>=vs.target){ vs.youWins++; stats.vsWins++; vs.you=0; vs.Muse=0; showToast('⚔️ 你贏下對決！獎勵 100 幣'); coins+=earnCoins(100); refreshStats(); refreshVs(); checkAchievements(); saveGame(); }
-  else if(vs.Muse>=vs.target){ vs.claudeWins++; vs.you=0; vs.Muse=0; showToast('🤖 Muse 先集滿 300 幣，這局他贏了，再來！'); refreshVs(); saveGame(); }
-}
-function claudeProgress(){ /* rival earns as you play, across all zones */
-  var r=Math.random();
-  if(r<.42) vs.Muse+=1; else if(r<.52) vs.Muse+=2;
-  refreshVs();
 }
 function checkAchievements(){
   var changed=false;
@@ -2519,34 +2489,97 @@ function refreshBestLabel(){
     ? '⏱ 個人最佳（'+GAMES[current].title+'）：<b>尚未留下紀錄</b>，清完這一關就是你的第一筆'
     : '⏱ 個人最佳（'+GAMES[current].title+'）：<b>最佳剩餘 '+best+' 秒</b>，拚更快清完刷新紀錄';
 }
+/* v5.38 真排行榜（Firebase Spark 免費版 / Firestore REST，不需 SDK）：
+   填入 apiKey + projectId 即啟用；未填時只顯示個人最佳，不放假排名。
+   設定步驟見 DEV_LOG v5.38（建 Firebase 專案、啟用 Firestore+匿名登入、貼安全規則）。 */
+var LEADERBOARD_CONFIG={apiKey:'',projectId:''};
+function leaderboardReady(){ return !!(LEADERBOARD_CONFIG.apiKey&&LEADERBOARD_CONFIG.projectId); }
 function renderLeaderboard(){
-  var entries=[
-    {who:'🙋 你',coins:vs.you,wins:vs.youWins},
-    {who:'🤖 Muse',coins:vs.Muse,wins:vs.claudeWins}
-  ].sort(function(a,b){ return (b.coins-a.coins)||(b.wins-a.wins); });
-  var tied=entries[0].coins===entries[1].coins&&entries[0].wins===entries[1].wins;
-  var list=$('rankList'); list.innerHTML='';
-  entries.forEach(function(e,i){
-    var rank=tied?1:i+1;
-    var row=document.createElement('div');
-    row.className='rank-row'+(rank===1?' first':'');
-    row.innerHTML='<span class="rank-medal">'+(rank===1?'🥇':'🥈')+'</span>'+
-      '<div class="rank-info"><b>第 '+rank+' 名 · '+e.who+'</b><small>勝場 '+e.wins+' · 距離 300 幣還差 '+Math.max(0,vs.target-e.coins)+' 幣</small></div>'+
-      '<div class="rank-num">'+Math.min(e.coins,vs.target)+'<small>/ '+vs.target+' 幣</small></div>';
-    list.appendChild(row);
-  });
-  var diff=vs.you-vs.Muse;
-  $('rankGap').textContent=diff>0
-    ? '你目前領先 Muse '+diff+' 幣，先集滿 300 幣就贏下這一局（獎勵 100 幣）！'
-    : diff<0
-      ? '你目前落後 Muse '+(-diff)+' 幣 — 去三個主題區賺金幣追回來，先集滿 300 幣贏一局。'
-      : '目前並列！先集滿 300 幣的一方贏下這一局（獎勵 100 幣）。';
+  var sum=$('leaderSummary');
+  if(sum)sum.textContent='目前總分 '+score.toLocaleString()+' · 最高連擊 '+stats.comboMax+' · 完成關卡 '+stats.levelsCleared+'。依總分晉升聯賽、刷新各玩法個人最佳，紀錄保存在這台裝置上。';
   renderBestInto('leaderBest','leaderBestNote');
   if(typeof renderLeague==='function')renderLeague();
+  var box=$('realLeaderBox');
+  if(box)box.style.display=leaderboardReady()?'':'none';
+  if(leaderboardReady()){
+    var inp=$('leaderName'); if(inp&&!inp.value)inp.value=localStorage.getItem('leaderName')||'';
+    fetchRealLeaderboard();
+  }
+}
+function lbAuth(){
+  var cached=null;
+  try{ cached=JSON.parse(localStorage.getItem('lbAuth')||'null'); }catch(e){}
+  if(cached&&cached.idToken&&cached.exp>Date.now()+60000)return Promise.resolve(cached);
+  var refresh=cached&&cached.refreshToken;
+  var url=refresh
+    ? 'https://securetoken.googleapis.com/v1/token?key='+LEADERBOARD_CONFIG.apiKey
+    : 'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+LEADERBOARD_CONFIG.apiKey;
+  var body=refresh?{grant_type:'refresh_token',refresh_token:refresh}:{returnSecureToken:true};
+  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){ if(!r.ok)throw new Error('auth '+r.status); return r.json(); })
+    .then(function(d){
+      var a={uid:d.localId||d.user_id,idToken:d.idToken||d.id_token,refreshToken:d.refreshToken||d.refresh_token,
+             exp:Date.now()+(parseInt(d.expiresIn||d.expires_in||'3600',10)*1000)};
+      try{ localStorage.setItem('lbAuth',JSON.stringify(a)); }catch(e){}
+      return a;
+    });
+}
+function lbDocUrl(uid){
+  return 'https://firestore.googleapis.com/v1/projects/'+LEADERBOARD_CONFIG.projectId+
+    '/databases/(default)/documents/leaderboard/'+encodeURIComponent(uid);
+}
+function fetchRealLeaderboard(){
+  var list=$('rankList'), st=$('rankStatus'); if(!list)return;
+  if(st)st.textContent='載入排行榜中…';
+  fetch('https://firestore.googleapis.com/v1/projects/'+LEADERBOARD_CONFIG.projectId+'/databases/(default)/documents:runQuery',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({structuredQuery:{from:[{collectionId:'leaderboard'}],
+      orderBy:[{field:{fieldPath:'score'},direction:'DESCENDING'}],limit:50}})
+  }).then(function(r){ if(!r.ok)throw new Error('query '+r.status); return r.json(); })
+  .then(function(rows){
+    list.innerHTML='';
+    var n=0;
+    (rows||[]).forEach(function(row){
+      if(!row.document)return; n++;
+      var f=row.document.fields||{};
+      var name=(f.name&&f.name.stringValue)||'匿名玩家';
+      var sc=parseInt((f.score&&f.score.integerValue)||'0',10);
+      var div=document.createElement('div'); div.className='rank-row'+(n===1?' first':'');
+      div.innerHTML='<span class="rank-medal">'+(n===1?'🥇':n===2?'🥈':n===3?'🥉':n)+'</span>'+
+        '<div class="rank-info"><b></b><small>總分排行榜</small></div>'+
+        '<div class="rank-num">'+sc.toLocaleString()+'<small>分</small></div>';
+      div.querySelector('b').textContent=name;
+      list.appendChild(div);
+    });
+    if(st)st.textContent=n?('共 '+n+' 位玩家上榜'):'還沒有人上榜，成為第一個！';
+  }).catch(function(){ if(st)st.textContent='排行榜載入失敗，稍後再試。'; });
+}
+function submitRealLeaderboard(){
+  var inp=$('leaderName'), st=$('rankStatus');
+  var name=((inp&&inp.value)||'').trim().slice(0,12);
+  if(!name){ showToast('先輸入排行榜暱稱'); if(inp)inp.focus(); return; }
+  try{ localStorage.setItem('leaderName',name); }catch(e){}
+  if(st)st.textContent='上傳中…';
+  lbAuth().then(function(a){
+    return fetch(lbDocUrl(a.uid)+'?updateMask.fieldPaths=name&updateMask.fieldPaths=score&updateMask.fieldPaths=stars&updateMask.fieldPaths=combo&updateMask.fieldPaths=updated',{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+a.idToken},
+      body:JSON.stringify({fields:{
+        name:{stringValue:name},
+        score:{integerValue:String(Math.max(0,Math.floor(score)))},
+        stars:{integerValue:String(totalStars())},
+        combo:{integerValue:String(stats.comboMax||0)},
+        updated:{timestampValue:new Date().toISOString()}
+      }})
+    });
+  }).then(function(r){ if(!r.ok)throw new Error('write '+r.status); return r.json(); })
+  .then(function(){ showToast('🏆 已上傳排行榜！'); fetchRealLeaderboard(); })
+  .catch(function(){ if(st)st.textContent='上傳失敗，稍後再試。'; });
 }
 function openLeaderboard(){ renderLeaderboard(); openOverlay('leaderOverlay'); }
 $('leaderBtn').addEventListener('click',openLeaderboard);
 $('dailyLeaderBtn').addEventListener('click',openLeaderboard);
+$('leaderSubmitBtn').addEventListener('click',submitRealLeaderboard);
 $('leaderChallengeBtn').addEventListener('click',function(){
   closeOverlay('leaderOverlay'); closeOverlay('dailyOverlay');
   dailyOverride=null;
@@ -2987,7 +3020,7 @@ $('toolAdBtn').addEventListener('click',function(){
   showRewardedAd(function(){ trialTools[t.id]=true; selectedTool=t.id; renderTools(); saveGame(); collapseDock(); showToast('🛠️ '+t.name+' 試用中（本局有效，過關或失敗後到期）'); },
     function(){ openToolLock(t); });
 });
-$('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay'); renderShopState(); setShopTab('cash'); openOverlay('proOverlay'); });
+$('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay'); openShop('cash'); });
 
 /* ================= Levels, timer, win/fail ================= */
 function chapterOf(lv){ for(var i=0;i<CHAPTERS.length;i++){ if(lv>=CHAPTERS[i].from&&lv<=CHAPTERS[i].to) return CHAPTERS[i]; } return CHAPTERS[CHAPTERS.length-1]; }
@@ -3587,7 +3620,7 @@ function doPop(el){
       setTimeout(function(){res.remove();},320);
     });
     addScore(el._pts,cx,cy-12);
-    stats.pops++; addCoins(el._golden?10:(el._pts>=30?2:1),true); claudeProgress();
+    stats.pops++; addCoins(el._golden?10:(el._pts>=30?2:1),true);
     var m=document.createElement('div'); m.className='mark'; m.style.left=el.style.left; m.style.top=el.style.top; stage.appendChild(m);
     cleared++; updateProgress(); setTimeout(function(){el.remove()},500);
     if(toolPower()>=4){ /* cotton pad: area clear */
@@ -3828,7 +3861,7 @@ function clearBlackhead(el){
     setTimeout(function(){wb2.remove()},2600);
     grimace(450); playCry(); camPush(); sndTool(curToolId(),'clear'); /* v5.6 粉刺也痛叫，痛臉較短不過誇張 */
     addScore(el._deep?20:10,cx,cy-8);
-    stats.blackheads++; addCoins(el._deep?2:1,true); claudeProgress();
+    stats.blackheads++; addCoins(el._deep?2:1,true);
     cleared++; updateProgress(); setTimeout(function(){el.remove()},980); /* 栓體拉長拔出停留再消失 */
     if(toolPower()>=4){
       areaClear(cx,cy,areaRadius(85),'.bh:not(.out)',function(other){
@@ -3943,7 +3976,7 @@ function pluckHair(el){
     var hole=document.createElement('div'); hole.className='hair-root-dot'; hole.style.left=el._lx+'%'; hole.style.top=el._ly+'%'; stage.appendChild(hole);
     setTimeout(function(){hole.remove()},2600);
     addScore(el._thick?20:10,cx,el.offsetTop-14);
-    stats.plucks++; addCoins(1,true); claudeProgress();
+    stats.plucks++; addCoins(1,true);
     cleared++; updateProgress(); setTimeout(function(){el.remove()},620);
     if(toolPower()>=4){
       areaClear(cx,el.offsetTop,areaRadius(80),'.hair:not(.plucked)',function(other){
@@ -4106,7 +4139,7 @@ function buildTartar(){
         c.classList.add('done');
         var cx=c.offsetLeft, cy=c.offsetTop;
         sndChunk(); vib([14,26,36]); addScore(25,cx,cy-10);
-        stats.tartar++; addCoins(2,true); claudeProgress();
+        stats.tartar++; addCoins(2,true);
         cleared++; updateProgress();
         var _st=stage.querySelector('.teeth-stain'); if(_st)_st.style.opacity=(1-(total?cleared/total:0)*.98).toFixed(2); /* 清越多牙越白，洗完對比強烈 */
         c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,30%) scale(.6) rotate(40deg)',opacity:0}],{duration:460,easing:'cubic-bezier(.3,.6,.4,1)'});
@@ -4174,7 +4207,7 @@ function clearFxTarget(el,statKey,basePts,coinN,snd){
   if(snd)snd();
   burst(cx,cy,el._golden?14:6,el._golden?'#FFD93C':undefined);
   addScore(el._golden?100:basePts,cx,cy-12);
-  stats[statKey]++; addCoins(el._golden?5:coinN,true); claudeProgress();
+  stats[statKey]++; addCoins(el._golden?5:coinN,true);
   cleared++; updateProgress();
   if(_fxReveal)_fxReveal();
   setTimeout(function(){ if(el.parentNode)el.remove(); },460);
@@ -4286,7 +4319,7 @@ function buildPaste(){
       var golden=el._golden;
       sndSquish(golden); vib(golden?16:9);
       addScore(golden?50:12,el.offsetLeft,el.offsetTop-14);
-      stats.pastes++; addCoins(golden?3:1,true); claudeProgress();
+      stats.pastes++; addCoins(golden?3:1,true);
       cleared++; updateProgress(); paintPct(0);
     }
     if(cleared<total)requestAnimationFrame(loop); else {strand.style.opacity='0';dent.style.opacity='0';}
@@ -4351,7 +4384,7 @@ function buildEar(){
         el.style.transform=el._baseT+' translate(-14px,-52px) scale(1.18) rotate(18deg)';
         sndSqueeze(); vib(12);
         addScore(el._golden?100:(el._deep?20:12),el.offsetLeft,el.offsetTop-12);
-        stats.wax++; addCoins(el._golden?5:1,true); claudeProgress();
+        stats.wax++; addCoins(el._golden?5:1,true);
         cleared++; updateProgress();
         lastClearedSpot=idx; delete activeSpots[idx];
         setTimeout(function(){el.remove();},430);
@@ -4450,7 +4483,7 @@ function buildNail(){
           if(el._short)el._short.classList.add('on');
           sndClip(); vib([10,26,16]);
           addScore(el._golden?100:12,el.offsetLeft,el.offsetTop-10);
-          stats.nails++; addCoins(el._golden?5:1,true); claudeProgress();
+          stats.nails++; addCoins(el._golden?5:1,true);
           cleared++; updateProgress();
           setTimeout(function(){el.remove();maybeNextHand();},520);
         };
@@ -4495,7 +4528,7 @@ function buildBubble(){
         if(b.classList.contains('popped'))return;
         b.classList.add('popped'); b.style.background=''; sndBubble();
         addScore(2); stats.bubbles++; toyHit(); bubblePopped++; cleared=bubblePopped;
-        if(bubblePopped%10===0){ addCoins(1,true); claudeProgress(); }
+        if(bubblePopped%10===0){ addCoins(1,true); }
         $('progLabel').textContent='已捏破 '+bubblePopped+' / '+bubbleTotal+'（第 '+(bubbleSheet+1)+' 張）';
         $('progBar').style.width=Math.round(bubblePopped/bubbleTotal*100)+'%';
         if(bubblePopped>=bubbleTotal){
@@ -4578,7 +4611,7 @@ function buildSpinner(){
     if(turnsDelta>0){
       stats.spinnerTurns+=turnsDelta;
       var milestone=Math.floor(stats.spinnerTurns/50);
-      if(milestone>spinState.lastMilestone){ spinState.lastMilestone=milestone; addCoins(5,true); claudeProgress(); showToast('🌀 累計 '+milestone*50+' 圈！+5 幣'); }
+      if(milestone>spinState.lastMilestone){ spinState.lastMilestone=milestone; addCoins(5,true); showToast('🌀 累計 '+milestone*50+' 圈！+5 幣'); }
     }
     rotor.setAttribute('transform','rotate('+(spinState.angle%360)+' 100 100)');
     var rpm=Math.round(Math.abs(spinState.vel)*10);
@@ -4633,7 +4666,7 @@ function buildSlime(){
     slime.classList.remove('wobble'); void slime.offsetWidth; slime.classList.add('wobble');
     sndSlime();
     stats.slimePokes++; toyHit(); addScore(1);
-    if(stats.slimePokes%15===0){ addCoins(2,true); claudeProgress(); showToast('🟢 史萊姆超滿足！+2 幣'); }
+    if(stats.slimePokes%15===0){ addCoins(2,true); showToast('🟢 史萊姆超滿足！+2 幣'); }
     readout.textContent='戳戳看！已戳 '+stats.slimePokes+' 下';
     $('progBar').style.width=(stats.slimePokes%15)/15*100+'%';
   }
@@ -4659,7 +4692,7 @@ function buildPopit(){
         if(goingIn){
           popitCount++; addScore(2);
           if(popitCount>=36){
-            addCoins(5); sndWin(); claudeProgress();
+            addCoins(5); sndWin();
             showToast('🔴 全部壓完！+5 幣，翻面再來一輪');
             setTimeout(buildPopit,700);
           }
@@ -4705,7 +4738,7 @@ function buildSquish(){
     ball.querySelector('.squish-face').textContent='😌';
     sndSquish(deep);
     stats.squishes++; toyHit(); addScore(deep?3:1);
-    if(stats.squishes%15===0){ addCoins(2,true); claudeProgress(); showToast('🍑 紓壓球超滿足！+2 幣'); }
+    if(stats.squishes%15===0){ addCoins(2,true); showToast('🍑 紓壓球超滿足！+2 幣'); }
     readout.textContent='按住捏下去！已捏 '+stats.squishes+' 下';
     $('progBar').style.width=(stats.squishes%15)/15*100+'%';
   }
@@ -4727,7 +4760,7 @@ function buildKeys(){
       if(k.classList.contains('down'))return;
       k.classList.add('down'); sndKey(i);
       stats.keyPresses++; toyHit(); addScore(1);
-      if(stats.keyPresses%25===0){ addCoins(3,true); claudeProgress(); showToast('⌨️ 喀噠喀噠超療癒！+3 幣'); }
+      if(stats.keyPresses%25===0){ addCoins(3,true); showToast('⌨️ 喀噠喀噠超療癒！+3 幣'); }
       readout.textContent='喀噠喀噠！已按 '+stats.keyPresses+' 下';
       $('progBar').style.width=(stats.keyPresses%25)/25*100+'%';
       setTimeout(function(){ k.classList.remove('down'); },130);
@@ -4764,7 +4797,7 @@ function buildSwitches(){
         readout.textContent='已打開 '+onCount+' / 6 個開關';
         $('progBar').style.width=Math.round(onCount/6*100)+'%';
         if(onCount>=6){
-          addCoins(5); sndWin(); claudeProgress();
+          addCoins(5); sndWin();
           showToast('🎛️ 全部打開！+5 幣，全部關掉再來一輪');
           setTimeout(buildSwitches,800);
         }
@@ -4817,7 +4850,7 @@ function buildSpring(){
     coils.classList.remove('bounce'); void coils.offsetWidth; coils.classList.add('bounce');
     sndBoing(stretch);
     stats.springPulls++; toyHit(); addScore(stretch>.6?3:1);
-    if(stats.springPulls%10===0){ addCoins(3,true); claudeProgress(); showToast('🌈 啵嚶啵嚶！+3 幣'); }
+    if(stats.springPulls%10===0){ addCoins(3,true); showToast('🌈 啵嚶啵嚶！+3 幣'); }
     readout.textContent='按住往下拉！已拉 '+stats.springPulls+' 次';
     $('progBar').style.width=(stats.springPulls%10)/10*100+'%';
     stretch=0;
@@ -4959,7 +4992,7 @@ stage.addEventListener('pointerdown',function(e){
 function renderLevelMap(){
   var mapKey=SPA_GAMES.indexOf(current)>=0?current:'pimple';
   var _h=document.querySelector('#levelOverlay h2'); if(_h)_h.textContent=GAMES[mapKey].icon+' '+GAMES[mapKey].tab+' 闖關地圖';
-  var _p=document.querySelector('#levelOverlay .modal p'); if(_p)_p.textContent='每種玩法關卡獨立進度，互不同步。全部關卡開放隨便挑；工具解鎖看任一玩法的最高關。';
+  var _p=document.querySelector('#levelOverlay .modal p');   if(_p)_p.textContent='每種玩法關卡獨立進度，互不同步。通關才開下一關，已通關可重玩拚星星；工具解鎖看任一玩法的最高關。';
   var map=$('levelMap'); map.innerHTML='';
   CHAPTERS.forEach(function(ch){
     var div=document.createElement('div'); div.className='chapter';
@@ -4969,10 +5002,13 @@ function renderLevelMap(){
       (function(lv){
         var b=document.createElement('button');
         var st=stars[lv]||0;
-        b.className='lvl'+(lv===level?' cur':'')+(isBossLevel(lv)?' boss':'');
-        b.innerHTML=(isBossLevel(lv)?'👑':'')+lv+'<small>'+(st?'★'.repeat(st)+'☆'.repeat(3-st):(isBossLevel(lv)?'Boss':''))+'</small>';
+        var unlocked=lv<=progOf(mapKey).max; /* v5.38 闖關解鎖：未通關前一關不能選 */
+        b.className='lvl'+(lv===level?' cur':'')+(isBossLevel(lv)?' boss':'')+(unlocked?'':' locked');
+        if(!unlocked)b.setAttribute('aria-disabled','true');
+        b.innerHTML=(unlocked?(isBossLevel(lv)?'👑':''):'🔒')+lv+'<small>'+(st?'★'.repeat(st)+'☆'.repeat(3-st):(unlocked?(isBossLevel(lv)?'Boss':''):'未解鎖'))+'</small>';
         b.addEventListener('click',function(){
-          progOf(mapKey).level=lv; progOf(mapKey).max=Math.max(progOf(mapKey).max,lv);
+          if(lv>progOf(mapKey).max){ showToast('🔒 第 '+lv+' 關未解鎖 — 先通關第 '+(lv-1)+' 關'); return; }
+          progOf(mapKey).level=lv; level=lv; /* 同步全域 level，否則 saveGame 的 persist 會把選擇覆寫回去 */
           dailyOverride=null; closeOverlay('levelOverlay'); saveGame();
           if(zone!=='spa') setZone('spa'); else loadGame(current);
           showToast('第 '+lv+' 關 — '+chapterOf(lv).name);
@@ -5247,8 +5283,15 @@ $('rewardClaimBtn').addEventListener('click',function(){
 });
 
 /* ================= Shop (no-ads buyout + coin packs), share, privacy ================= */
-$('proBtn').addEventListener('click',function(){ renderShopState(); openOverlay('proOverlay'); });
-$('noAdsBtn').addEventListener('click',function(){ renderShopState(); openOverlay('proOverlay'); });
+/* v5.38 商城專屬分頁：所有商城入口都切到商城分頁，不再開彈窗 */
+function openShop(tab){
+  renderShopState();
+  if(tab&&typeof setShopTab==='function')setShopTab(tab);
+  var btns=document.querySelectorAll('.cat-nav button');
+  if(btns[3])btns[3].click(); else openOverlay('proOverlay'); /* 商城是第 4 個導航鈕 */
+}
+$('proBtn').addEventListener('click',function(){ openShop(); });
+$('noAdsBtn').addEventListener('click',function(){ openShop('cash'); });
 function shopPurchase(productId){
   if(!IS_NATIVE){ showToast('🛒 請在 App 內購買（iOS / Android 版）'); return; }
   if(window.ShuyaStore&&typeof window.ShuyaStore.purchase==='function'){ window.ShuyaStore.purchase(productId); }
@@ -5563,7 +5606,7 @@ function spawnGoldSparkles(x,y){
 function useClearBomb(){
   if(_bombBusy)return;
   if(zone!=='spa'||total<=0||cleared>=total){ showToast('現在沒有可清的目標'); return; }
-  if(coinShop.bombs<=0){ showToast('💣 沒有清屏炸彈，去商店買一個'); return; }
+  if(coinShop.bombs<=0){ showToast('💣 沒有清屏炸彈，去商城買一個'); return; }
   _bombBusy=true; coinShop.bombs--;
   closeOverlay('failOverlay');
   var wasTimed=(zone==='spa'&&!friendChallenge);
@@ -5579,7 +5622,7 @@ function useClearBomb(){
       if(i<cleared)return;
       el.style.opacity='1'; el.style.transform='translate(-50%,-50%) scale(1,1)';
       addScore(el._golden?50:12,el.offsetLeft,el.offsetTop-14);
-      stats.pastes++; addCoins(el._golden?3:1,true); claudeProgress();
+      stats.pastes++; addCoins(el._golden?3:1,true);
     });
     cleared=total; updateProgress();
     var pct=stage.querySelector('.paste-pct'); if(pct)pct.textContent='擠牙膏 100%';
@@ -5621,7 +5664,7 @@ stage.addEventListener('pointerdown',function(e){
   var px=(e.clientX-r.left)/Math.max(.1,_view.s), py=(e.clientY-r.top)/Math.max(.1,_view.s);
   spawnGoldSparkles(px,py); spawnEmojiPop(px,py);
 });
-setInterval(function(){ refreshStats(); if($('proOverlay').classList.contains('show')&&_shopTab==='coin')renderCoinShop(); },30000);
+setInterval(function(){ refreshStats(); if(document.body.getAttribute('data-view')==='shop'&&_shopTab==='coin')renderCoinShop(); },30000);
 
 function renderVipPanel(){
   var el=$('vipPanel'); if(!el)return;
@@ -5641,6 +5684,7 @@ function renderVipPanel(){
 }
 function renderShopState(){
   renderVipPanel();
+  renderShopCats(); sortShopPacks(); /* v5.38 商城分頁切入也要有分類/排序 */
   renderCoinShop();
   var owned=false;
   try{ owned=localStorage.getItem('noAdsOwned')==='1'; }catch(e){}
@@ -5975,7 +6019,7 @@ function saveGame(){
       unlockedTools:unlockedTools, unlockedSkins:unlockedSkins, unlockedToys:unlockedToys,
       selectedSkin:selectedSkin, selectedSpin:selectedSpin, selectedSlime:selectedSlime,
       selectedTool:selectedTool, coinShop:coinShop,
-      vs:vs, bestChallenge:bestChallenge,
+      bestChallenge:bestChallenge,
       earnedAch:earnedAch, claimedLeague:claimedLeague,
       loginClaimed:loginClaimed, chestClaimed:chestClaimed,
       dailyChallengeDone:dailyChallengeDone,
@@ -6015,8 +6059,8 @@ function loadSave(){
     if(isObj(data.levelProgress)){
       SPA_GAMES.forEach(function(k){
         var pr=data.levelProgress[k]; if(!isObj(pr))return;
-        var lv=Math.max(1,Math.min(MAX_LEVEL,Math.floor(saveNum(pr.level,1))||1));
-        var mx=Math.max(lv,Math.min(MAX_LEVEL,Math.floor(saveNum(pr.max,lv))||lv));
+        var mx=Math.max(1,Math.min(MAX_LEVEL,Math.floor(saveNum(pr.max,1))||1));
+        var lv=Math.max(1,Math.min(mx,Math.floor(saveNum(pr.level,1))||1)); /* v5.38 目前關卡不得超過已解鎖 */
         var st={};
         if(isObj(pr.stars))Object.keys(pr.stars).forEach(function(l){ var n=parseInt(l,10),v=Math.floor(saveNum(pr.stars[l],0)); if(n>=1&&n<=MAX_LEVEL&&v>=1)st[n]=Math.min(3,v); });
         levelProgress[k]={level:lv,max:mx,stars:st};
@@ -6051,13 +6095,6 @@ function loadSave(){
       coinShop.passUntil=Math.max(0,Number(data.coinShop.passUntil)||0);
       coinShop.passBase=Math.max(0,Math.floor(saveNum(data.coinShop.passBase,0)));
       coinShop.passClaimed=Math.max(0,Math.min(10,Math.floor(saveNum(data.coinShop.passClaimed,0))));
-    }
-    if(isObj(data.vs)){
-      vs.you=Math.floor(saveNum(data.vs.you,0));
-      vs.Muse=Math.floor(saveNum(data.vs.Muse,0));
-      vs.youWins=Math.floor(saveNum(data.vs.youWins,0));
-      vs.claudeWins=Math.floor(saveNum(data.vs.claudeWins,0));
-      vs.target=300;
     }
     bestChallenge={};
     if(isObj(data.bestChallenge)){
@@ -6136,7 +6173,7 @@ loadSave();
 applyCoinCosmetics();
 applyPlatformLabels();
 $('soundBtn').textContent=soundOn?'🔊':'🔇';
-refreshStats(); refreshVs(); refreshLevelBtn(); refreshDailyDot(); renderLeague();
+refreshStats(); refreshLevelBtn(); refreshDailyDot(); renderLeague();
 loadGame('pimple');
 syncPrivacyRoute();
 
@@ -6428,7 +6465,7 @@ function requestInterstitialAd(){
     if(cs&&$('hudCash'))$('hudCash').textContent=cs.textContent;
   },400);
   var pill=$('hudCashPill');
-  if(pill)pill.addEventListener('click',function(){ var o=$('proOverlay'); if(o)o.classList.add('show'); if(typeof setShopTab==='function')setShopTab('cash'); if(typeof renderShopState==='function')renderShopState(); });
+  if(pill)pill.addEventListener('click',function(){ if(typeof openShop==='function')openShop('cash'); }); /* v5.38 走商城分頁 */
   window.scrollTo(0,0);
 })();
 
@@ -6446,20 +6483,23 @@ function requestInterstitialAd(){
   var zones=$('zones'), modeRow=$('modeRow'), tabs=$('tabs');
   var actions=document.querySelector('.action-row');
   var fun=document.querySelector('.fun-row');
-  var vs=document.querySelector('.vs-card');
+  var shopHolder=document.createElement('div'); shopHolder.id='shopHolder';
+  var leaderBtn=$('leaderBtn');
   var anchor=stats||zones;
   if(!anchor)return;
   var placeholder=document.createElement('div');
   wrap.insertBefore(placeholder,anchor);
   var secs=[
     section('🎮 玩法分區','想玩哪一種', [zones,tabs]),
-    section('🗺️ 關卡','打開直接玩 · 每關計時拚星星', [modeRow]),
     section('🎁 每日與獎勵','任務、轉盤、活動', [actions,fun]),
-    section('⚔️ 對決','跟 Muse 比誰先集滿幣', [vs]),
-    section('📊 我的紀錄','分數、連擊、舒壓值、幣', [stats,ad])
+    section('🛒 商城','儲值 · 工具 · 外觀 · 禮包 · 通行證', [shopHolder]),
+    section('📊 我的紀錄','分數、連擊、舒壓值、幣、個人最佳', [stats,leaderBtn,ad])
   ];
   secs.forEach(function(sec){ wrap.insertBefore(sec,placeholder); });
   placeholder.remove();
+  /* v5.38 商城介面嵌入商城分頁（原彈窗內容整組搬入，功能不變） */
+  var pro=$('proOverlay');
+  if(pro){ pro.classList.add('shop-embedded'); pro.classList.remove('show'); shopHolder.appendChild(pro); }
   /* v5.27 今日推薦：玩法頁下半部原本大片空白，改放每日輪替推薦玩法，給回訪玩家一個今天先玩什麼的理由 */
   try{
     var picks=['pimple','hair','tartar','soap','paste','ear','nail'];
@@ -6472,18 +6512,23 @@ function requestInterstitialAd(){
     card.appendChild(btn);
     secs[0].appendChild(card);
   }catch(e){}
-  /* v5.35 一種模式：關卡頁只放玩法說明卡+闖關進度，不再選模式 */
+  /* v5.38 遊戲＋關卡合併：關卡列、闖關地圖入口、進度都放在遊戲頁 */
   try{
+    var levelBox=document.createElement('div'); levelBox.id='levelBox';
+    var playCard=$('play');
+    if(playCard&&playCard.parentNode)playCard.parentNode.insertBefore(levelBox,playCard.nextSibling);
+    else wrap.appendChild(levelBox);
+    if(modeRow)levelBox.appendChild(modeRow);
     var mc=document.createElement('div'); mc.className='mode-cards';
     var b=document.createElement('button'); b.className='mode-card';
-    b.innerHTML='<span class="mc-ic">🧖</span><span><b>直接玩</b><small>每關計時清乾淨拚星星；擠太久會紅腫、按空扣分，判斷時機放手。卡關可解鎖工具幫你過關，玩具區隨便玩。</small></span><span class="mc-go">開始 ▶</span>';
-    b.addEventListener('click',function(){ var f=document.querySelector('.cat-nav button'); if(f)f.click(); });
+    b.innerHTML='<span class="mc-ic">🗺️</span><span><b>闖關地圖</b><small>通關才開下一關，已通關可重玩拚星星；擠太久會紅腫、按空扣分，卡關可解鎖工具幫你過關。</small></span><span class="mc-go">查看 ▶</span>';
+    b.addEventListener('click',function(){ var lb=$('levelBtn'); if(lb)lb.click(); });
     mc.appendChild(b);
-    secs[1].appendChild(mc);
+    levelBox.appendChild(mc);
     var mp=document.createElement('div'); mp.className='mode-progress'; mp.id='modeProgress';
-    secs[1].appendChild(mp);
+    levelBox.appendChild(mp);
     var upd=function(){ try{
-      var lines=SPA_GAMES.map(function(k){ return GAMES[k].icon+GAMES[k].tab+' 第'+progOf(k).level+'關'; }).join(' · ');
+      var lines=SPA_GAMES.map(function(k){ return GAMES[k].icon+GAMES[k].tab+' 第'+progOf(k).level+'關（已解鎖到第'+progOf(k).max+'關）'; }).join(' · ');
       mp.innerHTML='🏁 各玩法獨立關卡<br><small style="color:#7A5A3A">'+lines+'<br>已集 ⭐ '+totalStars()+' / '+(MAX_LEVEL*3*SPA_GAMES.length)+' · 工具解鎖看最高關（目前第 '+totalLevelProgress()+' 關）</small>';
     }catch(e){} };
     upd(); setInterval(upd,1500);
@@ -6496,10 +6541,9 @@ function requestInterstitialAd(){
   var items=[
     {ic:'🏠',label:'遊戲',target:function(){window.scrollTo({top:0,behavior:'smooth'});}},
     {ic:'🎮',label:'玩法',idx:0},
-    {ic:'🗺️',label:'關卡',idx:1},
-    {ic:'🎁',label:'獎勵',idx:2},
-    {ic:'⚔️',label:'對決',idx:3},
-    {ic:'📊',label:'紀錄',idx:4}
+    {ic:'🎁',label:'獎勵',idx:1},
+    {ic:'🛒',label:'商城',idx:2},
+    {ic:'📊',label:'紀錄',idx:3}
   ];
   var nav=document.createElement('nav'); nav.className='cat-nav';
   nav.setAttribute('aria-label','大方向分類');
@@ -6572,12 +6616,13 @@ function requestInterstitialAd(){
 
 /* v5.3 分頁切換（取代捲動） */
 (function(){
-  var views=['game','play','mode','reward','vs','record'];
+  var views=['game','play','reward','shop','record']; /* v5.38 遊戲＋關卡合併 */
   document.body.setAttribute('data-view','game');
   function show(i){
     document.body.setAttribute('data-view',views[i]);
-    document.querySelectorAll('.overlay').forEach(function(o){o.classList.remove('show');}); /* v5.30 真人試玩:切分頁關彈窗,不然商店蓋住對決頁 */
+    document.querySelectorAll('.overlay').forEach(function(o){o.classList.remove('show');}); /* v5.30 真人試玩:切分頁關彈窗 */
     if(i===0&&window.__flushPendingBuild)window.__flushPendingBuild();
+    if(views[i]==='shop'&&typeof renderShopState==='function')renderShopState(); /* v5.38 商城分頁切入時渲染分類/商品 */
     var secs=document.querySelectorAll('.cat-section');
     secs.forEach(function(sec,j){
       sec.classList.toggle('view-off',i===0||j!==i-1);
