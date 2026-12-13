@@ -1771,6 +1771,23 @@ body{background:linear-gradient(180deg,#241610,#160E0A 60%,#120B08)}
 #levelBox .mode-progress{background:rgba(255,243,228,.06);border:1px solid rgba(255,243,228,.14);
   color:#EAD9C4;box-shadow:none;font-size:12.5px}
 #levelBox .mode-progress small{color:#C9B299!important}
+/* v5.49 選單收納：資訊收進可展開選單，預設乾淨 */
+details.fold{margin-top:10px;background:rgba(255,243,228,.06);border:1px solid rgba(255,243,228,.14);border-radius:16px;padding:10px 14px;color:#EAD9C4;font-weight:800;font-size:13.5px}
+details.fold summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:none}
+
+details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C9B299;font-weight:700}
+.shop-fold{margin:8px 0;background:rgba(255,214,64,.14);border:1px solid rgba(240,168,28,.4);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.shop-fold summary{cursor:pointer;list-style:none;font-weight:900;display:flex;justify-content:space-between}
+.shop-fold summary::-webkit-details-marker{display:none}
+.shop-fold summary::after{content:none}
+
+/* v5.49 說明改 ! 圖示：點 ! 才看備注 */
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;font-weight:900;font-style:normal;opacity:.75;flex:none}
+.coin-info{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--muted);font-weight:900;font-size:14px;line-height:1;cursor:pointer;z-index:2}
+.coin-desc{display:none;font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 8px}
+.coin-item.show-desc .coin-desc{display:block}
 /* 工具 dock：浮動深色玻璃膠囊 */
 .tool-dock-inner{background:rgba(26,16,11,.88);border:1px solid rgba(255,243,228,.20);
   box-shadow:0 10px 28px rgba(0,0,0,.45);border-radius:22px;color:#FFF3E4;
@@ -1929,7 +1946,7 @@ body{background:linear-gradient(180deg,#241610,#160E0A 60%,#120B08)}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.48 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.49 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2070,40 +2087,32 @@ body{background:linear-gradient(180deg,#241610,#160E0A 60%,#120B08)}
     <button class="close-x" data-close="proOverlay">✕</button>
     <div class="big">🛒</div>
     <h2>舒壓商店</h2>
-    <p>🧖 基礎療程全免費，加購才付費。🪙 金幣玩遊戲/看廣告/每日任務賺、💎 鑽石主要靠儲值，看廣告/轉盤有小機率掉 1–3 顆。</p>
     <div class="shop-cats" id="shopCats" role="tablist" aria-label="商城分類"></div>
-    <div class="shop-overview" id="shopOverview"></div>
     <div class="shop-sort" id="shopSort"><span>排序</span>
       <button data-sort="rec" class="on">推薦</button>
       <button data-sort="asc">價格低→高</button>
       <button data-sort="desc">價格高→低</button>
     </div>
-    <div id="adLadderPanel" style="background:linear-gradient(135deg,rgba(255,214,64,.22),rgba(255,150,60,.14));border:1.5px solid rgba(240,168,28,.55);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55"></div>
-    <div class="ad-vs-cash" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:12px;line-height:1.5">
-      <div style="background:rgba(120,180,255,.14);border-radius:12px;padding:8px"><b>🎬 免費慢慢玩</b><br/>看廣告賺金幣・5% 機率掉 1–3💎</div>
-      <div style="background:rgba(255,200,60,.18);border-radius:12px;padding:8px"><b>💎 儲值立刻爽</b><br/>鑽石立刻到手・頂級工具・限定外觀</div>
-    </div>
+    <details class="shop-fold" id="adLadderPanel"></details>
     <div id="coinShopPanel">
-      <div class="coin-shop-head"><div><b>金幣／鑽石好物</b><small id="coinShopStatus">限定外觀買了永久擁有，可隨時裝備切換</small></div><div class="coin-balance">🪙 <span id="coinShopBalance">0</span>　💎 <span id="cashShopBalance">0</span></div></div>
+      <div class="coin-shop-head" style="justify-content:flex-end;padding:8px 14px"><div><small id="coinShopStatus"></small></div><div class="coin-balance">🪙 <span id="coinShopBalance">0</span>　💎 <span id="cashShopBalance">0</span></div></div>
       <div class="coin-shop-grid" id="coinShopGrid"></div>
-      <p class="coin-shop-note">金幣靠玩遊戲、看廣告、每日任務、轉盤賺；💎 鑽石主要靠儲值（廣告/轉盤小機率掉少量）。購買時鑽石優先扣，不夠再扣金幣。</p>
     </div>
     <div id="cashShopPanel" style="display:none">
     <div class="shop-noads">
       <span class="tag">🎉 首週特價</span>
       <b>🚫 永久去廣告</b>
       <span class="price">NT$90</span><span class="was">原價 NT$150</span>
-      <p style="margin:6px 0 10px;font-size:13px">移除橫幅與過關插頁廣告，舒壓不中斷。獎勵廣告保留，想賺金幣時自己決定看不看。</p>
       <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$90</button>
     </div>
-    <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍：每個鑽石包第一次買都 x2 入帳（小/中/大/特大各一次）！</div>
+    <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍 x2</div>
     <div class="shop-coins">
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💎 500 鑽石</span><span class="per">體驗儲值・買得起粉刺棒</span><span class="pr">NT$30</span></button>
-      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💎 1,800 鑽石</span><span class="per">最受歡迎・多送 20%・棉片＋外觀</span><span class="pr">NT$90</span></button>
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💎 4,000 鑽石</span><span class="per">多送 33%・全套工具</span><span class="pr">NT$180</span></button>
-      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins9000"><span class="amt">💎 9,000 鑽石</span><span class="per">最划算・多送 50%・大額首選</span><span class="pr">NT$330</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins500"><span class="amt">💎 500 鑽石</span><span class="pr">NT$30</span></button>
+      <button class="shop-pack best" data-product="org.eu.daizuo.shuya.coins1800"><span class="amt">💎 1,800 鑽石</span><span class="pr">NT$90</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins4000"><span class="amt">💎 4,000 鑽石</span><span class="pr">NT$180</span></button>
+      <button class="shop-pack" data-product="org.eu.daizuo.shuya.coins9000"><span class="amt">💎 9,000 鑽石</span><span class="pr">NT$330</span></button>
     </div>
-    <p class="pro-note" id="shopNote">💎 鑽石主要靠儲值（看廣告 5% 機率掉 1–3 顆、轉盤一格小鑽石，每日/任務給金幣），可買限定外觀、特殊客人、雙倍卡、清屏炸彈與工具，購買時鑽石優先扣、不夠再扣金幣；🪙 金幣靠玩遊戲、看廣告、每日任務、轉盤賺。購買由 App Store / Google Play 處理，本遊戲不經手付款資料；換手機或重裝後可用下方「恢復購買」拿回永久去廣告。</p>
+    <details class="shop-fold"><summary><span>購買說明</span><i class="info-i">!</i></summary><div style="margin-top:6px">💎 鑽石主要靠儲值（廣告 5% 掉 1–3 顆）；🪙 金幣玩遊戲賺。購買由 App Store / Google Play 處理，換手機可用「恢復購買」。</div></details>
     <button class="btn ghost" id="restoreBtn" style="width:100%;margin-top:8px">↩️ 恢復購買</button>
     </div>
     <button class="btn ghost" data-close="proOverlay" style="width:100%;margin-top:8px">之後再說</button>
@@ -5853,14 +5862,14 @@ function renderCoinShop(){
   var bal=$('coinShopBalance'); if(bal)bal.textContent=coins.toLocaleString();
   var cbal=$('cashShopBalance'); if(cbal)cbal.textContent=cash.toLocaleString();
   var st=$('coinShopStatus');
-  if(st)st.textContent=coinDoubleText()||((coinShop.monthUntil>Date.now()&&coinShop.monthLastClaim!==todayStr())?'🗓️ 月卡今日 50 鑽石還沒領！':('限定外觀永久擁有・清屏炸彈持有 '+coinShop.bombs+' 個'));
+  if(st)st.textContent=coinDoubleText()||((coinShop.monthUntil>Date.now()&&coinShop.monthLastClaim!==todayStr())?'🗓️ 月卡今日 50 鑽石還沒領！':'');
   var grid=$('coinShopGrid'); if(!grid)return;
   grid.innerHTML=''; grid.style.display='block';
   var cats=_shopCat==='all'?['tools','look','bundle','pass']:(_shopCat==='topup'?[]:[_shopCat]);
   cats.forEach(function(catId){
     var cat=SHOP_CATS.filter(function(c){return c.id===catId})[0];
     var head=document.createElement('div'); head.className='shop-sec-head'; head.dataset.cat=catId;
-    head.innerHTML='<b>'+cat.icon+' '+cat.name+'</b><small>'+shopCatCount(catId)+' 項 · 價格 '+shopCatPriceRange(catId)+'</small>';
+    head.innerHTML='<b>'+cat.icon+' '+cat.name+'</b>';
     grid.appendChild(head);
     var sec=document.createElement('div'); sec.className='coin-shop-grid'; sec.dataset.cat=catId;
     grid.appendChild(sec);
@@ -5873,8 +5882,9 @@ function renderCoinShop(){
         var card=document.createElement('div');
         card.className='coin-item'+(owned?' owned':'')+(selectedTool===t.id?' equipped':'');
         card.dataset.item='tool-'+t.id; card.dataset.price=t.cost;
-        var state=owned?(selectedTool===t.id?'✅ 使用中':'已永久解鎖'):(locked?('🔒 任一玩法第 '+t.unlockLevel+' 關開放（最高第 '+totalLevelProgress()+' 關）'):(t.cashOnly?'💎 鑽石限定・永久解鎖':'永久解鎖・買斷'));
-        card.innerHTML='<span class="coin-tag">'+(t.tier||'基本')+'</span><span class="coin-icon">'+t.icon+'</span><b>'+t.name+'</b><p>'+t.desc+'</p><span class="coin-state">'+state+'</span>';
+        var state=owned?(selectedTool===t.id?'✅ 使用中':'已擁有'):(locked?('🔒 第 '+t.unlockLevel+' 關'):(t.cashOnly?'💎 限定':''));
+        card.innerHTML='<button class="coin-info" aria-label="說明">!</button><span class="coin-tag">'+(t.tier||'基本')+'</span><span class="coin-icon">'+t.icon+'</span><b>'+t.name+'</b><p class="coin-desc">'+t.desc+'</p>'+(state?'<span class="coin-state">'+state+'</span>':'');
+        card.querySelector('.coin-info').addEventListener('click',function(e){e.stopPropagation();card.classList.toggle('show-desc');});
         var btn=document.createElement('button');
         btn.className='coin-buy'+(owned?(selectedTool===t.id?' unequip':' equip'):(locked||!toolCanAfford(t)?' cant':''));
         btn.textContent=owned?(selectedTool===t.id?'使用中':'換上這個工具'):(locked?('🔒 第 '+t.unlockLevel+' 關開放'):toolPayText(t)+' 購買');
@@ -5896,7 +5906,7 @@ function renderCoinShop(){
     card.dataset.item=item.id;
     var state='', btnText='', btnCls='coin-buy';
     if(item.kind==='equip'){
-      state=owned?(equipped?'✅ 已裝備':'已擁有，可裝備'):(item.cashOnly?'💎 鑽石限定・永久擁有':'永久擁有・可切換');
+      state=owned?(equipped?'✅ 已裝備':'已擁有'):(item.cashOnly?'💎 限定':'');
       btnText=owned?(equipped?'卸下':'裝備'):(item.cashOnly?('💎 '+itemPrice(item)+' 鑽石 購買'):payBreakdownText(itemPrice(item))+' 購買');
       if(owned)btnCls+=' '+(equipped?'unequip':'equip');
     }else if(item.kind==='daily'){
@@ -5928,7 +5938,8 @@ function renderCoinShop(){
       btnText=payBreakdownText(itemPrice(item))+' 買 1 個';
     }
     if(!owned&&!(item.cashOnly?cash>=itemPrice(item):canAfford(itemPrice(item))))btnCls+=' cant';
-    card.innerHTML='<span class="coin-tag">'+item.tag+'</span><span class="coin-icon">'+item.icon+'</span><b>'+item.name+'</b><p>'+item.desc+'</p><span class="coin-state">'+state+'</span>';
+    card.innerHTML='<button class="coin-info" aria-label="說明">!</button><span class="coin-tag">'+item.tag+'</span><span class="coin-icon">'+item.icon+'</span><b>'+item.name+'</b><p class="coin-desc">'+item.desc+'</p>'+(state?'<span class="coin-state">'+state+'</span>':'');
+    card.querySelector('.coin-info').addEventListener('click',function(e){e.stopPropagation();card.classList.toggle('show-desc');});
     var btn=document.createElement('button');
     btn.className=btnCls; btn.textContent=btnText; btn.dataset.coinItem=item.id;
     btn.setAttribute('aria-label',btnText+' '+item.name);
@@ -6124,8 +6135,9 @@ function renderAdLadderPanel(){
   var ladder=[[1,'+10幣'],[3,'雙倍卡'],[5,'炸彈+100幣'],[10,'+200幣']].map(function(m){
     return (adToday>=m[0]?'✅':'🎬')+m[0]+'支'+m[1];
   }).join('・');
-  el.innerHTML='<b style="font-size:15px">🎬 今日廣告 '+adToday+'/'+adHardCap()+' 支</b>　全額 '+adFullQuota()+' 支，之後減半<br/>'
-    +'階梯：'+ladder+'<br/>💎 每支廣告 5% 機率掉 1–3 鑽石・轉盤 💎 格 3% 掉 2 鑽石';
+  var open=el.open?' open':'';
+  el.innerHTML='<summary><span>🎬 今日廣告 '+adToday+'/'+adHardCap()+' 支</span><i class="info-i">!</i></summary><div style="margin-top:6px">全額 '+adFullQuota()+' 支，之後減半<br/>階梯：'+ladder+'<br/>💎 廣告 5% 掉 1–3 鑽石・轉盤 3% 掉 2 鑽石</div>';
+  if(open)el.open=true;
 }
 function renderShopState(){
   renderAdLadderPanel();
@@ -6984,7 +6996,7 @@ function requestInterstitialAd(){
     b.addEventListener('click',function(){ var lb=$('levelBtn'); if(lb)lb.click(); });
     mc.appendChild(b);
     levelBox.appendChild(mc);
-    var mp=document.createElement('div'); mp.className='mode-progress'; mp.id='modeProgress';
+    var mp=document.createElement('details'); mp.className='fold'; mp.id='modeProgress';
     levelBox.appendChild(mp);
     var upd=function(){ try{
       var lines=SPA_GAMES.map(function(k){ return GAMES[k].icon+GAMES[k].tab+' 第'+progOf(k).level+'關（已解鎖到第'+progOf(k).max+'關）'; }).join(' · ');
@@ -6994,7 +7006,9 @@ function requestInterstitialAd(){
       CLIENTS.forEach(function(c){ if(c.unlock>_tp)_goals.push({lv:c.unlock,txt:c.icon+' 客戶「'+c.name+'」'}); });
       _goals.sort(function(a,b){return a.lv-b.lv;});
       var _next=_goals.length?('<br>🎯 下一步：任一玩法到第 '+_goals[0].lv+' 關解鎖 '+_goals[0].txt+'（還差 '+(_goals[0].lv-_tp)+' 關）'):'<br>🎯 工具與客戶已全解鎖，拚三星集滿 42 件完美標本！';
-      mp.innerHTML='🏁 各玩法獨立關卡<br><small style="color:#7A5A3A">'+lines+'<br>已集 ⭐ '+totalStars()+' / '+(MAX_LEVEL*3*SPA_GAMES.length)+' · 工具解鎖看最高關（目前第 '+_tp+' 關）'+_next+'</small>';
+      var _open=mp.open;
+      mp.innerHTML='<summary><span>🏁 進度 ⭐ '+totalStars()+'</span><i class="info-i">!</i></summary><div class="fold-body">'+lines+'<br>⭐ '+totalStars()+' / '+(MAX_LEVEL*3*SPA_GAMES.length)+' · 最高第 '+_tp+' 關'+_next+'</div>';
+      mp.open=_open;
     }catch(e){} };
     upd(); setInterval(upd,1500);
   }catch(e){}
