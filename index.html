@@ -456,6 +456,11 @@ if(!window.IS_NATIVE){
   .modal .close-x{float:right;border:none;background:var(--card2);border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;color:var(--ink)}
   .win-stars{font-size:34px;letter-spacing:6px;color:var(--gold);min-height:42px}
   .win-stars .off{color:var(--line)}
+  .perfect-box{margin:12px 0;border:2px solid var(--gold);border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(255,201,60,.28),rgba(255,201,60,.08));text-align:left;display:flex;gap:12px;align-items:center}
+  .perfect-box .pic{width:56px;height:56px;flex:none;border-radius:16px;background:var(--card2);display:grid;place-items:center;font-size:32px}
+  .perfect-box b{font-size:15px} .perfect-box p{margin:2px 0 0;font-size:12px}
+  .perfect-box.hint{border-style:dashed;background:rgba(255,201,60,.06)}
+  .col-item.perfect{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,201,60,.18),var(--card2))}
   .interstitial{border:1.5px solid var(--ad-line);background:var(--ad-bg);border-radius:16px;padding:14px;margin:14px 0;text-align:left}
   .interstitial .ad-fill{min-height:120px}
   .cliff{margin:12px 0;border:1.5px dashed var(--gold);border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(255,201,60,.14),rgba(255,201,60,.04));text-align:left;display:flex;gap:12px;align-items:center}
@@ -1942,7 +1947,7 @@ body{background:linear-gradient(180deg,#241610,#160E0A 60%,#120B08)}
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="big">🎉</div>
-    <div class="win-stars" id="winStars"></div><div class="win-grade" id="winGrade"></div><button class="btn ghost" id="beforeAfterBtn" style="width:100%;margin-bottom:8px;display:none">🔍 清潔前後對比</button>
+    <div class="win-stars" id="winStars"></div><div class="perfect-box" id="perfectBox" style="display:none"></div><div class="win-grade" id="winGrade"></div><button class="btn ghost" id="beforeAfterBtn" style="width:100%;margin-bottom:8px;display:none">🔍 清潔前後對比</button>
     <h2 id="winTitle">全部清乾淨了！</h2>
     <p id="winText"></p>
     <div class="cliff" id="cliffBox" style="display:none">
@@ -2255,6 +2260,7 @@ function loginRewardToday(){ return LOGIN_REWARDS[(Math.max(1,streak)-1)%7]; }
 var zone='spa', current='pimple', level=1, maxLevelReached=1; /* v5.35 一種模式直接玩；v5.36 各玩法獨立關卡 */
 var total=0, cleared=0, levelGain=0, levelCoins=0, doubled=false, revived=false;
 var stars={}, proTrial=false, selectedTool='finger', trialTools={};
+var perfectSpecimens={}, equippedTitle=''; /* v5.47 完美通關限定標本+稱號 */
 /* v5.36 各玩法獨立關卡：每種美容玩法自己的 level/max/stars，互不同步。
    level/maxLevelReached/stars 是「目前玩法」的檢視，切換玩法時同步進出。
    工具解鎖看總進度（任一玩法最高關），不逼每種玩法重練解鎖。 */
@@ -2383,7 +2389,10 @@ var ACHIEVEMENTS=[
   {id:'a17',icon:'🛠️',name:'工具收藏家',desc:'用金幣購買 1 件工具',check:function(){return stats.toolsBought>=1}},
   {id:'a18',icon:'🎬',name:'獎勵達人',desc:'看贊助訊息／獎勵廣告賺金幣 3 次',check:function(){return stats.adCoins>=3}},
   {id:'a19',icon:'🎯',name:'好友剋星',desc:'贏下一次好友挑戰',check:function(){return stats.friendWins>=1}},
-  {id:'a20',icon:'🎉',name:'活動玩家',desc:'領取一次限時活動獎勵',check:function(){return stats.eventClaims>=1}}
+  {id:'a20',icon:'🎉',name:'活動玩家',desc:'領取一次限時活動獎勵',check:function(){return stats.eventClaims>=1}},
+  {id:'a21',icon:'🧪',name:'完美初體驗',desc:'三星完美通關，取得第 1 件限定標本',check:function(){return perfectCount()>=1}},
+  {id:'a22',icon:'🏅',name:'標本獵人',desc:'集滿 10 件完美限定標本',check:function(){return perfectCount()>=10}},
+  {id:'a23',icon:'🏆',name:'全標本制霸',desc:'集滿 42 件完美限定標本（7 玩法×6 章）',check:function(){return perfectCount()>=42}}
 ];
 var earnedAch={};
 var COMBO_TITLES=[[100,'👑 神之手指'],[75,'🌌 巔峰造極'],[50,'✨ 傳說之手'],[35,'🌋 連擊狂人'],[20,'🧘 舒壓大師'],[10,'🎯 擠痘高手'],[5,'🔥 漸入佳境'],[3,'👆 手感來了']];
@@ -3239,6 +3248,65 @@ $('toolProBtn').addEventListener('click',function(){ closeOverlay('toolOverlay')
 
 /* ================= Levels, timer, win/fail ================= */
 function chapterOf(lv){ for(var i=0;i<CHAPTERS.length;i++){ if(lv>=CHAPTERS[i].from&&lv<=CHAPTERS[i].to) return CHAPTERS[i]; } return CHAPTERS[CHAPTERS.length-1]; }
+/* ===== v5.47 完美通關（三星）限定標本＋稱號 =====
+   三星不給鑽石（使用者定案）：誘因是收藏。7 玩法×6 章=42 件限定標本，
+   每章任一關三星取得該章標本（重複三星不重複給）；稱號階梯＋各玩法全章大師稱號，
+   可在圖鑑標本頁裝備，顯示在紀錄頁。舊存檔已三星的關卡追溯補發，不讓老玩家吃虧。 */
+var PERFECT_RARITY=['入門','精緻','稀有','史詩','傳說','神話'];
+var PERFECT_FLAVOR={
+  pimple:{icon:'🧪',base:'膿包標本',master:'擠痘宗師'},
+  hair:{icon:'🌱',base:'毛囊標本',master:'拔鬍宗師'},
+  tartar:{icon:'🦷',base:'結石標本',master:'洗牙宗師'},
+  soap:{icon:'🌸',base:'肥皂花標本',master:'切皂宗師'},
+  paste:{icon:'🍥',base:'牙膏捲標本',master:'擠膏宗師'},
+  ear:{icon:'👂',base:'耳垢標本',master:'掏耳宗師'},
+  nail:{icon:'💅',base:'甲片標本',master:'修甲宗師'}
+};
+var PERFECT_TITLES=[
+  {id:'pt1',need:1,icon:'✨',name:'完美初體驗'},
+  {id:'pt3',need:3,icon:'🌟',name:'三星新秀'},
+  {id:'pt5',need:5,icon:'⭐',name:'完美獵人'},
+  {id:'pt10',need:10,icon:'🏅',name:'三星專家'},
+  {id:'pt15',need:15,icon:'🎖️',name:'完美大師'},
+  {id:'pt21',need:21,icon:'👑',name:'半壁江山'},
+  {id:'pt30',need:30,icon:'🔱',name:'標本收藏家'},
+  {id:'pt42',need:42,icon:'🏆',name:'全標本制霸・舒壓之神'}
+];
+function chapterIndexOf(lv){ for(var i=0;i<CHAPTERS.length;i++){ if(lv>=CHAPTERS[i].from&&lv<=CHAPTERS[i].to) return i; } return CHAPTERS.length-1; }
+function perfectKey(mode,lv){ return mode+'_'+chapterIndexOf(lv); }
+function perfectSpecimenDef(mode,chIdx){
+  var f=PERFECT_FLAVOR[mode]||PERFECT_FLAVOR.pimple, ch=CHAPTERS[chIdx];
+  return {key:mode+'_'+chIdx,icon:f.icon,rarity:PERFECT_RARITY[chIdx],
+    name:PERFECT_RARITY[chIdx]+'・'+f.base,
+    desc:GAMES[mode].tab+' '+ch.name.split(' · ')[0]+'（第 '+ch.from+'–'+ch.to+' 關）任一關三星完美通關限定'};
+}
+function perfectCount(){ return Object.keys(perfectSpecimens).filter(function(k){return perfectSpecimens[k]}).length; }
+function perfectTitlesEarned(){
+  var n=perfectCount(), out=PERFECT_TITLES.filter(function(t){return n>=t.need});
+  SPA_GAMES.forEach(function(mode){
+    var all=true; for(var i=0;i<CHAPTERS.length;i++){ if(!perfectSpecimens[mode+'_'+i])all=false; }
+    if(all)out.push({id:'pm_'+mode,need:6,icon:PERFECT_FLAVOR[mode].icon,name:PERFECT_FLAVOR[mode].master+'（'+GAMES[mode].tab+'全章完美）'});
+  });
+  return out;
+}
+function currentPerfectTitle(){
+  var earned=perfectTitlesEarned(); if(!earned.length)return null;
+  var eq=earned.filter(function(t){return t.id===equippedTitle})[0];
+  return eq||earned[earned.length-1];
+}
+function syncPerfectFromStars(){ /* 追溯補發：舊存檔已三星的章節直接入櫃 */
+  SPA_GAMES.forEach(function(mode){
+    var st=progOf(mode).stars;
+    Object.keys(st).forEach(function(lv){ if(st[lv]>=3)perfectSpecimens[perfectKey(mode,parseInt(lv,10))]=true; });
+  });
+}
+function grantPerfect(mode,lv){
+  var before=perfectTitlesEarned().map(function(t){return t.id});
+  var key=perfectKey(mode,lv), isNew=!perfectSpecimens[key];
+  perfectSpecimens[key]=true;
+  var newTitles=perfectTitlesEarned().filter(function(t){return before.indexOf(t.id)<0});
+  return {specimen:perfectSpecimenDef(mode,chapterIndexOf(lv)),isNew:isNew,newTitles:newTitles};
+}
 function effLevel(){ return dailyOverride?dailyOverride.level:level; }
 function levelTime(tot){ return Math.max(35, Math.round(tot*(effLevel()<=5?4.6:3.6) - Math.min(effLevel(),40)*0.4)); } /* v5.45 新手時間寬裕 */
 function refreshLevelBtn(){
@@ -3309,6 +3377,23 @@ function winLevel(){ expireTrials();
     if(prevBest===undefined||Math.ceil(timeLeft)>prevBest){ bestChallenge[current]=Math.ceil(timeLeft); isNewBest=true; }
   }
   $('winStars').innerHTML=starCount?('★'.repeat(starCount)+'<span class="off">'+'☆'.repeat(3-starCount)+'</span>'):'';
+  /* v5.47 完美通關限定標本+稱號（三星不給鑽石，收藏誘因） */
+  var _perfect=null;
+  if(!noProg&&starCount>=3)_perfect=grantPerfect(current,level);
+  var _pb=$('perfectBox');
+  if(_perfect){
+    _pb.style.display='flex'; _pb.className='perfect-box';
+    _pb.innerHTML='<div class="pic">'+_perfect.specimen.icon+'</div><div><b>⭐⭐⭐ 完美通關！'+(_perfect.isNew?'限定標本入櫃':'本章標本已收藏')+'</b><p>'+_perfect.specimen.name+'（'+_perfect.specimen.rarity+'）・已集 '+perfectCount()+' / 42 件'
+      +(_perfect.newTitles.length?'<br/>🏅 新稱號：'+_perfect.newTitles.map(function(t){return t.icon+' '+t.name}).join('、')+'（圖鑑標本頁可裝備）':'')
+      +(!_perfect.isNew&&!_perfect.newTitles.length?'<br/>換一章或換玩法三星，集下一件限定標本':'')+'</p></div>';
+    if(_perfect.isNew)vib([40,60,40,60,90]);
+  }else if(!noProg&&timeTotal&&starCount<3){
+    var _short=Math.max(1,Math.ceil(timeTotal*.4-timeLeft));
+    var _def=perfectSpecimenDef(current,chapterIndexOf(level));
+    var _owned=!!perfectSpecimens[_def.key];
+    _pb.style.display='flex'; _pb.className='perfect-box hint';
+    _pb.innerHTML='<div class="pic">'+_def.icon+'</div><div><b>差 '+_short+' 秒三星完美通關</b><p>'+(_owned?'本章限定標本已入櫃，拚三星刷紀錄':'三星就拿限定標本「'+_def.name+'」（已集 '+perfectCount()+' / 42）')+'</p></div>';
+  }else _pb.style.display='none';
   if(timeTotal){
     var used=Math.round(timeTotal-timeLeft);
     var prevFast=parseInt(localStorage.getItem('dailyFastClear')||'9999',10);
@@ -5261,7 +5346,8 @@ function renderLevelMap(){
   var map=$('levelMap'); map.innerHTML='';
   CHAPTERS.forEach(function(ch){
     var div=document.createElement('div'); div.className='chapter';
-    div.innerHTML='<h4>'+ch.name+'</h4>'+(ch.desc?'<p>'+ch.desc+'</p>':'');
+    var _sp=perfectSpecimenDef(mapKey,CHAPTERS.indexOf(ch)), _hasSp=!!perfectSpecimens[_sp.key];
+    div.innerHTML='<h4>'+ch.name+'</h4>'+(ch.desc?'<p>'+ch.desc+'</p>':'')+'<p>'+_sp.icon+' 本章限定標本「'+_sp.name+'」：'+(_hasSp?'✅ 已入櫃':'任一關 ⭐⭐⭐ 三星取得')+'</p>';
     var grid=document.createElement('div'); grid.className='lvl-grid';
     for(var lv=ch.from;lv<=ch.to;lv++){
       (function(lv){
@@ -5368,6 +5454,28 @@ function renderCollection(){
       var d=document.createElement('div'); d.className='col-item'+(has?'':' locked');
       d.innerHTML='<span class="ic">'+sp[0]+'</span><b>'+sp[1]+'</b><small>已收集 '+sp[2]+' / '+sp[3]+(has?' ✅ 入櫃':'')+'</small>';
       grid.appendChild(d); });
+    /* v5.47 完美限定標本 42 件＋稱號（可裝備） */
+    syncPerfectFromStars();
+    SPA_GAMES.forEach(function(mode){
+      for(var ci=0;ci<CHAPTERS.length;ci++){
+        all++; var def=perfectSpecimenDef(mode,ci), has=!!perfectSpecimens[def.key]; if(has)owned++;
+        var d=document.createElement('div'); d.className='col-item perfect'+(has?'':' locked');
+        d.innerHTML='<span class="ic">'+(has?def.icon:'🔒')+'</span><b>'+(has?def.name:'??? 限定標本')+'</b><small>'+def.desc+(has?'<br/>✅ 已入櫃':'')+'</small>';
+        grid.appendChild(d);
+      }
+    });
+    var _earned=perfectTitlesEarned(), _cur=currentPerfectTitle();
+    PERFECT_TITLES.concat(SPA_GAMES.map(function(mode){return {id:'pm_'+mode,icon:PERFECT_FLAVOR[mode].icon,name:PERFECT_FLAVOR[mode].master,desc:GAMES[mode].tab+' 6 章全完美'}})).forEach(function(t){
+      all++; var has=_earned.some(function(x){return x.id===t.id}); if(has)owned++;
+      var d=document.createElement('div'); d.className='col-item perfect'+(has?'':' locked')+(_cur&&_cur.id===t.id?' sel':'');
+      d.innerHTML='<span class="ic">'+(has?t.icon:'🔒')+'</span><b>'+t.name+'</b><small>'+(t.desc||('集滿 '+t.need+' 件完美標本'))+(_cur&&_cur.id===t.id?'<br/>✅ 裝備中':'')+'</small>';
+      if(has&&(!_cur||_cur.id!==t.id)){
+        var btn=document.createElement('button'); btn.textContent='裝備稱號';
+        (function(t){ btn.addEventListener('click',function(){ equippedTitle=t.id; saveGame(); renderCollection(); showToast(t.icon+' 已裝備稱號：'+t.name); }); })(t);
+        d.appendChild(btn);
+      }
+      grid.appendChild(d);
+    });
   }else{
     ACHIEVEMENTS.forEach(function(a){
       all++; var has=earnedAch[a.id]; if(has)owned++;
@@ -5376,7 +5484,7 @@ function renderCollection(){
       grid.appendChild(d);
     });
   }
-  $('collectionSummary').textContent='已收集 '+owned+' / '+all+' — 主題、關卡、皮膚與玩具造型全部開放；工具買斷永久擁有，卡關時可解鎖幫忙過關。';
+  $('collectionSummary').textContent='已收集 '+owned+' / '+all+' — 主題、關卡、皮膚與玩具造型全部開放；工具買斷永久擁有。⭐⭐⭐ 三星完美通關拿限定標本（'+perfectCount()+' / 42）與稱號'+(currentPerfectTitle()?'，目前稱號：'+currentPerfectTitle().icon+' '+currentPerfectTitle().name:'')+'。';
 }
 document.querySelectorAll('#colTabs button').forEach(function(b){
   b.addEventListener('click',function(){
@@ -6300,7 +6408,7 @@ function saveGame(){
       selectedSkin:selectedSkin, selectedSpin:selectedSpin, selectedSlime:selectedSlime,
       selectedTool:selectedTool, coinShop:coinShop,
       bestChallenge:bestChallenge,
-      earnedAch:earnedAch, claimedLeague:claimedLeague,
+      earnedAch:earnedAch, claimedLeague:claimedLeague, perfectSpecimens:perfectSpecimens, equippedTitle:equippedTitle,
       loginClaimed:loginClaimed, chestClaimed:chestClaimed,
       dailyChallengeDone:dailyChallengeDone,
       dailyTaskClaimed:taskClaimed, dailyTaskBase:dailyTaskBase,
@@ -6383,6 +6491,8 @@ function loadSave(){
       });
     }
     earnedAch=boolMap(data.earnedAch);
+    perfectSpecimens=boolMap(data.perfectSpecimens);
+    equippedTitle=typeof data.equippedTitle==='string'?data.equippedTitle:'';
     claimedLeague=boolMap(data.claimedLeague);
     shareGiftClaimed=!!data.shareGiftClaimed;
     if(typeof data.soundOn==='boolean')soundOn=data.soundOn;
@@ -6449,7 +6559,7 @@ function applyPlatformLabels(){
 }
 
 /* ================= Init ================= */
-loadSave();
+loadSave(); syncPerfectFromStars(); /* v5.47 舊存檔三星追溯補發標本 */
 setTimeout(function(){ if(typeof cloudRestore==='function')cloudRestore(); },1500);
 /* v5.45 離線收益＋回歸獎勵：離開越久診所自動接客賺金幣（上限 8 小時） */
 (function(){ try{
@@ -6962,7 +7072,7 @@ function requestInterstitialAd(){
     }
   },5000);
   var card=document.createElement('div'); card.className='account-card';
-  card.innerHTML='<h4>👤 遊客帳號 '+gid+'</h4>'+
+  card.innerHTML='<h4>👤 遊客帳號 '+gid+'</h4><p id="recordTitle"></p>'+
     '<p>不用登入就能玩，進度存在這台裝置。App 版將提供 Google / Apple 綁定，換手機也能同步進度與訂閱。</p>';
   last.appendChild(card);
   var grid=document.createElement('div'); grid.className='record-grid'; grid.id='recordGrid';
@@ -6974,6 +7084,9 @@ function requestInterstitialAd(){
       [stats.soaps,'切肥皂'],[stats.wax,'挖耳垢'],[stats.nails,'修指甲'],
       [stats.comboMax,'最高連擊'],[stats.levelsCleared,'完成關卡'],[mins+' 分','遊玩時間']
     ];
+    var _rt=document.getElementById('recordTitle');
+    if(_rt){ var _t=(typeof currentPerfectTitle==='function')?currentPerfectTitle():null;
+      _rt.textContent=_t?('🏅 稱號：'+_t.icon+' '+_t.name+'・完美標本 '+perfectCount()+' / 42（圖鑑標本頁可換裝備）'):'⭐⭐⭐ 三星完美通關拿限定標本＋稱號（目前 '+perfectCount()+' / 42）'; }
     grid.innerHTML=cells.map(function(c){
       return '<div class="record-cell"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';
     }).join('');
