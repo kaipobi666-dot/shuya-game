@@ -1868,6 +1868,26 @@ details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C
   body.pressing-ui .bottom-stack,body.pressing-ui .hud{opacity:.18;transition:opacity .25s}
   .bottom-stack,.hud{transition:opacity .25s}
   #toolBar{scrollbar-width:none}#toolBar::-webkit-scrollbar{display:none}
+
+/* v5.50 結算緊湊：下一關按鈕不被切出畫面；toast 縮小不蓋臉；獎勵頁今日摘要 */
+#overlay .modal{padding:14px 18px 16px}
+#overlay .modal .big{font-size:34px;line-height:1.1}
+#overlay .win-stars{font-size:27px;min-height:32px;letter-spacing:5px}
+#overlay .perfect-box,#overlay .cliff{margin:8px 0;padding:9px 12px}
+#overlay .win-grade{font-size:13.5px;margin:0 0 4px}
+#overlay h2{margin:4px 0 2px;font-size:21px}
+#overlay #winText{font-size:13.5px;line-height:1.5;margin:2px 0 8px}
+#overlay .btn{padding-top:11px;padding-bottom:11px}
+.toast{max-width:80vw;font-size:12.5px;padding:8px 14px}
+.today-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#FFF3D6,#FFE3EC);border-radius:18px;padding:12px 14px;margin:0 0 12px;
+  box-shadow:0 6px 16px rgba(190,120,40,.18);font-family:inherit}
+.today-card .tc-ic{font-size:30px}
+.today-card .tc-main{flex:1;min-width:0}
+.today-card .tc-main b{display:block;font-size:15px;color:#5A3A14}
+.today-card .tc-main small{display:block;font-size:12px;color:#8A6A3A;font-weight:700;margin-top:2px;line-height:1.45}
+.today-card .tc-go{font-size:13px;font-weight:900;color:#E85D3D;white-space:nowrap}
+.today-card .tc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF4D4D;margin-left:5px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -1946,7 +1966,7 @@ details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.49 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.50 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2515,7 +2535,7 @@ var stage=document.getElementById('stage');
 function $(id){return document.getElementById(id)}
 function rnd(a,b){ return a+Math.random()*(b-a); }
 function showToast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show')},2200); }
-function openOverlay(id){ $(id).classList.add('show'); }
+function openOverlay(id){ var t=$('toast'); if(t)t.classList.remove('show'); $(id).classList.add('show'); } /* v5.50 toast 不蓋結算星星 */
 function closeOverlay(id){ $(id).classList.remove('show'); }
 document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ closeOverlay(b.dataset.close); }); });
 
@@ -2987,7 +3007,7 @@ function buildFace(forceIdx){
   var f=document.createElement('div'); f.className='face3d'+(isPhoto?' photo':'')+(_curFace.cls?' '+_curFace.cls:'');
   if(isPhoto)f.style.backgroundImage='url('+_curFace.img+')';
   stage.classList.toggle('face-clean',_curFace.name==='小美'||_curFace.name==='阿嬤');
-  showToast(isBossLevel(level)?('👑 Boss 客戶：'+_curClient.icon+_curClient.name+' · '+_curClient.hint+' · 清完 +50 金幣！'):('🧖 客戶：'+_curClient.icon+_curClient.name+' · '+_curClient.hint));
+  showToast(isBossLevel(level)?('👑 Boss '+_curClient.icon+_curClient.name+' · '+_curClient.hint+' · +50幣'):('🧖 '+_curClient.icon+_curClient.name+' · '+_curClient.hint)); /* v5.50 提示縮短不蓋臉 */
   _quality={wiped:0,residue:0,releases:0,pops:0,irritations:0,misses:0}; _beforeSnapshot=[];
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
     +'<span class="lid l"></span><span class="lid r"></span>'
@@ -4832,7 +4852,9 @@ function buildNail(){
   total=dailyOverride?dailyOverride.total:Math.min(28,12+level)+bossBonus(); /* v5.33 指甲夠長夠多輪 */
   cleared=0; levelGain=0; revived=false;
   _fxReveal=null;
-  buildScene('nails-long.jpg','tall');
+  var _nailScene=buildScene('nails-long.jpg','tall');
+  var NAIL_DY=92; /* v5.50 甲尖原本在舞台最上緣被進度列蓋住，整場下移避開 */
+  if(_nailScene)_nailScene.style.backgroundPosition='center '+NAIL_DY+'px';
   /* v5.6 指甲真的變短：
      - 甲片 = 照片白色游離緣的逐像素對位切片（依 cover 實際縮放換算）；
      - 甲片底下先鋪「遮罩覆蓋層」：背景色＋指尖膚色圓頂＋短甲形狀，邊緣羽化；
@@ -4849,7 +4871,7 @@ function buildNail(){
   function coverGeom(){
     var sw=stage.offsetWidth, sh=stage.offsetHeight;
     var scale=Math.max(sw/1080,sh/2160);
-    return {sw:sw,sh:sh,rw:1080*scale,rh:2160*scale,ox:(sw-1080*scale)/2,oy:0};
+    return {sw:sw,sh:sh,rw:1080*scale,rh:2160*scale,ox:(sw-1080*scale)/2,oy:NAIL_DY};
   }
   function spawnHand(){
     var g=coverGeom();
@@ -4859,7 +4881,7 @@ function buildNail(){
       var cutY=n.pink-2.6; /* 剪後短甲上緣（舞台 %） */
       var pieceH=Math.max(30,(cutY-n.tip)/100*g.sh);
       var pieceW=n.w+14;
-      var cxPx=n.x/100*g.sw, tipPx=n.tip/100*g.sh;
+      var cxPx=n.x/100*g.sw, tipPx=n.tip/100*g.sh+NAIL_DY;
       /* 覆蓋層：蓋住整個白色長甲區 */
       var cover=document.createElement('div'); cover.className='nail-cover';
       cover.style.left=(cxPx-pieceW/2-9)+'px'; cover.style.top=(tipPx-7)+'px';
@@ -4873,7 +4895,7 @@ function buildNail(){
       var short=document.createElement('div'); short.className='nail-short';
       var bedPx=(n.pink-cutY)/100*g.sh;
       var shortH=bedPx+52;
-      short.style.left=cxPx+'px'; short.style.top=(cutY/100*g.sh-7+shortH/2)+'px';
+      short.style.left=cxPx+'px'; short.style.top=(cutY/100*g.sh+NAIL_DY-7+shortH/2)+'px';
       short.style.width=n.fingerW+'px'; short.style.height=shortH+'px';
       short.innerHTML='<span class="finger-dome" style="width:'+Math.round(n.fingerW*.94)+'px;height:54px;top:27px"></span>'
         +'<span class="short-nail" style="width:'+Math.round(n.w*1.03)+'px;height:'+Math.round(bedPx+34)+'px;top:5px"></span>';
@@ -7076,7 +7098,7 @@ function requestInterstitialAd(){
   last.appendChild(a);
   var note=document.createElement('p');
   note.style.cssText='margin:8px 2px 0;font-size:12px;color:var(--muted);font-weight:700;text-align:center';
-  note.textContent='每一則回饋我們都會看，好的建議會做進遊戲裡';
+  note.textContent=''; note.style.display='none'; /* v5.50 說明文字收納，畫面乾淨 */
   last.appendChild(note);
 })();
 
@@ -7151,7 +7173,7 @@ function requestInterstitialAd(){
   },5000);
   var card=document.createElement('div'); card.className='account-card';
   card.innerHTML='<h4>👤 遊客帳號 '+gid+'</h4><p id="recordTitle"></p>'+
-    '<p>不用登入就能玩，進度存在這台裝置。App 版將提供 Google / Apple 綁定，換手機也能同步進度與訂閱。</p>';
+    '<p>免登入・進度存在這台裝置</p>';
   last.appendChild(card);
   var grid=document.createElement('div'); grid.className='record-grid'; grid.id='recordGrid';
   last.appendChild(grid);
@@ -7377,6 +7399,28 @@ function requestInterstitialAd(){
   window.addEventListener('pointercancel',endCur);
   /* 舊的閃爍工具視覺改由跟隨游標取代，避免重複出現手指 */
   showTool=function(){};
+})();
+
+/* v5.50 獎勵頁今日摘要卡：登入/任務/廣告/轉盤一眼看完，點了開每日任務（留存+廣告可見度） */
+(function(){
+  var secs=document.querySelectorAll('.cat-section');
+  var sec=secs[1]; if(!sec)return;
+  var card=document.createElement('button'); card.className='today-card'; card.id='todayCard';
+  card.innerHTML='<span class="tc-ic">🌞</span><span class="tc-main"><b id="tcTitle">今日進度</b><small id="tcSub"></small></span><span class="tc-go">領獎勵 ▶</span>';
+  var row=sec.querySelector('.action-row');
+  if(row)sec.insertBefore(card,row); else sec.appendChild(card);
+  card.addEventListener('click',function(){ var b=$('dailyBtn'); if(b)b.click(); });
+  function render(){
+    if(document.body.getAttribute('data-view')!=='reward')return;
+    var done=0,claimable=0;
+    try{ dailyTasks.forEach(function(t){ if(t.claimed)done++; else if(dailyTaskProgress(t)>=t.target)claimable++; }); }catch(e){}
+    var dot=(!loginClaimed||!chestClaimed||claimable>0)?'<span class="tc-dot"></span>':'';
+    $('tcTitle').innerHTML='今日進度'+dot;
+    $('tcSub').textContent='🔥連登 '+streak+' 天'+(loginClaimed?'':'・登入獎未領')
+      +' 📅任務 '+done+'/'+dailyTasks.length+(claimable?'・可領 '+claimable:'')
+      +' 🎬廣告 '+adToday+'/20 🎡轉盤'+(wheelFreeUsed?'已轉':'免費');
+  }
+  setInterval(render,1200); render();
 })();
 </script>
 </body>
