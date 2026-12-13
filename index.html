@@ -8485,7 +8485,7 @@ window._healthCheck={lowEnd:!!lowEnd,levelType:levelType};
 var stage=document.getElementById('stage'); if(!stage)return;
 var raf=0,renderer=null,scene=null,camera=null,plugs=[],tool='loop',pressing=false,pointerW=null,pressPt=null,pointerS=null;
 var pileGroup=null,tubePile=null,toolGroup=null,toolParts={},dent=null,redGlow=null,noseGroup=null,extracted=0,coinTick=0,gen=0;
-var longestMm=0,collected={tray:0,tube:0,wipe:0,strip:0,scraper:0},vacLevel=1,hotUntil=0,stripState=0,stripT=0,beforeShot=null,album=[],lastMove=null,moveSpeed=0,pressT0=0;
+var pressS=null,longestMm=0,collected={tray:0,tube:0,wipe:0,strip:0,scraper:0},vacLevel=1,hotUntil=0,stripState=0,stripT=0,beforeShot=null,album=[],lastMove=null,moveSpeed=0,pressT0=0;
 function stop(){ gen++; if(raf)cancelAnimationFrame(raf); raf=0;
   if(renderer){ try{renderer.dispose();}catch(e){} renderer=null; } plugs=[]; }
 window.__nose3dStop=stop;
@@ -8723,9 +8723,10 @@ function buildNose3D(){
   toolGroup=new THREE.Group(); toolGroup.visible=false; scene.add(toolGroup);
   var metal=new THREE.MeshStandardMaterial({color:0xd7dde2,roughness:.22,metalness:.92});
   var loopG=new THREE.Group();
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(.155,.02,12,36),metal); loopG.add(ring);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.155,.03,12,36),new THREE.MeshStandardMaterial({color:0x9aa4ad,roughness:.28,metalness:.9})); loopG.add(ring);
+  var contact=new THREE.Mesh(new THREE.RingGeometry(.118,.15,36),new THREE.MeshBasicMaterial({color:0xff7453,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false})); contact.position.z=.012; loopG.add(contact); /* 接觸圈=判定中心,對齊觸點 */
   var handle=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,1.15,14),metal);
-  handle.position.set(.3,.42,0); handle.rotation.z=-.65; handle.scale.y=.8; loopG.add(handle);
+  handle.position.set(.34,.38,0); handle.rotation.z=-.65; handle.scale.y=.75; /* 下端接圈環邊緣,不再浮空膠囊 */ loopG.add(handle);
   toolParts.loop=loopG; toolGroup.add(loopG);
   var tweeG=new THREE.Group();
   [-1,1].forEach(function(s){
@@ -8751,14 +8752,14 @@ function buildNose3D(){
   var tissue=new THREE.Mesh(new THREE.PlaneGeometry(.8,.6,6,4),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.92,roughness:.95,side:THREE.DoubleSide}));
   tissue.rotation.x=.4; wipeG.add(tissue); toolParts.wipe=wipeG; toolGroup.add(wipeG);
   /* 按壓凹痕＋紅暈 */
-  dent=new THREE.Mesh(new THREE.CircleGeometry(.22,24),
+  dent=new THREE.Mesh(new THREE.CircleGeometry(.13,24),
     new THREE.MeshBasicMaterial({color:0xffe9d2,transparent:true,opacity:0}));
   dent.position.z=1.72; scene.add(dent);
   var rc=document.createElement('canvas'); rc.width=rc.height=128;
   var rx=rc.getContext('2d'), rg=rx.createRadialGradient(64,64,4,64,64,64);
   rg.addColorStop(0,'rgba(230,70,50,.75)'); rg.addColorStop(1,'rgba(230,70,50,0)');
   rx.fillStyle=rg; rx.fillRect(0,0,128,128);
-  redGlow=new THREE.Mesh(new THREE.PlaneGeometry(.7,.7),
+  redGlow=new THREE.Mesh(new THREE.PlaneGeometry(.46,.46),
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(rc),transparent:true,opacity:0,depthWrite:false}));
   redGlow.position.z=1.7; scene.add(redGlow);
   /* HUD：剩下/擠出根數＋工具切換 */
@@ -8843,17 +8844,22 @@ function buildNose3D(){
     if(typeof vib==='function')vib(combo>=10?[8,22,34]:[6,16]);
     paintHud(); refreshStats(); updateProgress();
   }
+  var pointerNDC=null;
+  function rayAt(nx,ny,z){ /* 手指射線在深度z的點:投影回螢幕必與觸點重合 */
+    var v=new THREE.Vector3(nx,ny,.5).unproject(camera);
+    var dir=v.sub(camera.position).normalize();
+    var t=(z-camera.position.z)/dir.z;
+    return camera.position.clone().add(dir.multiplyScalar(t));
+  }
   function toWorld(e){
     var r=renderer.domElement.getBoundingClientRect();
     var nx=((e.clientX-r.left)/r.width)*2-1, ny=-((e.clientY-r.top)/r.height)*2+1;
-    var v=new THREE.Vector3(nx,ny,.5).unproject(camera);
-    var dir=v.sub(camera.position).normalize();
-    var t=(2.0-camera.position.z)/dir.z;
-    return camera.position.clone().add(dir.multiplyScalar(t));
+    pointerNDC={x:nx,y:ny};
+    return rayAt(nx,ny,2.0);
   }
   var cv=renderer.domElement;
   cv.addEventListener('pointerdown',function(e){ e.preventDefault(); cv.setPointerCapture(e.pointerId);
-    pressing=true; pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY}; pressPt=pointerW.clone(); lastMove={x:e.clientX,y:e.clientY,t:performance.now()}; moveSpeed=0; pressT0=Date.now();
+    pressing=true; pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY}; pressPt=pointerW.clone(); pressS={x:e.clientX,y:e.clientY}; lastMove={x:e.clientX,y:e.clientY,t:performance.now()}; moveSpeed=0; pressT0=Date.now();
     if(tool==='strip'&&stripState===0){ stripState=1; stripT=Date.now(); showToast('🩹 粉刺貼貼上了…等 3 秒黏牢再拖曳撕下'); }
     if(typeof sndSqueeze==='function')sndSqueeze(); });
   cv.addEventListener('pointermove',function(e){ pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY};
@@ -8871,15 +8877,20 @@ function buildNose3D(){
     var w=stage.clientWidth,h=stage.clientHeight;
     if(w&&h&&(Math.abs(w-renderer.domElement.clientWidth)>2||Math.abs(h-renderer.domElement.clientHeight)>2)){
       renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+    if(pointerS){ var _r0=cv.getBoundingClientRect(); /* 每幀以目前版面重算觸點:首按觸發in-game/scroll使舞台位移64px,舊NDC會讓工具落在鼻下 */
+      pointerNDC={x:((pointerS.x-_r0.left)/_r0.width)*2-1,y:-((pointerS.y-_r0.top)/_r0.height)*2+1};
+      pointerW=rayAt(pointerNDC.x,pointerNDC.y,2.0); }
     noseGroup.rotation.y=Math.sin(t*.35)*.02;
     noseGroup.position.y=Math.sin(t*1.1)*.02;
     if(pointerW){ toolGroup.visible=true;
-      toolGroup.scale.setScalar(.66); toolGroup.rotation.x=pressing?-.32:-.18; toolGroup.position.lerp(new THREE.Vector3(pointerW.x,pointerW.y+.27,1.58),.6); /* 工具偏手指上方不遮目標 */
+      toolGroup.scale.setScalar(.6); toolGroup.rotation.x=pressing?-.32:-.18;
+      /* v5.64 工具接觸點對齊手指觸點:同射線同深度投影重合,無+.27偏移/無lerp拖尾(舊版按鼻頭工具落在鼻下、柄浮眼邊) */
+      if(pointerNDC)toolGroup.position.copy(rayAt(pointerNDC.x,pointerNDC.y,2.12)) /* z在鼻尖皮膚前方,否則圈環埋進頭部被遮 */;
       Object.keys(toolParts).forEach(function(k){ toolParts[k].visible=(k===tool); });
       if(tool==='tweezer'){ var squeeze=pressing?.02:.1;
         toolParts.tweezer.children.forEach(function(a,i){ a.rotation.z=(i?1:-1)*squeeze; }); }
-      dent.position.x=pointerW.x; dent.position.y=pointerW.y;
-      redGlow.position.x=pointerW.x; redGlow.position.y=pointerW.y;
+      if(pointerNDC){ var _dp=rayAt(pointerNDC.x,pointerNDC.y,2.04); dent.position.copy(_dp);
+        var _rp=rayAt(pointerNDC.x,pointerNDC.y,2.02); redGlow.position.copy(_rp); } /* 凹痕/紅暈同觸點 */
     }
     var targetOp=pressing?.5:0;
     dent.material.opacity+=(targetOp*.55-dent.material.opacity)*.2;
@@ -8898,7 +8909,7 @@ function buildNose3D(){
       }
       if(tool==='strip'){
         if(stripState===1&&Date.now()-stripT>3000){ stripState=2; showToast('🩹 黏牢了！往下拖曳撕下粉刺貼'); }
-        else if(stripState===2&&pressPt&&pointerW.y<pressPt.y-.55){
+        else if(stripState===2&&pressS&&pointerS&&pointerS.y>pressS.y+90){ /* 螢幕拖曳距離,版面位移不誤觸 */
           var got=0;
           plugs.forEach(function(p){ if(!p.done&&p.pos.distanceTo(new THREE.Vector3(.1,-.2,1.6))<1.1&&got<26){
             got++; finishPlug(p,'strip'); } });
@@ -8906,7 +8917,7 @@ function buildNose3D(){
           var sh=snap(); if(sh)album.unshift(sh);
         }
       }else{
-        var radiusPx=tool==='vacuum'?52+vacLevel*26:(tool==='loop'?58:tool==='scraper'?72:48);
+        var radiusPx=tool==='vacuum'?54+vacLevel*20:(tool==='loop'?36:tool==='scraper'?54:32); /* v5.64 判定半徑同步工具視覺大小:舊58px按鼻下也擠到鼻頭 */
         var rate=(tool==='vacuum'?.7+vacLevel*.55:tool==='loop'?.9:tool==='scraper'?.9:2.4)*hot;
         /* 螢幕空間判定（3/4側臉下世界距離失真）；粉刺棒停留逐根、鑷子只夾已冒頭 */
         var _v=new THREE.Vector3(),_r=cv.getBoundingClientRect();
