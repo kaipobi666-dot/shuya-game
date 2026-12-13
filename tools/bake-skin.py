@@ -11,7 +11,7 @@ import struct, json, io
 import numpy as np
 from PIL import Image, ImageFilter
 
-rng = np.random.default_rng(20261213)
+rng = np.random.default_rng(20261214)  # v5.67 seed
 d = open('head-cc0.glb', 'rb').read()
 ln = struct.unpack('<I', d[12:16])[0]
 j = json.loads(d[20:20+ln])
@@ -59,26 +59,66 @@ tz = np.asarray(Image.fromarray((tz * 255).astype(np.uint8))
                 .filter(ImageFilter.GaussianBlur(14))).astype(np.float32) / 255.0
 tz = np.clip(tz / (tz.max() + 1e-6), 0, 1) * mask
 print('tzone peak %.2f mean-in-skin %.3f' % (tz.max(), tz[skin].mean()))
+# --- v5.67 regional weights: cheeks/forehead/chin/alar-groove (v5.66 gap:
+# cheeks+forehead stayed smooth while nose got detail). Same UV splat route.
+def _splat(w, blur=14):
+    m = np.zeros((S, S), np.float32)
+    np.maximum.at(m, (_py, _px), np.clip(w, 0, 1))
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8))
+                   .filter(ImageFilter.GaussianBlur(blur))).astype(np.float32) / 255.0
+    return np.clip(m / (m.max() + 1e-6), 0, 1) * mask
+_ax, _ay, _az = np.abs(_pos[:, 0]), _pos[:, 1], _pos[:, 2]
+cheek_w = _splat(np.exp(-((_ax - .30) / .15) ** 2) * np.exp(-((_ay + .02) / .24) ** 2) * (_az > .18))
+fore_w = _splat(np.exp(-((_pos[:, 0] / .30) ** 2)) * np.exp(-(((_ay - .58) / .20) ** 2)) * (_az > .22))
+chin_w = _splat(np.exp(-((_pos[:, 0] / .20) ** 2)) * np.exp(-(((_ay + .66) / .17) ** 2)) * (_az > .05))
+groove_w = _splat(np.exp(-(((_ax - .135) / .045) ** 2)) * np.exp(-(((_ay + .20) / .13) ** 2)) * (_az > .35), blur=7)
+for _nm, _wm in [('cheek', cheek_w), ('forehead', fore_w), ('chin', chin_w), ('groove', groove_w)]:
+    print(_nm, 'peak %.2f mean-in-skin %.3f' % (_wm.max(), _wm[skin].mean()))
 
 # --- pore height field: clustered micro pits + fine grain + vellus streaks
 h = rng.normal(0, 0.14, (S, S)).astype(np.float32)
 ys, xs = np.where(skin)
-tz_ys, tz_xs = np.where(skin & (tz > .25))  # T-zone pore pool
-print('tzone skin px', len(tz_xs))
-for _pi in range(56000):  # pores: ~45% concentrated in T-zone, bigger/deeper there
-    if _pi % 20 < 9 and len(tz_xs):
-        i = rng.integers(len(tz_xs)); x, y = tz_xs[i], tz_ys[i]
+def _pool(wm, thr=.25):
+    yy, xx = np.where(skin & (wm > thr)); return yy, xx
+tz_ys, tz_xs = _pool(tz); ck_ys, ck_xs = _pool(cheek_w)
+fh_ys, fh_xs = _pool(fore_w); ch_ys, ch_xs = _pool(chin_w)
+print('region px tz/cheek/fore/chin', len(tz_xs), len(ck_xs), len(fh_xs), len(ch_xs))
+# v5.67 allocation: T 35% / cheek 30% (fine) / forehead 18% / chin 10% / rest
+for _pi in range(76000):
+    _slot = _pi % 100
+    if _slot < 35 and len(tz_xs):
+        i = rng.integers(len(tz_xs)); x, y = tz_xs[i], tz_ys[i]; _reg = 0
+    elif _slot < 65 and len(ck_xs):
+        i = rng.integers(len(ck_xs)); x, y = ck_xs[i], ck_ys[i]; _reg = 1
+    elif _slot < 83 and len(fh_xs):
+        i = rng.integers(len(fh_xs)); x, y = fh_xs[i], fh_ys[i]; _reg = 2
+    elif _slot < 93 and len(ch_xs):
+        i = rng.integers(len(ch_xs)); x, y = ch_xs[i], ch_ys[i]; _reg = 3
     else:
-        i = rng.integers(len(xs)); x, y = xs[i], ys[i]
+        i = rng.integers(len(xs)); x, y = xs[i], ys[i]; _reg = 4
     tw = tz[y, x]
-    rad = rng.uniform(0.6, 1.7) * (0.8 + 0.85 * tw); depth = rng.uniform(0.45, 1.15) * (0.8 + 0.7 * tw)
+    if _reg == 1:   # cheek: finer, shallower (avoid pepper/sandpaper)
+        rad = rng.uniform(0.7, 1.7); depth = rng.uniform(0.42, 0.92)  # round2: screen-scale visible
+    elif _reg == 2:  # forehead: medium pores under oil sheen
+        rad = rng.uniform(0.7, 1.8); depth = rng.uniform(0.5, 1.05)
+    elif _reg == 3:  # chin: coarser, sparser feel
+        rad = rng.uniform(0.7, 1.6); depth = rng.uniform(0.4, 0.95)
+    else:
+        rad = rng.uniform(0.6, 1.7) * (0.8 + 0.85 * tw); depth = rng.uniform(0.45, 1.15) * (0.8 + 0.7 * tw)
     x0, x1 = max(0, int(x-rad*2)), min(S, int(x+rad*2+1))
     y0, y1 = max(0, int(y-rad*2)), min(S, int(y+rad*2+1))
     yy, xx = np.mgrid[y0:y1, x0:x1]
     h[y0:y1, x0:x1] -= depth * np.exp(-((xx-x)**2 + (yy-y)**2) / (rad*rad))
 # skin crease micro-lines: short curved grooves (breaks the waxy smoothness)
-for _ in range(900):
-    i = rng.integers(len(xs)); x, y = float(xs[i]), float(ys[i]); ang = rng.uniform(0, 6.28)
+for _ci in range(1700):  # v5.67: forehead horizontal lines + cheek fine lines
+    if _ci < 550 and len(fh_xs):
+        i = rng.integers(len(fh_xs)); x, y = float(fh_xs[i]), float(fh_ys[i])
+        ang = rng.choice([0, 3.14]) + rng.normal(0, .18)  # horizontal forehead creases
+    elif _ci < 1150 and len(ck_xs):
+        i = rng.integers(len(ck_xs)); x, y = float(ck_xs[i]), float(ck_ys[i])
+        ang = rng.uniform(0, 6.28)
+    else:
+        i = rng.integers(len(xs)); x, y = float(xs[i]), float(ys[i]); ang = rng.uniform(0, 6.28)
     for _s in range(int(rng.uniform(8, 30))):
         ang += rng.normal(0, .35); x += np.cos(ang) * 1.8; y += np.sin(ang) * 1.8
         xi, yi = int(x), int(y)
@@ -102,9 +142,20 @@ out[..., 2] -= blotch * 9 * mask
 # v5.66 nose-wing redness layering: T-zone flush stronger, uneven via blotch
 flush = tz * (0.55 + 0.45 * np.clip(blotch * 2 + .5, 0, 1))
 out[..., 0] += flush * 13; out[..., 1] -= flush * 4; out[..., 2] -= flush * 5
+# v5.67 cheek tone unevenness (finer blotch scale) + alar groove shadow layering
+blotch2 = np.asarray(Image.fromarray(
+    (rng.random((192, 192)) * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC)
+    .filter(ImageFilter.GaussianBlur(7))).astype(np.float32) / 255.0 - 0.5
+out[..., 0] += blotch2 * 30 * cheek_w; out[..., 1] += blotch2 * 8 * cheek_w
+out[..., 2] -= blotch2 * 9 * cheek_w
+out[..., 0] += np.clip(blotch2, 0, 1) * 12 * cheek_w  # cheek flush patches
+out[..., 0] += blotch2 * 14 * fore_w; out[..., 1] += blotch2 * 4 * fore_w  # forehead tone uneven
+_grv = groove_w * (0.7 + 0.3 * np.clip(blotch * 2 + .5, 0, 1))
+out[..., 0] -= _grv * 30; out[..., 1] -= _grv * 24; out[..., 2] -= _grv * 18
+out[..., 0] -= chin_w * 5; out[..., 1] -= chin_w * 5; out[..., 2] -= chin_w * 4  # chin slight shade
 # darken pore pits slightly brown (deeper brown plugs in T-zone)
 pit = np.clip(-h * 1.35, 0, 1) * mask
-pitw = pit * (1 + 0.9 * tz)
+pitw = pit * (1 + 0.9 * tz + 0.7 * cheek_w + 0.6 * fore_w + 0.4 * chin_w)  # v5.67 regional pit shading
 out[..., 0] -= pitw * 7; out[..., 1] -= pitw * 6.5; out[..., 2] -= pitw * 4
 # capillaries: thin red random walks on skin; sparse moles/freckles
 for _ in range(150):
@@ -130,6 +181,10 @@ oil = np.clip(-blotch*2.4, 0, 1)
 rough -= oil*55*mask; rough -= pit*8; rough += np.clip(blotch*2,0,1)*26*mask
 rough -= tz*62          # v5.66 oily T-zone sheen pool (nose/bridge glossier)
 rough += (1-tz)*14*mask  # cheeks comparatively matte -> oil distribution reads
+rough -= fore_w*52        # v5.67 forehead oil sheen pool
+rough += cheek_w*7; rough -= np.clip(-blotch2*2,0,1)*16*cheek_w  # cheek matte + patchy sheen
+rough -= chin_w*14        # chin sebum
+rough += groove_w*30      # groove crease stays matte (shadow reads deeper)
 rough = np.asarray(Image.fromarray(np.clip(rough,40,235).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32)
 rmap = np.stack([rough,rough,rough],axis=2)
 Image.fromarray(rmap.astype(np.uint8)).save('skin-face-rough.jpg', quality=90)
@@ -140,10 +195,21 @@ _diff_img.save('skin-face-diffuse.jpg', quality=92)
 # --- normal: perturb original tangent-space normal by pore gradient (skin only)
 gy, gx = np.gradient(h)
 n = norm / 127.5 - 1.0
-_nstr = (1.95 + 0.85 * tz) * mask  # v5.66 pore relief strongest on nose (compensates h range)
+_nstr = np.clip(1.95 + 0.85 * tz + 0.55 * cheek_w + 0.45 * fore_w + 0.35 * chin_w + 0.7 * groove_w, 0, 3.1) * mask  # v5.67 regional relief
 n[..., 0] -= gx * _nstr
 n[..., 1] += gy * _nstr   # glTF tangent-space, +Y up in texture space
 n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-9
 Image.fromarray(((n * 0.5 + 0.5) * 255).astype(np.uint8)).save(
     'skin-face-normal.jpg', quality=92)
 print('wrote skin-face-diffuse.jpg skin-face-normal.jpg', S)
+# v5.67 verification stats per region (not just parameters)
+_nimg = ((n * 0.5 + 0.5) * 255)
+for _nm, _wm in [('tz', tz), ('cheek', cheek_w), ('forehead', fore_w), ('chin', chin_w), ('groove', groove_w)]:
+    _sel = skin & (_wm > .3)
+    if _sel.sum() > 100:
+        print('STATS %-8s n=%7d diffuse std %s normalXY std %s rough mean %.1f std %.1f' % (
+            _nm, _sel.sum(), np.round(out[_sel].std(axis=0), 1),
+            np.round(_nimg[_sel][:, :2].std(axis=0), 2), rough[_sel].mean(), rough[_sel].std()))
+print('STATS overall diffuse std', np.round(out[skin].std(axis=0), 1),
+      'normalXY std', np.round(_nimg[skin][:, :2].std(axis=0), 2),
+      'rough mean %.1f std %.1f' % (rough[skin].mean(), rough[skin].std()))
