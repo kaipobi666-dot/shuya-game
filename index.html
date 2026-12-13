@@ -1987,7 +1987,7 @@ body.pressing-ui .toast{opacity:.12!important}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.51 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.52 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2988,8 +2988,7 @@ var CLIENTS=[
  {name:'腳皮撕皮人',icon:'🦵',mode:'nail',mech:'sensitive',counter:'towel',hint:'腳皮脆弱，慢慢修',unlock:20}
 ];
 var _curClient=CLIENTS[0];
-/* v5.51 全30位客戶語音包：每位專屬音調/語速/台詞（痛叫+舒爽+招呼），不再只有大叔有聲音。
-   p=音調倍率 r=語速；用系統中文 TTS 唸台詞，無 TTS 時合成痛叫以 p 換算基頻。 */
+/* v5.52 全30位客戶各自語音包（voices/ 120 檔、30 種聲線）台詞表；p=合成備援音調 r=錄製語速。 */
 var CLIENT_VOICES={
  '油田阿宅':{p:.82,r:1.05,pain:['啊！油都噴出來了','哎喲，輕一點啦'],relief:'呼，臉終於不油了',hi:'老闆，我臉超油，拜託了'},
  '機油老張':{p:.58,r:.9,pain:['嘶——這顆卡很久了','哎，黑手都沒這麼痛'],relief:'嗯，乾淨多了',hi:'修車的臉，交給你了'},
@@ -3022,23 +3021,22 @@ var CLIENT_VOICES={
  '口臭哲學家':{p:.59,r:.86,pain:['嗯……痛也是一種存在','嘶，牙齒好酸'],relief:'呼，口氣清新了',hi:'口臭源頭在牙垢'},
  '腳皮撕皮人':{p:.83,r:.98,pain:['啊！皮撕下來了','哎喲，慢慢來'],relief:'呼，腳滑滑的',hi:'腳皮脆弱，慢慢修'}
 };
-var _voiceAt=0,_greetPending=false,_popVoiceN=0;
+var _voiceAt=0,_greetPending=false,_popVoiceN=0,_voiceAudio=null;
+/* v5.52 每位客戶比照大叔有自己的語音包：voices/vNN-{p1,p2,relief,hi}.mp3，
+   30 位各用不同聲線錄製（非統一 TTS 換音調）。大叔臉痛叫仍優先播原本 cry1~3.mp3。 */
 function clientVoice(){ return CLIENT_VOICES[_curClient&&_curClient.name]||{p:.8,r:1,pain:['啊！'],relief:'呼，舒服',hi:'拜託了'}; }
 function speakClient(kind,force){
   if(!soundOn)return false;
   var now=Date.now(); if(!force&&now-_voiceAt<1100)return false;
-  var v=clientVoice();
-  var lines=kind==='relief'?[v.relief]:kind==='hi'?[v.hi]:v.pain;
-  var text=lines[Math.floor(Math.random()*lines.length)];
+  if(_voiceAudio&&!_voiceAudio.paused&&!_voiceAudio.ended&&!force)return false;
+  var idx=CLIENTS.indexOf(_curClient); if(idx<0)return false;
+  var file=kind==='relief'?'relief':kind==='hi'?'hi':(Math.random()<.5?'p1':'p2');
+  var src='voices/v'+String(idx+1).padStart(2,'0')+'-'+file+'.mp3';
   try{
-    if(!window.speechSynthesis)return false;
-    if(speechSynthesis.speaking&&!force)return false;
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang='zh-TW'; u.pitch=Math.max(0,Math.min(2,v.p)); u.rate=v.r; u.volume=.95;
-    var vs=speechSynthesis.getVoices()||[];
-    var zh=vs.filter(function(x){return /^zh[-_]TW/i.test(x.lang)})[0]||vs.filter(function(x){return /^zh/i.test(x.lang)})[0];
-    if(zh)u.voice=zh;
-    _voiceAt=now; speechSynthesis.speak(u); return true;
+    var a=new Audio(src); a.volume=.95;
+    _voiceAudio=a; _voiceAt=now;
+    var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){});
+    return true;
   }catch(e){ return false; }
 }
 
@@ -3868,7 +3866,12 @@ function camPush(){}
 var CRY_FILES=['cry1.mp3','cry2.mp3','cry3.mp3'];
 function playCry(){
   if(!soundOn) return;
-  if(speakClient('pain'))return; /* v5.51 每位客戶自己的台詞/音調 */
+  if(_curFace.cry){ /* 大叔：原本真人男聲語音包 cry1~3.mp3，優先於客戶語音（v5.51 誤被 TTS 搶先） */
+    var a=new Audio(CRY_FILES[Math.floor(Math.random()*CRY_FILES.length)]);
+    a.volume=.85; a.play().catch(function(){});
+    return;
+  }
+  if(speakClient('pain'))return; /* v5.52 每位客戶自己的語音包 mp3 */
   var c=ac(); if(!c) return;
   var v=clientVoice();
   var base=620*v.p, peak=base*(1.35+Math.random()*.25);
