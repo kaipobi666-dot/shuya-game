@@ -8451,7 +8451,7 @@ window._healthCheck={lowEnd:!!lowEnd,levelType:levelType};
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
 <script>
-/* ===== v5.59 3D 鼻頭粉刺模式（細膩度自動迭代：專屬臉變形/烘焙皮膚貼圖/微毛孔場/流體黃條/螢幕空間判定）（學技術不抄素材：狀態殘留/判定差異/相簿對照）（Three.js，自建模型不抄素材）=====
+/* ===== v5.60 3D 鼻頭粉刺模式（AI皮膚貼圖 skin-ai*.jpg：Cloudflare Workers AI flux 生成底紋＋無縫/膚色/毛孔後製）（細膩度自動迭代：專屬臉變形/烘焙皮膚貼圖/微毛孔場/流體黃條/螢幕空間判定）（學技術不抄素材：狀態殘留/判定差異/相簿對照）（Three.js，自建模型不抄素材）=====
    側臉鼻子 3D 模型＋粉刺棒圈環逐根擠出黃條堆積＋鑷子夾＋吸引器吸進透明管＋剩下/擠出根數 */
 (function(){
 var stage=document.getElementById('stage'); if(!stage)return;
@@ -8625,6 +8625,13 @@ function buildNose3D(){
       head.traverse(function(o){ if(o.isMesh){ o.material.roughness=.78;
         o.material.bumpMap=maps.bump; o.material.bumpScale=.028;
         o.material.roughnessMap=maps.rough; o.material.color=new THREE.Color(0xdbab84);
+        /* AI 皮膚貼圖（v5.60）：載入成功換 map/bump/rough，失敗保留程序貼圖 */
+        (function(mat){ var tl=new THREE.TextureLoader();
+          function cfg(t,rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep,rep); return t; }
+          tl.load('skin-ai.jpg',function(t){ mat.map=cfg(t,3); mat.color=new THREE.Color(0xc99a72); mat.needsUpdate=true; },undefined,function(){});
+          tl.load('skin-ai-bump.jpg',function(t){ mat.bumpMap=cfg(t,3); mat.bumpScale=.02; mat.needsUpdate=true; },undefined,function(){});
+          tl.load('skin-ai-rough.jpg',function(t){ mat.roughnessMap=cfg(t,2); mat.needsUpdate=true; },undefined,function(){});
+        })(o.material);
         o.material.onBeforeCompile=function(sh){ /* SSS：背光/邊緣泛紅透光 */
           sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>',
           'float fres=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);'
