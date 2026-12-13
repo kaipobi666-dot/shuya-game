@@ -72,6 +72,13 @@ cheek_w = _splat(np.exp(-((_ax - .30) / .15) ** 2) * np.exp(-((_ay + .02) / .24)
 fore_w = _splat(np.exp(-((_pos[:, 0] / .30) ** 2)) * np.exp(-(((_ay - .58) / .20) ** 2)) * (_az > .22))
 chin_w = _splat(np.exp(-((_pos[:, 0] / .20) ** 2)) * np.exp(-(((_ay + .66) / .17) ** 2)) * (_az > .05))
 groove_w = _splat(np.exp(-(((_ax - .135) / .045) ** 2)) * np.exp(-(((_ay + .20) / .13) ** 2)) * (_az > .35), blur=7)
+# --- v5.71 bake v7: transition band (alar groove -> nostril rim -> philtrum)
+# was the flattest area on screen (philtrum normalXY std 2.57/2.24, nostril
+# rim 5.67/2.71 measured on v5.70 maps) while blackheads sit right above it.
+nostril_w = _splat(np.exp(-(((_ax - .075) / .035) ** 2)) * np.exp(-(((_ay + .30) / .07) ** 2)) * (_az > .30), blur=5)
+philtrum_w = _splat(np.exp(-((_pos[:, 0] / .075) ** 2)) * np.exp(-(((_ay + .44) / .09) ** 2)) * (_az > .25), blur=6)
+_phil_groove = _splat(np.exp(-((_pos[:, 0] / .016) ** 2)) * np.exp(-(((_ay + .44) / .085) ** 2)) * (_az > .25), blur=3)
+_phil_ridge = _splat(np.exp(-(((_ax - .038) / .014) ** 2)) * np.exp(-(((_ay + .44) / .085) ** 2)) * (_az > .25), blur=3)
 # --- v5.70 bake v6: forehead CENTER was still smooth on a 390px screen
 # (shot hpAbsMean 1.87 vs cheek .82 is mostly lighting gradient; centre
 # washed out by uniform oil sheen). Geometry-defined centre weight +
@@ -86,7 +93,7 @@ for _y0, _amp in [(.40, .55), (.48, .85), (.56, 1.0), (.64, .7)]:
     _ridge_raw += _amp * np.exp(-(((_ay - (_y0 - .028)) / .016) ** 2)) * _env
 crease_w = _splat(np.clip(_crease_raw, 0, 1), blur=3)
 ridge_w = _splat(np.clip(_ridge_raw, 0, 1), blur=3)
-for _nm, _wm in [('cheek', cheek_w), ('forehead', fore_w), ('chin', chin_w), ('groove', groove_w), ('fore_center', fc_w), ('crease', crease_w)]:
+for _nm, _wm in [('cheek', cheek_w), ('forehead', fore_w), ('chin', chin_w), ('groove', groove_w), ('nostril', nostril_w), ('philtrum', philtrum_w), ('fore_center', fc_w), ('crease', crease_w)]:
     print(_nm, 'peak %.2f mean-in-skin %.3f' % (_wm.max(), _wm[skin].mean()))
 
 # --- pore height field: clustered micro pits + fine grain + vellus streaks
@@ -96,18 +103,24 @@ def _pool(wm, thr=.25):
     yy, xx = np.where(skin & (wm > thr)); return yy, xx
 tz_ys, tz_xs = _pool(tz); ck_ys, ck_xs = _pool(cheek_w)
 fh_ys, fh_xs = _pool(fore_w); ch_ys, ch_xs = _pool(chin_w)
+gr_ys, gr_xs = _pool(np.maximum(groove_w, nostril_w))  # v5.71 transition band
+ph_ys, ph_xs = _pool(philtrum_w)
 print('region px tz/cheek/fore/chin', len(tz_xs), len(ck_xs), len(fh_xs), len(ch_xs))
 # v5.67 allocation: T 35% / cheek 30% (fine) / forehead 18% / chin 10% / rest
 for _pi in range(92000):  # v5.70 forehead-weighted, centre pores bigger/deeper
     _slot = _pi % 100
     if _slot < 32 and len(tz_xs):
         i = rng.integers(len(tz_xs)); x, y = tz_xs[i], tz_ys[i]; _reg = 0
-    elif _slot < 58 and len(ck_xs):
+    elif _slot < 52 and len(ck_xs):
         i = rng.integers(len(ck_xs)); x, y = ck_xs[i], ck_ys[i]; _reg = 1
-    elif _slot < 86 and len(fh_xs):
+    elif _slot < 78 and len(fh_xs):
         i = rng.integers(len(fh_xs)); x, y = fh_xs[i], fh_ys[i]; _reg = 2
-    elif _slot < 94 and len(ch_xs):
+    elif _slot < 84 and len(ch_xs):
         i = rng.integers(len(ch_xs)); x, y = ch_xs[i], ch_ys[i]; _reg = 3
+    elif _slot < 90 and len(gr_xs):  # v5.71 groove/nostril pores
+        i = rng.integers(len(gr_xs)); x, y = gr_xs[i], gr_ys[i]; _reg = 5
+    elif _slot < 96 and len(ph_xs):  # v5.71 philtrum fine pores
+        i = rng.integers(len(ph_xs)); x, y = ph_xs[i], ph_ys[i]; _reg = 6
     else:
         i = rng.integers(len(xs)); x, y = xs[i], ys[i]; _reg = 4
     tw = tz[y, x]
@@ -118,6 +131,10 @@ for _pi in range(92000):  # v5.70 forehead-weighted, centre pores bigger/deeper
         rad = rng.uniform(0.8, 2.3) * (1 + .4 * _fc); depth = rng.uniform(0.62, 1.3) * (1 + .5 * _fc)  # v5.70 centre pores read at 390px
     elif _reg == 3:  # chin: coarser, sparser feel
         rad = rng.uniform(0.7, 1.6); depth = rng.uniform(0.4, 0.95)
+    elif _reg == 5:  # groove/nostril: deep sebaceous pores in the crease
+        rad = rng.uniform(0.7, 1.5); depth = rng.uniform(0.6, 1.2)
+    elif _reg == 6:  # philtrum: fine, shallow (visible area, no pepper)
+        rad = rng.uniform(0.55, 1.2); depth = rng.uniform(0.5, 1.0)
     else:
         rad = rng.uniform(0.6, 1.7) * (0.8 + 0.85 * tw); depth = rng.uniform(0.45, 1.15) * (0.8 + 0.7 * tw)
     x0, x1 = max(0, int(x-rad*2)), min(S, int(x+rad*2+1))
@@ -146,6 +163,12 @@ h = (h - h.mean()) * mask
 # and compressed every pore gradient (normalXY std fell, measured).
 h -= crease_w * .30 * mask
 h += ridge_w * .07 * mask
+# v5.71 transition-band relief after ptp (same lesson as creases):
+# groove/nostril pocket sinks, philtrum centre groove + twin columns rise.
+h -= groove_w * .15 * mask
+h -= nostril_w * .19 * mask
+h -= _phil_groove * .13 * mask
+h += _phil_ridge * .055 * mask
 
 # --- diffuse: pore shading, redness mottling, sebum sheen variation (skin only)
 out = diff.copy()
@@ -177,11 +200,20 @@ out[..., 0] -= fc_w * 6; out[..., 1] -= fc_w * 7; out[..., 2] -= fc_w * 6  # de-
 out[..., 0] -= crease_w * 17; out[..., 1] -= crease_w * 14; out[..., 2] -= crease_w * 10  # crease shadow
 out[..., 0] += ridge_w * 5; out[..., 1] += ridge_w * 4; out[..., 2] += ridge_w * 2      # ridge highlight
 _grv = groove_w * (0.7 + 0.3 * np.clip(blotch * 2 + .5, 0, 1))
-out[..., 0] -= _grv * 30; out[..., 1] -= _grv * 24; out[..., 2] -= _grv * 18
+out[..., 0] -= _grv * 38; out[..., 1] -= _grv * 30; out[..., 2] -= _grv * 22
+# v5.71 nostril-rim pocket shadow + slight flush; philtrum groove shadow,
+# column highlight, fine tone unevenness so the band stops reading as plastic
+out[..., 0] -= nostril_w * 30; out[..., 1] -= nostril_w * 24; out[..., 2] -= nostril_w * 17
+out[..., 0] += np.clip(blotch2, 0, 1) * 9 * nostril_w
+out[..., 0] -= _phil_groove * 15; out[..., 1] -= _phil_groove * 12; out[..., 2] -= _phil_groove * 9
+out[..., 0] += _phil_ridge * 6; out[..., 1] += _phil_ridge * 5; out[..., 2] += _phil_ridge * 3
+out[..., 0] += blotch2 * 15 * philtrum_w; out[..., 1] += blotch2 * 6 * philtrum_w
+out[..., 2] -= blotch2 * 6 * philtrum_w
 out[..., 0] -= chin_w * 5; out[..., 1] -= chin_w * 5; out[..., 2] -= chin_w * 4  # chin slight shade
 # darken pore pits slightly brown (deeper brown plugs in T-zone)
 pit = np.clip(-h * 1.35, 0, 1) * mask
-pitw = pit * (1 + 0.9 * tz + 0.7 * cheek_w + 1.0 * fore_w + 1.3 * fc_w + 0.4 * chin_w)  # v5.70 centre pits read
+pitw = pit * (1 + 0.9 * tz + 0.7 * cheek_w + 1.0 * fore_w + 1.3 * fc_w + 0.4 * chin_w
+              + 0.9 * groove_w + 1.0 * nostril_w + 0.8 * philtrum_w)  # v5.71 transition pits read
 out[..., 0] -= pitw * 7; out[..., 1] -= pitw * 6.5; out[..., 2] -= pitw * 4
 # capillaries: thin red random walks on skin; sparse moles/freckles
 for _ in range(150):
@@ -212,7 +244,9 @@ rough -= np.clip(-blotch3*2,0,1)*58*fc_w; rough += np.clip(blotch3*2,0,1)*46*fc_
 rough += crease_w*22  # creases matte, shadow reads
 rough += cheek_w*7; rough -= np.clip(-blotch2*2,0,1)*16*cheek_w  # cheek matte + patchy sheen
 rough -= chin_w*14        # chin sebum
-rough += groove_w*30      # groove crease stays matte (shadow reads deeper)
+rough += groove_w*38      # groove crease stays matte (shadow reads deeper)
+rough += nostril_w*30     # v5.71 nostril pocket matte, shadow holds
+rough -= philtrum_w*16    # v5.71 philtrum slight sebum sheen vs groove
 rough = np.asarray(Image.fromarray(np.clip(rough,40,235).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32)
 rmap = np.stack([rough,rough,rough],axis=2)
 Image.fromarray(rmap.astype(np.uint8)).save('skin-face-rough.jpg', quality=90)
@@ -223,7 +257,8 @@ _diff_img.save('skin-face-diffuse.jpg', quality=92)
 # --- normal: perturb original tangent-space normal by pore gradient (skin only)
 gy, gx = np.gradient(h)
 n = norm / 127.5 - 1.0
-_nstr = np.clip(2.55 + 1.55 * tz + 0.55 * cheek_w + 0.8 * fore_w + 1.5 * fc_w + 0.35 * chin_w + 0.7 * groove_w, 0, 3.9) * mask  # v5.70 centre relief
+_nstr = np.clip(2.55 + 1.55 * tz + 0.55 * cheek_w + 0.8 * fore_w + 1.5 * fc_w + 0.35 * chin_w
+                + 1.5 * groove_w + 1.7 * nostril_w + 1.9 * philtrum_w, 0, 4.4) * mask  # v5.71 transition relief
 n[..., 0] -= gx * _nstr
 n[..., 1] += gy * _nstr   # glTF tangent-space, +Y up in texture space
 n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-9
@@ -232,7 +267,7 @@ Image.fromarray(((n * 0.5 + 0.5) * 255).astype(np.uint8)).save(
 print('wrote skin-face-diffuse.jpg skin-face-normal.jpg', S)
 # v5.67 verification stats per region (not just parameters)
 _nimg = ((n * 0.5 + 0.5) * 255)
-for _nm, _wm in [('tz', tz), ('cheek', cheek_w), ('forehead', fore_w), ('fore_center', fc_w), ('chin', chin_w), ('groove', groove_w)]:
+for _nm, _wm in [('tz', tz), ('cheek', cheek_w), ('forehead', fore_w), ('fore_center', fc_w), ('chin', chin_w), ('groove', groove_w), ('nostril', nostril_w), ('philtrum', philtrum_w)]:
     _sel = skin & (_wm > .3)
     if _sel.sum() > 100:
         print('STATS %-8s n=%7d diffuse std %s normalXY std %s rough mean %.1f std %.1f' % (
