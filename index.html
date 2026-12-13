@@ -8451,11 +8451,11 @@ window._healthCheck={lowEnd:!!lowEnd,levelType:levelType};
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
 <script>
-/* ===== v5.58 3D 鼻頭粉刺模式（學技術不抄素材：狀態殘留/判定差異/相簿對照）（Three.js，自建模型不抄素材）=====
+/* ===== v5.59 3D 鼻頭粉刺模式（細膩度自動迭代：專屬臉變形/烘焙皮膚貼圖/微毛孔場/流體黃條/螢幕空間判定）（學技術不抄素材：狀態殘留/判定差異/相簿對照）（Three.js，自建模型不抄素材）=====
    側臉鼻子 3D 模型＋粉刺棒圈環逐根擠出黃條堆積＋鑷子夾＋吸引器吸進透明管＋剩下/擠出根數 */
 (function(){
 var stage=document.getElementById('stage'); if(!stage)return;
-var raf=0,renderer=null,scene=null,camera=null,plugs=[],tool='loop',pressing=false,pointerW=null,pressPt=null;
+var raf=0,renderer=null,scene=null,camera=null,plugs=[],tool='loop',pressing=false,pointerW=null,pressPt=null,pointerS=null;
 var pileGroup=null,tubePile=null,toolGroup=null,toolParts={},dent=null,redGlow=null,noseGroup=null,extracted=0,coinTick=0,gen=0;
 var longestMm=0,collected={tray:0,tube:0,wipe:0,strip:0,scraper:0},vacLevel=1,hotUntil=0,stripState=0,stripT=0,beforeShot=null,album=[],lastMove=null,moveSpeed=0,pressT0=0;
 function stop(){ gen++; if(raf)cancelAnimationFrame(raf); raf=0;
@@ -8475,6 +8475,30 @@ function skinTexture(){
     var px=Math.random()*512,py=Math.random()*512; x.beginPath(); x.moveTo(px,py); x.lineTo(px+3-Math.random()*6,py+4+Math.random()*5); x.stroke(); }
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,2); return t;
 }
+function bakedSkinMaps(){
+  /* 烘焙皮膚貼圖：1024 程序生成毛孔凹凸＋粗糙度（油光分布）＋泛紅斑駁，套在 CC0 頭部 UV 上 */
+  var S=1024,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');
+  x.fillStyle='#808080';x.fillRect(0,0,S,S);
+  for(var i=0;i<420;i++){var gx=Math.random()*S,gy=Math.random()*S,r=20+Math.random()*110;
+    var g=x.createRadialGradient(gx,gy,0,gx,gy,r);
+    g.addColorStop(0,Math.random()<.5?'rgba(105,105,105,.35)':'rgba(165,165,165,.32)');g.addColorStop(1,'rgba(128,128,128,0)');
+    x.fillStyle=g;x.beginPath();x.arc(gx,gy,r,0,7);x.fill();}
+  for(var j=0;j<26000;j++){var px=Math.random()*S,py=Math.random()*S,pr=.5+Math.random()*1.6;
+    x.fillStyle='rgba(40,40,40,.55)';x.beginPath();x.arc(px,py,pr,0,7);x.fill();
+    x.fillStyle='rgba(230,230,230,.35)';x.beginPath();x.arc(px+pr*.7,py+pr*.7,pr*.55,0,7);x.fill();}
+  for(var k=0;k<2600;k++){x.strokeStyle='rgba(60,60,60,.4)';x.lineWidth=.6;
+    var hx=Math.random()*S,hy=Math.random()*S;x.beginPath();x.moveTo(hx,hy);
+    x.lineTo(hx+2-Math.random()*4,hy+3+Math.random()*5);x.stroke();}
+  var bump=new THREE.CanvasTexture(c);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(3,3);
+  var c2=document.createElement('canvas');c2.width=c2.height=512;var y=c2.getContext('2d');
+  y.fillStyle='#c4c4c4';y.fillRect(0,0,512,512);
+  for(var m=0;m<260;m++){var qx=Math.random()*512,qy=Math.random()*512,qr=15+Math.random()*80;
+    var rg=y.createRadialGradient(qx,qy,0,qx,qy,qr);
+    rg.addColorStop(0,Math.random()<.55?'rgba(70,70,70,.5)':'rgba(190,190,190,.45)');rg.addColorStop(1,'rgba(154,154,154,0)');
+    y.fillStyle=rg;y.beginPath();y.arc(qx,qy,qr,0,7);y.fill();}
+  var rough=new THREE.CanvasTexture(c2);rough.wrapS=rough.wrapT=THREE.RepeatWrapping;rough.repeat.set(2,2);
+  return {bump:bump,rough:rough};
+}
 function buildNose3D(){
   stop(); var myGen=gen;
   stage.className='stage nose3d-stage'; stage.innerHTML='';
@@ -8485,13 +8509,13 @@ function buildNose3D(){
   var W=stage.clientWidth||390,H=stage.clientHeight||507;
   renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
-  renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.94;
+  renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.86;
   renderer.setSize(W,H); renderer.domElement.id='nose3dCanvas';
   renderer.domElement.style.cssText='position:absolute;inset:0;touch-action:none;z-index:2';
   stage.appendChild(renderer.domElement);
   scene=new THREE.Scene();
-  camera=new THREE.PerspectiveCamera(34,W/H,.1,50);
-  camera.position.set(.7,.1,7.6); camera.lookAt(0,-.2,0); /* CC0真頭部：裁切聚焦鼻子 */
+  camera=new THREE.PerspectiveCamera(30,W/H,.1,50);
+  camera.position.set(.5,.1,7.4); camera.lookAt(.05,-.25,0); /* CC0真頭部：裁切聚焦鼻子 */
   scene.add(new THREE.AmbientLight(0xffe6cc,.42));
   var key=new THREE.DirectionalLight(0xfff1dd,.78); key.position.set(3,4,6); scene.add(key);
   var rim=new THREE.DirectionalLight(0xffb27a,.55); rim.position.set(-4,2,3); scene.add(rim);
@@ -8539,7 +8563,7 @@ function buildNose3D(){
   var craterGeo=new THREE.CircleGeometry(1,12);
   var strandGeo=new THREE.CylinderGeometry(.72,1,1,8); strandGeo.translate(0,.5,0);
   var curlGeo=new THREE.TorusGeometry(1,.42,8,18,Math.PI*1.5);
-  var strandMat=new THREE.MeshStandardMaterial({color:0xe3c268,roughness:.38,metalness:.02,emissive:0x6b4d08,emissiveIntensity:.25});
+  var strandMat=new THREE.MeshStandardMaterial({color:0xa87424,roughness:.42,metalness:0,emissive:0x241503,emissiveIntensity:.15});
   var zones=[{c:alaC,r:.42,w:.42},{c:tipC,r:.6,w:.34},{c:bridgeC,r:.5,w:.16},{c:new THREE.Vector3(-.55,-.35,.55),r:.85,w:.08}]; /* 密度梯度：鼻翼最密→臉頰漸疏 */
   function makePlugs(){
   var guard=0;
@@ -8551,39 +8575,56 @@ function buildNose3D(){
     if(dir.z<.18)continue;
     var pos=zone.c.clone().add(dir.clone().multiplyScalar(zone.r*.97));
     if(sampled&&sampled.length){ var sp=sampled[Math.floor(Math.random()*sampled.length)];
-      pos=sp.pos.clone(); dir=sp.dir.clone(); }
+      pos=sp.pos.clone(); dir=sp.dir.clone(); pos.x+=(Math.random()-.5)*.03; pos.y+=(Math.random()-.5)*.03; }
     var ok=true;
-    for(var q=0;q<plugs.length;q++){ if(plugs[q].pos.distanceTo(pos)<(sampled?.036:.085)){ok=false;break;} }
+    for(var q=0;q<plugs.length;q++){ if(plugs[q].pos.distanceTo(pos)<(sampled?.013:.085)){ok=false;break;} }
     if(!ok)continue;
-    var big=Math.random()<.14, hs=(big?.026:.013+Math.random()*.007)*(sampled?1:1.4);
-    var crater=new THREE.Mesh(craterGeo,new THREE.MeshBasicMaterial({color:0x5a3420,transparent:true,opacity:.28}));
-    crater.scale.setScalar(hs*1.35); crater.position.copy(pos).add(dir.clone().multiplyScalar(.004));
+    var big=Math.random()<.12, hs=(big?.019:.009+Math.random()*.006)*(sampled?1:1.5);
+    var crater=new THREE.Mesh(craterGeo,new THREE.MeshBasicMaterial({color:0x5a3420,transparent:true,opacity:.2}));
+    crater.scale.setScalar(hs*1.9); crater.position.copy(pos).add(dir.clone().multiplyScalar(.004));
     crater.lookAt(pos.clone().add(dir)); noseGroup.add(crater);
     var head=new THREE.Mesh(headGeo,new THREE.MeshStandardMaterial({
-      color:[0x241608,0x2e1c10,0x3a2412,0x4a2f16,0x5e3f1a,0x7a5a24][Math.floor(Math.random()*6)],roughness:.45})); /* 顏色抖動 */
+      color:[0x180d05,0x201207,0x2a180a,0x38220e,0x4a3012,0x6b4a1c][Math.floor(Math.random()*6)],roughness:.5})); /* 顏色抖動 */
     head.scale.set(hs,hs*.75,hs); head.position.copy(pos).add(dir.clone().multiplyScalar(hs*.4));
     noseGroup.add(head);
     var strand=new THREE.Group();
     strand.position.copy(pos); strand.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
-    var tube=new THREE.Mesh(strandGeo,strandMat); tube.scale.set(hs*1.2,0.001,hs*1.2);
-    var curl=new THREE.Mesh(curlGeo,strandMat); curl.scale.setScalar(hs*2.1); curl.visible=false;
-    var drop=new THREE.Mesh(headGeo,strandMat); drop.scale.setScalar(hs*1.05); drop.visible=false;
+    var tube=new THREE.Mesh(strandGeo,strandMat); tube.scale.set(hs*1.05,0.001,hs*1.05);
+    var curl=new THREE.Mesh(curlGeo,strandMat); curl.scale.setScalar(hs*1.7); curl.visible=false;
+    var drop=new THREE.Mesh(headGeo,strandMat); drop.scale.set(hs*.95,hs*1.5,hs*.95); drop.visible=false;
+    var segs=[]; for(var sg=0;sg<3;sg++){ var ringM=new THREE.Mesh(new THREE.TorusGeometry(1,.34,7,14),strandMat);
+      ringM.rotation.x=Math.PI/2; ringM.scale.setScalar(hs*1.02); ringM.visible=false; strand.add(ringM); segs.push(ringM); }
     strand.add(tube); strand.add(curl); strand.add(drop); strand.visible=false; noseGroup.add(strand);
-    plugs.push({pos:pos,dir:dir,head:head,crater:crater,strand:strand,tube:tube,curl:curl,drop:drop,
-      hs:hs,prog:0,done:false,residue:false,state:0,mm:+(1.8+Math.random()*3.4+(big?1.3:0)).toFixed(1),len:.24+Math.random()*.3+(big?.16:0),spin:Math.random()*7});
+    plugs.push({pos:pos,dir:dir,head:head,crater:crater,strand:strand,tube:tube,curl:curl,drop:drop,segs:segs,
+      hs:hs,prog:0,done:false,residue:false,state:0,mm:+(1.8+Math.random()*3.4+(big?1.3:0)).toFixed(1),len:.13+Math.random()*.16+(big?.08:0),spin:Math.random()*7});
   }
-  total=plugs.length; paintHudSafe(); setTimeout(function(){ if(!beforeShot)beforeShot=snap(); },900);
+  total=plugs.length; paintHudSafe(); if(typeof updateProgress==='function')updateProgress(); setTimeout(function(){ if(!beforeShot)beforeShot=snap(); },900);
   }
   function paintHudSafe(){ var h=document.getElementById('nose3dHud'); if(h)h.innerHTML='剩下 '+(total-extracted)+' 根<br>擠出 '+extracted+' 根<br>最長 '+longestMm.toFixed(1)+' mm'; }
   /* 載入 Mint CC0 頭部 GLB（免費資源，CC0 1.0 可商用免署名）＋SSS透光 */
   var glbDone=false;
   function fallbackPlugs(){ if(glbDone||plugs.length)return; glbDone=true; makePlugs(); }
-  setTimeout(fallbackPlugs,4500);
+  setTimeout(fallbackPlugs,9000);
   if(THREE.GLTFLoader){
     new THREE.GLTFLoader().load('head-cc0.glb',function(g){
       if(myGen!==gen)return;
-      var head=g.scene; head.scale.setScalar(3.6); head.rotation.y=.3; head.position.set(-.75,-.55,0);
-      head.traverse(function(o){ if(o.isMesh){ o.material.roughness=.55;
+      var head=g.scene; head.scale.setScalar(3.7); head.rotation.y=.3; head.position.set(-.72,-.6,0);
+      /* 專屬臉：CC0 底模頂點變形（鼻翼加寬/鼻尖挺/臉頰豐/下顎收），依關卡種子微變，每位客人一張臉 */
+      var seed=((level*37)%10)/10, maps=bakedSkinMaps();
+      head.traverse(function(o){ if(o.isMesh&&o.geometry.attributes.position){
+        var pa=o.geometry.attributes.position;
+        for(var vi2=0;vi2<pa.count;vi2++){ var vx=pa.getX(vi2),vy=pa.getY(vi2),vz=pa.getZ(vi2);
+          var noseW=Math.exp(-Math.pow((vy+.02)/.16,2))*Math.exp(-Math.pow(vx/.2,2));
+          vx*=1+noseW*(.1+seed*.1); vz+=noseW*.02;
+          var cheek=Math.exp(-Math.pow((vy+.12)/.22,2))*Math.exp(-Math.pow((Math.abs(vx)-.3)/.2,2));
+          vz+=cheek*.012; vx*=1+cheek*.03;
+          var jaw=Math.exp(-Math.pow((vy+.55)/.2,2)); vx*=1-jaw*.05;
+          pa.setXYZ(vi2,vx,vy,vz); }
+        pa.needsUpdate=true; o.geometry.computeVertexNormals();
+      }});
+      head.traverse(function(o){ if(o.isMesh){ o.material.roughness=.78;
+        o.material.bumpMap=maps.bump; o.material.bumpScale=.028;
+        o.material.roughnessMap=maps.rough; o.material.color=new THREE.Color(0xdbab84);
         o.material.onBeforeCompile=function(sh){ /* SSS：背光/邊緣泛紅透光 */
           sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>',
           'float fres=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);'
@@ -8600,11 +8641,25 @@ function buildNose3D(){
         verts.push({pos:v,dir:n}); }
       var tip=null; verts.forEach(function(v){ if(v.pos.x>-.3&&v.pos.x<1.7&&v.pos.y>-1.3&&v.pos.y<.2&&(!tip||v.pos.z>tip.pos.z))tip=v; });
       if(tip){ sampled=verts.filter(function(v){ var d=v.pos.distanceTo(tip.pos);
-          return d<.8&&v.dir.z>.3&&v.pos.y<tip.pos.y+.7&&v.pos.y>tip.pos.y-.5; })
+          return d<.48&&v.dir.z>.42&&v.pos.y<tip.pos.y+.48&&v.pos.y>tip.pos.y-.38; })
         .sort(function(a,b){ return a.pos.distanceTo(tip.pos)-b.pos.distanceTo(tip.pos); })
         .filter(function(v,i){ return Math.random()<(i<300?.92:i<700?.5:.18); }); /* 密度梯度 */
       }
-      glbDone=true; if(!plugs.length)makePlugs();
+      if(sampled&&sampled.length){ /* 微毛孔場：1800 顆細毛孔點，鼻區最密 */
+        var pn=Math.min(1800,sampled.length*3),pp=new Float32Array(pn*3);
+        for(var pi=0;pi<pn;pi++){ var sv=sampled[Math.floor(Math.pow(Math.random(),1.6)*sampled.length)];
+          var jp=sv.pos.clone().add(sv.dir.clone().multiplyScalar(.006));
+          jp.x+=(Math.random()-.5)*.05;jp.y+=(Math.random()-.5)*.05;
+          pp[pi*3]=jp.x;pp[pi*3+1]=jp.y;pp[pi*3+2]=jp.z; }
+        var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+        var pores=new THREE.Points(pg,new THREE.PointsMaterial({color:0x3a2110,size:.014,transparent:true,opacity:.5,sizeAttenuation:true}));
+        noseGroup.add(pores);
+      }
+      glbDone=true;
+      if(plugs.length&&extracted===0){ /* fallback先建的粉刺座標與真頭部對不上：清掉重建採樣 */
+        plugs.forEach(function(p){ noseGroup.remove(p.head);noseGroup.remove(p.crater);noseGroup.remove(p.strand); });
+        plugs=[]; beforeShot=null; }
+      if(!plugs.length)makePlugs();
       showToast('👃 3D 鼻頭粉刺：先♨️熱敷，再按住粉刺棒停留逐根擠！共 '+total+' 根');
     },undefined,function(){ fallbackPlugs(); });
   }else fallbackPlugs();
@@ -8615,10 +8670,10 @@ function buildNose3D(){
   pileGroup=new THREE.Group(); scene.add(pileGroup);
   var glass=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,2.5,28,1,true),
     new THREE.MeshStandardMaterial({color:0xcfe8f2,transparent:true,opacity:.28,roughness:.12,metalness:.1,side:THREE.DoubleSide}));
-  glass.position.set(2.05,-.9,.75); scene.add(glass);
+  glass.position.set(1.62,-.9,.75); scene.add(glass);
   var cap=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.16,28),
     new THREE.MeshStandardMaterial({color:0x5b6a75,roughness:.35,metalness:.7}));
-  cap.position.set(2.05,.42,.75); scene.add(cap);
+  cap.position.set(1.62,.42,.75); scene.add(cap);
   tubePile=new THREE.Group(); scene.add(tubePile);
   /* 工具模型（跟隨手指） */
   toolGroup=new THREE.Group(); toolGroup.visible=false; scene.add(toolGroup);
@@ -8664,7 +8719,7 @@ function buildNose3D(){
   redGlow.position.z=1.7; scene.add(redGlow);
   /* HUD：剩下/擠出根數＋工具切換 */
   var hud=document.createElement('div'); hud.id='nose3dHud';
-  hud.style.cssText='position:absolute;right:10px;top:92px;z-index:20;background:rgba(20,16,12,.78);color:#FFF3D6;'
+  hud.style.cssText='position:absolute;right:10px;top:128px;z-index:20;background:rgba(20,16,12,.78);color:#FFF3D6;'
     +'padding:7px 12px;border-radius:14px;font-weight:900;font-size:14px;text-align:right;pointer-events:none;'
     +'border:1px solid rgba(217,183,126,.55);backdrop-filter:blur(6px)';
   stage.appendChild(hud);
@@ -8685,7 +8740,7 @@ function buildNose3D(){
   function paintHud(){ hud.innerHTML='剩下 '+(total-extracted)+' 根<br>擠出 '+extracted+' 根<br>最長 '+longestMm.toFixed(1)+' mm'
     +(Date.now()<hotUntil?'<br>♨️ 熱敷鬆動中':''); }
   var side=document.createElement('div');
-  side.style.cssText='position:absolute;left:10px;top:92px;z-index:20;display:flex;flex-direction:column;gap:6px';
+  side.style.cssText='position:absolute;left:10px;top:128px;z-index:20;display:flex;flex-direction:column;gap:6px';
   [['♨️ 熱敷',function(){ hotUntil=Date.now()+20000; paintHud(); showToast('♨️ 熱敷充分：20秒內粉刺鬆動，擠出更快'); }],
    ['吸力：一般',function(b){ vacLevel=vacLevel>=3?1:vacLevel+1; b.textContent='吸力：'+['','弱','一般','強'][vacLevel]; }],
    ['📷 相簿/對照',function(){ openAlbum(); }]].forEach(function(it){
@@ -8718,7 +8773,7 @@ function buildNose3D(){
     var m=new THREE.Mesh(new THREE.TorusGeometry(.085,.03,8,16,Math.PI*1.6),
       new THREE.MeshStandardMaterial({color:0xf0d078,roughness:.35}));
     if(intoTube){ var n=tubePile.children.length;
-      m.position.set(2.05+(Math.random()-.5)*.3,-2.05+Math.min(1.9,n*.012),.75+(Math.random()-.5)*.3);
+      m.position.set(1.62+(Math.random()-.5)*.3,-2.05+Math.min(1.9,n*.012),.75+(Math.random()-.5)*.3);
       tubePile.add(m);
     }else{ var k=pileGroup.children.length;
       m.position.set(-.55+(Math.random()-.5)*1.5,-2.5+Math.min(.5,k*.008),.7+(Math.random()-.5)*.7);
@@ -8728,9 +8783,9 @@ function buildNose3D(){
   function finishPlug(p,via){
     p.done=true; p.state=2; p.head.visible=false;
     /* 殘留黃條躺在皮膚上不消失，毛孔變暗洞；等紙巾/吸引器/粉刺貼收集轉移 */
-    p.strand.visible=true; p.strand.rotation.x=1.25; p.tube.scale.y=p.len*.55;
-    p.curl.visible=true; p.curl.position.y=p.len*.55; p.residue=true;
-    p.crater.material.color.setHex(0x2a160c); p.crater.material.opacity=.9; p.crater.scale.setScalar(p.hs*1.7);
+    p.strand.visible=true; p.tube.scale.y=p.len*.34;
+    p.curl.visible=true; p.curl.position.y=p.len*.55; p.residue=true; if(p.segs)p.segs.forEach(function(rg3){rg3.visible=false;}); p.drop.visible=true; p.drop.position.y=p.len*.55+.03;
+    p.crater.material.color.setHex(0x2a160c); p.crater.material.opacity=.9; p.crater.scale.setScalar(p.hs*1.15);
     extracted++; cleared++;
     if(p.mm>longestMm){ longestMm=p.mm; if(extracted>2)showToast('🏆 新紀錄：最長一根 '+p.mm.toFixed(1)+' mm！'); }
     stats.blackheads=(stats.blackheads||0)+1;
@@ -8752,10 +8807,10 @@ function buildNose3D(){
   }
   var cv=renderer.domElement;
   cv.addEventListener('pointerdown',function(e){ e.preventDefault(); cv.setPointerCapture(e.pointerId);
-    pressing=true; pointerW=toWorld(e); pressPt=pointerW.clone(); lastMove={x:e.clientX,y:e.clientY,t:performance.now()}; moveSpeed=0; pressT0=Date.now();
+    pressing=true; pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY}; pressPt=pointerW.clone(); lastMove={x:e.clientX,y:e.clientY,t:performance.now()}; moveSpeed=0; pressT0=Date.now();
     if(tool==='strip'&&stripState===0){ stripState=1; stripT=Date.now(); showToast('🩹 粉刺貼貼上了…等 3 秒黏牢再拖曳撕下'); }
     if(typeof sndSqueeze==='function')sndSqueeze(); });
-  cv.addEventListener('pointermove',function(e){ pointerW=toWorld(e);
+  cv.addEventListener('pointermove',function(e){ pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY};
     var now=performance.now();
     if(lastMove){ var d=Math.hypot(e.clientX-lastMove.x,e.clientY-lastMove.y),dtm=Math.max(1,now-lastMove.t);
       moveSpeed=moveSpeed*.6+(d/dtm)*.4; }
@@ -8766,7 +8821,7 @@ function buildNose3D(){
   function frame(){
     if(myGen!==gen||!renderer||!document.body.contains(cv)){ return; }
     raf=requestAnimationFrame(frame);
-    var dt=Math.min(.12,clock.getDelta()), t=clock.elapsedTime;
+    var dt=Math.min(.25,clock.getDelta()), t=clock.elapsedTime;
     var w=stage.clientWidth,h=stage.clientHeight;
     if(w&&h&&(Math.abs(w-renderer.domElement.clientWidth)>2||Math.abs(h-renderer.domElement.clientHeight)>2)){
       renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
@@ -8789,7 +8844,7 @@ function buildNose3D(){
       if(tool==='wipe'||tool==='scraper'||tool==='vacuum'){
         var slowOk=tool!=='scraper'||moveSpeed<.55; /* 刮板速度門檻：太快無效 */
         if(slowOk)plugs.forEach(function(p){
-          if(p.residue&&p.pos.distanceTo(pointerW)<.55){ p.residue=false; p.strand.visible=false;
+          if(p.residue&&p.pos.distanceTo(pointerW)<.9){ p.residue=false; p.strand.visible=false;
             collected[tool==='wipe'?'wipe':tool==='scraper'?'scraper':'tube']++;
             if(tool==='vacuum')pilePiece(true); score+=1; paintHud(); refreshStats(); } });
         if(tool==='scraper'&&!slowOk&&Math.random()<.05)showToast('🪒 太快了，慢慢刮才有效');
@@ -8804,12 +8859,16 @@ function buildNose3D(){
           var sh=snap(); if(sh)album.unshift(sh);
         }
       }else{
-        var radius=tool==='vacuum'?.4+vacLevel*.18:(tool==='loop'?.44:tool==='scraper'?.55:.36);
-        var rate=(tool==='vacuum'?.55+vacLevel*.5:tool==='loop'?.5:tool==='scraper'?.8:2.2)*hot;
-        /* 粉刺棒停留加壓2-4秒逐根；鑷子只夾已冒頭；刮板慢刮才有效 */
-        var cand=plugs.filter(function(p){ return !p.done&&p.pos.distanceTo(pointerW)<radius
+        var radiusPx=tool==='vacuum'?52+vacLevel*26:(tool==='loop'?58:tool==='scraper'?72:48);
+        var rate=(tool==='vacuum'?.7+vacLevel*.55:tool==='loop'?.62:tool==='scraper'?.9:2.4)*hot;
+        /* 螢幕空間判定（3/4側臉下世界距離失真）；粉刺棒停留逐根、鑷子只夾已冒頭 */
+        var _v=new THREE.Vector3(),_r=cv.getBoundingClientRect();
+        plugs.forEach(function(p){ _v.copy(p.pos).applyMatrix4(noseGroup.matrixWorld).project(camera);
+          p._sx=_r.left+(_v.x*.5+.5)*_r.width; p._sy=_r.top+(-_v.y*.5+.5)*_r.height;
+          p._sd=pointerS?Math.hypot(p._sx-pointerS.x,p._sy-pointerS.y):9999; });
+        var cand=plugs.filter(function(p){ return !p.done&&p._sd<radiusPx
             &&(tool!=='tweezer'||p.prog>.25); })
-          .sort(function(a,b){ return a.pos.distanceTo(pointerW)-b.pos.distanceTo(pointerW); });
+          .sort(function(a,b){ return a._sd-b._sd; });
         if(tool==='tweezer'||tool==='loop')cand=cand.slice(0,tool==='loop'?3:1);
         if(tool==='scraper'&&moveSpeed>=.55)cand=[];
         if(tool==='wipe')cand=[];
@@ -8819,9 +8878,15 @@ function buildNose3D(){
           var pr=Math.min(1,p.prog);
           p.tube.scale.y=Math.max(.001,pr*p.len);
           p.head.position.copy(p.pos).add(p.dir.clone().multiplyScalar(p.hs*.4+pr*p.len));
-          p.curl.visible=pr>.45; p.drop.visible=pr>.2;
+          p.curl.visible=pr>.5; p.drop.visible=pr>.15;
           p.curl.position.y=pr*p.len; p.curl.rotation.set(1.2,p.spin+pr*4,pr*3);
-          p.drop.position.y=pr*p.len+.03;
+          p.drop.position.y=pr*p.len+.035;
+          /* 流體感：蠕動收縮波＋垂墜彎曲＋分節環沿條移動 */
+          var bulge=1+Math.sin(pr*14-t*10)*.22;
+          p.tube.scale.x=p.tube.scale.z=p.hs*1.05*bulge;
+          if(p.segs)p.segs.forEach(function(rg2,si){ var fr=(si+1)/4;
+            rg2.visible=pr>fr; rg2.position.y=pr*p.len*fr;
+            rg2.scale.setScalar(p.hs*1.02*(1+Math.sin(t*10-si*2)*.18)); });
           if(tool==='vacuum'&&pr>.55)p.strand.lookAt(pointerW.x,pointerW.y,1.62);
           if(p.prog>=1)finishPlug(p,tool);
         });
