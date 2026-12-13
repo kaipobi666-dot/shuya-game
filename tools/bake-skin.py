@@ -5,7 +5,7 @@ texture erases eyes/brows/lips/hair -> 'cannot tell it is a person'.
 Here we keep the model's 2048 diffuse/normal and add skin-masked pore
 speckle + micro-normal perturbation aligned to the original UVs.
 Input: head-cc0.glb (Mint CC0 East Asian Man Head, embedded PBR maps).
-Output: skin-face-diffuse.jpg, skin-face-normal.jpg (1536px).
+Output: skin-face-*.jpg at native 2048px (v5.65 clarity: no downscale).
 """
 import struct, json, io
 import numpy as np
@@ -24,7 +24,7 @@ for im in j['images']:
     data = binbuf[bv.get('byteOffset', 0):bv.get('byteOffset', 0)+bv['byteLength']]
     imgs[im['name']] = Image.open(io.BytesIO(data)).convert('RGB')
 
-S = 1536
+S = 2048  # v5.65 native resolution, was 1536 downscale = blurry on device
 diff = np.asarray(imgs['diffuse'].resize((S, S), Image.LANCZOS)).astype(np.float32)
 norm = np.asarray(imgs['normal'].resize((S, S), Image.LANCZOS)).astype(np.float32)
 r, g, b = diff[..., 0], diff[..., 1], diff[..., 2]
@@ -37,9 +37,9 @@ print('skin coverage %.1f%%' % (100 * skin.mean()))
 # --- pore height field: clustered micro pits + fine grain + vellus streaks
 h = rng.normal(0, 0.14, (S, S)).astype(np.float32)
 ys, xs = np.where(skin)
-for _ in range(34000):  # pores v5.63 finer+denser
+for _ in range(52000):  # pores, density scaled for 2048
     i = rng.integers(len(xs)); x, y = xs[i], ys[i]
-    rad = rng.uniform(0.45, 1.25); depth = rng.uniform(0.45, 1.15)
+    rad = rng.uniform(0.6, 1.7); depth = rng.uniform(0.45, 1.15)
     x0, x1 = max(0, int(x-rad*2)), min(S, int(x+rad*2+1))
     y0, y1 = max(0, int(y-rad*2)), min(S, int(y+rad*2+1))
     yy, xx = np.mgrid[y0:y1, x0:x1]
@@ -86,9 +86,9 @@ oil = np.clip(-blotch*2.4, 0, 1)
 rough -= oil*55*mask; rough -= pit*8; rough += np.clip(blotch*2,0,1)*26*mask
 rough = np.asarray(Image.fromarray(np.clip(rough,40,235).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32)
 rmap = np.stack([rough,rough,rough],axis=2)
-Image.fromarray(rmap.astype(np.uint8)).save('skin-face-rough.jpg', quality=86)
+Image.fromarray(rmap.astype(np.uint8)).save('skin-face-rough.jpg', quality=90)
 Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(
-    'skin-face-diffuse.jpg', quality=86)
+    'skin-face-diffuse.jpg', quality=90)
 
 # --- normal: perturb original tangent-space normal by pore gradient (skin only)
 gy, gx = np.gradient(h)
@@ -97,5 +97,5 @@ n[..., 0] -= gx * 1.35 * mask
 n[..., 1] += gy * 1.35 * mask   # glTF tangent-space, +Y up in texture space
 n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-9
 Image.fromarray(((n * 0.5 + 0.5) * 255).astype(np.uint8)).save(
-    'skin-face-normal.jpg', quality=88)
+    'skin-face-normal.jpg', quality=92)
 print('wrote skin-face-diffuse.jpg skin-face-normal.jpg', S)
