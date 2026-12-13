@@ -191,7 +191,7 @@ if(!window.IS_NATIVE){
   .pimple .head::after{content:"";position:absolute;left:20%;top:12%;width:34%;height:24%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(1px)}
 
   /* v5.12 真實操作感：雙指指腹/紅腫/血/水柱/皮膚隆起 */
-  .finger-pad{position:absolute;width:40px;height:104px;z-index:6;pointer-events:none;border-radius:48% 48% 44% 44%/26% 26% 18% 18%;
+  .finger-pad{position:absolute;width:30px;height:74px;filter:blur(.4px) saturate(.92);z-index:6;pointer-events:none;border-radius:48% 48% 44% 44%/26% 26% 18% 18%;
     background:linear-gradient(90deg,#D98D5F,#F2BE96 38%,#F8D2AE 55%,#E3A173 82%,#C97F52);
     box-shadow:inset 0 -10px 16px rgba(160,90,50,.45),inset 0 8px 12px rgba(255,230,205,.8),0 6px 14px rgba(90,40,20,.35);opacity:0}
   .finger-pad::after{content:"";position:absolute;left:50%;top:5%;width:30px;height:38px;transform:translateX(-50%);border-radius:50%;
@@ -4480,12 +4480,12 @@ function fingerPads(el,p){
     el._pads.forEach(function(d){d.className='finger-pad';stage.appendChild(d);});
   }
   var cx=el.offsetLeft, cy=el.offsetTop, gap=46-26*p;
-  el._pads[0].style.left=(cx-gap-20)+'px'; el._pads[0].style.top=(cy-22)+'px';
-  el._pads[1].style.left=(cx+gap-20)+'px'; el._pads[1].style.top=(cy-22)+'px';
+  el._pads[0].style.left=(cx-gap-15)+'px'; el._pads[0].style.top=(cy-34)+'px';
+  el._pads[1].style.left=(cx+gap-15)+'px'; el._pads[1].style.top=(cy-34)+'px';
   var sq=1-.16*p;
   el._pads[0].style.transform='rotate(26deg) scale('+sq+',1)';
   el._pads[1].style.transform='rotate(-26deg) scale('+sq+',1)';
-  el._pads.forEach(function(d){d.style.opacity=p>0.02?'0.96':'0';});
+  el._pads.forEach(function(d){d.style.opacity=p>0.02?'0.88':'0';});
 }
 function clearFingerPads(el){ if(el._pads){el._pads.forEach(function(d){d.remove();});el._pads=null;} if(_padOwner===el)_padOwner=null; if(typeof clearToolFx==='function')clearToolFx(el); }
 function squeezeVisual(el,active){
@@ -8084,7 +8084,7 @@ var stage=document.getElementById('stage'); if(!stage)return;
 var cv=null,ctx=null,pieces=[],granules=[],lastEl=null,lastProg=0,seed=7;
 function rnd(a,b){seed=(seed*1103515245+12345)%2147483648;return a+(seed/2147483648)*(b-a);}
 var MAT={
- pimple:{kind:'worm',c1:'#F7ECD2',c2:'#E3C98F',c3:'#B08D4E',w:3.6},
+ pimple:{kind:'worm',c1:'#FBF3D8',c2:'#EAD49B',c3:'#A9823F',w:4.4},
  hair:{kind:'strand',c1:'#4A3220',c2:'#2E1D10',c3:'#6B4A2A',w:2.4},
  tartar:{kind:'flake',c1:'#E8C96A',c2:'#C79A35',c3:'#8A6414',w:4},
  soap:{kind:'curl',c1:'#FFFFFF',c2:'#DCEFF8',c3:'#9CC4DC',w:4.5},
@@ -8100,17 +8100,17 @@ var ZONES={
 function buildGranules(){
  granules=[];seed=1234+pieces.length;
  var mode=window.current||'pimple',zones=ZONES[mode]||ZONES.pimple;
- var n=mode==='pimple'?620:380;
+ var n=mode==='pimple'?1100:700; /* v5.56 密集黑頭顆粒 */
  for(var i=0;i<n;i++){
   var z=zones[Math.floor(rnd(0,zones.length))];
   var a=rnd(0,6.283),r=Math.pow(rnd(0,1),.55);
   var x=z[0]+Math.cos(a)*r*z[2],y=z[1]+Math.sin(a)*r*z[3];
   var t=rnd(0,1);
   if(mode==='pimple'&&((y>23&&y<35&&x>12&&x<88)||(y>56&&y<67&&x>32&&x<68)))continue; /* 避眼嘴 */
-  granules.push({x:x,y:y,s:rnd(.5,1.5),t:t,ph:rnd(0,6.28)});
+  granules.push({x:x,y:y,s:rnd(.35,1.05),t:t,ph:rnd(0,6.28)});
  }
  /* 全臉毛孔 */
- for(var j=0;j<260;j++)granules.push({x:rnd(8,92),y:rnd(6,94),s:rnd(.5,1.1),t:-1,ph:rnd(0,6.28)});
+ for(var j=0;j<520;j++)granules.push({x:rnd(8,92),y:rnd(6,94),s:rnd(.5,1.1),t:-1,ph:rnd(0,6.28)});
 }
 function initFine(){
  pieces=[];lastEl=null;lastProg=0;
@@ -8128,10 +8128,10 @@ function resize(){
 }
 function spawn(mode,x,y,prog){
  var m=MAT[mode]||MAT.pimple;
- var pileY=y+rnd(14,38),pileX=x+rnd(-26,26);
+ var pileY=y+rnd(16,44),pileX=x+rnd(-38,38);
  pieces.push({kind:m.kind,c1:m.c1,c2:m.c2,c3:m.c3,w:m.w*(0.8+prog*0.7),
-  x:x,y:y,px:pileX,py:pileY,rot:rnd(0,6.28),len:rnd(8,16)+prog*12,
-  curl:rnd(1.6,3.4),t:0,seed:rnd(0,100)});
+  x:x,y:y,px:pileX,py:pileY,rot:rnd(0,6.28),len:rnd(14,22)+prog*16,
+  curl:rnd(.7,1.5),t:0,seed:rnd(0,100)});
  if(pieces.length>460)pieces.splice(0,pieces.length-460);
 }
 function drawPiece(g,p,now){
@@ -8146,8 +8146,8 @@ function drawPiece(g,p,now){
    var turns=p.curl,steps=26;
    for(var i=0;i<=steps;i++){
     var f=i/steps,a=f*turns*6.28+p.seed;
-    var rr=(1-f*.55)*p.len*.32;
-    var xx=Math.cos(a)*rr+(f-.5)*p.len*.5,yy=Math.sin(a)*rr*.62;
+    var rr=(1-f*.55)*p.len*.20;
+    var xx=Math.cos(a)*rr+(f-.5)*p.len*1.15,yy=Math.sin(a)*rr*.55+(f-.5)*p.len*.35;
     if(i===0)g.moveTo(xx,yy);else g.lineTo(xx,yy);
    }
    g.strokeStyle=pass===0?p.c3:(pass===1?p.c2:p.c1);
@@ -8184,11 +8184,11 @@ function drawGranules(g,W,H,mode){
   if(q.t<0){g.fillStyle='rgba(110,60,35,.16)';g.beginPath();g.arc(x,y,q.s,0,6.29);g.fill();continue;}
   if(mode==='pimple'){
    if(q.t<.62){ /* 黑頭微粒：深孔+顆粒高光 */
-    g.fillStyle='rgba(52,34,20,.82)';g.beginPath();g.arc(x,y,q.s,0,6.29);g.fill();
+    g.fillStyle='rgba(52,34,20,.58)';g.beginPath();g.arc(x,y,q.s,0,6.29);g.fill();
     g.fillStyle='rgba(255,240,215,.5)';g.beginPath();g.arc(x-q.s*.35,y-q.s*.4,q.s*.36,0,6.29);g.fill();
    }else if(q.t<.86){ /* 白頭小丘 */
     var gr=g.createRadialGradient(x-q.s,y-q.s,0,x,y,q.s*2.1);
-    gr.addColorStop(0,'rgba(255,250,232,.8)');gr.addColorStop(.6,'rgba(244,222,182,.5)');gr.addColorStop(1,'rgba(220,150,110,0)');
+    gr.addColorStop(0,'rgba(255,250,232,.45)');gr.addColorStop(.6,'rgba(244,222,182,.5)');gr.addColorStop(1,'rgba(220,150,110,0)');
     g.fillStyle=gr;g.beginPath();g.arc(x,y,q.s*2.1,0,6.29);g.fill();
    }else{ /* 紅腫底 */
     var gr2=g.createRadialGradient(x,y,0,x,y,q.s*3.4);
@@ -8211,6 +8211,75 @@ function activeInfo(){
   else if(window._fx&&_fx.el){el=_fx.el;prog=el._prog||0;}
  }catch(e){}
  return{el:el,prog:prog};
+}
+
+/* v5.56 草圖級：微血管/缺血壓痕/連續膿條/三階段 */
+function capillaries(g,cx,cy,p,now){
+ g.save();g.translate(cx,cy);g.lineCap='round';
+ for(var i=0;i<22;i++){
+  var a=i/22*6.28+((i*37)%10)*.05, r0=14+((i*29)%16), r1=r0+26+p*34+((i*53)%22);
+  var mx=Math.cos(a+.35)*(r0+r1)/2,my=Math.sin(a+.35)*(r0+r1)/2*.82;
+  g.beginPath();g.moveTo(Math.cos(a)*r0,Math.sin(a)*r0*.82);
+  g.quadraticCurveTo(mx,my,Math.cos(a+.18)*r1,Math.sin(a+.18)*r1*.82);
+  g.strokeStyle='rgba(198,44,40,'+(.14+.5*p)+')';g.lineWidth=.8+p*1.1;g.stroke();
+  if(i%3===0){g.beginPath();g.moveTo(mx,my);g.lineTo(mx+Math.cos(a+1)*14,my+Math.sin(a+1)*10);
+   g.strokeStyle='rgba(210,60,52,'+(.10+.36*p)+')';g.lineWidth=.7;g.stroke();}
+ }
+ g.restore();
+}
+function ischemic(g,cx,cy,p){
+ /* 雙指施力點：缺血發白壓痕+深凹陰影 crescent */
+ [-1,1].forEach(function(s){
+  var px=cx+s*(46-22*p),py=cy-6;
+  var wg=g.createRadialGradient(px,py,2,px,py,34);
+  wg.addColorStop(0,'rgba(255,246,230,'+(.35+.5*p)+')');
+  wg.addColorStop(.55,'rgba(250,226,198,'+(.22+.34*p)+')');
+  wg.addColorStop(1,'rgba(250,226,198,0)');
+  g.fillStyle=wg;g.beginPath();g.ellipse(px,py,21,36,s*.18,0,6.29);g.fill();
+  g.beginPath();g.ellipse(px-s*17,py+2,6,27,s*.18,0,6.29);
+  g.fillStyle='rgba(122,48,28,'+(.16+.34*p)+')';g.fill();
+  /* 指甲邊緣反光 */
+  g.beginPath();g.ellipse(px+s*3,py-24,9,12,s*.18,0,6.29);
+  g.fillStyle='rgba(255,238,224,'+(.25+.4*p)+')';g.fill();
+ });
+}
+function liveStrand(g,cx,cy,p,now){
+ /* 連續黏稠膿條：從毛孔捲曲垂下堆積，寬度隨進度，帶濕亮高光 */
+ if(p<.40)return;
+ var f=Math.min(1,(p-.40)/.55), len=18+f*86, w=2.5+f*5.5;
+ var sway=Math.sin(now/280)*3*f;
+ for(var pass=0;pass<3;pass++){
+  g.beginPath();g.lineCap='round';
+  var steps=34;
+  for(var i=0;i<=steps;i++){
+   var t=i/steps;
+   var x=cx+Math.sin(t*9.5+now/600)* (4+t*13) + sway*t + t*t*16;
+   var y=cy+4+t*len + Math.cos(t*9.5)*3;
+   if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+  }
+  g.strokeStyle=pass===0?'rgba(150,112,52,.65)':(pass===1?'#EAD49B':'rgba(255,250,230,.9)');
+  g.lineWidth=pass===0?w*1.35:(pass===1?w:w*.38);
+  g.stroke();
+ }
+ /* 末端垂滴 */
+ var ex=cx+Math.sin(9.5+now/600)*17+sway+16, ey=cy+4+len;
+ var dg=g.createRadialGradient(ex-2,ey-3,0,ex,ey,w*1.5);
+ dg.addColorStop(0,'#FFFBEA');dg.addColorStop(.55,'#EFDCAA');dg.addColorStop(1,'#C8A45E');
+ g.fillStyle=dg;g.beginPath();g.ellipse(ex,ey,w*.95,w*1.3,.2,0,6.29);g.fill();
+ /* 毛孔開口 */
+ g.beginPath();g.ellipse(cx,cy+2,3+f*5,2.4+f*3.6,0,0,6.29);
+ g.fillStyle='rgba(96,40,22,'+(.5+.45*f)+')';g.fill();
+}
+function stageFx(g,cx,cy,p,now){
+ /* 三階段：累積顫動隆起 / 擠壓 / 釋放噴濺 */
+ if(p<.40){var tr=Math.sin(now/40)*p*2.2;
+  g.beginPath();g.ellipse(cx+tr,cy-4-p*8,9+p*13,7+p*11,0,0,6.29);
+  var bg=g.createRadialGradient(cx-4,cy-10,0,cx,cy,24);
+  bg.addColorStop(0,'rgba(255,252,232,'+(.35+.5*p)+')');bg.addColorStop(1,'rgba(255,240,200,0)');
+  g.fillStyle=bg;g.fill();}
+ if(p>.86){for(var i=0;i<14;i++){var a=i/14*6.28+now/900,r=(p-.86)*260+((i*41)%18);
+  g.fillStyle='rgba(250,238,196,'+(1-p+.4)+')';
+  g.beginPath();g.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8,1.6+((i*31)%3),0,6.29);g.fill();}}
 }
 function frame(now){
  requestAnimationFrame(frame);
@@ -8257,6 +8326,7 @@ function frame(now){
    g.beginPath();g.ellipse(Math.cos(a)*rr*(1-.25*p),Math.sin(a)*rr*.8*(1+.25*p),1.5,1, a,0,6.29);g.fill();
   }
   g.restore();
+  if(mode==='pimple'){capillaries(g,cx,cy,p,now);ischemic(g,cx,cy,p);liveStrand(g,cx,cy,p,now);stageFx(g,cx,cy,p,now);}
  }else{lastEl=null;}
  /* 拔毛/擠牙膏：完成數增加就堆一根實體 */
  var _doneN=mode==='hair'?stage.querySelectorAll('.hair.plucked').length:
