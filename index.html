@@ -1888,6 +1888,27 @@ details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C
 .today-card .tc-main small{display:block;font-size:12px;color:#8A6A3A;font-weight:700;margin-top:2px;line-height:1.45}
 .today-card .tc-go{font-size:13px;font-weight:900;color:#E85D3D;white-space:nowrap}
 .today-card .tc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF4D4D;margin-left:5px;vertical-align:2px}
+
+/* v5.51 三個對話框不擋操作：進度貼最頂細條、toast/手勢提示縮小半透明、按壓時全淡出 */
+#play .progress-row{top:calc(2px + env(safe-area-inset-top,0px));left:10px;right:10px;gap:8px;
+  background:rgba(20,12,8,.34);border:1px solid rgba(255,243,228,.14);border-radius:999px;
+  padding:3px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  pointer-events:none;opacity:.94;transition:opacity .25s}
+#play .progress{height:5px;background:rgba(255,243,228,.22)}
+#progLabel{font-size:11px}
+#play .progress-row .time{font-size:11.5px}
+.stage-toolbar{top:calc(34px + env(safe-area-inset-top,0px))}
+.stage-toolbar .toolbar-btn,.stage-toolbar .view-reset,.stage-toolbar .btn{width:34px;height:34px;min-height:34px;opacity:.9}
+.toast{top:calc(76px + env(safe-area-inset-top,0px))!important;background:rgba(20,12,8,.55);color:#FFF3E4;
+  font-size:11.5px;font-weight:800;padding:5px 11px;max-width:74vw;pointer-events:none;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#gestureBadge{left:8px;bottom:8px;background:rgba(20,12,8,.5);font-size:11.5px;padding:5px 10px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .25s}
+.coach-tip{top:40px;background:rgba(20,12,8,.6);font-size:11.5px;padding:5px 10px;max-width:88%;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .25s}
+body.pressing-ui #play .progress-row,body.pressing-ui .stage-toolbar,
+body.pressing-ui #gestureBadge,body.pressing-ui .coach-tip,body.pressing-ui .coach-ring{opacity:.12!important}
+body.pressing-ui .toast{opacity:.12!important}
 </style>
 </head>
 <body>
@@ -1966,7 +1987,7 @@ details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.50 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.51 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2534,7 +2555,7 @@ function vib(pat){ if(window.__vibOn&&!window.__vibOn())return;
 var stage=document.getElementById('stage');
 function $(id){return document.getElementById(id)}
 function rnd(a,b){ return a+Math.random()*(b-a); }
-function showToast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show')},2200); }
+function showToast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show')},1500) /* v5.51 不長期蓋臉 */; }
 function openOverlay(id){ var t=$('toast'); if(t)t.classList.remove('show'); $(id).classList.add('show'); } /* v5.50 toast 不蓋結算星星 */
 function closeOverlay(id){ $(id).classList.remove('show'); }
 document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ closeOverlay(b.dataset.close); }); });
@@ -2967,6 +2988,60 @@ var CLIENTS=[
  {name:'腳皮撕皮人',icon:'🦵',mode:'nail',mech:'sensitive',counter:'towel',hint:'腳皮脆弱，慢慢修',unlock:20}
 ];
 var _curClient=CLIENTS[0];
+/* v5.51 全30位客戶語音包：每位專屬音調/語速/台詞（痛叫+舒爽+招呼），不再只有大叔有聲音。
+   p=音調倍率 r=語速；用系統中文 TTS 唸台詞，無 TTS 時合成痛叫以 p 換算基頻。 */
+var CLIENT_VOICES={
+ '油田阿宅':{p:.82,r:1.05,pain:['啊！油都噴出來了','哎喲，輕一點啦'],relief:'呼，臉終於不油了',hi:'老闆，我臉超油，拜託了'},
+ '機油老張':{p:.58,r:.9,pain:['嘶——這顆卡很久了','哎，黑手都沒這麼痛'],relief:'嗯，乾淨多了',hi:'修車的臉，交給你了'},
+ '濃妝千金':{p:1.5,r:1.1,pain:['啊！我的粉底','輕一點，人家怕痛'],relief:'哇，皮膚亮起來了',hi:'先卸妝，別弄花我的臉'},
+ '爆筋猛男':{p:.45,r:.95,pain:['哼！再來','這點痛不算什麼'],relief:'爽！肌肉都放鬆了',hi:'用力擠，我扛得住'},
+ '菌菇老丐':{p:.55,r:.82,pain:['哎喲喂，毒都出來了','輕點輕點，老骨頭了'],relief:'呼，清爽了',hi:'這張臉，毒得很哪'},
+ '糖霜肥宅':{p:.95,r:1.15,pain:['啊！黏黏的','哎，甜到痛了'],relief:'呼，像吃完甜點一樣爽',hi:'我臉上都是糖霜，幫我清'},
+ '油煙大廚':{p:.68,r:1,pain:['嘶！比油鍋還燙','哎喲，我的臉'],relief:'香！臉都香了',hi:'炒菜炒到滿臉油煙'},
+ '悶熱騎士':{p:.75,r:1.2,pain:['啊！悶了一整天','哎，安全帽壓的啦'],relief:'呼，透氣了',hi:'騎車悶出來的，拜託'},
+ '草藥怪客':{p:.62,r:.85,pain:['嗯……藥氣出來了','嘶，輕一點'],relief:'藥到病除，舒服',hi:'我敷的草藥，幫我清掉'},
+ '藤壺船長':{p:.5,r:.88,pain:['哼！藤壺都沒這麼硬','哎，海風吹的啦'],relief:'哈，臉跟船底一樣乾淨',hi:'海上漂久了，臉都長藤壺'},
+ '滿臉粉刺男':{p:.88,r:1.25,pain:['啊啊啊，一顆接一顆','哎喲，停不下來'],relief:'天啊，臉平了',hi:'滿臉都是，慢慢清'},
+ '爛痘男':{p:.8,r:.92,pain:['嘶——好痛','輕一點，拜託'],relief:'呼，終於不痛了',hi:'我臉爛很久了，輕一點'},
+ '油田大叔':{p:.6,r:.95,pain:['啊！鬍子連根拔','哎喲，痛快'],relief:'呼，下巴乾淨了',hi:'鬍子油亮亮，幫我拔乾淨'},
+ '黑頭怪人':{p:.7,r:1.02,pain:['嘶！整根出來了','啊，鼻子好痛'],relief:'哇，鼻子光滑了',hi:'黑頭硬化了，幫我推'},
+ '脫皮老人':{p:.52,r:.78,pain:['哎喲，皮都掉了','輕點，老皮薄'],relief:'嗯，舒服多了',hi:'老了，皮薄，輕一點'},
+ '囊腫怪客':{p:.66,r:.9,pain:['啊！還沒擠完','嘶，分段來分段來'],relief:'呼，消下去了',hi:'這顆囊腫，一次擠不完'},
+ '白頭粉刺怪':{p:1.05,r:1.18,pain:['啊！彈出來了','哎喲，好準'],relief:'啵！爽快',hi:'白頭一顆顆，夾出來'},
+ '髒鬍渣大叔':{p:.57,r:.93,pain:['嘶！倒插的','哎，先擠出頭啊'],relief:'呼，鬍渣清了',hi:'鬍渣倒插，幫我處理'},
+ '粟粒腫怪人':{p:.92,r:1.08,pain:['啊！挑開了','哎喲，小小一顆真痛'],relief:'呼，平了平了',hi:'粟粒腫，挑開它'},
+ '痘疤老妖':{p:.48,r:.84,pain:['哼哼……有意思','嘶，老疤都痛了'],relief:'嗯，疤淡了',hi:'這張老臉，交給你了'},
+ '濕疹王':{p:.78,r:1,pain:['啊！好癢好痛','哎，別抓別抓'],relief:'呼，不癢了',hi:'濕疹紅癢，先鎮定'},
+ '牙垢收藏家':{p:.64,r:.9,pain:['嘶！我的收藏','哎，牙齒好酸'],relief:'哇，牙齒亮了',hi:'牙結石收藏，幫我刮'},
+ '腳氣大師':{p:.72,r:1.06,pain:['啊！腳趾好痛','哎喲，悶臭悶臭'],relief:'呼，腳清爽了',hi:'腳氣悶臭，幫我修甲'},
+ '鼻屎雕塑家':{p:1.35,r:1.12,pain:['啊！我的作品','輕一點啦'],relief:'呼，通暢了',hi:'黏黏的結塊，夾出來'},
+ '頭皮屑暴風雪':{p:.85,r:1.1,pain:['啊！雪崩了','哎喲，頭皮好痛'],relief:'呼，雪停了',hi:'頭皮屑如雪，輕一點'},
+ '狐臭香水師':{p:1.42,r:1.05,pain:['啊！香水都蓋不住','輕一點，人家怕痛'],relief:'嗯，香香的',hi:'先吸油，再處理'},
+ '膿包收集狂':{p:.74,r:1.22,pain:['啊！噴出來了','哎喲，高壓啊'],relief:'爽！膿都出來了',hi:'膿包高壓，小心噴濺'},
+ '耳垢建築工人':{p:.63,r:.94,pain:['嘶！耳朵好痛','哎，逐層挖逐層挖'],relief:'哇，聽得清楚了',hi:'耳垢蓋大樓，幫我挖'},
+ '口臭哲學家':{p:.59,r:.86,pain:['嗯……痛也是一種存在','嘶，牙齒好酸'],relief:'呼，口氣清新了',hi:'口臭源頭在牙垢'},
+ '腳皮撕皮人':{p:.83,r:.98,pain:['啊！皮撕下來了','哎喲，慢慢來'],relief:'呼，腳滑滑的',hi:'腳皮脆弱，慢慢修'}
+};
+var _voiceAt=0,_greetPending=false,_popVoiceN=0;
+function clientVoice(){ return CLIENT_VOICES[_curClient&&_curClient.name]||{p:.8,r:1,pain:['啊！'],relief:'呼，舒服',hi:'拜託了'}; }
+function speakClient(kind,force){
+  if(!soundOn)return false;
+  var now=Date.now(); if(!force&&now-_voiceAt<1100)return false;
+  var v=clientVoice();
+  var lines=kind==='relief'?[v.relief]:kind==='hi'?[v.hi]:v.pain;
+  var text=lines[Math.floor(Math.random()*lines.length)];
+  try{
+    if(!window.speechSynthesis)return false;
+    if(speechSynthesis.speaking&&!force)return false;
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-TW'; u.pitch=Math.max(0,Math.min(2,v.p)); u.rate=v.r; u.volume=.95;
+    var vs=speechSynthesis.getVoices()||[];
+    var zh=vs.filter(function(x){return /^zh[-_]TW/i.test(x.lang)})[0]||vs.filter(function(x){return /^zh/i.test(x.lang)})[0];
+    if(zh)u.voice=zh;
+    _voiceAt=now; speechSynthesis.speak(u); return true;
+  }catch(e){ return false; }
+}
+
 function clientUnlocked(c){ return totalLevelProgress()>=c.unlock; }
 function clientForLevel(){
   var pool=CLIENTS.filter(function(c){return c.mode===current&&clientUnlocked(c)});
@@ -3002,7 +3077,7 @@ function buildFace(forceIdx){
   if(forceIdx!=null){ _curFace=FACES[forceIdx]; } /* v5.32 拔鬍子只給大叔，女生/阿嬤不進 */
   else { _curFace=pool[_faceTurn%pool.length]; _faceTurn++; }
   FACE_ZONES=_curFace.zones;
-  _curClient=clientForLevel();
+  _curClient=clientForLevel(); _greetPending=true; /* v5.51 新客戶招呼語音，首次觸碰舞台才唸 */
   var isPhoto=selectedSkin==='peach'&&!!_curFace.img;
   var f=document.createElement('div'); f.className='face3d'+(isPhoto?' photo':'')+(_curFace.cls?' '+_curFace.cls:'');
   if(isPhoto)f.style.backgroundImage='url('+_curFace.img+')';
@@ -3793,15 +3868,10 @@ function camPush(){}
 var CRY_FILES=['cry1.mp3','cry2.mp3','cry3.mp3'];
 function playCry(){
   if(!soundOn) return;
-  if(_curFace.cry){ /* 大叔：真人男聲 mp3 */
-    var a=new Audio(CRY_FILES[Math.floor(Math.random()*CRY_FILES.length)]);
-    a.volume=.85; a.play().catch(function(){});
-    return;
-  }
-  /* v5.23 小美/阿嬤：合成女聲痛叫（之前 cry:false 直接沒聲音） */
+  if(speakClient('pain'))return; /* v5.51 每位客戶自己的台詞/音調 */
   var c=ac(); if(!c) return;
-  var grandma=_curFace.name==='阿嬤';
-  var base=grandma?520:760, peak=base*(1.35+Math.random()*.25);
+  var v=clientVoice();
+  var base=620*v.p, peak=base*(1.35+Math.random()*.25);
   var t=c.currentTime;
   var o=c.createOscillator(); o.type='sawtooth';
   o.frequency.setValueAtTime(base*.8,t);
@@ -3811,8 +3881,8 @@ function playCry(){
   var vibG=c.createGain(); vibG.gain.value=base*.05;
   vib2.connect(vibG); vibG.connect(o.frequency);
   var f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.4;
-  f.frequency.setValueAtTime(grandma?900:1300,t);
-  f.frequency.exponentialRampToValueAtTime(grandma?650:900,t+.34);
+  f.frequency.setValueAtTime(700+700*v.p,t);
+  f.frequency.exponentialRampToValueAtTime(500+500*v.p,t+.34);
   var g=c.createGain();
   g.gain.setValueAtTime(0,t);
   g.gain.linearRampToValueAtTime(.20,t+.05);
@@ -3974,6 +4044,9 @@ function squeezeEnd(){
   squeezeVisual(el);
 }
 window.addEventListener('pointerup',function(){document.body.classList.remove('pressing-ui');squeezeEnd();});
+/* v5.51 任何玩法按壓中浮框全淡出，不擋操作視線；放手恢復 */
+document.addEventListener('pointerdown',function(e){ if(e.target.closest&&e.target.closest('#stage')){document.body.classList.add('pressing-ui'); if(_greetPending){_greetPending=false; speakClient('hi',true);}} },{passive:true});
+['pointerup','pointercancel'].forEach(function(ev){window.addEventListener(ev,function(){document.body.classList.remove('pressing-ui')},{passive:true});});
 window.addEventListener('pointercancel',squeezeEnd);
 function popPimple(el,e){
   if(el.classList.contains('popping'))return;
@@ -4015,7 +4088,7 @@ function doPop(el){
         setTimeout(function(){bd.remove()},1600);
       },delay);
     });
-    grimace(); camPush(); playCry(); sndTool(curToolId(),'clear'); vib([28,40,55]);
+    grimace(); camPush(); _popVoiceN++; if(_popVoiceN%5===0)speakClient('relief'); else playCry(); sndTool(curToolId(),'clear'); /* v5.51 每5顆舒爽台詞 */ vib([28,40,55]);
     _quality.pops++;
     var res=document.createElement('div'); res.className='residue';
     res.style.left=el.style.left; res.style.top=el.style.top; stage.appendChild(res);
