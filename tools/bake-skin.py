@@ -11,7 +11,7 @@ import struct, json, io
 import numpy as np
 from PIL import Image, ImageFilter
 
-rng = np.random.default_rng(20261214)  # v5.67 seed
+rng = np.random.default_rng(20261215)  # v5.69 seed
 d = open('head-cc0.glb', 'rb').read()
 ln = struct.unpack('<I', d[12:16])[0]
 j = json.loads(d[20:20+ln])
@@ -84,15 +84,15 @@ tz_ys, tz_xs = _pool(tz); ck_ys, ck_xs = _pool(cheek_w)
 fh_ys, fh_xs = _pool(fore_w); ch_ys, ch_xs = _pool(chin_w)
 print('region px tz/cheek/fore/chin', len(tz_xs), len(ck_xs), len(fh_xs), len(ch_xs))
 # v5.67 allocation: T 35% / cheek 30% (fine) / forehead 18% / chin 10% / rest
-for _pi in range(76000):
+for _pi in range(88000):  # v5.69 forehead-weighted
     _slot = _pi % 100
-    if _slot < 35 and len(tz_xs):
+    if _slot < 32 and len(tz_xs):
         i = rng.integers(len(tz_xs)); x, y = tz_xs[i], tz_ys[i]; _reg = 0
-    elif _slot < 65 and len(ck_xs):
+    elif _slot < 58 and len(ck_xs):
         i = rng.integers(len(ck_xs)); x, y = ck_xs[i], ck_ys[i]; _reg = 1
-    elif _slot < 83 and len(fh_xs):
+    elif _slot < 82 and len(fh_xs):
         i = rng.integers(len(fh_xs)); x, y = fh_xs[i], fh_ys[i]; _reg = 2
-    elif _slot < 93 and len(ch_xs):
+    elif _slot < 92 and len(ch_xs):
         i = rng.integers(len(ch_xs)); x, y = ch_xs[i], ch_ys[i]; _reg = 3
     else:
         i = rng.integers(len(xs)); x, y = xs[i], ys[i]; _reg = 4
@@ -100,7 +100,7 @@ for _pi in range(76000):
     if _reg == 1:   # cheek: finer, shallower (avoid pepper/sandpaper)
         rad = rng.uniform(0.7, 1.7); depth = rng.uniform(0.42, 0.92)  # round2: screen-scale visible
     elif _reg == 2:  # forehead: medium pores under oil sheen
-        rad = rng.uniform(0.7, 1.8); depth = rng.uniform(0.5, 1.05)
+        rad = rng.uniform(0.8, 2.3); depth = rng.uniform(0.62, 1.3)  # v5.69 forehead pores screen-visible
     elif _reg == 3:  # chin: coarser, sparser feel
         rad = rng.uniform(0.7, 1.6); depth = rng.uniform(0.4, 0.95)
     else:
@@ -110,11 +110,11 @@ for _pi in range(76000):
     yy, xx = np.mgrid[y0:y1, x0:x1]
     h[y0:y1, x0:x1] -= depth * np.exp(-((xx-x)**2 + (yy-y)**2) / (rad*rad))
 # skin crease micro-lines: short curved grooves (breaks the waxy smoothness)
-for _ci in range(1700):  # v5.67: forehead horizontal lines + cheek fine lines
-    if _ci < 550 and len(fh_xs):
+for _ci in range(2300):  # v5.69  # v5.67: forehead horizontal lines + cheek fine lines
+    if _ci < 950 and len(fh_xs):
         i = rng.integers(len(fh_xs)); x, y = float(fh_xs[i]), float(fh_ys[i])
         ang = rng.choice([0, 3.14]) + rng.normal(0, .18)  # horizontal forehead creases
-    elif _ci < 1150 and len(ck_xs):
+    elif _ci < 1600 and len(ck_xs):
         i = rng.integers(len(ck_xs)); x, y = float(ck_xs[i]), float(ck_ys[i])
         ang = rng.uniform(0, 6.28)
     else:
@@ -142,20 +142,20 @@ out[..., 2] -= blotch * 9 * mask
 # v5.66 nose-wing redness layering: T-zone flush stronger, uneven via blotch
 flush = tz * (0.55 + 0.45 * np.clip(blotch * 2 + .5, 0, 1))
 out[..., 0] += flush * 13; out[..., 1] -= flush * 4; out[..., 2] -= flush * 5
-# v5.67 cheek tone unevenness (finer blotch scale) + alar groove shadow layering
+# v5.69 finer blotch (320) no blocky cheek patches; v5.67 cheek tone (finer blotch scale) + alar groove shadow layering
 blotch2 = np.asarray(Image.fromarray(
-    (rng.random((192, 192)) * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC)
-    .filter(ImageFilter.GaussianBlur(7))).astype(np.float32) / 255.0 - 0.5
-out[..., 0] += blotch2 * 30 * cheek_w; out[..., 1] += blotch2 * 8 * cheek_w
+    (rng.random((320, 320)) * 255).astype(np.uint8)).resize((S, S), Image.BICUBIC)
+    .filter(ImageFilter.GaussianBlur(5))).astype(np.float32) / 255.0 - 0.5
+out[..., 0] += blotch2 * 21 * cheek_w; out[..., 1] += blotch2 * 8 * cheek_w
 out[..., 2] -= blotch2 * 9 * cheek_w
 out[..., 0] += np.clip(blotch2, 0, 1) * 12 * cheek_w  # cheek flush patches
-out[..., 0] += blotch2 * 14 * fore_w; out[..., 1] += blotch2 * 4 * fore_w  # forehead tone uneven
+out[..., 0] += blotch2 * 22 * fore_w; out[..., 1] += blotch2 * 7 * fore_w; out[..., 2] -= blotch2 * 6 * fore_w  # v5.69 forehead tone uneven, screen-scale
 _grv = groove_w * (0.7 + 0.3 * np.clip(blotch * 2 + .5, 0, 1))
 out[..., 0] -= _grv * 30; out[..., 1] -= _grv * 24; out[..., 2] -= _grv * 18
 out[..., 0] -= chin_w * 5; out[..., 1] -= chin_w * 5; out[..., 2] -= chin_w * 4  # chin slight shade
 # darken pore pits slightly brown (deeper brown plugs in T-zone)
 pit = np.clip(-h * 1.35, 0, 1) * mask
-pitw = pit * (1 + 0.9 * tz + 0.7 * cheek_w + 0.6 * fore_w + 0.4 * chin_w)  # v5.67 regional pit shading
+pitw = pit * (1 + 0.9 * tz + 0.7 * cheek_w + 1.0 * fore_w + 0.4 * chin_w)  # v5.69 forehead pits read  # v5.67 regional pit shading
 out[..., 0] -= pitw * 7; out[..., 1] -= pitw * 6.5; out[..., 2] -= pitw * 4
 # capillaries: thin red random walks on skin; sparse moles/freckles
 for _ in range(150):
@@ -181,7 +181,7 @@ oil = np.clip(-blotch*2.4, 0, 1)
 rough -= oil*55*mask; rough -= pit*8; rough += np.clip(blotch*2,0,1)*26*mask
 rough -= tz*62          # v5.66 oily T-zone sheen pool (nose/bridge glossier)
 rough += (1-tz)*14*mask  # cheeks comparatively matte -> oil distribution reads
-rough -= fore_w*52        # v5.67 forehead oil sheen pool
+rough -= fore_w*58; rough += np.clip(blotch2*2,0,1)*18*fore_w  # v5.69 forehead oil pool patchy, not uniform sheen        # v5.67 forehead oil sheen pool
 rough += cheek_w*7; rough -= np.clip(-blotch2*2,0,1)*16*cheek_w  # cheek matte + patchy sheen
 rough -= chin_w*14        # chin sebum
 rough += groove_w*30      # groove crease stays matte (shadow reads deeper)
@@ -195,7 +195,7 @@ _diff_img.save('skin-face-diffuse.jpg', quality=92)
 # --- normal: perturb original tangent-space normal by pore gradient (skin only)
 gy, gx = np.gradient(h)
 n = norm / 127.5 - 1.0
-_nstr = np.clip(1.95 + 0.85 * tz + 0.55 * cheek_w + 0.45 * fore_w + 0.35 * chin_w + 0.7 * groove_w, 0, 3.1) * mask  # v5.67 regional relief
+_nstr = np.clip(2.3 + 1.55 * tz + 0.55 * cheek_w + 0.8 * fore_w + 0.35 * chin_w + 0.7 * groove_w, 0, 3.5) * mask  # v5.69 ptp-compensated forehead relief up
 n[..., 0] -= gx * _nstr
 n[..., 1] += gy * _nstr   # glTF tangent-space, +Y up in texture space
 n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-9
