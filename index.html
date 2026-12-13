@@ -231,7 +231,7 @@ if(!window.IS_NATIVE){
   @keyframes goldFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
   .coach-ring{position:absolute;width:86px;height:86px;transform:translate(-50%,-50%);border:4px solid #FFD93C;border-radius:50%;z-index:9;pointer-events:none;animation:coachPulse 1s ease-in-out infinite;box-shadow:0 0 0 6px rgba(255,217,60,.3)}
   @keyframes coachPulse{0%,100%{scale:1;opacity:1}50%{scale:1.18;opacity:.65}}
-  .coach-tip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:31;background:rgba(38,28,22,.92);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;text-align:center;max-width:96%;pointer-events:none}
+  .coach-tip{position:absolute;left:50%;top:52px; /* v5.48 原 bottom:8 蓋住下巴目標，改貼進度列下方 */transform:translateX(-50%);z-index:31;background:rgba(38,28,22,.92);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;text-align:center;max-width:96%;pointer-events:none}
   /* v5.27 新手教學提示與手勢標籤同在舞台底部會重疊、還蓋住下巴目標：教學期間先藏手勢標籤，提示貼齊底部 */
   .stage:has(.coach-tip) #gestureBadge{opacity:0}
   /* v5.32 牙齒髒黃污漬層：整排牙黃褐色斑駁＋牙齦溝深色沉積，pointer-events none 不擋操作 */
@@ -1401,6 +1401,10 @@ if(!window.IS_NATIVE){
   .pimple.gross .head{background:radial-gradient(circle at 42% 32%,rgba(250,252,224,.96) 0%,rgba(232,238,180,.92) 46%,rgba(204,214,132,.55) 74%,rgba(188,198,110,0) 94%)}
   .pimple .head::after{background:rgba(255,255,255,.55)}
   .pimple .need-badge{top:-7px;right:-9px}
+  /* v5.48 徽章翻邊：目標靠邊/靠上時徽章改掛另一側，不被舞台邊緣切掉 */
+  .badge-flip-need .need-badge{right:auto;left:-9px}
+  .badge-flip-sens .sens-badge{left:auto;right:-14px}
+  .badge-flip-y .need-badge,.badge-flip-y .sens-badge{top:auto;bottom:-9px}
   .pus-strand{top:56%;bottom:auto;width:9px;border-radius:46% 46% 54% 54%/26% 26% 74% 74%;
     background:linear-gradient(180deg,rgba(248,238,200,.95),rgba(238,218,160,.92) 60%,rgba(222,192,120,.9))}
   .pus-strand::after{top:auto;bottom:-6px;width:11px;height:11px;background:radial-gradient(circle at 36% 30%,#FFF9E2,#EED9A2 72%,#D8BC78)}
@@ -1714,6 +1718,7 @@ if(!window.IS_NATIVE){
 .tool-dock-inner{padding:5px 8px;border-radius:18px}
 .tool-dock-head{padding:0 2px;min-height:34px}
 .tool-dock:not(.collapsed) .tool-dock-head{padding-bottom:6px}
+.tool-dock-inner{background:rgba(26,16,11,.98)} /* v5.48 dock 不透光，底下關卡卡文字不透出來糊成一片 */
 .tool-dock.collapsed .tools{display:none}
 .dock-toggle{font-size:16px;padding:4px 8px}
 .ad-coin-btn{padding:4px 8px!important;font-size:10.5px!important}
@@ -1924,7 +1929,7 @@ body{background:linear-gradient(180deg,#241610,#160E0A 60%,#120B08)}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.45 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.48 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -3000,6 +3005,39 @@ function uiSafeBand(){
   if(hudRow){ var hr=hudRow.getBoundingClientRect(); if(hr.height>0) minY=Math.max(minY,(hr.bottom-sr.top)/sr.height*100+3); }
   return {minY:minY,maxY:Math.max(45,maxY)};
 }
+/* v5.48 整顆看得見：落點檢查從「中心點」升級為「整顆身體」——
+   中心在安全區、身體卻溢到進度列/音樂鈕/換臉鈕/手勢提示/舞台邊緣外，
+   玩家看到的是被 UI 切掉半顆、按不到的目標（真人試玩截圖實證）。
+   回傳舞台 % 座標的 UI 遮擋矩形，目標身體不得與其相交。 */
+function uiExclusionRects(){
+  var sr=stage.getBoundingClientRect(); if(!sr.width||!sr.height)return [];
+  var out=[];
+  document.querySelectorAll('.stage-toolbar button,#stageWrap>.toolbar-btn,#gestureBadge,.coach-tip,.bomb-btn').forEach(function(el){
+    var cs=getComputedStyle(el);
+    if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0)return;
+    var r=el.getBoundingClientRect();
+    if(r.width<4||r.height<4)return;
+    if(r.bottom<sr.top||r.top>sr.bottom||r.right<sr.left||r.left>sr.right)return;
+    out.push({l:(r.left-sr.left)/sr.width*100,r:(r.right-sr.left)/sr.width*100,
+              t:(r.top-sr.top)/sr.height*100,b:(r.bottom-sr.top)/sr.height*100});
+  });
+  /* 手勢提示在建置後才 append，量測不到——用固定保留區代替（左下角藥丸） */
+  if(typeof SPA_GAMES!=='undefined'&&SPA_GAMES.indexOf(current)>=0)
+    out.push({l:1,r:47,t:100-52/sr.height*100,b:99});
+  return out;
+}
+function targetBodyOK(sx,sy,hwPx,upPx,dnPx,scale){
+  var sr=stage.getBoundingClientRect(); if(!sr.width||!sr.height)return true;
+  var k=scale||1, band=uiSafeBand();
+  var l=sx-hwPx*k/sr.width*100, r=sx+hwPx*k/sr.width*100;
+  var t=sy-upPx*k/sr.height*100, b=sy+dnPx*k/sr.height*100;
+  if(l<1||r>99||t<band.minY||b>band.maxY)return false;
+  var ex=uiExclusionRects();
+  for(var i=0;i<ex.length;i++){
+    if(l<ex[i].r+1&&r>ex[i].l-1&&t<ex[i].b+1&&b>ex[i].t-1)return false;
+  }
+  return true;
+}
 /* v5.21 舞台高度依實際 UI 縮放：舞台底不鑽進工具列底下 */
 var _prevFaceBox=null;
 function fitStage(){
@@ -3075,9 +3113,10 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
   opt=opt||{};
   var hw0=(opt.hw||0)/b.w, up0=(opt.up||0)/b.h, dn0=(opt.dn||0)/b.h;
   var band=uiSafeBand();
-  function vis(fx,fy){
+  function vis(fx,fy,scale){
     var sx=(b.x+fx*b.w)/b.sw*100, sy=(b.y+fy*b.h)/b.sh*100;
-    return sx>4&&sx<96&&sy>band.minY&&sy<band.maxY; /* v5.21 量測實際工具列遮擋 */
+    /* v5.48 整顆身體避開 UI（進度列/工具鈕/提示/邊緣），不只中心點 */
+    return targetBodyOK(sx,sy,opt.hw||0,opt.up||0,opt.dn||0,scale||1);
   }
   function okAt(fx,fy,s){
     /* 邊距框比元素本身大一圈，只查邊距框四角會漏掉「邊距角在禁區外、
@@ -3113,14 +3152,14 @@ function skinFacePoint(fx0,fx1,fy0,fy1,opt){
   if(!found){
     for(var i2=0;i2<60&&!found;i2++){
       var tx2=rnd(fx0,fx1), ty2=rnd(fy0,fy1);
-      if(okAt(tx2,ty2,.6)&&vis(tx2,ty2)){ fx=tx2; fy=ty2; found=true; }
+      if(okAt(tx2,ty2,.6)&&vis(tx2,ty2,.65)){ fx=tx2; fy=ty2; found=true; } /* v5.48 真找不到整顆位置才放寬到 65% 身體 */
     }
   }
   if(!found){
     var anchors=[[.23,.52],[.77,.52],[.5,.16],[.5,.83],[.5,.44],[.3,.68],[.7,.68]];
     for(var a=0;a<anchors.length;a++){
       var ax=anchors[a][0]+rnd(-.03,.03), ay=anchors[a][1]+rnd(-.03,.03);
-      if(skinOK(ax,ay)&&vis(ax,ay)){ fx=ax; fy=ay; found=true; break; }
+      if(skinOK(ax,ay)&&vis(ax,ay,.65)){ fx=ax; fy=ay; found=true; break; }
     }
     if(!found){ fx=.5; fy=.44; }
   }
@@ -3621,15 +3660,21 @@ function buildPimple(){
       if(score>=0) break;
     }
     if(bestScore<0){ /* 隨機都擠：全臉格點掃描找間距最大處 */
-      var b=faceBox(),band=uiSafeBand();
+      var b=faceBox(),band=uiSafeBand(),_grid=[];
       if(b) for(var gx=.12;gx<=.881;gx+=.03) for(var gy=.14;gy<=.921;gy+=.03){
         if(!skinOK(gx,gy)) continue;
         var sx=(b.x+gx*b.w)/b.sw*100, sy=(b.y+gy*b.h)/b.sh*100;
-        if(sx<5||sx>95||sy<band.minY||sy>band.maxY) continue;
+        if(!targetBodyOK(sx,sy,rPx,rPx,rPx,.85)) continue; /* v5.48 格點掃描也查整顆身體 */
         var sc=1e9;
         for(var j2=0;j2<placedPts.length;j2++){ var q2=placedPts[j2],dx2=(q2.x-sx)/100*_sw,dy2=(q2.y-sy)/100*_sh;
           sc=Math.min(sc,Math.sqrt(dx2*dx2+dy2*dy2)-((q2.r||24)+rPx+16)); }
-        if(sc>bestScore){bestScore=sc;best={x:sx,y:sy};}
+        _grid.push({x:sx,y:sy,sc:sc});
+      }
+      if(_grid.length){ /* v5.48 近最佳格隨機挑，避免每局同一格固定落點 */
+        var _max=Math.max.apply(null,_grid.map(function(g){return g.sc;}));
+        var _near=_grid.filter(function(g){return g.sc>=_max-8;});
+        var _pick=_near[Math.floor(Math.random()*_near.length)];
+        if(_pick.sc>bestScore){bestScore=_pick.sc;best={x:_pick.x,y:_pick.y};}
       }
     }
     if(best) placedPts.push({x:best.x,y:best.y,r:rPx});
@@ -3647,7 +3692,7 @@ function buildPimple(){
       if(x<4||x>96||y<5||y>95) continue;
       var fx=(x/100*b.sw-b.x)/b.w, fy=(y/100*b.sh-b.y)/b.h;
       var hw=(size*.62)/b.w, hh=(size*.55)/b.h;
-      var _band=uiSafeBand(); if(y>_band.minY&&y<_band.maxY&&skinOK(fx,fy)&&skinOK(fx-hw,fy-hh)&&skinOK(fx+hw,fy-hh)&&skinOK(fx-hw,fy+hh)&&skinOK(fx+hw,fy+hh)) return {x:x,y:y};
+      if(targetBodyOK(x,y,size*.62,size*.55,size*.55,.85)&&skinOK(fx,fy) /* v5.48 叢集落點整顆避 UI */&&skinOK(fx-hw,fy-hh)&&skinOK(fx+hw,fy-hh)&&skinOK(fx-hw,fy+hh)&&skinOK(fx+hw,fy+hh)) return {x:x,y:y};
     }
     return null;
   }
@@ -3667,9 +3712,12 @@ function buildPimple(){
     var el=document.createElement('div'); el.className='pimple'+(golden?' golden':'')+(gross?' gross':'')+(sensitive?' sensitive':'');
     var fp=spacedPoint(function(){
       if(!golden&&Math.random()<.25){ var cp=clusterPoint(size); if(cp)return cp; }
-      return faceZonePoint([['forehead',.18],['nose',.14],['cheekL',.22],['cheekR',.22],['chin',.12],['jawL',.06],['jawR',.06]],{hw:size/2,up:size/2,dn:size/2});
+      return faceZonePoint([['forehead',.18],['nose',.14],['cheekL',.22],['cheekR',.22],['chin',.12],['jawL',.06],['jawR',.06]],{hw:size*.58,up:size*.58,dn:size*.58}); /* v5.48 身體含光暈比 size/2 大 */
     },size*.62);
     el.style.left=fp.x+'%'; el.style.top=fp.y+'%';
+    if(fp.x>80)el.classList.add('badge-flip-need'); /* v5.48 靠右才翻 ×N、靠左才翻敏，翻反了反而被切 */
+    if(fp.x<14)el.classList.add('badge-flip-sens');
+    if(fp.y<uiSafeBand().minY+9)el.classList.add('badge-flip-y');
     var br=function(){return Math.round(42+Math.random()*16)};
     var baseStyle='width:'+Math.round(size*1.14)+'px;height:'+Math.round(size*.94)+'px;border-radius:'+br()+'% '+br()+'% '+br()+'% '+br()+'%/'+br()+'% '+br()+'% '+br()+'% '+br()+'%'+(golden?'':';filter:hue-rotate('+Math.round(Math.random()*12-6)+'deg) saturate('+(0.92+Math.random()*0.16).toFixed(2)+')');
     el.style.setProperty('--rot',Math.round(Math.random()*50-25)+'deg');
@@ -4118,20 +4166,29 @@ function spawnBlackheads(count,placedPts){ /* v5.32 粉刺併入擠痘痘清粉�
       if(score>=0)break;
     }
     if(_bestScore<0){
-      var _b=faceBox(),_band=uiSafeBand();
+      var _b=faceBox(),_band=uiSafeBand(),_grid2=[];
       if(_b) for(var gx=.12;gx<=.881;gx+=.03) for(var gy=.14;gy<=.921;gy+=.03){
         if(!skinOK(gx,gy)) continue;
         var sx=(_b.x+gx*_b.w)/_b.sw*100, sy=(_b.y+gy*_b.h)/_b.sh*100;
-        if(sx<5||sx>95||sy<_band.minY||sy>_band.maxY) continue;
+        if(!targetBodyOK(sx,sy,19,19,19,.85)) continue; /* v5.48 粉刺整顆避 UI */
         var sc=1e9;
         for(var j2=0;j2<placedBh.length;j2++){ var q2=placedBh[j2],dx2=(q2.x-sx)/100*_sw2,dy2=(q2.y-sy)/100*_sh2;
           sc=Math.min(sc,Math.sqrt(dx2*dx2+dy2*dy2)-((q2.r||24)+24+16)); }
-        if(sc>_bestScore){_bestScore=sc;fp={x:sx,y:sy};}
+        _grid2.push({x:sx,y:sy,sc:sc});
+      }
+      if(_grid2.length){ /* v5.48 近最佳格隨機挑 */
+        var _max2=Math.max.apply(null,_grid2.map(function(g){return g.sc;}));
+        var _near2=_grid2.filter(function(g){return g.sc>=_max2-8;});
+        var _pick2=_near2[Math.floor(Math.random()*_near2.length)];
+        if(_pick2.sc>_bestScore){_bestScore=_pick2.sc;fp={x:_pick2.x,y:_pick2.y};}
       }
     }
     placedBh.push({x:fp.x,y:fp.y,r:24});
     var cx=fp.x, cy=fp.y;
     el.style.left=cx+'%'; el.style.top=cy+'%';
+    if(cx>84)el.classList.add('badge-flip-need'); /* v5.48 */
+    if(cx<12)el.classList.add('badge-flip-sens');
+    if(cy<uiSafeBand().minY+7)el.classList.add('badge-flip-y');
     var poreS=deep?rnd(28,36):rnd(20,27), dotS=deep?rnd(15,19):rnd(10,14); /* v5.33 粉刺夠黑夠大 */
     el.innerHTML='<div class="pore" style="width:'+poreS.toFixed(1)+'px;height:'+poreS.toFixed(1)+'px"><div class="dot" style="width:'+dotS.toFixed(1)+'px;height:'+dotS.toFixed(1)+'px"></div></div>'
       +(bhSens?'<span class="sens-badge">敏</span>':'')+(deep?'<span class="need-badge">深</span>':'<span class="prog-badge" style="display:none">0%</span>');
@@ -5269,6 +5326,7 @@ function loadGame(key,opts){ if(typeof collapseDock==='function')collapseDock();
   BUILDERS[key]();
   _prevFaceBox=faceBox(); /* v5.27 記下建置當下臉框，之後舞台變高才有基準重定位目標 */
   var gb=document.createElement('div');gb.id='gestureBadge';gb.textContent=GAMES[key].gesture||'';stage.appendChild(gb);
+  setTimeout(function(){ gb.style.transition='opacity .7s'; gb.style.opacity='0'; },4500); /* v5.48 提示看完就退場，不長期蓋住下巴目標 */
   if(['tartar','soap','ear'].indexOf(key)>=0){ /* v5.31 前三個目標閃爍提示按哪 */
     [...stage.querySelectorAll('.tartar,.fx-target,.wax2')].filter(function(el){return el.style.display!=='none';}).slice(0,3)
       .forEach(function(el){el.classList.add('fx-hint-ring');setTimeout(function(){el.classList.remove('fx-hint-ring');},4200);});
@@ -6930,7 +6988,13 @@ function requestInterstitialAd(){
     levelBox.appendChild(mp);
     var upd=function(){ try{
       var lines=SPA_GAMES.map(function(k){ return GAMES[k].icon+GAMES[k].tab+' 第'+progOf(k).level+'關（已解鎖到第'+progOf(k).max+'關）'; }).join(' · ');
-      mp.innerHTML='🏁 各玩法獨立關卡<br><small style="color:#7A5A3A">'+lines+'<br>已集 ⭐ '+totalStars()+' / '+(MAX_LEVEL*3*SPA_GAMES.length)+' · 工具解鎖看最高關（目前第 '+totalLevelProgress()+' 關）</small>';
+      /* v5.48 下一步目標：最近的工具/客戶解鎖給玩家一個「再玩一關」的理由 */
+      var _tp=totalLevelProgress(), _goals=[];
+      TOOLS.forEach(function(t){ if(t.unlockLevel>_tp&&!unlockedTools[t.id])_goals.push({lv:t.unlockLevel,txt:t.icon+' 工具「'+t.name+'」'}); });
+      CLIENTS.forEach(function(c){ if(c.unlock>_tp)_goals.push({lv:c.unlock,txt:c.icon+' 客戶「'+c.name+'」'}); });
+      _goals.sort(function(a,b){return a.lv-b.lv;});
+      var _next=_goals.length?('<br>🎯 下一步：任一玩法到第 '+_goals[0].lv+' 關解鎖 '+_goals[0].txt+'（還差 '+(_goals[0].lv-_tp)+' 關）'):'<br>🎯 工具與客戶已全解鎖，拚三星集滿 42 件完美標本！';
+      mp.innerHTML='🏁 各玩法獨立關卡<br><small style="color:#7A5A3A">'+lines+'<br>已集 ⭐ '+totalStars()+' / '+(MAX_LEVEL*3*SPA_GAMES.length)+' · 工具解鎖看最高關（目前第 '+_tp+' 關）'+_next+'</small>';
     }catch(e){} };
     upd(); setInterval(upd,1500);
   }catch(e){}
