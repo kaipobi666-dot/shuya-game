@@ -2322,7 +2322,7 @@ function isBossLevel(lv){ return lv>0&&lv%10===0; }
 function bossBonus(){ return (!dailyOverride&&isBossLevel(level))?6:0; }
 var TOOLS=[
   {id:'finger',icon:'👆',name:'手指',power:0,unlockLevel:0,cost:0,desc:'最原始的舒壓手感，雙指一捏就爆。'},
-  {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
+  {id:'tweezer',icon:'🤏',name:'鑷子',power:1,unlockLevel:0,cost:0,counter:['slip','ingrown','milia'],desc:'深層粉刺也夾得出來，大痘痘少擠一下。一開始就開放。'},
   {id:'needle',icon:'🪡',name:'粉刺棒',power:2,unlockLevel:5,cost:300,tier:'進階',desc:'擠壓速度 +26%、大顆痘痘少按 2 下，黃金痘痘也輕鬆，卡關時最實用。'},
   {id:'towel',icon:'♨️',name:'熱敷毛巾',power:3,unlockLevel:10,cost:900,tier:'高階',desc:'毛孔全開：擠壓速度 +39%，幾乎全部一壓搞定，刷關速度明顯變快。'},
   {id:'goldTweezer',icon:'🥢',name:'黃金鑷子',power:3,unlockLevel:15,cost:1800,tier:'高階',coinBonus:true,desc:'黃金打造：擠壓速度 +39%，而且用它玩金幣收益 +20%，邊擠邊賺。'},
@@ -2892,19 +2892,19 @@ function applySkin(){
 
 /* v5.45 客戶圖鑑 30 位：十種噁心體驗不是十張臉——每位膚質機制不同，對應玩法、章節 Boss 解鎖 */
 var CLIENTS=[
- {name:'油田阿宅',icon:'🛢️',mode:'pimple',mech:'slip',counter:'pad',hint:'油到打滑，先用棉片吸油',unlock:1},
+ {name:'油田阿宅',icon:'🛢️',mode:'pimple',mech:'slip',counter:'tweezer',hint:'油到打滑，鑷子夾穩不打滑',unlock:1},
  {name:'機油老張',icon:'🔧',mode:'pimple',mech:'hard',counter:'towel',hint:'粉刺硬化，熱敷巾軟化再擠',unlock:10},
- {name:'濃妝千金',icon:'💄',mode:'pimple',mech:'makeup',counter:'pad',hint:'厚粉底先卸妝（棉片）',unlock:5},
- {name:'爆筋猛男',icon:'💪',mode:'pimple',mech:'pressure',counter:'finger',hint:'高壓噴濺，擠太久會爆血管紅腫',unlock:20},
+ {name:'濃妝千金',icon:'💄',mode:'pimple',mech:'makeup',counter:'cleanPad',hint:'厚粉底先用清潔棉片卸妝',unlock:16},
+ {name:'爆筋猛男',icon:'💪',mode:'pimple',mech:'pressure',counter:'iceClip',hint:'高壓噴濺，擠太久會爆血管紅腫',unlock:20},
  {name:'菌菇老丐',icon:'🍄',mode:'pimple',mech:'toxic',counter:'towel',hint:'毒痘先熱敷鎮定再擠',unlock:30},
  {name:'糖霜肥宅',icon:'🍩',mode:'pimple',mech:'sticky',counter:'needle',hint:'糖霜黏膩，粉刺棒挑開',unlock:15},
  {name:'油煙大廚',icon:'🍳',mode:'pimple',mech:'slip',counter:'pad',hint:'油煙糊臉，吸油再清',unlock:25},
  {name:'悶熱騎士',icon:'🏍️',mode:'pimple',mech:'slip',counter:'towel',hint:'汗油悶痘，熱敷打開毛孔',unlock:35},
  {name:'草藥怪客',icon:'🌿',mode:'pimple',mech:'toxic',counter:'towel',hint:'草藥敷臉，鎮定後再清',unlock:40},
  {name:'藤壺船長',icon:'⚓',mode:'pimple',mech:'hard',counter:'laser',hint:'藤壺般硬化，雷射/粉刺棒破殼',unlock:50},
- {name:'滿臉粉刺男',icon:'😖',mode:'pimple',mech:'sticky',counter:'needle',hint:'粉刺海，逐顆挑乾淨',unlock:1},
+ {name:'滿臉粉刺男',icon:'😖',mode:'pimple',mech:'sticky',counter:'needle',hint:'粉刺海，粉刺棒逐顆挑乾淨',unlock:5},
  {name:'爛痘男',icon:'🤕',mode:'pimple',mech:'sensitive',counter:'towel',hint:'爛臉敏感，輕擠勤放手',unlock:10},
- {name:'油田大叔',icon:'🧔',mode:'hair',mech:'slip',counter:'pad',hint:'鬍子油亮打滑，吸油好拔',unlock:1},
+ {name:'油田大叔',icon:'🧔',mode:'hair',mech:'slip',counter:'tweezer',hint:'鬍子油亮打滑，鑷子夾穩好拔',unlock:1},
  {name:'黑頭怪人',icon:'⚫',mode:'pimple',mech:'hard',counter:'needle',hint:'黑頭硬化，粉刺棒整根推',unlock:20},
  {name:'脫皮老人',icon:'👴',mode:'pimple',mech:'sensitive',counter:'towel',hint:'脫皮脆弱，熱敷輕清',unlock:30},
  {name:'囊腫怪客',icon:'🎈',mode:'pimple',mech:'cyst',counter:'needle',hint:'粉瘤分段擠，一次擠不完',unlock:40},
@@ -2913,12 +2913,12 @@ var CLIENTS=[
  {name:'粟粒腫怪人',icon:'🌾',mode:'pimple',mech:'milia',counter:'needle',hint:'粟粒腫挑開彈射',unlock:25},
  {name:'痘疤老妖',icon:'👹',mode:'pimple',mech:'hard',counter:'laser',hint:'痘疤硬化，雷射淨膚',unlock:60},
  {name:'濕疹王',icon:'👑',mode:'pimple',mech:'sensitive',counter:'towel',hint:'濕疹紅癢，鎮定優先',unlock:20},
- {name:'牙垢收藏家',icon:'🦷',mode:'tartar',mech:'hard',counter:'needle',hint:'牙結石收藏，逐塊挑掉',unlock:1},
+ {name:'牙垢收藏家',icon:'🦷',mode:'tartar',mech:'hard',counter:'needle',hint:'牙結石收藏，粉刺棒逐塊挑掉',unlock:5},
  {name:'腳氣大師',icon:'🦶',mode:'nail',mech:'toxic',counter:'towel',hint:'腳氣悶臭，鎮定再修甲',unlock:10},
  {name:'鼻屎雕塑家',icon:'👃',mode:'ear',mech:'sticky',counter:'tweezer',hint:'黏膩結塊，鑷子夾出',unlock:15},
  {name:'頭皮屑暴風雪',icon:'❄️',mode:'hair',mech:'sensitive',counter:'towel',hint:'頭皮屑如雪，輕拔慢來',unlock:20},
  {name:'狐臭香水師',icon:'🧴',mode:'hair',mech:'slip',counter:'pad',hint:'香水蓋油，吸油再拔腋毛鬍渣',unlock:30},
- {name:'膿包收集狂',icon:'🧪',mode:'pimple',mech:'pressure',counter:'finger',hint:'膿包高壓，噴濺警告',unlock:40},
+ {name:'膿包收集狂',icon:'🧪',mode:'pimple',mech:'pressure',counter:'iceClip',hint:'膿包高壓，噴濺警告',unlock:40},
  {name:'耳垢建築工人',icon:'👂',mode:'ear',mech:'hard',counter:'tweezer',hint:'耳垢蓋大樓，逐層挖',unlock:1},
  {name:'口臭哲學家',icon:'🗣️',mode:'tartar',mech:'toxic',counter:'towel',hint:'口臭源頭牙垢，先鎮定沖洗',unlock:30},
  {name:'腳皮撕皮人',icon:'🦵',mode:'nail',mech:'sensitive',counter:'towel',hint:'腳皮脆弱，慢慢修',unlock:20}
@@ -2935,7 +2935,7 @@ function clientForLevel(){
   return pool[(level-1)%pool.length];
 }
 function mechMult(el){ /* 膚質機制：用對工具快、用錯打滑/硬化慢 */
-  var c=_curClient; if(!c||current!=='pimple')return 1;
+  var c=_curClient; if(!c)return 1; /* v5.46 全玩法膚質機制 */
   var t=curToolId();
   var _ct=toolById(t); if(t===c.counter||(_ct&&_ct.counter&&_ct.counter.indexOf(c.mech)>=0))return 1.45;
   if(el&&el._softened)return 1.3; /* 蒸氣軟化後清除加成 */
@@ -4079,7 +4079,7 @@ function bhStart(el){
 function bhLoop(now){
   if(!_bh||!_bh.el.isConnected){_bh=null;return;}
   var el=_bh.el, dt=Math.min(50,now-_bh.last); _bh.last=now;
-  el._prog=Math.min(1,(el._prog||0)+dt/((el._deep?1350:950)/toolMatch('bh',el)));
+  el._prog=Math.min(1,(el._prog||0)+dt/((el._deep?1350:950)/toolMatch('bh',el)/mechMult(el))); /* v5.46 */
   if(now-(_bh.lastToolSnd||0)>460){_bh.lastToolSnd=now;var _tid2=curToolId();if(_tid2!=='finger')sndTool(_tid2,'loop');}
   bhVisual(el,true);
   if(el._prog<1&&overpressCheck(el,_bh.t0)){ _bh=null; bhVisual(el); return; }
@@ -4177,7 +4177,7 @@ function buildHair(){ /* v5.22 拔鬍子取代拔腋毛：大叔臉下巴/下顎
         if(!grab||el.classList.contains('plucked'))return;
         var dx=e.clientX-grab.x, dy=e.clientY-grab.y;
         var dist=Math.hypot(dx,dy);
-        var need=el._thick?118:92; /* 鬍鬚粗硬阻力大、要拉更遠 */
+        var need=(el._thick?118:92)/mechMult(el); /* v5.46 鬍子客戶機制 */ /* 鬍鬚粗硬阻力大、要拉更遠 */
         var raw=Math.max(0,Math.min(1,dist/need));
         var prog=grab.base+(1-grab.base)*Math.pow(raw,0.72); /* 前段鬆、後段緊的阻力曲線 */
         el._prog=prog;
@@ -4315,7 +4315,7 @@ function fxLoop(now){
   var el=_fx.el, dt=Math.min(50,now-_fx.last); _fx.last=now;
   /* v5.12 有 _dragRate 的目標：靜止長按只慢慢進（沖洗/軟化），拖曳移動才快速施作（挑除/挖出/切開） */
   var rate=el._dragRate?0.6:1; /* v5.31 靜止長按也明顯進展，不再感覺沒反應 */
-  el._prog=Math.min(1,el._prog+dt/_fx.needMs*rate+(_fx.dragBonus||0)); _fx.dragBonus=0;
+  el._prog=Math.min(1,el._prog+dt/_fx.needMs*rate*mechMult(el)+(_fx.dragBonus||0)*mechMult(el)); /* v5.46 */ _fx.dragBonus=0;
   if(el._prog>=_fx.sndAt){_fx.sndAt+=.45;sndSqueeze();vib(10);}
   if(_fx.visual)_fx.visual(el,el._prog);
   var badge=el.querySelector('.need-badge,.prog-badge');
