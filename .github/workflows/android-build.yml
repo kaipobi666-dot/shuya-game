@@ -1,6 +1,6 @@
 # 遊戲舒壓 App — Android 雲端編譯（Capacitor）
 #
-# 推到 main（動到 capacitor/**、index.html 或本檔案）就會觸發，
+# 推到 main（動到 capacitor/** 或本檔案）就會觸發；網頁迭代 index.html 不觸發，App 定案再手動打包，
 # 也可以在 GitHub → Actions → Android build → Run workflow 手動觸發。
 # 一定會編 debug APK；release AAB 只有設定好簽名金鑰 secrets 才編，
 # 且只上傳為 artifact，不上傳到 Play、不送審。
@@ -12,7 +12,6 @@ on:
     branches: [main]
     paths:
       - 'capacitor/**'
-      - 'index.html'
       - '.github/workflows/android-build.yml'
   workflow_dispatch:
 
