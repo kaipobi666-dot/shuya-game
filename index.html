@@ -2235,7 +2235,7 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.88 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.90 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -8734,7 +8734,7 @@ function buildNose3D(){
   var vacRedMax=0,vacRedBreakN=0; /* v5.85 強吸泛紅路徑量測 */
   var poreOpen=0,poreOpenMax=0,heatReboundT=0,heatReboundN=0,heatMultMinRebound=1,reboundFactor=1; /* v5.85 熱敷毛孔張開時效/冷卻回縮量測 */
   var emptyPressN=0,emptyFeedbackN=0,idleHintN=0,tweezerHintN=0,pressEmptySince=0,pressFeedbackDone=false,lastActionT=Date.now(),lastIdleHintT=0,lastEmptyToastT=0,wipeResidueNear=0,lastCluster=null; /* v5.78 B5 空按回饋量測 */
-  var wetPitchLast=0,wetPitchMin=0,wetPitchMax=0,sprayTotal=0,sprayYieldN=0;
+  var wetPitchLast=0,wetPitchMin=0,wetPitchMax=0,sprayTotal=0,sprayYieldN=0,oozeN=0,oozeVacN=0,oozeMaxTravel=0,oozeMaxSpeed=0; /* v5.90 黏稠滲出量測:顆數/吸引顆數/最大位移/最大速度,證明不再噴飛 */
   var pileCompactMax=0,collectorPulseN=0,breathAmpMax=0,flinchMax=0,sighN=0,breathPhase=0,sighT=0;
   var imprints=[],imprintCur=null;
   var frameMsBuf=[],frameMsEma=16,lastFrameT=0;
@@ -8868,7 +8868,7 @@ function buildNose3D(){
        施力/速度越大越橢圓),expand=回彈波紋向外擴散的半徑倍率 */
     var _base=Math.max(.0001,p.hs*(2.4+2.4*pr))*(expand||1)*(1+(p._tent||0)*.55); /* v5.84 牽引隆起擴大 */
     var _el=(p.done?0:deformAmt)*Math.min(1,pr*1.6)+(p._tent||0)*.34; /* v5.84 牽引橢圓沿吸頭方向拉長 */
-    _sv.set(_base*(1+_el)*Math.pow(p._compX||1,.7),_base*(1-_el*.62)*(p._compY||1),_base); /* v5.88 隆起同步視角補償(七成,全補會過寬) */
+    _sv.set(_base*(1+_el)*Math.pow(p._compX||1,.55), /* v5.89 隆起補償.7->.55跟橢圓收斂 */_base*(1-_el*.62)*(p._compY||1),_base); /* v5.88 隆起同步視角補償(七成,全補會過寬) */
     p.moundRatio=_sv.x/Math.max(.0001,_sv.y);
     _qz.setFromAxisAngle(_zAx,p._tent>.05?-(p._tentAng||0):deformAng); _qm.copy(p.craterQuat).multiply(_qz);
     _m4.compose(_pv,_qm,_sv); moundInst.setMatrixAt(p.idx,_m4);
@@ -8918,7 +8918,8 @@ function buildNose3D(){
          右側池正面充足維持隨機+中央梯度,總數/左右計數由象限輪替不漂移 */ 
       if(typeof wl!=='undefined'&&wl&&pool.length>8){ var _bs=-1;
         for(var _ti=0;_ti<5;_ti++){ var _cand=pool[Math.floor(Math.random()*pool.length)];
-          var _score=.55*_cand.dir.z+.45*Math.max(0,Math.min(1,(sampledCenter.x-_cand.pos.x)/.30))+Math.random()*.18;
+          var _reach=sampledCenter.x-_cand.pos.x;
+          var _score=.62*_cand.dir.z+.40*Math.max(0,Math.min(1,_reach/.22))-Math.max(0,_reach-.30)*1.6+Math.random()*.15; /* v5.89 reach.22飽和+溝外(>.30)重罰:左點落在鼻翼帶內不再往頰交界衝,朝前權重.55->.60保effArea */
           if(_score>_bs){_bs=_score;sp=_cand;} } }
       /* v5.87 中央密集梯度:離鼻尖越近接受率越高(鼻尖1.0/0.3處.62/0.5處.38),
          四象限輪替保證左右各半,梯度保證鼻頭中央密、邊緣疏,不是均勻撒點 */
@@ -8929,6 +8930,7 @@ function buildNose3D(){
       var _t1=new THREE.Vector3(0,1,0).cross(dir); if(_t1.lengthSq()<.01)_t1.set(1,0,0); _t1.normalize();
       var _t2=dir.clone().cross(_t1);
       pos.addScaledVector(_t1,(Math.random()-.5)*.04).addScaledVector(_t2,(Math.random()-.5)*.04);
+      if(sampledCenter&&pos.x<sampledCenter.x-.40)pos.x=sampledCenter.x-.40+Math.random()*.02; /* v5.89 抖動不越溝外線 */
       pos.addScaledVector(dir,.012); /* v5.87 沿法線外推:左鼻翼曲面陡,粉刺沉在頂點下被皮膚吞掉看不見(計數對半但視覺擠右邊),外推後兩邊都浮出 */ }
     var ok=true;
     for(var q=0;q<plugs.length;q++){ if(plugs[q].pos.distanceTo(pos)<(sampled?(failStreak>6000?.012:failStreak>2500?.016:.020):.085)) /* v5.87 間距.020起,枯竭時漸放寬保總數 */{ok=false;break;} }
@@ -8945,8 +8947,8 @@ function buildNose3D(){
        crater沿傾斜軸拉長compX=1/sqrt(dir.z)封頂1.55、整體compY微放大,
        黑頭投影寬compHead補一半;正面dir.z~1補償~1不動中央密集感 */ 
     var _dz=Math.max(.36,Math.min(1,dir.z));
-    var _compX=Math.min(1.55,1/Math.sqrt(_dz)),_compY=1+.18*(1-_dz);
-    var _compHead=Math.min(1.4,Math.pow(1/Math.sqrt(.16+.84*_dz*_dz),.5));
+    var _compX=Math.min(1.38,Math.pow(1/Math.sqrt(_dz),.82)),_compY=1+.36*(1-_dz); /* v5.89 crater橢圓收斂:compX封頂1.55->1.38+曲線指數.82,面積改由compY補(橢圓比降、effArea不降),真毛孔近圓 */
+    var _compHead=Math.min(1.32,Math.pow(1/Math.sqrt(.16+.84*_dz*_dz),.42));
     var _tx=new THREE.Vector3(-dir.x*_dz,-dir.y*_dz,1-_dz*_dz);
     if(_tx.lengthSq()<.001)_tx.set(1,0,0); _tx.normalize(); /* 朝鏡頭切線=壓扁方向 */
     var _cy=new THREE.Vector3().crossVectors(dir,_tx);
@@ -9115,7 +9117,7 @@ function buildNose3D(){
       pileHeightTube:+((typeof pileData!=='undefined'&&pileData.tube.length)?Math.max.apply(null,pileData.tube.map(function(c){return c.pos.y})):0).toFixed(3),
       breathAmpMax:+breathAmpMax.toFixed(4),flinchMaxPx:+(flinchMax*187).toFixed(1),sighN:sighN,breathPhase:+breathPhase.toFixed(2),
       areaLodHidden:(typeof areaLodHidden!=='undefined'?areaLodHidden:0),
-      sprayAlive:(typeof spray!=='undefined'?spray.filter(function(x){return x.life>0}).length:0),
+      sprayAlive:(typeof spray!=='undefined'?spray.filter(function(x){return x.life>0}).length:0),oozeN:oozeN,oozeVacN:oozeVacN,oozeMaxTravel:oozeMaxTravel,oozeMaxSpeed:oozeMaxSpeed,oozeAliveSkin:(typeof spray!=='undefined'?spray.filter(function(x){return x.life>0&&x.mode==='skin'}).length:0),oozeAliveVac:(typeof spray!=='undefined'?spray.filter(function(x){return x.life>0&&x.mode==='vac'}).length:0), /* v5.90 黏珠量測 */
       seepActiveMax:seepActiveMax,seepScaleMax:seepScaleMax,scabMax:scabMax,
       resInstMax:(typeof resInstMax!=='undefined'?resInstMax:0),loopLodHidden:(typeof loopLodHidden!=='undefined'?loopLodHidden:0),
       mucusN:(typeof mucusN!=='undefined'?mucusN:0),mucusSnapN:(typeof mucusSnapN!=='undefined'?mucusSnapN:0),mucusStretchMax:(typeof mucusStretchMax!=='undefined'?mucusStretchMax:0),mucusActive:(typeof mucusPool!=='undefined'?mucusPool.filter(function(m){return m.life>0}).length:0),
@@ -9140,6 +9142,8 @@ function buildNose3D(){
       poreHoleMax:poreHoleMax,poreCloseN:poreCloseN,
       samplePool:window.__samplePool||null,poolCand:window.__poolCand||null,patchEdge:window.__patchEdge||null, /* v5.87 左右平衡/撕邊量測 */
       stripFiberN:(typeof stripFiberN!=='undefined'?stripFiberN:0),stripFiberLenMax:(typeof stripFiberLenMax!=='undefined'?stripFiberLenMax:0),stripFiberLenMean:(typeof stripFiberLenMean!=='undefined'?stripFiberLenMean:0), /* v5.88 撕貼纖維量測 */
+      stripFiberNMax:(typeof stripFiberNMax!=='undefined'?stripFiberNMax:0),stripFiberSnapN:(typeof stripFiberSnapN!=='undefined'?stripFiberSnapN:0),stripSnapVibMax:(typeof stripSnapVibMax!=='undefined'?stripSnapVibMax:0),stripSnapFrameSkew:(typeof stripSnapFrameSkew!=='undefined'?stripSnapFrameSkew:0),
+      stripFilmOp:+(typeof stripFilmOp!=='undefined'?stripFilmOp:0).toFixed(3),stripFilmOpMax:(typeof stripFilmOpMax!=='undefined'?stripFilmOpMax:0),stripFilmAge:+(typeof stripFilmAge!=='undefined'?stripFilmAge:0).toFixed(1),stripFilmTau:(typeof stripFilmTau!=='undefined'?stripFilmTau:0),stripFilmN:(typeof stripFilmN!=='undefined'?stripFilmN:0),stripFilmWipeN:(typeof stripFilmWipeN!=='undefined'?stripFilmWipeN:0),stripFilmScaleX:(typeof stripFilm!=='undefined'?+stripFilm.scale.x.toFixed(3):0),poreNormalScale:+(1.58*Math.pow(CH.pore,1.25)).toFixed(3), /* v5.89 殘膠命運/毛孔對比量測 */
       visStats:(function(){ /* v5.88 視覺密度量測:crater圓盤投影面積∝dir.z(側面壓扁),effArea含視角補償compX*compY;headW=黑頭投影寬因子sqrt(.16+.84dir.z^2)*compHead */
         function side(f){ var a=plugs.filter(f); if(!a.length)return{n:0};
           var dz=a.map(function(p){return p.dir.z});
@@ -9149,11 +9153,16 @@ function buildNose3D(){
             visArea:+dz.reduce(function(x,y){return x+y},0).toFixed(2),
             effArea:+a.reduce(function(x,p){return x+p.dir.z*(p._compX||1)*(p._compY||1)},0).toFixed(2),
             headW:+a.reduce(function(x,p){return x+Math.sqrt(.16+.84*p.dir.z*p.dir.z)*(p._compHead||1)},0).toFixed(2),
-            compXMean:+(a.reduce(function(x,p){return x+(p._compX||1)},0)/a.length).toFixed(3)}; }
+            compXMean:+(a.reduce(function(x,p){return x+(p._compX||1)},0)/a.length).toFixed(3),
+            compXMax:+Math.max.apply(null,a.map(function(p){return p._compX||1})).toFixed(3),
+            compXP90:+a.map(function(p){return p._compX||1}).sort(function(x,y){return x-y})[Math.floor(a.length*.9)].toFixed(3),
+            ellipseMean:+(a.reduce(function(x,p){return x+(p._compX||1)/(p._compY||1)},0)/a.length).toFixed(3)}; } /* v5.89 crater橢圓比分布 */
         var sx=function(p){return scr(p.pos.clone().applyMatrix4(noseGroup.matrixWorld)).x};
         var L=side(function(p){return sx(p)<195}),R=side(function(p){return sx(p)>=195});
         var LO=side(function(p){var x=sx(p);return x>=105&&x<145}),RO=side(function(p){var x=sx(p);return x>245&&x<=285}); /* v5.88 鼻翼帶:以195為軸對稱±(50..90)px=真鼻翼區(截圖左鼻翼乾淨、粉刺擠中央偏右,±15..50帶量到的是鼻頭斜坡非鼻翼) */
+        var _lx=plugs.map(sx).filter(function(x){return x<195});
         return{left:L,right:R,leftAla:LO,rightAla:RO,
+          grooveOut:{n:_lx.filter(function(x){return x<118}).length,frac:+(_lx.filter(function(x){return x<118}).length/Math.max(1,_lx.length)).toFixed(3),minX:Math.min.apply(null,_lx)}, /* v5.89 左溝外(螢幕x<118=鼻翼溝外緣/頰交界)比例 */
           effRatio:L.effArea&&R.effArea?+(L.effArea/R.effArea).toFixed(3):null,
           visRatio:L.visArea&&R.visArea?+(L.visArea/R.visArea).toFixed(3):null,
           alaEffRatio:LO.effArea&&RO.effArea?+(LO.effArea/RO.effArea).toFixed(3):null}; })(),
@@ -9193,7 +9202,7 @@ function buildNose3D(){
       head.traverse(function(o){ if(o.isMesh&&o.geometry.attributes.position){
         var pa=o.geometry.attributes.position;
         var colA=new Float32Array(pa.count*3); /* v5.73 頂點色:大叔鬍渣/T區油垢,帥哥全白乾淨 */
-        var _paint={tz:[0,0],stub:[0,0],cheek:[0,0],eye:[0,0]}; /* v5.86 角色塗裝量測:T區/鬍渣/顴骨/眼下平均亮度,反差可驗 */
+        var _paint={tz:[0,0],stub:[0,0],cheek:[0,0],eye:[0,0],naso:[0,0],groove:[0,0]}; /* v5.89 法令紋/鼻翼溝亮度量測 */ /* v5.86 角色塗裝量測:T區/鬍渣/顴骨/眼下平均亮度,反差可驗 */
         for(var vi2=0;vi2<pa.count;vi2++){ var vx=pa.getX(vi2),vy=pa.getY(vi2),vz=pa.getZ(vi2);
           var noseW=Math.exp(-Math.pow((vy+.02)/.16,2))*Math.exp(-Math.pow(vx/.2,2));
           vx*=1+noseW*(CH.nose-1)*1.6; vz+=noseW*.02*(CH.nose-.7);
@@ -9216,16 +9225,17 @@ function buildNose3D(){
           var dk=1-.62*CH.stubble*stubW*speck; cr*=dk; cg*=dk*.95; cb*=dk*.90; /* v5.86 鬍渣更濃更斑駁 */
           var eyeW=Math.exp(-Math.pow((vy-.16)/.13,2))*Math.exp(-Math.pow((Math.abs(vx)-.24)/.15,2))*(vz>.15?1:0);
           var nasoW=Math.exp(-Math.pow((Math.abs(vx)-.24)/.07,2))*Math.exp(-Math.pow((vy+.34)/.20,2))*(vz>.15?1:0);
-          var tired=1-CH.grime*(.20*eyeW+.16*nasoW); cr*=tired; cg*=tired*.97; cb*=tired*.94; /* v5.86 大叔眼下暗沉+法令紋陰影,帥哥無 */
+          var grooveW=Math.exp(-Math.pow((Math.abs(vx)-.19)/.05,2))*Math.exp(-Math.pow((vy+.20)/.14,2))*(vz>.15?1:0); /* v5.89 鼻翼溝陰影帶(旗艦裁切內) */
+          var tired=1-CH.grime*(.20*eyeW+.24*nasoW+.26*grooveW); /* v5.89 大叔法令紋.16->.24+鼻翼溝陰影.26(裁切內年齡感),帥哥grime0不動 */ cr*=tired; cg*=tired*.97; cb*=tired*.94; /* v5.86 大叔眼下暗沉+法令紋陰影,帥哥無 */
           var glowF=1+(CH.glow||0)*(.10*cheekBone+.05*tzW); cr*=glowF; cg*=glowF*.995; cb*=glowF*.98; /* v5.86 帥哥顴骨/鼻樑提亮乾淨光澤 */
           var jawLine=Math.exp(-Math.pow((vy+.62)/.07,2))*Math.exp(-Math.pow((Math.abs(vx)-.30)/.22,2))*(vz>.05?1:0);
           var jl=1-(CH.glow||0)*.14*jawLine; cr*=jl; cg*=jl; cb*=jl; /* v5.86 帥哥下顎線陰影立體,大叔下垂無線 */
           var _lum=(cr+cg+cb)/3;
           if(tzW>.5){_paint.tz[0]+=_lum;_paint.tz[1]++;} if(stubW>.5){_paint.stub[0]+=_lum;_paint.stub[1]++;}
-          if(cheekBone>.5){_paint.cheek[0]+=_lum;_paint.cheek[1]++;} if(eyeW>.5){_paint.eye[0]+=_lum;_paint.eye[1]++;}
+          if(cheekBone>.5){_paint.cheek[0]+=_lum;_paint.cheek[1]++;} if(eyeW>.5){_paint.eye[0]+=_lum;_paint.eye[1]++;} if(nasoW>.5){_paint.naso[0]+=_lum;_paint.naso[1]++;} if(grooveW>.5){_paint.groove[0]+=_lum;_paint.groove[1]++;}
           colA[vi2*3]=cr; colA[vi2*3+1]=cg; colA[vi2*3+2]=cb; }
         o.geometry.setAttribute('color',new THREE.BufferAttribute(colA,3));
-        window.__charPaint={tz:_paint.tz[1]?+(_paint.tz[0]/_paint.tz[1]).toFixed(3):null,stub:_paint.stub[1]?+(_paint.stub[0]/_paint.stub[1]).toFixed(3):null,cheek:_paint.cheek[1]?+(_paint.cheek[0]/_paint.cheek[1]).toFixed(3):null,eye:_paint.eye[1]?+(_paint.eye[0]/_paint.eye[1]).toFixed(3):null}; /* v5.86 反差量測 */
+        window.__charPaint={tz:_paint.tz[1]?+(_paint.tz[0]/_paint.tz[1]).toFixed(3):null,stub:_paint.stub[1]?+(_paint.stub[0]/_paint.stub[1]).toFixed(3):null,cheek:_paint.cheek[1]?+(_paint.cheek[0]/_paint.cheek[1]).toFixed(3):null,eye:_paint.eye[1]?+(_paint.eye[0]/_paint.eye[1]).toFixed(3):null,naso:_paint.naso[1]?+(_paint.naso[0]/_paint.naso[1]).toFixed(3):null,groove:_paint.groove[1]?+(_paint.groove[0]/_paint.groove[1]).toFixed(3):null}; /* v5.86 反差量測 */
         pa.needsUpdate=true; o.geometry.computeVertexNormals();
         /* v5.72 接縫法線焊接:UV島嶼重複頂點各自算出的法線不同,嘴周大三角
            會出現面片狀明暗;同位置頂點平均法線後跨島連續(與烘焙v8連續權重
@@ -9245,7 +9255,7 @@ function buildNose3D(){
         /* 烘焙貼圖:原UV diffuse/normal + 毛孔凹凸/泛紅(tools/bake-skin.py),五官保留 */
         (function(m){ var tl=new THREE.TextureLoader();
           tl.load('skin-face-diffuse.jpg',function(t){ t.flipY=false; t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); m.map=t; m.needsUpdate=true; },undefined,function(){});
-          tl.load('skin-face-normal.jpg',function(t){ t.flipY=false; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); m.normalMap=t; m.normalScale=new THREE.Vector2(1.58*CH.pore,1.58*CH.pore) /* v5.73 毛孔凹凸:大叔粗1.25/帥哥細.7 */; m.needsUpdate=true; },undefined,function(){});
+          tl.load('skin-face-normal.jpg',function(t){ t.flipY=false; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); m.normalMap=t; m.normalScale=new THREE.Vector2(1.58*Math.pow(CH.pore,1.25),1.58*Math.pow(CH.pore,1.25)) /* v5.89 毛孔對比指數化:大叔2.18->2.37更粗糙/帥哥.92->.80更細 */ /* v5.73 毛孔凹凸:大叔粗1.25/帥哥細.7 */; m.needsUpdate=true; },undefined,function(){});
           tl.load('skin-face-rough.jpg',function(t){ t.flipY=false; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); m.roughnessMap=t; m.roughness=CH.rough; m.needsUpdate=true; },undefined,function(){}); /* 粗糙度乘角色油光係數:大叔.52最油亮 */
         })(mat);
         o.material.onBeforeCompile=function(sh){ /* SSS：背光/邊緣泛紅透光 */
@@ -9283,7 +9293,7 @@ function buildNose3D(){
              左reach62px右87px),左側門檻降.38靠視角補償變可見;再加左鼻翼寬界:
              d<.65/x>tip-.55但y限鼻翼高度(tip+.12以下防散到臉頰眼下),候選螢幕
              x可達105(帥哥)/101(大叔)vs舊界141/120,左reach才追得上右邊 */ 
-          var _leftWide=v.pos.x<tip.pos.x-.09&&v.dir.z>.38&&d<.65&&v.pos.x>tip.pos.x-.55&&v.pos.y<tip.pos.y+.12&&v.pos.y>tip.pos.y-.14;
+          var _leftWide=v.pos.x<tip.pos.x-.09&&v.dir.z>.38&&d<.60&&v.pos.x>tip.pos.x-.48&&v.pos.y<tip.pos.y+.08&&v.pos.y>tip.pos.y-.14; /* v5.89 溝外收斂:寬界再收(d.65->.60/x tip-.55->-.48/y tip+.12->+.08),基線大叔溝外(x<118)28.5%帥哥7.7% */
           return _base||_leftWide; /* v5.69 不散臉頰 */ /* v5.68 粉刺只在鼻頭鼻翼,不散到人中上唇 */ })
         .sort(function(a,b){ return a.pos.distanceTo(tip.pos)-b.pos.distanceTo(tip.pos); });
         /* v5.87 拿掉v5.65鏡像池:鏡像點不在真表面上,一側鼻翼粉刺埋進皮膚看不見
@@ -9436,33 +9446,61 @@ function buildNose3D(){
      LineSegments一層(撕起中才visible,+1 draw call),每根兩段帶垂 sag,
      根數/長度跟grime縮放(大叔油垢黏絲多又長、帥哥乾淨少又短,反差不漂移) */ 
   var _fiberN=CH.grime>.5?30:16,_fiberSeeds=[];
-  for(var _fi=0;_fi<_fiberN;_fi++)_fiberSeeds.push({x:(Math.random()*2-1)*.24,d:.05+Math.random()*.16,w:Math.random()*6.28});
+  for(var _fi=0;_fi<_fiberN;_fi++)_fiberSeeds.push({x:(Math.random()*2-1)*.24,d:.05+Math.random()*.16,w:Math.random()*6.28,bp:.30+Math.random()*.60,broken:false}); /* v5.89 每根纖維斷裂peel門檻.30-.90逐根斷 */
   var _fiberPos=new Float32Array(_fiberN*4*3);
   var _fiberGeo=new THREE.BufferGeometry();
   _fiberGeo.setAttribute('position',new THREE.BufferAttribute(_fiberPos,3));
   var stripFibers=new THREE.LineSegments(_fiberGeo,new THREE.LineBasicMaterial({color:0xfff0d0,transparent:true,opacity:.75,depthWrite:false}));
   stripFibers.frustumCulled=false; stripFibers.visible=false; stripFibers.renderOrder=5; stripG.add(stripFibers);
-  var stripFiberN=0,stripFiberLenMax=0,stripFiberLenMean=0;
+  var stripFiberN=0,stripFiberLenMax=0,stripFiberLenMean=0,stripFiberNMax=0,stripFiberSnapN=0,stripSnapVibMax=0,stripSnapFrameSkew=0,_snapCool=0; /* v5.89 纖維斷裂聲/震量測 */
   function updateStripFibers(peel,dir){
-    if(peel<.06||peel>.985){ stripFibers.visible=false; stripFiberN=0; return; }
+    if(peel<.06||peel>.985){ stripFibers.visible=false; stripFiberN=0;
+      _fiberSeeds.forEach(function(sd){sd.broken=false;}); return; }
     var front=.3-peel*.62,chord=Math.sqrt(Math.max(.004,.09-front*front))*.92;
-    var _ls=(.7+.6*CH.grime),_sum=0,_mx=0,_n=0;
+    var _ls=(.7+.6*CH.grime),_sum=0,_mx=0,_n=0,_snaps=0;
     for(var i=0;i<_fiberN;i++){ var sd=_fiberSeeds[i];
       var d=sd.d*_ls*(0.45+peel),x=Math.max(-chord,Math.min(chord,sd.x));
       var ang=Math.min(2.5,(.35+peel*2.2)*(.45+d/.62));
       var fx=x,fy=dir*(front+d*Math.cos(ang)),fz=d*Math.sin(ang)*.9; /* 貼片掀起面(同deformPatch折回公式) */ 
       var sx2=x+Math.sin(sd.w)*.012,sy2=dir*(front+d),sz2=0; /* 皮膚黏著點(原貼合位置) */ 
       var mx2=(fx+sx2)/2+Math.sin(sd.w+peel*5)*.008,my2=(fy+sy2)/2,mz2=(fz+sz2)/2-.012; /* 中段垂 sag+微晃 */ 
-      var len=Math.hypot(fx-sx2,fy-sy2,fz-sz2); _sum+=len; if(len>_mx)_mx=len; _n++;
+      var len=Math.hypot(fx-sx2,fy-sy2,fz-sz2);
+      if(!sd.broken&&peel>=sd.bp){ sd.broken=true; _snaps++; } /* v5.89 纖維拉到門檻逐根斷:視覺縮成殘 stub 與聲/震同幀 */
+      if(sd.broken){ fx=sx2+(fx-sx2)*.22; fy=sy2+(fy-sy2)*.22; fz=sz2+(fz-sz2)*.22-.01; len*=.22; }
+      else { _sum+=len; if(len>_mx)_mx=len; _n++; }
       var o=i*12;
       _fiberPos[o]=fx;_fiberPos[o+1]=fy;_fiberPos[o+2]=fz;
       _fiberPos[o+3]=mx2;_fiberPos[o+4]=my2;_fiberPos[o+5]=mz2;
       _fiberPos[o+6]=mx2;_fiberPos[o+7]=my2;_fiberPos[o+8]=mz2;
       _fiberPos[o+9]=sx2;_fiberPos[o+10]=sy2;_fiberPos[o+11]=sz2; }
     _fiberGeo.attributes.position.needsUpdate=true;
-    stripFibers.visible=true; stripFiberN=_n;
+    if(_snaps){ stripFiberSnapN+=_snaps; stripSnapFrameSkew=0; /* 同幀:斷裂視覺/聲/震在同一deformPatch呼叫內 */
+      var _now=performance.now();
+      if(_now-_snapCool>90){ _snapCool=_now; var _vb=Math.min(22,5+3*_snaps);
+        if(_vb>stripSnapVibMax)stripSnapVibMax=_vb;
+        if(typeof noiseBurst==='function')noiseBurst(.03,2400+500*Math.min(4,_snaps),Math.min(.16,.05+.03*_snaps)); /* 斷越多聲越密越高 */
+        if(typeof vib==='function')vib(_vb); } }
+    stripFibers.visible=true; stripFiberN=_n; if(_n>stripFiberNMax)stripFiberNMax=_n;
     stripFiberLenMean=_n?+(_sum/_n).toFixed(3):0;
     if(_mx>stripFiberLenMax)stripFiberLenMax=+_mx.toFixed(3); }
+  /* v5.89 粉刺貼撕後皮膚殘膠/泛紅命運:撕完原貼覆區留膠質殘留光澤+泛紅邊,
+     隨時間乾退縮小(grime縮放:大叔油皮殘膠久tau26s/帥哥快退9s),濕紙巾擦加速乾退;
+     一枚橢圓盤+1 draw call(乾透visible=false),不加UI不擋臉 */
+  var _fc=document.createElement('canvas'); _fc.width=_fc.height=128;
+  var _fx2=_fc.getContext('2d'),_fg=_fx2.createRadialGradient(64,64,4,64,64,64);
+  _fg.addColorStop(0,'rgba(196,124,40,.78)'); _fg.addColorStop(.45,'rgba(188,102,48,.55)');
+  _fg.addColorStop(.72,'rgba(186,64,44,.46)'); _fg.addColorStop(1,'rgba(196,84,58,0)');
+  _fx2.fillStyle=_fg; _fx2.fillRect(0,0,128,128);
+  for(var _fs=0;_fs<46;_fs++){ _fx2.fillStyle='rgba(255,230,180,'+(.04+(_fs%3)*.03)+')'; /* 截圖修正:膠點太白像奶漬,降透 */
+    _fx2.beginPath(); _fx2.arc(20+((_fs*37)%88),20+((_fs*53)%88),1+(_fs%3),0,7); _fx2.fill(); } /* 膠質斑駁高光點 */
+  var stripFilm=new THREE.Mesh(new THREE.CircleGeometry(1,28),
+    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(_fc),transparent:true,opacity:0,depthWrite:false,depthTest:false})); /* depthTest關:鼻尖z2.11>膜面,開著中心被皮膚吞 */
+  stripFilm.position.set(.02,-.48,2.14); stripFilm.rotation.x=-.15; stripFilm.scale.set(.34,.28,1); /* v5.89 試玩截圖修正:z1.72被鼻頭皮膚吞掉不可見,移至皮膚前方鼻頭區 */
+  stripFilm.renderOrder=2; stripFilm.visible=false; noseGroup.add(stripFilm);
+  var stripFilmOp=0,stripFilmOpMax=0,stripFilmAge=0,stripFilmTau=9+17*CH.grime,stripFilmN=0,stripFilmWipeN=0;
+  function startStripFilm(){ stripFilmOp=.34+.26*CH.grime; stripFilmAge=0; stripFilmN++;
+    if(stripFilmOp>stripFilmOpMax)stripFilmOpMax=+stripFilmOp.toFixed(3);
+    stripFilm.visible=true; stripFilm.material.opacity=stripFilmOp; stripFilm.scale.set(.34,.28,1); }
   var wipeG=new THREE.Group();
   var tissue=new THREE.Mesh(new THREE.PlaneGeometry(.58,.42,6,4),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.88,roughness:.95,side:THREE.DoubleSide})); /* v5.70 紙巾縮小不蓋整鼻 */
   tissue.rotation.x=.4; wipeG.add(tissue); toolParts.wipe=wipeG; toolGroup.add(wipeG);
@@ -9774,22 +9812,38 @@ function buildNose3D(){
   scene.add(sprayInst);
   var _spM=new THREE.Matrix4(),_spQ=new THREE.Quaternion(),_spP=new THREE.Vector3(),_spS=new THREE.Vector3();
   function spraySync(i){ var sp=spray[i];
-    _spP.copy(sp.pos); var _ss=sp.life>0?sp.scale:0; _spS.set(_ss,_ss,_ss);
-    _spM.compose(_spP,_spQ,_spS); sprayInst.setMatrixAt(i,_spM);
+    _spP.copy(sp.pos);
+    /* v5.90 長條黏珠:沿皮膚法線拉長(冒出方向),末段縮小貼回皮膚/吸入吸頭,不再是圓球噴飛 */
+    var _fade=sp.life>0?Math.min(1,sp.life/.35)*Math.min(1,(sp.age||0)/.18+.25):0;
+    var _len=1.5+Math.min(1.1,(sp.age||0)*1.4);
+    _spS.set(sp.scale*_fade,sp.scale*_len*_fade,sp.scale*_fade);
+    _spM.compose(_spP,sp.quat||_spQ,_spS); sprayInst.setMatrixAt(i,_spM);
     sprayInst.instanceMatrix.needsUpdate=true; }
-  for(var _si=0;_si<70;_si++){ spray.push({pos:new THREE.Vector3(0,-99,0),scale:0,vx:0,vy:0,vz:0,life:0}); spraySync(_si); }
+  for(var _si=0;_si<70;_si++){ spray.push({pos:new THREE.Vector3(0,-99,0),anchor:new THREE.Vector3(),dir:new THREE.Vector3(0,0,1),target:new THREE.Vector3(),quat:new THREE.Quaternion(),scale:0,vx:0,vy:0,vz:0,life:0,age:0,mode:'skin'}); spraySync(_si); }
   function viscOf(p){ return Math.min(1,(p.kind==='deep'?.95:p.kind==='big'?.8:p.kind==='white'?.35:.6)+Math.max(0,p.len-.14)*.8); } /* v5.77 黏稠度:深層/長條最黏,白頭最稀 */
   function wetPitch(p){ var hz=Math.round(Math.max(180,Math.min(620,620-viscOf(p)*340-p.mm*22))); /* 長/黏=低沉濕聲,短/稀=清脆 */
     wetPitchLast=hz; if(!wetPitchMin||hz<wetPitchMin)wetPitchMin=hz; if(hz>wetPitchMax)wetPitchMax=hz; return hz; }
-  function burst(pos,dir,n,power,visc){ var c=0; visc=(visc===undefined?.5:visc);
-    for(var i=0;i<spray.length&&c<n;i++){ var sp=spray[i]; if(sp.life>0)continue; c++;
-      sp.life=.4+Math.random()*.3+visc*.28; /* 黏稠噴濺:團塊大、飛得慢窄、停留久 */
-      sp.pos.copy(pos).add(dir.clone().multiplyScalar(.05));
-      sp.scale=.007+Math.random()*.012*(.7+visc); spraySync(i);
-      var _spread=.9*(1.15-visc*.5);
-      sp.vx=dir.x*power+(Math.random()-.5)*_spread; sp.vy=dir.y*power+Math.random()*.7*(1.1-visc*.45);
-      sp.vz=dir.z*power+Math.random()*.5; }
-    sprayTotal+=c; return c; }
+  /* v5.90 修噴濺不真實(用戶截圖:吸引器擠出粒子噴飛到嘴唇下巴):
+     舊版突破/擠完噴6-19顆圓球、初速.55-.75+重力墜落=爆米花。真實粉刺是
+     黏稠黃條緩慢冒出、貼著皮膚,吸引器是被吸進吸頭。改:只冒1-2顆長條黏珠,
+     初速.025沿法線緩慢滲出+沿皮膚切線微蠕動,黏性阻尼不墜落;吸引器黏珠被
+     牽引向吸頭(速度封頂.38)縮小消失進濾杯帳目,不再有任何粒子飛離鼻頭。 */
+  function burst(pos,dir,n,power,visc,via){ var c=0; visc=(visc===undefined?.5:visc);
+    var _want=(via==='vacuum')?2:(visc<.45?2:1); /* 白頭稀一點冒2顆,其餘1顆;主體永遠是黃條本身 */
+    for(var i=0;i<spray.length&&c<_want;i++){ var sp=spray[i]; if(sp.life>0)continue; c++;
+      sp.mode=(via==='vacuum')?'vac':'skin'; sp.age=0;
+      sp.life=(sp.mode==='vac'?2.2:1.1+visc*.7); /* 真實吸引影片:數秒緩慢抽入透明吸頭累積,不是瞬吸噴飛 */
+      sp.anchor.copy(pos); sp.dir.copy(dir).normalize();
+      sp.pos.copy(pos).addScaledVector(sp.dir,.015+c*.012);
+      sp.quat.setFromUnitVectors(new THREE.Vector3(0,1,0),sp.dir);
+      sp.scale=.0085+Math.random()*.005*(.7+visc);
+      var _tang=new THREE.Vector3(0,-1,0).addScaledVector(sp.dir,sp.dir.y); /* 重力沿皮膚切線分量:貼皮往下蠕,不是墜落 */
+      var _v=sp.dir.clone().multiplyScalar(sp.mode==='vac'?.03:.018).addScaledVector(_tang,.012);
+      sp.vx=_v.x; sp.vy=_v.y; sp.vz=_v.z;
+      if(sp.mode==='vac'&&pointerW)sp.target.set(pointerW.x,pointerW.y,pos.z+.20);
+      else sp.target.copy(sp.pos);
+      spraySync(i); }
+    sprayTotal+=c; oozeN+=c; if(via==='vacuum')oozeVacN+=c; return c; }
   function finishPlug(p,via){
     p.done=true; p.state=2; setHeadInst(p,0,0); p.porePull=1; p.couple=0; sighT=1; sighN++; /* v5.77 斷後孔口回縮起點+角色鬆一口氣 */
     /* v5.71 完美擠出:粉刺棒/鑷子逐根、突破後不放手滑回、突破->擠出在
@@ -9812,7 +9866,7 @@ function buildNose3D(){
     if(p._hole>poreHoleMax)poreHoleMax=+p._hole.toFixed(3);
     setCraterInst(p,p._hole); setCraterTint(p,.9,.45,.4); setMound(p,.85); /* v5.86 剛擠完:孔口殘洞張開(深層/大顆洞大、白頭小、大叔粗毛孔更大)+洞內暗+紅腫隆起 */
     var _ft0=performance.now(),_ff0=frameNo; /* v5.76 擠出/斷裂段同步量測起點 */
-    extracted++; cleared++; burst(p.pos,p.dir,(p.perfect?16:(p.mm>5?10:6))+(p.kind==='white'?3:p.kind==='deep'?-2:0),p.perfect?.75:.55,viscOf(p)); /* v5.77 白頭稀噴濺多/深層黏噴濺少而大 */ p._flash=1; snapN++; p.recoilT=1; /* v5.75 細絲斷裂:兩端回縮動畫起點(見frame) */
+    extracted++; cleared++; burst(p.pos,p.dir,1,0,viscOf(p),via); /* v5.90 擠完只冒黏珠貼皮/吸入,不噴飛 */ p._flash=1; snapN++; p.recoilT=1; /* v5.75 細絲斷裂:兩端回縮動畫起點(見frame) */
     p.rippleT=1; p.rippleAmp=.5; rippleN++; /* v5.76 擠出後皮膚回彈波紋由孔口向外擴散衰減 */
     if(p.mm>longestMm){ longestMm=p.mm; if(extracted>2)showToast('🏆 新紀錄：最長一根 '+p.mm.toFixed(1)+' mm！'); }
     var _life0=noseLife(); /* 先讀再加,免seed路徑重複計 */
@@ -10277,6 +10331,7 @@ function buildNose3D(){
             else { got++; finishPlug(p,'strip'); } } });
           stripTearLog.push({speed:+_tearSp.toFixed(3),ms:Math.round(_tearMs),jump:Math.round(stripJump),dx:Math.round(_tearDx),dy:Math.round(_tearDy),dir:_tearDy<0?'up':'down',peelMax:stripPeelMax,cap:_cap,got:got,broken:broken,side:_sideT});
           stripState=0; stripPeel=0; stripPeelT0=0; deformPatch(0,1); patch.scale.set(1,1,1);
+          startStripFilm(); /* v5.89 撕完殘膠泛紅開始乾退 */
           showToast(broken?('🩹 撕太快斷了！黏出 '+got+' 根、'+broken+' 根斷在皮膚上，用濕紙巾補清')
             :('🩹 慢撕黏出 '+got+' 根，整片黏在貼布背面')); paintHud();
           var sh=snap(); if(sh)album.unshift(sh);
@@ -10361,7 +10416,7 @@ function buildNose3D(){
           if(_before<p.yieldAt&&p.prog>=p.yieldAt){ p.yieldT=Date.now();
             if(p._pressMs>0&&kindYield[p.kind]){ kindYield[p.kind].n++; kindYield[p.kind].ms+=p._pressMs; p._pressMs=0; }
             var _yt0=performance.now(); /* v5.75 突破同步量測:視覺/聲/震動同一幀觸發,記錄最大時差 */
-            burst(p.pos,p.dir,(p.kind==='white'?7:p.kind==='deep'?3:p.kind==='big'?6:4)+(p.mm>5?2:0),.32+(1-viscOf(p))*.25,viscOf(p)); sprayYieldN++; p._flash=.7; var _yt1=performance.now(); /* v5.77 突破噴濺量/速度跟黏稠分型 */
+            burst(p.pos,p.dir,1,0,viscOf(p),tool==='vacuum'?'vacuum':'yield'); sprayYieldN++; /* v5.90 突破瞬間黏珠緩慢冒頭,不噴濺 */ p._flash=.7; var _yt1=performance.now(); /* v5.77 突破噴濺量/速度跟黏稠分型 */
             if(typeof sndPop==='function')sndPop(p.mm>5?1:0); if(typeof tone==='function')tone(520+Math.min(600,combo*34),900+Math.min(800,combo*40),.07,'sine',.06);
             if(typeof noiseSweep==='function')noiseSweep(.18,wetPitch(p),90,.14); /* v5.77 突破濕聲音高=條長+黏稠連動(取代固定分型值) */
             var _yt2=performance.now();
@@ -10407,9 +10462,29 @@ function buildNose3D(){
             if(_nb.baseScale&&!pileAnims.some(function(a2){return a2.d===_nb;}))
               pileAnims.push({d:_nb,key:_an.key,vy:0,targetY:_nb.pos.y,squash:.8,spin:0}); } } } }
     Object.keys(_pileDirty).forEach(function(k2){ pileSync(k2); });
-    spray.forEach(function(sp,_spi){ if(sp.life<=0)return; sp.life-=dt;
+    spray.forEach(function(sp,_spi){ if(sp.life<=0)return; sp.life-=dt; sp.age+=dt;
       if(sp.life<=0){ spraySync(_spi); return; }
-      sp.vy-=2.6*dt; sp.pos.x+=sp.vx*dt; sp.pos.y+=sp.vy*dt; sp.pos.z+=sp.vz*dt; spraySync(_spi); });
+      /* v5.90 黏珠物理:無彈道重力。skin=黏性阻尼+切線微蠕(速度封頂.06,貼皮);
+         vac=被吸向吸頭(封頂.38)靠近即縮小消失,像被吸進濾杯。 */
+      if(sp.mode==='vac'){
+        if(pressing&&tool==='vacuum'&&pointerW)sp.target.set(pointerW.x,pointerW.y,sp.anchor.z+.20);
+        var _to=sp.target.clone().sub(sp.pos),_dist=_to.length();
+        if(_dist<.055)sp.life=Math.min(sp.life,.14);
+        else{ _to.normalize(); var _acc=.8*dt;
+          sp.vx+=_to.x*_acc; sp.vy+=_to.y*_acc; sp.vz+=_to.z*_acc; }
+        var _spd=Math.hypot(sp.vx,sp.vy,sp.vz);
+        if(_spd>.22){ var _k=.22/_spd; sp.vx*=_k; sp.vy*=_k; sp.vz*=_k; _spd=.22; } /* 吸入速度封頂.22:緩慢條狀抽入 */
+        if(_spd>oozeMaxSpeed)oozeMaxSpeed=+_spd.toFixed(3);
+      }else{
+        var _drag=Math.exp(-dt*3.4); sp.vx*=_drag; sp.vy*=_drag; sp.vz*=_drag;
+        var _spd2=Math.hypot(sp.vx,sp.vy,sp.vz);
+        if(_spd2>.06){ var _k2=.06/_spd2; sp.vx*=_k2; sp.vy*=_k2; sp.vz*=_k2; _spd2=.06; }
+        if(_spd2>oozeMaxSpeed)oozeMaxSpeed=+_spd2.toFixed(3);
+      }
+      sp.pos.x+=sp.vx*dt; sp.pos.y+=sp.vy*dt; sp.pos.z+=sp.vz*dt;
+      var _travel=sp.pos.distanceTo(sp.anchor);
+      if(sp.mode==='skin'&&_travel>oozeMaxTravel)oozeMaxTravel=+_travel.toFixed(3);
+      spraySync(_spi); });
     if(perfectFlash>0)perfectFlash=Math.max(0,perfectFlash-dt*2.2);
     seepActiveNow=0; flakeActiveNow=0; flakeShadowActive=0; /* v5.79/v5.81/v5.83 本幀計數起點 */
     plugs.forEach(function(p){
@@ -10525,6 +10600,15 @@ function buildNose3D(){
       neighOilInst.visible=_slot>0; neighOilInst.instanceMatrix.needsUpdate=true; }
     prevHeat=heatLevel; /* v5.82 */
     if(seepInst)seepInst.visible=seepActiveNow>0&&!pressing; /* v5.86 按壓中滲液珠LOD隱藏,放開照常 */
+    if(stripFilmOp>0){ stripFilmAge+=dt;
+      var _wipeBoost=(pressing&&tool==='wipe')?8:1; /* 濕紙巾擦殘膠加速乾退 */
+      if(_wipeBoost>1&&!stripFilm._wiped){ stripFilm._wiped=true; stripFilmWipeN++; }
+      if(!pressing)stripFilm._wiped=false;
+      stripFilmOp*=Math.exp(-dt*_wipeBoost/stripFilmTau);
+      if(stripFilmOp<.012){ stripFilmOp=0; stripFilm.visible=false; }
+      else { stripFilm.material.opacity=stripFilmOp;
+        var _shrink=.82+.18*Math.min(1,stripFilmOp/(.34+.26*CH.grime));
+        stripFilm.scale.set(.34*_shrink,.28*_shrink,1); } } /* v5.89 殘膠乾退:不透明度指數衰減+面積縮至82% */
     if(!pressing&&stripPeel>0){ stripPeel=Math.max(0,stripPeel-dt*2.6); deformPatch(stripPeel,stripDir||1);
       if(stripPeel===0){ stripSpringN++; stripPeelT0=0; patch.scale.set(1,1,1); } } /* v5.86 未撕滿放手:捲曲邊緣彈回貼平,不瞬間消失 */
     sprayInst.visible=spray.some(function(x){return x.life>0}); /* v5.82 無噴濺不佔 */
