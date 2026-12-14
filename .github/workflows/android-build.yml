@@ -42,6 +42,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      # 快取 Gradle 依賴，避免每次向 Maven Central 下載被 429 限流
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('capacitor/package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
