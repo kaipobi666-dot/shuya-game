@@ -2235,7 +2235,7 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v5.93 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v5.94 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -8803,6 +8803,18 @@ function buildNose3D(){
   plugs=[];
   var sampled=null,sampledTip=null,sampledCenter=null; /* CC0模型表面採樣點;v5.87 sampledCenter=解剖中線(鼻尖頂點右偏中線約.06世界單位≈13px,以它為對稱軸粉刺視覺擠右鼻翼) */
   var headGeo=new THREE.SphereGeometry(1,16,12);
+  /* v5.94 黑頭塞體專屬幾何:頂面微凸穹頂+側壁陡直+底部收 tuck,頂點色依高度
+     分層(頂面氧化暖亮/側壁暗/底部最暗),旋轉不影響光向;高光由材質clearcoat給 */
+  var plugGeo=new THREE.SphereGeometry(1,20,16);
+  (function(){ var pp=plugGeo.attributes.position,cols=[];
+    for(var vi=0;vi<pp.count;vi++){ var vx=pp.getX(vi),vy=pp.getY(vi),vz=pp.getZ(vi);
+      var wall=1+.10*Math.exp(-Math.pow((vy+.05)/.42,2))-.16*Math.max(0,vy-.55)-.22*Math.max(0,-vy-.45);
+      var nz=1+.035*Math.sin(vx*19+vy*23+vz*17)+.025*Math.sin(vx*37-vz*29);
+      pp.setXYZ(vi,vx*wall*nz,vy*(vy>0?.92:1.05),vz*wall*nz);
+      var t=Math.max(0,Math.min(1,(vy+.55)/1.35));
+      cols.push(.50+.68*t*t,.44+.50*t*t,.38+.32*t*t); /* v5.94b 首版頂面過亮成靶心,壓回深氧化頂 */ }
+    plugGeo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+    plugGeo.computeVertexNormals(); })();
   var craterGeo=new THREE.CircleGeometry(1,24);
   var strandGeo=new THREE.LatheGeometry([[.78,0],[.98,.12],[1,.3],[.84,.55],[.9,.78],[.6,1]].map(function(q){return new THREE.Vector2(q[0],q[1]);}),16); /* v5.70 膿條剖面隆起收細,非直筒 */
   var neckGeo=new THREE.CylinderGeometry(.5,.85,1,10); neckGeo.translate(0,.5,0); /* v5.70 拉絲頸部 */
@@ -8815,9 +8827,11 @@ function buildNose3D(){
      不是貼在表面(舊版單層漸層=撒圓點感)。烘進貼圖不加物件。 */
   var _cc=document.createElement('canvas');_cc.width=_cc.height=96;var _cx=_cc.getContext('2d');
   var _cg=_cx.createRadialGradient(48,48,2,48,48,48);
-  _cg.addColorStop(0,'rgba(30,17,8,.85)');_cg.addColorStop(.20,'rgba(52,32,17,.68)'); /* v5.92 crater核心加深暖棕:黑頭是毛孔裡的深色塞,羽化外圈保留不回硬斑點 */
-  _cg.addColorStop(.42,'rgba(96,58,34,.26)');_cg.addColorStop(.62,'rgba(160,98,66,.12)'); /* v5.92 中外圈快速羽化,crater不再是一張可見圓盤 */
-  _cg.addColorStop(.82,'rgba(202,128,92,.08)');_cg.addColorStop(1,'rgba(202,128,92,0)');
+  /* v5.94 crater改環形深度:舊版實心深核蓋在黑頭上=扁圓盤+中心黑點。
+     中心透出塞體頂面,暗環落在孔口接觸邊(r~.46),外圈羽化融皮膚 */
+  _cg.addColorStop(0,'rgba(30,17,8,.30)');_cg.addColorStop(.30,'rgba(40,24,12,.36)');
+  _cg.addColorStop(.50,'rgba(22,12,5,.56)');_cg.addColorStop(.62,'rgba(52,32,17,.34)'); /* v5.94b 接觸環外移減弱,去靶心 */
+  _cg.addColorStop(.74,'rgba(120,72,44,.18)');_cg.addColorStop(.88,'rgba(202,128,92,.07)');_cg.addColorStop(1,'rgba(202,128,92,0)');
   _cx.fillStyle=_cg;_cx.fillRect(0,0,96,96);
   _cx.strokeStyle='rgba(40,24,12,.22)';_cx.lineWidth=3;
   _cx.beginPath();_cx.arc(48,48,15,0,7);_cx.stroke(); /* v5.91 接觸陰影環變淡變細去硬邊斑點 */
@@ -8826,7 +8840,7 @@ function buildNose3D(){
     _cx.beginPath(); _cx.moveTo(48+Math.cos(_ca)*15,48+Math.sin(_ca)*15);
     _cx.quadraticCurveTo(48+Math.cos(_ca+.18)*30,48+Math.sin(_ca+.18)*30,48+Math.cos(_ca)*45,48+Math.sin(_ca)*45); _cx.stroke(); }
   var _og=_cx.createRadialGradient(43,52,1,43,52,26); /* v5.93 偏心深核:孔口塞偏一邊,非同心圓盤 */
-  _og.addColorStop(0,'rgba(24,13,5,.55)');_og.addColorStop(.55,'rgba(44,26,12,.28)');_og.addColorStop(1,'rgba(44,26,12,0)');
+  _og.addColorStop(0,'rgba(24,13,5,.20)');_og.addColorStop(.55,'rgba(44,26,12,.10)'); /* v5.94 偏心核減弱,不再蓋住塞體頂面 */_og.addColorStop(1,'rgba(44,26,12,0)');
   _cx.fillStyle=_og;_cx.fillRect(0,0,96,96);
   for(var _sp=0;_sp<34;_sp++){ var _sa=_sp*2.399,_sr=6+((_sp*29)%34); /* v5.93 孔內斑駁顆粒:深淺斑點打破均勻漸層 */
     _cx.fillStyle=(_sp%3?'rgba(20,11,4,':'rgba(150,96,58,')+(.10+(_sp%4)*.05)+')';
@@ -8836,8 +8850,13 @@ function buildNose3D(){
     _cx.beginPath();_cx.arc(48+Math.cos(_sca)*_scr,48+Math.sin(_sca)*_scr,3.2+((_sc*13)%5),0,7);
     _cx.fillStyle='rgba(0,0,0,'+(.35+(_sc%3)*.22)+')';_cx.fill(); }
   _cx.globalCompositeOperation='source-over';
-  _cx.strokeStyle='rgba(255,232,205,.07)';_cx.lineWidth=2; /* v5.92 孔緣受光邊再淡,去淡色光暈圈 */
-  _cx.beginPath();_cx.arc(48,48,24,Math.PI*1.05,Math.PI*1.55);_cx.stroke(); /* 孔緣受光邊 */
+  /* v5.94 方向性深度(主光右上):孔內右上壁陰影/左下壁受光/左下外接觸影/右上孔緣亮邊,
+     塞體與孔口有深度關係而非同心圓盤。craterRot收窄保光向一致 */
+  _cx.lineCap='round';
+  _cx.strokeStyle='rgba(18,9,3,.36)';_cx.lineWidth=6;_cx.beginPath();_cx.arc(48,48,23,-2.0,.25);_cx.stroke();
+  _cx.strokeStyle='rgba(255,214,170,.09)';_cx.lineWidth=5; /* v5.94c 左下受光壁減弱,免洗掉側壁陰影梯度 */_cx.beginPath();_cx.arc(48,48,21,1.15,3.0);_cx.stroke();
+  _cx.strokeStyle='rgba(58,30,16,.30)';_cx.lineWidth=7;_cx.beginPath();_cx.arc(48,48,31,1.35,2.95);_cx.stroke();
+  _cx.strokeStyle='rgba(255,234,208,.17)';_cx.lineWidth=3;_cx.beginPath();_cx.arc(48,48,30,-1.85,-.15);_cx.stroke();
   var craterTex=new THREE.CanvasTexture(_cc);
   var craterMat=new THREE.MeshBasicMaterial({map:craterTex,transparent:true,opacity:.80,depthWrite:false}); /* v5.92 crater opacity.72->.80,核心對比.547->.68(半徑2.65hs+逐根變異保留,深而不均勻) */
   /* v5.71 效能池化:200根x(黑頭+凹痕)=400個可見Mesh改2個InstancedMesh,
@@ -8941,7 +8960,7 @@ function buildNose3D(){
       if(typeof wl!=='undefined'&&wl&&pool.length>8){ var _bs=-1;
         for(var _ti=0;_ti<5;_ti++){ var _cand=pool[Math.floor(Math.random()*pool.length)];
           var _reach=sampledCenter.x-_cand.pos.x;
-          var _score=.66*_cand.dir.z+.40*Math.max(0,Math.min(1,_reach/.20))-Math.max(0,_reach-.25)*2.6+Math.random()*.15; /* v5.93 左溝外收斂:reach.20飽和+溝外(>.25)重罰2.6,朝前權重.62->.66保effRatio */ /* v5.89 reach.22飽和+溝外(>.30)重罰:左點落在鼻翼帶內不再往頰交界衝,朝前權重.55->.60保effArea */
+          var _score=.66*_cand.dir.z+.40*Math.max(0,Math.min(1,_reach/(.20-.015*(1-CH.grime))))-Math.max(0,_reach-(.25-.03*(1-CH.grime)))*(2.6+1.0*(1-CH.grime)) /* v5.94b 帥哥中間值:首版溝外.034但左鼻翼視覺抽空,回 .185/.22/3.6 */+Math.random()*.15; /* v5.94 帥哥窄鼻溝外再收斂:飽和.17/罰起點.19/罰係數4.6(大叔grime1維持.20/.25/2.6不動) */ /* v5.89 reach.22飽和+溝外(>.30)重罰:左點落在鼻翼帶內不再往頰交界衝,朝前權重.55->.60保effArea */
           if(_score>_bs){_bs=_score;sp=_cand;} } }
       /* v5.87 中央密集梯度:離鼻尖越近接受率越高(鼻尖1.0/0.3處.62/0.5處.38),
          四象限輪替保證左右各半,梯度保證鼻頭中央密、邊緣疏,不是均勻撒點 */
@@ -8952,7 +8971,7 @@ function buildNose3D(){
       var _t1=new THREE.Vector3(0,1,0).cross(dir); if(_t1.lengthSq()<.01)_t1.set(1,0,0); _t1.normalize();
       var _t2=dir.clone().cross(_t1);
       pos.addScaledVector(_t1,(Math.random()-.5)*.04).addScaledVector(_t2,(Math.random()-.5)*.04);
-      if(sampledCenter&&pos.x<sampledCenter.x-.365)pos.x=sampledCenter.x-.365+Math.random()*.02; /* v5.93 抖動溝外線-.40->-.365 */ /* v5.89 抖動不越溝外線 */
+      var _gclamp=.365-.02*(1-CH.grime); /* v5.94b 帥哥-.345 */ if(sampledCenter&&pos.x<sampledCenter.x-_gclamp)pos.x=sampledCenter.x-_gclamp+Math.random()*.02; /* v5.94 抖動溝外線帥哥-.325/大叔-.365 */ /* v5.89 抖動不越溝外線 */
       pos.addScaledVector(dir,.012); /* v5.87 沿法線外推:左鼻翼曲面陡,粉刺沉在頂點下被皮膚吞掉看不見(計數對半但視覺擠右邊),外推後兩邊都浮出 */ }
     var ok=true;
     for(var q=0;q<plugs.length;q++){ if(plugs[q].pos.distanceTo(pos)<(sampled?(failStreak>6000?.012:failStreak>2500?.016:.020):.085)) /* v5.87 間距.020起,枯竭時漸放寬保總數 */{ok=false;break;} }
@@ -8965,7 +8984,7 @@ function buildNose3D(){
        實體走InstancedMesh池化,此處只存逐根參數 */
     var _hex=white?1.12+Math.random()*.3:.60+Math.pow(Math.random(),1.5)*.82; /* v5.93 黑頭橢圓:長軸.60-1.42偏態 */
     var _hez=white?_hex:_hex*(.68+Math.random()*.62); /* v5.93 短軸獨立變異,橢圓比逐根不同 */
-    var headScale=new THREE.Vector3(hs*_hex,hs*(white?.5:.52),hs*_hez); /* v5.91 黑頭寬變異拉寬 */ /* v5.75 白頭扁寬膿包非圓珠 */
+    var headScale=new THREE.Vector3(hs*_hex,hs*(white?.5:.74),hs*_hez); /* v5.94 塞體加高.52->.74hs穹頂,沉入同步加深 */ /* v5.91 黑頭寬變異拉寬 */ /* v5.75 白頭扁寬膿包非圓珠 */
     /* v5.88 視角補償:crater圓盤投影面積∝dir.z,側面(dir.z.4)只剩4成面積壓成細線
        (左dir.z均值.71 vs右.79=視覺疏主因)。基底改x=朝鏡頭切線(傾斜軸):
        crater沿傾斜軸拉長compX=1/sqrt(dir.z)封頂1.55、整體compY微放大,
@@ -8998,7 +9017,7 @@ function buildNose3D(){
     var oil=new THREE.Mesh(headGeo,oilMat); oil.visible=false; /* v5.74 先擠出油脂:黃條冒頭前孔口先泛油珠 */
     strand.add(tube); strand.add(curl); strand.add(drop); strand.add(drop2); strand.add(bulgeM); strand.add(neck); strand.add(glint); strand.add(oil); strand.visible=false; noseGroup.add(strand);
     failStreak=0; plugs.push({idx:plugs.length,pos:pos,dir:dir,headScale:headScale,quat:quat,craterQuat:craterQuat,headCol:headCol,white:white,_compX:_compX,_compY:_compY,_compHead:_compHead,
-      strand:strand,tube:tube,curl:curl,drop:drop,drop2:drop2,bulgeM:bulgeM,segs:segs,neck:neck,glint:glint,oil:oil,kind:kind,_stage:0,vis:0,visV:0,_craterVar:.66+Math.pow(Math.random(),1.35)*.60+_depth01*.14,_craterTone:.84+Math.random()*.32,_craterEllip:.74+Math.random()*.58,_craterRot:(Math.random()-.5)*2.6,_headEllip:_hex/Math.max(.01,_hez),_depth01:_depth01, /* v5.93 crater大小.66-1.40偏態+深淺對應開口/橢圓/旋轉逐根 */
+      strand:strand,tube:tube,curl:curl,drop:drop,drop2:drop2,bulgeM:bulgeM,segs:segs,neck:neck,glint:glint,oil:oil,kind:kind,_stage:0,vis:0,visV:0,_craterVar:.66+Math.pow(Math.random(),1.35)*.60+_depth01*.14,_craterTone:.84+Math.random()*.32,_craterEllip:.74+Math.random()*.58,_craterRot:(Math.random()-.5)*1.0 /* v5.94 旋轉收窄,方向性陰影跟主光一致 */,_headEllip:_hex/Math.max(.01,_hez),_depth01:_depth01, /* v5.93 crater大小.66-1.40偏態+深淺對應開口/橢圓/旋轉逐根 */
       hs:hs,hard:(.7+Math.random()*.85)*CH.hard*(deep?1.35:white?.78:1),yieldAt:(deep?.84:white?.72:.78)+Math.random()*.08,prog:0, /* v5.74 深層型突破點更晚、白頭更早 */
       done:false,residue:false,state:0,heal:0,healT:0,cleaned:false,cleanT:-1,yieldT:0,slipped:false,perfect:false,rippleT:0,rippleAmp:0,resFilT:0,_filBroken:0,_pressMs:0,moundRatio:1,couple:0,porePull:0,poreAng:0,
       mm:+Math.max(.8,1.8+Math.random()*3.4+(big?1.3:deep?1.2:white?-.5:0)+CH.mm).toFixed(1),len:(.09+Math.random()*.11+(big?.05:0))*(deep?1.25:white?.8:1),spin:Math.random()*7});
@@ -9007,8 +9026,8 @@ function buildNose3D(){
   /* v5.71 建立池化實體:黑頭+凹痕各1個InstancedMesh(舊版400個Mesh) */
   if(headInst){noseGroup.remove(headInst);headInst=null;}
   if(craterInst){noseGroup.remove(craterInst);craterInst=null;}
-  headInst=new THREE.InstancedMesh(headGeo,
-    new THREE.MeshStandardMaterial({color:0x7d6a52,roughness:.88-.28*CH.grime,metalness:0}) /* v5.93 材質乘色再壓深,黑頭去卡其圓盤感 */ /* v5.92 材質色乘深:強光+降飽和把深暖棕洗成橄欖,乘0x9c8a76保深棕 */,total); /* v5.92 黑頭改標準材質去clearcoat鏡面洗白:大叔rough.60微油光/帥哥.88霧面,深暖棕色保得住 */
+  headInst=new THREE.InstancedMesh(plugGeo,
+    new THREE.MeshPhysicalMaterial({color:(CH.grime>.5?0x7d6850:0x86745c),vertexColors:true,roughness:.44+.24*(1-CH.grime),metalness:0,clearcoat:.34+.14*CH.grime, /* v5.94c 帥哥頂部高光補強cc.34/大叔.48 */clearcoatRoughness:.38}) /* v5.94 頂點色分層+薄clearcoat給頂部油光高光(大叔.46/帥哥.22,反差不漂移),漫射仍深暖棕 */,total);
   if(whiteInst){noseGroup.remove(whiteInst);whiteInst=null;}
   whiteInst=new THREE.InstancedMesh(whiteGeo,
     new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.94,clearcoat:.05,clearcoatRoughness:.9,transparent:true,opacity:.96}),total); /* v5.75 霧面微黃半透明膿頭:rough高/clearcoat低 */
@@ -9016,7 +9035,7 @@ function buildNose3D(){
   if(moundInst){noseGroup.remove(moundInst);moundInst=null;}
   moundInst=new THREE.InstancedMesh(craterGeo,moundMat,total); moundInst.renderOrder=1; craterInst.renderOrder=2;
   plugs.forEach(function(p){
-    setHeadInst(p,-p.hs*.42,1); /* v5.92 黑頭再沉入毛孔口-.30->-.42hs,嵌在孔裡非貼表面圓盤 */
+    setHeadInst(p,-p.hs*.52,1); /* v5.92 黑頭再沉入毛孔口-.30->-.42hs,嵌在孔裡非貼表面圓盤 */
     setCraterInst(p,p.white?1.05:1); /* 白頭AO環不過大,免甜甜圈眼 */
     (p.white?whiteInst:headInst).setColorAt(p.idx,_col.setHex(p.headCol));
     setCraterTint(p,(p.kind==='deep'?1.18:p.kind==='white'?.92:1)*p._craterTone,(p.kind==='deep'?.76:p.kind==='white'?.95:1)*p._craterTone,(p.kind==='deep'?.68:1)*p._craterTone); /* v5.91 逐根色調變異融毛孔 */ setMound(p,0); }); /* v5.74 深層型孔口先天更紅 */
@@ -9148,6 +9167,15 @@ function buildNose3D(){
       v591:{glbRough:+Math.min(1,.58+.36*CH.rough).toFixed(3),roughMapRough:+Math.min(1,.66+.32*CH.rough).toFixed(3),roughFloor:+(0.30+0.30*CH.grime).toFixed(2),normalF:.88,sat:+(0.86-0.08*CH.grime).toFixed(2),craterOp:.72,craterCore:.76,craterContrast:.547,craterR:2.65,strandW:1.02,pileStrandLW:5.5,dentR:.062,redGlowW:.26,toolFxOuter:.166},
       v592:{headColMin:'201207',headColMax:'583c1e',craterOp:.80,craterCore:.85,craterContrast:.68,headSink:.42,headRough:+(0.88-0.28*CH.grime).toFixed(2),headCC:0,craterR2:1.55,strandCol:'e8cc8a',pileEmissive:.75,moundRest:.32},
       v593:{strandCol:'f0d48e',pileEmissive:.85,wipeSize:[.50,.36],wipeOp:.94,dentK:90,dentDamp:9,dentLagMax:dentLagMax,dentOverMax:dentOverMax,grooveClamp:.365,leftPenalty:[.25,2.6]},
+      v594:{headH:.74,headSink:.52,headCC:+(.34+.14*CH.grime).toFixed(2),headRough:+(.44+.24*(1-CH.grime)).toFixed(2),craterRotRange:1.0,
+        grooveClamp:+((.365-.02*(1-CH.grime))).toFixed(3),leftPenalty:[+(.25-.03*(1-CH.grime)).toFixed(2),+(2.6+1.0*(1-CH.grime)).toFixed(1)],craterRing:.50,
+        wipeOp:.84,wipeRough:.46,wipeCC:.30,
+        dentSim:(function(){ /* v5.94 固定步進驗證彈簧時序,分離swiftshader幀率影響:dt=1/240,pr階躍0->1持1s再放開 */
+          var x=0,v=0,h=1/240,lag=0,over=0,settle=null;
+          for(var i=0;i<240;i++){ v+=((1-x)*90-v*9)*h; x+=v*h; if(1-x>lag)lag=1-x; }
+          for(var j=0;j<480;j++){ v+=((0-x)*90-v*9)*h; x+=v*h; if(-x>over)over=-x;
+            if(settle===null&&Math.abs(x)<.02&&Math.abs(v)<.05)settle=+(j*h).toFixed(3); }
+          return{dt:'1/240',lagMax:+lag.toFixed(3),overMax:+over.toFixed(3),settleSec:settle}; })()},
       plugStats:(function(){var hs=plugs.map(function(p){return p.hs}),m=hs.reduce(function(a,b){return a+b},0)/Math.max(1,hs.length);var sd=Math.sqrt(hs.reduce(function(a,b){return a+(b-m)*(b-m)},0)/Math.max(1,hs.length));var cv=plugs.map(function(p){return p._craterVar||1});var hss=hs.slice().sort(function(a,b){return a-b});var el=plugs.map(function(p){return p._headEllip||1});var ce=plugs.map(function(p){return p._craterEllip||1});return{hsMean:+m.toFixed(4),hsCV:+(sd/m).toFixed(3),hsP10:+hss[Math.floor(hss.length*.1)].toFixed(4),hsP90:+hss[Math.floor(hss.length*.9)].toFixed(4),craterVarMin:+Math.min.apply(null,cv).toFixed(2),craterVarMax:+Math.max.apply(null,cv).toFixed(2),headEllipMean:+(el.reduce(function(a,b){return a+b},0)/el.length).toFixed(3),headEllipMax:+Math.max.apply(null,el).toFixed(2),craterEllipMean:+(ce.reduce(function(a,b){return a+b},0)/ce.length).toFixed(3)};})(),
       seepActiveMax:seepActiveMax,seepScaleMax:seepScaleMax,scabMax:scabMax,
       resInstMax:(typeof resInstMax!=='undefined'?resInstMax:0),loopLodHidden:(typeof loopLodHidden!=='undefined'?loopLodHidden:0),
@@ -9536,24 +9564,27 @@ function buildNose3D(){
     stripFilm.visible=true; stripFilm.material.opacity=stripFilmOp; stripFilm.scale.set(.34,.28,1); }
   var wipeG=new THREE.Group();
   var _wc=document.createElement('canvas');_wc.width=_wc.height=128;var _wx=_wc.getContext('2d'); /* v5.93 濕紙巾布紋貼圖:織紋+摺痕+濕潤半透明邊,不再白矩形 */
-  _wx.fillStyle='rgba(243,238,230,.92)' /* v5.93 紙巾底色壓暗,織紋不被光洗掉 */;_wx.fillRect(0,0,128,128);
+  _wx.fillStyle='rgba(226,213,194,.80)' /* v5.94 濕紙巾底色再壓暗半透明,濕潤貼皮不淡白 */;_wx.fillRect(0,0,128,128);
   for(var _wv=0;_wv<128;_wv+=3){ _wx.strokeStyle='rgba(168,160,148,'+(_wv%6?.34:.52)+')';_wx.lineWidth=1;
     _wx.beginPath();_wx.moveTo(_wv,0);_wx.lineTo(_wv+((_wv*7)%5)-2,128);_wx.stroke();
     _wx.beginPath();_wx.moveTo(0,_wv);_wx.lineTo(128,_wv+((_wv*11)%5)-2);_wx.stroke(); } /* 經緯織紋微抖 */
   for(var _wf=0;_wf<3;_wf++){ var _wfx=28+_wf*36; /* 摺痕:暗線+鄰側受光線 */
     _wx.strokeStyle='rgba(128,118,104,.78)';_wx.lineWidth=3.2;_wx.beginPath();_wx.moveTo(_wfx,0);_wx.quadraticCurveTo(_wfx+7,64,_wfx-4,128);_wx.stroke();
     _wx.strokeStyle='rgba(255,255,255,.8)';_wx.lineWidth=1.6;_wx.beginPath();_wx.moveTo(_wfx+3,0);_wx.quadraticCurveTo(_wfx+10,64,_wfx-1,128);_wx.stroke(); }
-  for(var _ws=0;_ws<26;_ws++){ _wx.fillStyle='rgba(214,204,186,'+(.12+(_ws%3)*.08)+')'; /* 濕斑 */
-    _wx.beginPath();_wx.arc((_ws*47)%128,(_ws*71)%128,5+(_ws%4)*4,0,7);_wx.fill(); }
+  for(var _ws=0;_ws<34;_ws++){ _wx.fillStyle='rgba(186,166,140,'+(.16+(_ws%3)*.10)+')'; /* v5.94 濕斑加深加密:濕處透膚色 */
+    _wx.beginPath();_wx.arc((_ws*47)%128,(_ws*71)%128,6+(_ws%4)*5,0,7);_wx.fill(); }
+  for(var _wg=0;_wg<4;_wg++){ var _wgr=_wx.createLinearGradient(_wg*36,0,_wg*36+36,0); /* v5.94 摺面明暗帶:每摺一面受光一面背光 */
+    _wgr.addColorStop(0,'rgba(120,104,84,.20)');_wgr.addColorStop(.45,'rgba(255,250,240,.10)');_wgr.addColorStop(1,'rgba(120,104,84,.16)');
+    _wx.fillStyle=_wgr;_wx.fillRect(_wg*36,0,36,128); }
   var _weg=_wx.createRadialGradient(64,64,34,64,64,92); /* 邊緣濕潤半透明漸隱 */
-  _weg.addColorStop(0,'rgba(0,0,0,0)');_weg.addColorStop(.55,'rgba(0,0,0,.22)');_weg.addColorStop(.85,'rgba(0,0,0,.78)');_weg.addColorStop(1,'rgba(0,0,0,.97)'); /* v5.93 邊緣濕潤漸隱加強,去硬矩形邊 */
+  _weg.addColorStop(0,'rgba(0,0,0,0)');_weg.addColorStop(.42,'rgba(0,0,0,.30)');_weg.addColorStop(.78,'rgba(0,0,0,.82)');_weg.addColorStop(1,'rgba(0,0,0,.98)'); /* v5.94 邊緣更早半透明貼皮 */
   _wx.globalCompositeOperation='destination-out';_wx.fillStyle=_weg;_wx.fillRect(0,0,128,128);_wx.globalCompositeOperation='source-over';
   var _wipeGeo=new THREE.PlaneGeometry(.50,.36,10,8); /* v5.93 縮小遮擋.58x.42->.50x.36 */
   (function(){ var wp2=_wipeGeo.attributes.position; /* 彎曲貼合:中央凸向皮膚、邊角翹起 */
     for(var wi2=0;wi2<wp2.count;wi2++){ var vx=wp2.getX(wi2)/.25,vy=wp2.getY(wi2)/.18;
-      wp2.setZ(wi2,-.09*(1-vx*vx)*(1-vy*vy)+.05*Math.pow(Math.abs(vx),3)+.02*Math.sin(vx*4.2+vy*2.1)); /* v5.93 彎曲貼合加強 */ }
+      wp2.setZ(wi2,-.10*(1-vx*vx)*(1-vy*vy)+.05*Math.pow(Math.abs(vx),3)+.028*Math.exp(-Math.pow((vx-.18)/.16,2))+.035*Math.max(0,vx-.55)*Math.max(0,vy-.3)+.02*Math.sin(vx*4.2+vy*2.1)); /* v5.94 彎曲+摺脊凸起+右上摺角翹起 */ }
     _wipeGeo.computeVertexNormals(); })();
-  var tissue=new THREE.Mesh(_wipeGeo,new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(_wc),transparent:true,opacity:.90,roughness:.82,color:0xf2ead9,side:THREE.DoubleSide,depthWrite:false}));
+  var tissue=new THREE.Mesh(_wipeGeo,new THREE.MeshPhysicalMaterial({map:new THREE.CanvasTexture(_wc),transparent:true,opacity:.84,roughness:.46,clearcoat:.30,clearcoatRoughness:.5,color:0xe7dbc4,side:THREE.DoubleSide,depthWrite:false}) /* v5.94 濕潤半透明+濕光澤,去淡白布塊 */);
   tissue.rotation.x=.4; wipeG.add(tissue); toolParts.wipe=wipeG; toolGroup.add(wipeG);
   /* v5.79 B6 工具接觸回饋深做:共用接觸光環一枚(1 draw call)貼工具
      接觸點,形狀/顏色/大小跟工具別走(吸頭藍環收縮=吸力、刮板金邊寬
@@ -10676,8 +10707,8 @@ function buildNose3D(){
     plugs.forEach(function(p){
       if(p.couple>0){ p.couple=Math.max(0,p.couple-dt*.55);
         if(p.couple>coupleMax)coupleMax=+p.couple.toFixed(3);
-        if(!p.done&&p.prog<.05){ if(p.couple>.01){ setHeadInst(p,-p.hs*.42+p.couple*p.hs*1.6,1+p.couple*.12) /* v5.92 牽引起點同步沉入 */; setMound(p,p.couple*.42); }
-          else { setHeadInst(p,-p.hs*.42,1); setMound(p,0); } /* v5.92 靜止沉入同步 */ } }
+        if(!p.done&&p.prog<.05){ if(p.couple>.01){ setHeadInst(p,-p.hs*.52+p.couple*p.hs*1.6,1+p.couple*.12) /* v5.92 牽引起點同步沉入 */; setMound(p,p.couple*.42); }
+          else { setHeadInst(p,-p.hs*.52,1); setMound(p,0); } /* v5.92 靜止沉入同步 */ } }
       if(!p.done&&p._hyper>0&&p.prog<.3)p._hyper=Math.max(0,p._hyper-dt*.45); /* v5.83 充血漸退 */
       var _elong=1+(p.porePull||0)*.55;
       if(_elong>poreElongMax)poreElongMax=+_elong.toFixed(3);
