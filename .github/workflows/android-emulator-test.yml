@@ -2,7 +2,7 @@
 # 背景：本機 VM 無 /dev/kvm、記憶體不足，模擬器跑不起來（2026-12-15）。
 # GitHub-hosted ubuntu runner 有 KVM 硬體加速，公開 repo Actions 免費，
 # 用 reactivecircus/android-emulator-runner 開模擬器，安裝 release 簽名 APK
-# （與封測 AAB 同一版程式碼、同一簽名、versionCode 6 / 1.5），
+# （與封測 AAB 同一版程式碼、同一簽名、versionCode 7 / 1.6），
 # 冷啟動兩次，檢查程序存活 + 前景 + logcat 無閃退簽名，附截圖 artifact。
 # 上傳順序：先 capacitor/scripts/emulator-smoke.sh，最後本 workflow（push 即觸發）。
 
@@ -79,8 +79,8 @@ jobs:
       - name: Copy google-services.json + bump version
         run: |
           cp google-services.json android/app/google-services.json
-          sed -i 's/versionCode [0-9]*/versionCode 6/' android/app/build.gradle
-          sed -i 's/versionName "[^"]*"/versionName "1.5"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 7/' android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "1.6"/' android/app/build.gradle
           grep -E 'versionCode|versionName' android/app/build.gradle
 
       - name: Verify critical assets

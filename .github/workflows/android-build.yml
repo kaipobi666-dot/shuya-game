@@ -4,6 +4,8 @@
 # 也可以在 GitHub → Actions → Android build → Run workflow 手動觸發。
 # 一定會編 debug APK；release AAB 只有設定好簽名金鑰 secrets 才編，
 # 且只上傳為 artifact，不上傳到 Play、不送審。
+# 網頁分批上傳順序：先上傳 capacitor/scripts/* 與根目錄資產，最後才上傳本 workflow，
+# 否則 push 立即觸發的中間狀態會打包失敗（2026-12-15 exit 2 教訓）。
 
 name: Android build (Capacitor)
 
@@ -80,16 +82,16 @@ jobs:
       - name: Copy google-services.json + bump version
         run: |
           cp google-services.json android/app/google-services.json
-          sed -i 's/versionCode [0-9]*/versionCode 6/' android/app/build.gradle
-          sed -i 's/versionName "[^"]*"/versionName "1.5"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 7/' android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "1.6"/' android/app/build.gradle
           grep -E 'versionCode|versionName' android/app/build.gradle
 
       # 啟動閃退防線：缺 google-services 或 www 資產就直接失敗，不產出會閃退的包
       - name: Verify critical assets
         run: |
-          test -s android/app/google-services.json
-          test -s www/index.html
-          ls www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg
+          for f in android/app/google-services.json www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg; do
+            if [ ! -s "$f" ]; then echo "::error::必備資產缺失：$f（檢查 prepare-www.js 是否為最新版、repo 根目錄是否有該檔）"; exit 1; fi
+          done
           du -sh www
 
       # 加入 AdMob Android App ID（見 scripts/patch-android-manifest.js）
