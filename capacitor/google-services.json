@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "125267755432",
+    "project_id": "popo-shuya",
+    "storage_bucket": "popo-shuya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125267755432:android:661b31895f06bd77ecdd9d",
+        "android_client_info": {
+          "package_name": "org.eu.daizuo.shuya"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "125267755432-s90bpfgctnvpr9i7nn006gdak5b5mp0q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.eu.daizuo.shuya",
+            "certificate_hash": "354f4bdddabd38928c8fd839f14f77a567bb9701"
+          }
+        },
+        {
+          "client_id": "125267755432-bqfvnd5sg5j550ee8lq7lml93lg6frb2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEGvoHreEUyQth-E7Bb-xDCiRwoZ3eTzg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "125267755432-bqfvnd5sg5j550ee8lq7lml93lg6frb2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "125267755432-nc36facf3692mm298vigp4ptk2vd1k4e.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.eu.daizuo.shuya"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
