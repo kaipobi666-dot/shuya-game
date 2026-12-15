@@ -7,6 +7,11 @@
 
 name: Android build (Capacitor)
 
+# 分批上傳多檔時只跑最後一次，避免中間狀態觸發失敗信
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -78,6 +83,14 @@ jobs:
           sed -i 's/versionCode [0-9]*/versionCode 5/' android/app/build.gradle
           sed -i 's/versionName "[^"]*"/versionName "1.4"/' android/app/build.gradle
           grep -E 'versionCode|versionName' android/app/build.gradle
+
+      # 啟動閃退防線：缺 google-services 或 www 資產就直接失敗，不產出會閃退的包
+      - name: Verify critical assets
+        run: |
+          test -s android/app/google-services.json
+          test -s www/index.html
+          ls www/head-combined.glb www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg
+          du -sh www
 
       # 加入 AdMob Android App ID（見 scripts/patch-android-manifest.js）
       - name: Patch AndroidManifest (AdMob App ID)
