@@ -2243,7 +2243,7 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.29 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v6.30 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -9617,10 +9617,10 @@ function buildNose3D(){
   setTimeout(fallbackPlugs,20000);
   /* v6.29 CC0周邊道具懶載入(托盤/棉花棒/衛生紙盒/肥皂,授權props/LICENSES.md):下緣桌面前景不擋鼻頭 */
   window.__propsLoaded=0;
-  if(THREE.GLTFLoader){ [['props/instrument-tray.glb',-.05,-1.66,1.30,4.4,-.10,0],
-    ['props/cotton-swabs.glb',-.70,-1.22,1.20,.40,0,.30],
-    ['props/tissue-box.glb',.58,-1.42,1.10,.40,0,-.35],
-    ['props/pink-bar-of-soap.glb',.48,-1.56,1.55,.28,0,-.40]].forEach(function(pr){
+  if(THREE.GLTFLoader){ [['props/instrument-tray.glb',-.62,-1.80,1.05,2.5,-.10,0],
+    ['props/cotton-swabs.glb',-.80,-1.42,1.05,.24,0,.30],
+    ['props/tissue-box.glb',.74,-1.58,.95,.24,0,-.35],
+    ['props/pink-bar-of-soap.glb',.62,-1.72,1.35,.16,0,-.40]] /* v6.30 道具縮小下移兩側,不擋下巴嘴唇 */.forEach(function(pr){
     new THREE.GLTFLoader().load(pr[0],function(g){ if(myGen!==gen)return;
       var o=g.scene; o.position.set(pr[1],pr[2],pr[3]); o.scale.setScalar(pr[4]);
       o.rotation.x=pr[5]; o.rotation.y=pr[6]; scene.add(o); window.__propsLoaded++; },undefined,function(){}); }); }
@@ -9635,10 +9635,10 @@ function buildNose3D(){
         var mats=Array.isArray(o.material)?o.material:[o.material];
         var out=mats.map(function(mat){
           if(mat.name==='VitSkin'){ o.userData.isSkin=true;
-            var m=new THREE.MeshStandardMaterial({roughness:1,metalness:0});
+            var m=new THREE.MeshStandardMaterial({roughness:_variant==='uncle'?.96:.99,metalness:0,envMapIntensity:.14}); /* v6.30 油光收斂:roughness底+env降,roughMap仍乘算 */
             var tl=new THREE.TextureLoader();
             tl.load('skin-'+_variant+'-diffuse.jpg',function(t){t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.map=t;m.needsUpdate=true;},undefined,function(){});
-            tl.load('skin-'+_variant+'-normal.jpg',function(t){t.flipY=false;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.normalMap=t;m.normalScale=new THREE.Vector2(.9,.9);m.needsUpdate=true;},undefined,function(){});
+            tl.load('skin-'+_variant+'-normal.jpg',function(t){t.flipY=false;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.normalMap=t;m.normalScale=new THREE.Vector2(.72,.72);m.needsUpdate=true;},undefined,function(){});
             tl.load('skin-'+_variant+'-rough.jpg',function(t){t.flipY=false;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.roughnessMap=t;m.needsUpdate=true;},undefined,function(){});
             m.onBeforeCompile=function(sh){ sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>',
               'float fres=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);gl_FragColor.rgb+=vec3(.30,.12,.10)*fres*'+CH.sss.toFixed(2)+';\n#include <dithering_fragment>'); };
@@ -9649,9 +9649,29 @@ function buildNose3D(){
             new THREE.TextureLoader().load('skin-mouth.jpg',function(t){t.flipY=false;t.encoding=THREE.sRGBEncoding;mm.map=t;mm.needsUpdate=true;},undefined,function(){});
             return mm;
           }
-          mat.metalness=0; return mat;
+          mat.metalness=0;
+          if(mat.name.indexOf('MH_Hair')===0){ mat.alphaTest=.42; mat.transparent=false; mat.side=THREE.DoubleSide; mat.roughness=.92; } /* v6.30 髮際鋸齒:alphaTest切半透灰斑 */
+          if(mat.name==='MH_Eyebrow'){ mat.roughness=.95; }
+          if(mat.name==='MH_Eyelash'){ mat.roughness=.95; }
+          return mat;
         });
         o.material=Array.isArray(o.material)?out:out[0];
+      });
+      /* v6.30 臉型差異+鼻孔凸起+頸截斷:皮膚頂點變形(鼻尖區不動保精確根對位) */
+      head.traverse(function(o){ if(!o.isMesh)return; var nm2=o.name||'';
+        var pa=o.geometry.attributes.position; if(!pa)return;
+        if(o.userData.isSkin){ for(var i=0;i<pa.count;i++){ var x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);
+          var jaw=Math.max(0,Math.min(1,(1.60-y)/.09)); /* 下顎區權重 */
+          if(_variant==='uncle'){ x*=1+.10*jaw; y-=.006*jaw*jaw; } else { x*=1-.07*jaw; y+=.003*jaw; }
+          var cheek=Math.exp(-Math.pow((y-1.615)/.028,2));
+          x*=1+(_variant==='uncle'?.045:-.03)*cheek;
+          if(y>1.565&&y<1.595&&Math.abs(x)>.008&&Math.abs(x)<.028&&z>.055){ z-=.0045; y+=.0018; } /* 鼻孔凸起壓平上提 */
+          if(y<1.505){ var nf=Math.min(1,(1.505-y)/.035); x*=1-.16*nf; z=z*(1-.10*nf)-.004*nf; y-=.028*nf*nf; } /* 頸截斷:收窄下拉漸隱於檯面下 */
+          pa.setXYZ(i,x,y,z); } pa.needsUpdate=true; o.geometry.computeVertexNormals(); }
+        else if(nm2==='Eyebrows'||nm2==='Eyelashes'){ var cy=0; for(var j=0;j<pa.count;j++)cy+=pa.getY(j); cy/=pa.count;
+          var sy=nm2==='Eyebrows'?1.25:.85; for(var k=0;k<pa.count;k++)pa.setY(k,cy+(pa.getY(k)-cy)*sy); pa.needsUpdate=true; } /* 眉加厚/睫收尖刺 */
+        else if(nm2==='Hair_short02'){ for(var h=0;h<pa.count;h++){ var hx=pa.getX(h),hy=pa.getY(h),hz=pa.getZ(h);
+          if(hy<1.66&&hz>.02)hy+=.004; pa.setXYZ(h,hx*1.012,hy,hz*1.012); } pa.needsUpdate=true; } /* 髮際微抬+外擴蓋鋸齒緣 */
       });
       noseGroup.add(head); procGroup.visible=false;
       head.updateMatrixWorld(true);
