@@ -71,6 +71,14 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      # cap add 新產生的 android/ 沒有 google-services.json，缺了 SocialLogin/Firebase 啟動可能閃退
+      - name: Copy google-services.json + bump version
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i 's/versionCode [0-9]*/versionCode 5/' android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "1.4"/' android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
+
       # 加入 AdMob Android App ID（見 scripts/patch-android-manifest.js）
       - name: Patch AndroidManifest (AdMob App ID)
         run: node scripts/patch-android-manifest.js
