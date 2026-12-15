@@ -1629,23 +1629,11 @@ if(!window.IS_NATIVE){
   body.coin-neon-stage .stage:not(.photo-face){background:radial-gradient(circle at 18% 18%,rgba(0,229,255,.34),transparent 34%),radial-gradient(circle at 84% 24%,rgba(255,0,200,.30),transparent 36%),linear-gradient(160deg,#17113A,#25104A 52%,#071A38)!important}
   body.coin-neon-stage .stage.photo-face{background:radial-gradient(circle at 15% 12%,rgba(0,229,255,.55),transparent 36%),radial-gradient(circle at 88% 18%,rgba(255,0,200,.48),transparent 38%),#120B2E!important}
   body.coin-neon-stage .stage-wrap::after{content:"";position:absolute;inset:0;z-index:14;pointer-events:none;border:3px solid rgba(0,229,255,.72);border-radius:24px;box-shadow:inset 0 0 24px rgba(0,229,255,.38),inset 0 0 54px rgba(255,0,200,.28),0 0 24px rgba(255,0,200,.42)}
-  /* 第三位客人：阿嬤（CSS 臉＋銀髮、眼鏡、皺紋） */
-  .face3d.guest-grandma{width:112%;height:auto;max-width:none;top:50%; /* v5.79 與照片臉同放大,黑帶同治 */border-radius:0;-webkit-mask-image:none;mask-image:none}
-  .face3d.guest-grandma .stubble{display:none}
-  .face3d.guest-grandma .brow{background:linear-gradient(180deg,#E8E8E8,#A8A8A8)}
-  .face3d.guest-grandma .lips{width:23%;background:linear-gradient(180deg,#9A5A52,#B9786B)}
-  .face3d .guest-hair{position:absolute;left:13%;right:13%;top:-2%;height:20%;border-radius:50% 50% 42% 42%/72% 72% 28% 28%;background:radial-gradient(ellipse at 50% 18%,#FFFFFF,#D9D9D9 48%,#AFAFAF 78%,rgba(175,175,175,0));box-shadow:inset 0 -10px 16px rgba(90,90,90,.28);z-index:3}
-  .face3d .guest-hair::after{content:"";position:absolute;left:50%;top:-18%;width:20%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff,#D7D7D7 58%,#AAAAAA);box-shadow:0 4px 8px rgba(80,80,80,.24)}
-  .face3d .guest-glasses{position:absolute;left:17%;right:17%;top:25%;height:15%;z-index:4;pointer-events:none}
-  .face3d .guest-glasses::before,.face3d .guest-glasses::after{content:"";position:absolute;top:0;width:38%;height:100%;border:3px solid rgba(92,58,38,.82);border-radius:48%;box-shadow:inset 0 0 12px rgba(255,255,255,.28)}
-  .face3d .guest-glasses::before{left:0}.face3d .guest-glasses::after{right:0}
-  .face3d .guest-glasses i{position:absolute;left:38%;right:38%;top:34%;height:3px;background:rgba(92,58,38,.82);border-radius:3px}
-  .face3d .guest-wrinkles{position:absolute;left:18%;right:18%;top:45%;height:30%;z-index:2;pointer-events:none;opacity:.34;background:
     radial-gradient(ellipse 24% 10% at 14% 4%,transparent 64%,rgba(130,76,48,.55) 66%,transparent 70%),
     radial-gradient(ellipse 24% 10% at 86% 4%,transparent 64%,rgba(130,76,48,.55) 66%,transparent 70%)}
 
 
-  /* v5.11 商城擴充：舞台主題/工具皮膚/貓耳/徽章/表情包 */
+  /* v5.11 商城擴充：舞台主題/工具皮膚/徽章/表情包 */
   body.coin-sakura-stage .stage{box-shadow:0 0 0 2px rgba(255,150,190,.8),0 0 26px rgba(255,170,205,.55),inset 0 0 40px rgba(255,190,215,.35)!important}
   body.coin-sakura-stage .stage:not(.photo-face){background:radial-gradient(circle at 20% 15%,rgba(255,200,225,.8),transparent 40%),radial-gradient(circle at 85% 25%,rgba(255,160,200,.55),transparent 42%),linear-gradient(160deg,#FFF0F6,#FFD9E8 55%,#FFC2DA)!important}
   body.coin-sakura-stage .stage.photo-face{background:radial-gradient(circle at 15% 10%,rgba(255,180,215,.65),transparent 40%),#3A1428!important}
@@ -1661,11 +1649,6 @@ if(!window.IS_NATIVE){
   body.coin-candy-tools .tool-cursor .tc-in{filter:saturate(2.2) hue-rotate(-32deg) brightness(1.12) drop-shadow(0 0 9px rgba(255,130,190,.9)) drop-shadow(0 5px 6px rgba(40,20,8,.38))}
   body.coin-candy-tools .tool .tic{filter:saturate(2.2) hue-rotate(-32deg) drop-shadow(0 0 6px rgba(255,130,190,.9));background:radial-gradient(circle,rgba(255,190,225,.6),rgba(255,190,225,0) 68%);border-radius:50%}
   body.coin-candy-tools .tool.on{box-shadow:0 0 0 2px #FF9ECB,0 10px 22px rgba(255,140,195,.48)}
-  .cat-ears{position:absolute;left:8%;right:8%;top:-4%;height:16%;z-index:5;pointer-events:none;display:none}
-  body.coin-cat-ears .cat-ears{display:block}
-  .cat-ears::before,.cat-ears::after{content:"";position:absolute;top:0;width:24%;height:100%;background:linear-gradient(180deg,#FFB3D1,#FF7FB0);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 4px rgba(120,30,70,.35))}
-  .cat-ears::before{left:0;transform:rotate(-14deg)}
-  .cat-ears::after{right:0;transform:rotate(14deg)}
   .boss-crown{position:absolute;left:50%;top:-7%;transform:translateX(-50%) rotate(-8deg);font-size:54px;z-index:6;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(90,60,0,.45))}
   #crownBadge{display:none;margin-left:5px;background:linear-gradient(180deg,#FFE066,#F0A81C);color:#5C3D00;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:900;vertical-align:2px}
   #crownBadge.on{display:inline-block}
@@ -1869,10 +1852,6 @@ details.fold .fold-body{margin-top:8px;font-size:12.5px;line-height:1.7;color:#C
 .stage-toolbar .toolbar-btn::after{font-size:16px}
 #resetBtn::after{font-size:16px}
 .toast{top:calc(148px + env(safe-area-inset-top,0px))!important} /* toast 不蓋進度列 */
-/* 貓耳縮小貼髮際，不再是兩片大粉紅三角 */
-.cat-ears{left:3%;right:3%;top:7%;height:8%}
-.cat-ears::before,.cat-ears::after{width:14%;background:radial-gradient(ellipse 55% 70% at 50% 72%,#FFD3E4 0 38%,#FF9CC4 42% 68%,#F273A8 100%);
-  clip-path:polygon(50% 0,88% 62%,100% 100%,0 100%,12% 62%)}
   /* v5.45 深色美容工作室：毛玻璃彈窗、按壓自動隱藏UI、拇指熱區工具托盤 */
   .modal{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
   body.pressing-ui .bottom-stack,body.pressing-ui .hud{opacity:.18;transition:opacity .25s}
@@ -1973,7 +1952,6 @@ body{background:radial-gradient(900px 520px at 12% -6%,rgba(45,212,191,.10),tran
 #play{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0;margin-top:0}
 #play .card-head{display:none}
 .stage{margin:0!important;border-radius:0!important;box-shadow:none!important}
-.cat-ears{display:none!important}
 #play .progress-row{top:calc(6px + env(safe-area-inset-top,0px));background:rgba(24,32,42,.78);border:1px solid rgba(45,212,191,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 18px rgba(45,212,191,.18);padding:5px 12px}
 #play .progress{background:rgba(56,189,248,.18)}
 #play .progress i{background:linear-gradient(90deg,#2DD4BF,#38BDF8);box-shadow:0 0 10px rgba(45,212,191,.8)}
@@ -2168,6 +2146,21 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
   /* bot1805 商城/分頁捲動遮擋修復:底部導覽實底+頁面底部留白,卡片不再穿到導覽底下 */
   .cat-nav-inner{background:rgb(26,16,11)!important}
   .wrap{padding-bottom:104px}
+
+/* v6.40 全屏臉介面(用戶定案):拿掉上卡,進度細條貼頂,工具底欄 */
+.home-hero,.home-covers{display:none!important}
+body[data-view="game"] .wrap{padding-top:0!important;padding-bottom:0!important}
+body[data-view="game"] .stats,body[data-view="game"] #leaderBtn,body[data-view="game"] .ad-banner,body[data-view="game"] #zones,body[data-view="game"] #modeRow,body[data-view="game"] .action-row,body[data-view="game"] .fun-row{display:none!important}
+#play{margin:0!important;padding:0!important}
+.stage{height:100dvh!important;min-height:100dvh!important;margin:0!important;border-radius:0!important}
+#play .progress-row{position:fixed!important;top:0!important;left:0!important;right:0!important;height:28px;padding:3px 10px!important;border-radius:0!important;border:none!important;border-bottom:1px solid rgba(217,183,126,.45)!important;background:rgba(40,26,20,.72)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:80!important;font-size:11px!important;gap:8px!important}
+#play .progress{height:4px!important;flex:1}
+#play .ecg{display:none!important}
+.pause-btn{top:36px!important;right:10px!important;width:36px;height:36px}
+.bottom-stack{left:0;right:0}
+.tool-dock{max-width:none!important;width:100%;padding:0!important}
+.tool-dock-inner{border-radius:18px 18px 0 0!important;padding:4px 10px calc(6px + env(safe-area-inset-bottom,0px))!important}
+.tool-dock-head{min-height:30px!important}
 </style>
 </head>
 <body>
@@ -2245,7 +2238,7 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.38 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v6.40 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2610,8 +2603,6 @@ var COIN_SHOP_ITEMS=[
   {id:'sakuraStage',icon:'🌸',tag:'舞台背景',name:'櫻花舞台背景',desc:'舞台變粉紅櫻花季，整張臉都浪漫起來，截圖超好看。',price:450,kind:'equip',group:'stage'},
   {id:'oceanStage',icon:'🌊',tag:'舞台背景',name:'海洋舞台背景',desc:'舞台變清涼海底世界，藍光波紋包圍場景，夏天最消暑。',price:450,kind:'equip',group:'stage'},
   {id:'galaxyStage',icon:'🌌',tag:'💎鑽石限定',name:'銀河舞台背景',desc:'舞台變星空銀河，星星閃爍、紫色星雲環繞，尊榮感爆棚。',price:1000,kind:'equip',group:'stage',cashOnly:true},
-  {id:'catEars',icon:'🐱',tag:'客人造型',name:'貓耳客人造型',desc:'每位客人頭上長出粉紅貓耳，油膩大叔戴貓耳反差萌。',price:550,kind:'equip'},
-  {id:'grandma',icon:'👵',tag:'💎特殊客人',name:'解鎖阿嬤客人',desc:'銀髮阿嬤加入客人輪換，戴眼鏡、表情超有戲，痘痘照樣擠好擠滿。',price:800,kind:'equip'},
   {id:'asmrSound',icon:'🎧',tag:'音效包',name:'ASMR 音效包',desc:'擠爆、捏泡泡多一層清脆回響，戴耳機舒壓感直接翻倍。',price:400,kind:'equip'},
   {id:'emojiPack',icon:'😍',tag:'表情包',name:'表情包特效',desc:'每次操作噴出隨機表情符號，😍🤩🥳 滿天飛，爽感看得見。',price:300,kind:'equip'},
   {id:'doubleCard',icon:'⏰',tag:'熱賣',name:'雙倍金幣卡',desc:'啟用後 30 分鐘，所有遊戲金幣收益 x2；重複買會延長效期。',price:200,kind:'double'},
@@ -2619,7 +2610,6 @@ var COIN_SHOP_ITEMS=[
   {id:'first30Pack',icon:'🎁',tag:'首儲禮包',name:'首儲 30 禮包',desc:'買鑽石包後用 300 鑽石換：清屏炸彈 x3＋雙倍卡＋尊榮徽章，買斷無訂閱。',price:300,kind:'first30',cashOnly:true},
   {id:'rescueCard',icon:'🆘',tag:'卡關救命',name:'卡關救命卡 x3',desc:'卡關救命卡：清屏炸彈 x3，失敗畫面直接救命過關。免費玩家看廣告也能續命。',price:250,kind:'rescue',cashOnly:true},
   {id:'godToolPack',icon:'⚡',tag:'秒殺神器',name:'秒殺神器包',desc:'清屏炸彈 x10＋雙倍卡，Boss 臉秒殺。',price:800,kind:'godpack',cashOnly:true},
-  {id:'clientPack',icon:'👹',tag:'獵奇角色包',name:'獵奇角色包',desc:'限定收藏：貓耳＋表情包＋阿嬤客人一次解鎖，圖鑑收藏加分。',price:900,kind:'clientpack',cashOnly:true},
   {id:'permBoost',icon:'📈',tag:'永久加成',name:'永久金幣 +10%',desc:'買斷永久加成：所有金幣收益 +10%，不訂閱不續費。',price:600,kind:'equip',cashOnly:true},
   {id:'rankFrame',icon:'🖼️',tag:'排行榜',name:'排行榜頭像框',desc:'限定收藏頭像框，排行榜暱稱旁掛 👑 徽章排面。',price:400,kind:'equip',cashOnly:true},
   {id:'supportPack',icon:'❤️',tag:'支持開發者',name:'支持開發者禮包',desc:'謝謝支持！尊榮徽章＋炸彈 x2＋雙倍卡，買斷無訂閱。',price:500,kind:'support',cashOnly:true}
@@ -2778,7 +2768,7 @@ function sndPress(){ /* skin creak while squeezing a tough one */
 }
 function sndSqueeze(){ playSfx('squeeze',.75,.94+Math.random()*.12); noiseSweep(.20,300,880,.14); noiseBurst(.12,480,.14); tone(170,390,.16,'sine',.10); vib([8,14,18]); }
 function sndPluck(){ tone(760,120,.13,'triangle',.24); noiseBurst(.05,2300,.13); noiseSweep(.09,1400,300,.10); vib([10,24,30]); }
-function sndScrape(){ noiseBurst(.07,2900,.20); setTimeout(function(){noiseBurst(.06,2100,.13)},45); vib(9); }
+function sndScrape(){ noiseBurst(.07,2600,.20); setTimeout(function(){noiseBurst(.06,1900,.13)},45); vib([7,16,10]); } /* v6.39 刮聲降尖+雙段震 */
 function sndChunk(){ noiseBurst(.13,820,.32); tone(480,110,.15,'square',.13); noiseSweep(.12,700,180,.16); vib([16,30,38]); }
 function sndBubble(){ var step=Math.min(combo,24); tone(520+step*36,180,.07,'sine',.20); noiseBurst(.04,2600,.10); vib(6); sndAsmr(); }
 function sndThock(){ tone(300,90,.09,'sine',.26); noiseBurst(.05,900,.16); vib(10); }
@@ -3471,7 +3461,7 @@ function showFingers(x,y){
   });
 }
 function decorateSkin(){
-  var clean=_curFace&&(_curFace.name==='小美'||_curFace.name==='阿嬤');
+  var clean=_curFace&&(_curFace.name==='帥哥');
   for(var i=0;i<(clean?16:48);i++){ var p=document.createElement('span'); p.className='pore-bg';
     var s=3+Math.random()*6; p.style.width=s+'px'; p.style.height=s+'px';
     var fp=skinFacePoint(.08,.92,.10,.92,{hw:5,up:5,dn:5}); p.style.left=fp.x+'%'; p.style.top=fp.y+'%'; stage.appendChild(p); }
@@ -3495,74 +3485,18 @@ function applySkin(){
 }
 
 /* ===== v2.8：虛擬人物臉 —— 臉部容器與臉區落點（痘痘／粉刺／毛髮／毛孔都收斂到臉上） ===== */
-/* v4.0 客人輪換：油膩大叔／小美交替登場，各自的地標與痘痘分布區 */
+/* v4.0 客人輪換：油膩大叔／帥哥交替登場，各自的地標與痘痘分布區 */
 
-/* v5.45 客戶圖鑑 30 位：十種噁心體驗不是十張臉——每位膚質機制不同，對應玩法、章節 Boss 解鎖 */
-var CLIENTS=[
- {name:'油田阿宅',icon:'🛢️',mode:'pimple',mech:'slip',counter:'tweezer',hint:'油到打滑，鑷子夾穩不打滑',unlock:1},
- {name:'機油老張',icon:'🔧',mode:'pimple',mech:'hard',counter:'towel',hint:'粉刺硬化，熱敷巾軟化再擠',unlock:10},
- {name:'濃妝千金',icon:'💄',mode:'pimple',mech:'makeup',counter:'cleanPad',hint:'厚粉底先用清潔棉片卸妝',unlock:16},
- {name:'爆筋猛男',icon:'💪',mode:'pimple',mech:'pressure',counter:'iceClip',hint:'高壓噴濺，擠太久會爆血管紅腫',unlock:20},
- {name:'菌菇老丐',icon:'🍄',mode:'pimple',mech:'toxic',counter:'towel',hint:'毒痘先熱敷鎮定再擠',unlock:30},
- {name:'糖霜肥宅',icon:'🍩',mode:'pimple',mech:'sticky',counter:'needle',hint:'糖霜黏膩，粉刺棒挑開',unlock:15},
- {name:'油煙大廚',icon:'🍳',mode:'pimple',mech:'slip',counter:'pad',hint:'油煙糊臉，吸油再清',unlock:25},
- {name:'悶熱騎士',icon:'🏍️',mode:'pimple',mech:'slip',counter:'towel',hint:'汗油悶痘，熱敷打開毛孔',unlock:35},
- {name:'草藥怪客',icon:'🌿',mode:'pimple',mech:'toxic',counter:'towel',hint:'草藥敷臉，鎮定後再清',unlock:40},
- {name:'藤壺船長',icon:'⚓',mode:'pimple',mech:'hard',counter:'laser',hint:'藤壺般硬化，雷射/粉刺棒破殼',unlock:50},
- {name:'滿臉粉刺男',icon:'😖',mode:'pimple',mech:'sticky',counter:'needle',hint:'粉刺海，粉刺棒逐顆挑乾淨',unlock:5},
- {name:'爛痘男',icon:'🤕',mode:'pimple',mech:'sensitive',counter:'towel',hint:'爛臉敏感，輕擠勤放手',unlock:10},
- {name:'油田大叔',icon:'🧔',mode:'hair',mech:'slip',counter:'tweezer',hint:'鬍子油亮打滑，鑷子夾穩好拔',unlock:1},
- {name:'黑頭怪人',icon:'⚫',mode:'pimple',mech:'hard',counter:'needle',hint:'黑頭硬化，粉刺棒整根推',unlock:20},
- {name:'脫皮老人',icon:'👴',mode:'pimple',mech:'sensitive',counter:'towel',hint:'脫皮脆弱，熱敷輕清',unlock:30},
- {name:'囊腫怪客',icon:'🎈',mode:'pimple',mech:'cyst',counter:'needle',hint:'粉瘤分段擠，一次擠不完',unlock:40},
- {name:'白頭粉刺怪',icon:'⚪',mode:'pimple',mech:'milia',counter:'tweezer',hint:'白頭彈射，鑷子夾出',unlock:15},
- {name:'髒鬍渣大叔',icon:'🧔‍♂️',mode:'hair',mech:'ingrown',counter:'tweezer',hint:'倒插毛先擠出頭再拔',unlock:10},
- {name:'粟粒腫怪人',icon:'🌾',mode:'pimple',mech:'milia',counter:'needle',hint:'粟粒腫挑開彈射',unlock:25},
- {name:'痘疤老妖',icon:'👹',mode:'pimple',mech:'hard',counter:'laser',hint:'痘疤硬化，雷射淨膚',unlock:60},
- {name:'濕疹王',icon:'👑',mode:'pimple',mech:'sensitive',counter:'towel',hint:'濕疹紅癢，鎮定優先',unlock:20},
- {name:'牙垢收藏家',icon:'🦷',mode:'tartar',mech:'hard',counter:'needle',hint:'牙結石收藏，粉刺棒逐塊挑掉',unlock:5},
- {name:'腳氣大師',icon:'🦶',mode:'ear',mech:'toxic',counter:'towel',hint:'腳氣悶臭，鎮定再清理',unlock:10},
- {name:'鼻屎雕塑家',icon:'👃',mode:'ear',mech:'sticky',counter:'tweezer',hint:'黏膩結塊，鑷子夾出',unlock:15},
- {name:'頭皮屑暴風雪',icon:'❄️',mode:'hair',mech:'sensitive',counter:'towel',hint:'頭皮屑如雪，輕拔慢來',unlock:20},
- {name:'狐臭香水師',icon:'🧴',mode:'hair',mech:'slip',counter:'pad',hint:'香水蓋油，吸油再拔腋毛鬍渣',unlock:30},
- {name:'膿包收集狂',icon:'🧪',mode:'pimple',mech:'pressure',counter:'iceClip',hint:'膿包高壓，噴濺警告',unlock:40},
- {name:'耳垢建築工人',icon:'👂',mode:'ear',mech:'hard',counter:'tweezer',hint:'耳垢蓋大樓，逐層挖',unlock:1},
- {name:'口臭哲學家',icon:'🗣️',mode:'tartar',mech:'toxic',counter:'towel',hint:'口臭源頭牙垢，先鎮定沖洗',unlock:30},
- {name:'腳皮撕皮人',icon:'🦵',mode:'ear',mech:'sensitive',counter:'towel',hint:'皮膚脆弱，慢慢清理',unlock:20}
+/* v6.40 客戶只剩2位(大叔/帥哥),圖鑑同步2位 */
+var CLIENTS=[ /* v6.40 用戶定案刪減到2角色:油垢大叔/清爽帥哥,voice=沿用既有語音包編號 */
+ {name:'油垢大叔',icon:'🧔',mode:'pimple',mech:'slip',counter:'tweezer',hint:'油光滿面黑頭又大又深，鑷子夾穩慢慢擠',unlock:1,voice:13},
+ {name:'清爽帥哥',icon:'✨',mode:'pimple',mech:'sensitive',counter:'towel',hint:'乾淨霧面小粉刺，輕擠慢來',unlock:1,voice:11}
 ];
 var _curClient=CLIENTS[0];
-/* v5.52 全30位客戶各自語音包（voices/ 120 檔、30 種聲線）台詞表；p=合成備援音調 r=錄製語速。 */
-var CLIENT_VOICES={
- '油田阿宅':{p:.82,r:1.05,pain:['啊！油都噴出來了','哎喲，輕一點啦'],relief:'呼，臉終於不油了',hi:'老闆，我臉超油，拜託了'},
- '機油老張':{p:.58,r:.9,pain:['嘶——這顆卡很久了','哎，黑手都沒這麼痛'],relief:'嗯，乾淨多了',hi:'修車的臉，交給你了'},
- '濃妝千金':{p:1.5,r:1.1,pain:['啊！我的粉底','輕一點，人家怕痛'],relief:'哇，皮膚亮起來了',hi:'先卸妝，別弄花我的臉'},
- '爆筋猛男':{p:.45,r:.95,pain:['哼！再來','這點痛不算什麼'],relief:'爽！肌肉都放鬆了',hi:'用力擠，我扛得住'},
- '菌菇老丐':{p:.55,r:.82,pain:['哎喲喂，毒都出來了','輕點輕點，老骨頭了'],relief:'呼，清爽了',hi:'這張臉，毒得很哪'},
- '糖霜肥宅':{p:.95,r:1.15,pain:['啊！黏黏的','哎，甜到痛了'],relief:'呼，像吃完甜點一樣爽',hi:'我臉上都是糖霜，幫我清'},
- '油煙大廚':{p:.68,r:1,pain:['嘶！比油鍋還燙','哎喲，我的臉'],relief:'香！臉都香了',hi:'炒菜炒到滿臉油煙'},
- '悶熱騎士':{p:.75,r:1.2,pain:['啊！悶了一整天','哎，安全帽壓的啦'],relief:'呼，透氣了',hi:'騎車悶出來的，拜託'},
- '草藥怪客':{p:.62,r:.85,pain:['嗯……藥氣出來了','嘶，輕一點'],relief:'藥到病除，舒服',hi:'我敷的草藥，幫我清掉'},
- '藤壺船長':{p:.5,r:.88,pain:['哼！藤壺都沒這麼硬','哎，海風吹的啦'],relief:'哈，臉跟船底一樣乾淨',hi:'海上漂久了，臉都長藤壺'},
- '滿臉粉刺男':{p:.88,r:1.25,pain:['啊啊啊，一顆接一顆','哎喲，停不下來'],relief:'天啊，臉平了',hi:'滿臉都是，慢慢清'},
- '爛痘男':{p:.8,r:.92,pain:['嘶——好痛','輕一點，拜託'],relief:'呼，終於不痛了',hi:'我臉爛很久了，輕一點'},
- '油田大叔':{p:.6,r:.95,pain:['啊！鬍子連根拔','哎喲，痛快'],relief:'呼，下巴乾淨了',hi:'鬍子油亮亮，幫我拔乾淨'},
- '黑頭怪人':{p:.7,r:1.02,pain:['嘶！整根出來了','啊，鼻子好痛'],relief:'哇，鼻子光滑了',hi:'黑頭硬化了，幫我推'},
- '脫皮老人':{p:.52,r:.78,pain:['哎喲，皮都掉了','輕點，老皮薄'],relief:'嗯，舒服多了',hi:'老了，皮薄，輕一點'},
- '囊腫怪客':{p:.66,r:.9,pain:['啊！還沒擠完','嘶，分段來分段來'],relief:'呼，消下去了',hi:'這顆囊腫，一次擠不完'},
- '白頭粉刺怪':{p:1.05,r:1.18,pain:['啊！彈出來了','哎喲，好準'],relief:'啵！爽快',hi:'白頭一顆顆，夾出來'},
- '髒鬍渣大叔':{p:.57,r:.93,pain:['嘶！倒插的','哎，先擠出頭啊'],relief:'呼，鬍渣清了',hi:'鬍渣倒插，幫我處理'},
- '粟粒腫怪人':{p:.92,r:1.08,pain:['啊！挑開了','哎喲，小小一顆真痛'],relief:'呼，平了平了',hi:'粟粒腫，挑開它'},
- '痘疤老妖':{p:.48,r:.84,pain:['哼哼……有意思','嘶，老疤都痛了'],relief:'嗯，疤淡了',hi:'這張老臉，交給你了'},
- '濕疹王':{p:.78,r:1,pain:['啊！好癢好痛','哎，別抓別抓'],relief:'呼，不癢了',hi:'濕疹紅癢，先鎮定'},
- '牙垢收藏家':{p:.64,r:.9,pain:['嘶！我的收藏','哎，牙齒好酸'],relief:'哇，牙齒亮了',hi:'牙結石收藏，幫我刮'},
- '腳氣大師':{p:.72,r:1.06,pain:['啊！腳趾好痛','哎喲，悶臭悶臭'],relief:'呼，腳清爽了',hi:'腳氣悶臭，幫我修甲'},
- '鼻屎雕塑家':{p:1.35,r:1.12,pain:['啊！我的作品','輕一點啦'],relief:'呼，通暢了',hi:'黏黏的結塊，夾出來'},
- '頭皮屑暴風雪':{p:.85,r:1.1,pain:['啊！雪崩了','哎喲，頭皮好痛'],relief:'呼，雪停了',hi:'頭皮屑如雪，輕一點'},
- '狐臭香水師':{p:1.42,r:1.05,pain:['啊！香水都蓋不住','輕一點，人家怕痛'],relief:'嗯，香香的',hi:'先吸油，再處理'},
- '膿包收集狂':{p:.74,r:1.22,pain:['啊！噴出來了','哎喲，高壓啊'],relief:'爽！膿都出來了',hi:'膿包高壓，小心噴濺'},
- '耳垢建築工人':{p:.63,r:.94,pain:['嘶！耳朵好痛','哎，逐層挖逐層挖'],relief:'哇，聽得清楚了',hi:'耳垢蓋大樓，幫我挖'},
- '口臭哲學家':{p:.59,r:.86,pain:['嗯……痛也是一種存在','嘶，牙齒好酸'],relief:'呼，口氣清新了',hi:'口臭源頭在牙垢'},
- '腳皮撕皮人':{p:.83,r:.98,pain:['啊！皮撕下來了','哎喲，慢慢來'],relief:'呼，腳滑滑的',hi:'腳皮脆弱，慢慢修'}
+/* v6.40 2角色台詞表,語音沿用既有包 */
+var CLIENT_VOICES={ /* v6.40 只剩2角色台詞 */
+ '油垢大叔':{p:.6,r:.95,pain:['啊！油都噴出來了','哎喲，輕一點啦'],relief:'呼，臉終於不油了',hi:'老闆，我臉超油，拜託了'},
+ '清爽帥哥':{p:.88,r:1.1,pain:['嘶——輕一點','哎喲，慢慢來'],relief:'呼，乾淨了',hi:'幫我清乾淨，謝謝'}
 };
 var _voiceAt=0,_greetPending=false,_popVoiceN=0,_voiceAudio=null;
 /* v5.52 每位客戶比照大叔有自己的語音包：voices/vNN-{p1,p2,relief,hi}.mp3，
@@ -3572,7 +3506,7 @@ function speakClient(kind,force){
   if(!soundOn)return false;
   var now=Date.now(); if(!force&&now-_voiceAt<1100)return false;
   if(_voiceAudio&&!_voiceAudio.paused&&!_voiceAudio.ended&&!force)return false;
-  var idx=CLIENTS.indexOf(_curClient); if(idx<0)return false;
+  var idx=(_curClient&&_curClient.voice)?_curClient.voice-1:CLIENTS.indexOf(_curClient); if(idx<0)return false;
   var file=kind==='relief'?'relief':kind==='hi'?'hi':(Math.random()<.5?'p1':'p2');
   var src='voices/v'+String(idx+1).padStart(2,'0')+'-'+file+'.mp3';
   try{
@@ -3605,17 +3539,14 @@ var FACES=[
  {name:'油膩大叔',img:'face.jpg',pain:'face-pain.jpg',blink:'face-blink.jpg',cry:true,
   eye:[.20,.38],brow:[.175,.245],mouth:[.55,.73],cy:.50,ry:.49,
   zones:{forehead:[.18,.82,.10,.24],nose:[.40,.60,.36,.54],cheekL:[.10,.42,.42,.68],cheekR:[.58,.90,.42,.68],chin:[.34,.66,.74,.94],jawL:[.14,.40,.60,.88],jawR:[.60,.86,.60,.88]}},
- {name:'小美',img:'face2.jpg',pain:'face2-pain.jpg',blink:'face2-blink.jpg',cry:false,
+ {name:'帥哥',img:'face2.jpg',pain:'face2-pain.jpg',blink:'face2-blink.jpg',cry:false,
   eye:[.26,.42],brow:[.21,.285],mouth:[.69,.87],cy:.52,ry:.48,
-  zones:{forehead:[.16,.84,.14,.30],nose:[.40,.60,.44,.62],cheekL:[.10,.42,.46,.74],cheekR:[.58,.90,.46,.74],chin:[.34,.66,.80,.96],jawL:[.14,.40,.66,.92],jawR:[.60,.86,.66,.92]}},
- {name:'阿嬤',img:'',pain:'',blink:'',cry:false,cssFace:true,cls:'guest-grandma',
-  eye:[.25,.40],brow:[.20,.27],mouth:[.65,.82],cy:.52,ry:.48,
-  zones:{forehead:[.16,.84,.12,.28],nose:[.40,.60,.40,.58],cheekL:[.10,.42,.44,.72],cheekR:[.58,.90,.44,.72],chin:[.34,.66,.76,.94],jawL:[.14,.40,.62,.90],jawR:[.60,.86,.62,.90]}}
+  zones:{forehead:[.16,.84,.14,.30],nose:[.40,.60,.44,.62],cheekL:[.10,.42,.46,.74],cheekR:[.58,.90,.46,.74],chin:[.34,.66,.80,.96],jawL:[.14,.40,.66,.92],jawR:[.60,.86,.66,.92]}}
 ];
 var _faceTurn=0, _curFace=FACES[0];
 function buildFace(forceIdx){
-  var pool=FACES.slice(0,(coinShop.owned.grandma&&coinShop.equipped.grandma)?3:2);
-  if(forceIdx!=null){ _curFace=FACES[forceIdx]; } /* v5.32 拔鬍子只給大叔，女生/阿嬤不進 */
+  var pool=FACES; /* v6.40 只剩大叔/帥哥2臉 */
+  if(forceIdx!=null){ _curFace=FACES[forceIdx]; } /* v5.32 拔鬍子只給大叔 */
   else { _curFace=pool[_faceTurn%pool.length]; _faceTurn++; }
   FACE_ZONES=_curFace.zones;
   _curClient=clientForLevel(); _greetPending=true; /* v5.51 新客戶招呼語音，首次觸碰舞台才唸 */
@@ -3623,7 +3554,7 @@ function buildFace(forceIdx){
   var f=document.createElement('div'); f.className='face3d'+(isPhoto?' photo':'')+(_curFace.cls?' '+_curFace.cls:'');
   if(isPhoto)f.style.backgroundImage='url('+_curFace.img+')';
   stage.style.setProperty('--face-img',isPhoto?'url('+_curFace.img+')':'none'); /* v5.79 cover 背板用同張臉圖 */
-  stage.classList.toggle('face-clean',_curFace.name==='小美'||_curFace.name==='阿嬤');
+  stage.classList.toggle('face-clean',_curFace.name==='帥哥');
   showToast(isBossLevel(level)?('👑 Boss '+_curClient.icon+_curClient.name+' · '+_curClient.hint+' · +50幣'):('🧖 '+_curClient.icon+_curClient.name+' · '+_curClient.hint)); /* v5.50 提示縮短不蓋臉 */
   _quality={wiped:0,residue:0,releases:0,pops:0,irritations:0,misses:0}; _beforeSnapshot=[];
   f.innerHTML='<span class="brow l"></span><span class="brow r"></span>'
@@ -3631,8 +3562,7 @@ function buildFace(forceIdx){
     +'<span class="eye l"></span><span class="eye r"></span>'
     +'<span class="stubble"></span>'
     +'<span class="nose"></span><span class="lips"></span>'
-    +(_curFace.cssFace?'<span class="guest-hair"></span><span class="guest-wrinkles"></span><span class="guest-glasses"><i></i></span>':'')
-    +'<span class="cat-ears"></span>'+((!dailyOverride&&isBossLevel(level))?'<span class="boss-crown">👑</span>':'');
+    +((!dailyOverride&&isBossLevel(level))?'<span class="boss-crown">👑</span>':'');
   stage.appendChild(f);
   return f;
 }
@@ -6563,7 +6493,6 @@ function applyCoinCosmetics(){
   document.body.classList.toggle('coin-sakura-stage',coinEquipped('sakuraStage'));
   document.body.classList.toggle('coin-ocean-stage',coinEquipped('oceanStage'));
   document.body.classList.toggle('coin-galaxy-stage',coinEquipped('galaxyStage'));
-  document.body.classList.toggle('coin-cat-ears',coinEquipped('catEars'));
   var vb=$('crownBadge'); if(vb)vb.classList.toggle('on',coinEquipped('vipBadge'));
   var ft=$('firstTopupBanner'); if(ft)ft.style.display=(coinShop.firstDouble[500]&&coinShop.firstDouble[1800]&&coinShop.firstDouble[4000]&&coinShop.firstDouble[9000])?'none':'';
   if(current==='bubble'){
@@ -6783,7 +6712,6 @@ function buyCoinItem(id){
     if(coinShop.equipped[id]&&item.group)COIN_SHOP_ITEMS.forEach(function(x){ if(x.group===item.group&&x.id!==id)coinShop.equipped[x.id]=false; });
     applyCoinCosmetics(); renderCoinShop(); saveGame();
     showToast(item.icon+' '+item.name+(coinShop.equipped[id]?' 已裝備！':' 已卸下'));
-    if(id==='grandma'&&coinShop.equipped[id])showToast('👵 阿嬤已加入客人輪換，下一張臉就可能登場！');
     return;
   }
   var price=itemPrice(item);
@@ -6800,8 +6728,6 @@ function buyCoinItem(id){
     coinShop.owned[id]=true; coinShop.equipped[id]=true;
     if(item.group)COIN_SHOP_ITEMS.forEach(function(x){ if(x.group===item.group&&x.id!==id)coinShop.equipped[x.id]=false; });
     showToast(item.icon+' 買到了「'+item.name+'」，已自動裝備！');
-    if(id==='grandma')showToast('👵 阿嬤解鎖！下一張臉就可能登場');
-    if(id==='catEars')showToast('🐱 貓耳裝上了，下一張臉就看得到！');
   }else if(item.kind==='pass'){
     coinShop.passUntil=Date.now()+30*86400000; coinShop.passBase=stats.levelsCleared; coinShop.passClaimed=0;
     showToast('🎫 舒壓通行證啟用！30 天內每過 2 關升 1 級，獎勵越領越多');
@@ -6830,9 +6756,6 @@ function buyCoinItem(id){
     showToast(item.icon+' '+item.name+'到手！徽章裝備、炸彈入袋、雙倍卡啟用');
   }else if(item.kind==='rescue'){ coinShop.bombs+=3; showToast('🆘 卡關救命卡 x3 入袋（持有 '+coinShop.bombs+'）');
   }else if(item.kind==='godpack'){ coinShop.bombs+=10; coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000; showToast('⚡ 秒殺神器包：炸彈 x10＋雙倍卡！');
-  }else if(item.kind==='clientpack'){
-    ['catEars','emojiPack','grandma'].forEach(function(k){coinShop.owned[k]=true;coinShop.equipped[k]=true;});
-    showToast('👹 獵奇角色包解鎖：貓耳＋表情包＋阿嬤客人！');
   }else if(item.kind==='bomb'){
     coinShop.bombs++;
     showToast('💣 清屏炸彈 +1（持有 '+coinShop.bombs+' 個）');
@@ -8238,7 +8161,7 @@ function requestInterstitialAd(){
   var play=document.getElementById('play'); if(!play)return;
   var hero=document.createElement('section'); hero.className='home-hero';
   hero.innerHTML='<img src="face.jpg" alt="客人預覽"><div><h1>啵啵舒壓館</h1><p>👃 3D 鼻頭粉刺 · 逐根擠出黃條，工具收集戰利品</p><button class="home-start" id="homeStart">▶ 開始遊戲</button><br><button class="home-more" id="homeMore">☰ 更多玩法</button></div>';
-  play.parentNode.insertBefore(hero,play); if('scrollRestoration' in history)history.scrollRestoration='manual'; window.scrollTo(0,0);
+  play.parentNode.insertBefore(hero,play); if('scrollRestoration' in history)history.scrollRestoration='manual'; window.scrollTo(0,0); document.body.classList.add('in-game'); /* v6.40 開場直達全屏臉,不顯示上卡 */
   function startGame(){ document.body.classList.add('in-game'); if(typeof fitStage==='function')fitStage(); /* v5.68 進遊戲才全幅(首頁建置時非in-game,高度507) */ play.scrollIntoView({behavior:'smooth',block:'start'}); }
   function goMode(key,zn){ try{ zone=zn; dailyOverride=null;
       document.querySelectorAll('.zone').forEach(function(b){b.classList.toggle('active',b.dataset.zone===zn);});
@@ -8678,11 +8601,7 @@ window.__nose3dStop=stop;
    油光粗糙度+毛孔凹凸pore+粉刺密度/硬度/大小區分,不假裝不同掃描臉。 */
 var NOSE_CHARS=[
  {id:'uncle',icon:'🧔',name:'油垢大叔',desc:'主角・油光滿面鬍渣未刮，黑頭又大又深，擠起來最過癮',unlock:0,tint:0xeacdb4 /* v5.91 大叔再去橘:暖米偏粉(R-G 37->29/G-B 41->25),仍比帥哥深 */,rough:.68,nose:1.28,cheek:1.27,jaw:1.16,density:1.12,hard:1.08,big:.22,white:.07,mm:.5,sss:.26,grime:1,stubble:1,sag:1.25,pore:1.38,glow:0} /* v5.86 大叔更油垢:膚色更黃暗/更油亮/鼻翼臉頰更寬/下垂粗毛孔再拉開,不准漂帥 */,
- {id:'mei',icon:'💄',name:'清爽小美',desc:'皮膚細緻白頭多，粉刺軟好擠，療癒輕鬆',unlock:300,tint:0xfff1e4,rough:1.18,nose:.86,cheek:.9,jaw:.82,density:.8,hard:.82,big:.06,white:.20,mm:-.4,sss:.14,grime:0,stubble:0,sag:-.4,pore:.75,glow:.6},
- {id:'zhang',icon:'🔧',name:'機油老張',desc:'鼻翼超寬、黑頭又長又硬，老司機挑戰',unlock:800,tint:0xe4bc92,rough:.68,nose:1.30,cheek:.95,jaw:1.02,density:1.05,hard:1.28,big:.21,white:.07,mm:.8,sss:.18,grime:.7,stubble:.6,sag:.5,pore:1.15,glow:.1},
- {id:'handsome',icon:'✨',name:'清爽帥哥',desc:'乾淨霧面窄鼻小粉刺，和大叔完全相反的療癒',unlock:1000,tint:0xdee8f8 /* v6.27 帥哥底色再冷移(R-B -22->-26)去橘,大叔不動 */ /* v6.25 帥哥底色再冷移(R-B -14->-18)去橘,大叔不動 */ /* v6.24 帥哥底色再冷移(R-B -8->-14)去橘,大叔不動 */ /* v6.23 帥哥底色再冷移(R-B -2->-8)去橘,大叔不動 */ /* v6.22 帥哥底色再冷移(R-B 4->-2)去橘,大叔不動 */ /* v6.21 帥哥皮膚底色再冷移去橘(R-B 7->4),仍粉白乾淨與大叔反差 */ /* v6.20 帥哥皮膚底色冷移去橘(R-B 17->7,orange皮膚底色主導非只crater),仍粉白乾淨與大叔反差 */ /* v5.91 */,rough:1.38,nose:.84,cheek:.88,jaw:.99,density:.68,hard:.74,big:.03,white:.10,mm:-.6,sss:.12,grime:0,stubble:0,sag:-.95,pore:.58,glow:1} /* v5.86 帥哥更帥:膚色更白淨/更霧面/窄鼻收臉頰/下顎線立體/上提細毛孔,與大叔反差拉滿 */,
- {id:'qianjin',icon:'💎',name:'濃妝千金',desc:'妝下粉刺悶著長，白頭密集要耐心',unlock:1500,tint:0xffe0d2,rough:.92,nose:.82,cheek:1.02,jaw:.8,density:.78,hard:.9,big:.08,white:.27,mm:-.2,sss:.16,grime:.15,stubble:0,sag:-.3,pore:.85,glow:.8},
- {id:'mengnan',icon:'💪',name:'爆筋猛男',desc:'下顎寬、毛孔粗大，硬漢級硬度',unlock:2500,tint:0xe6b58e,rough:.78,nose:1.10,cheek:1.05,jaw:1.24,density:.95,hard:1.42,big:.23,white:.06,mm:.6,sss:.2,grime:.45,stubble:.5,sag:.2,pore:1.1,glow:.2}];
+ {id:'handsome',icon:'✨',name:'清爽帥哥',desc:'乾淨霧面窄鼻小粉刺，和大叔完全相反的療癒',unlock:1000,tint:0xdee8f8 /* v6.27 帥哥底色再冷移(R-B -22->-26)去橘,大叔不動 */ /* v6.25 帥哥底色再冷移(R-B -14->-18)去橘,大叔不動 */ /* v6.24 帥哥底色再冷移(R-B -8->-14)去橘,大叔不動 */ /* v6.23 帥哥底色再冷移(R-B -2->-8)去橘,大叔不動 */ /* v6.22 帥哥底色再冷移(R-B 4->-2)去橘,大叔不動 */ /* v6.21 帥哥皮膚底色再冷移去橘(R-B 7->4),仍粉白乾淨與大叔反差 */ /* v6.20 帥哥皮膚底色冷移去橘(R-B 17->7,orange皮膚底色主導非只crater),仍粉白乾淨與大叔反差 */ /* v5.91 */,rough:1.38,nose:.84,cheek:.88,jaw:.99,density:.68,hard:.74,big:.03,white:.10,mm:-.6,sss:.12,grime:0,stubble:0,sag:-.95,pore:.58,glow:1} /* v5.86 帥哥更帥:膚色更白淨/更霧面/窄鼻收臉頰/下顎線立體/上提細毛孔,與大叔反差拉滿 */,];
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
 function curChar(){ var id=localStorage.getItem('shuyaNoseChar')||'uncle',life=noseLife();
@@ -8846,7 +8765,7 @@ function buildNose3D(){
       var _spot=1+.45*Math.exp /* v6.35 高光斑amp1.0->.45:白亮點=水泡感主因,啞光氧化冠 */ /* v6.11 高光斑再加強找回hi */ /* v6.10 高光斑再加強找回hiCtr往11.3 */ /* v6.09 高光斑再加強找回hiCtr往基線11.3 */ /* v6.08 高光斑加強守hiCtr不降 */(-((vx-.46)*(vx-.46)+(vz+.46)*(vz+.46))/.16) /* v6.37 受光斑移到真右上(vz負=螢幕上)+擴散.13->.16啞光非亮點 */ /* v6.10b 斑心外移hiCtr降回.46 */ /* v6.10 高光斑心外移收窄:對齊hi環不抬ctr */*t*t; /* v6.07 右上高光斑加強找回hiCtr */ /* v6.01b 斑心外移:寬斑抬中心壓hiCtr,斑心對齊hi採樣環 */ /* v6.01 高光斑加寬加強,hi採樣穩定落斑內 */ /* v6.00 高光斑內移收窄:帥哥小塞體hi採樣(+2,-2px)落在斑外為grad量不到主因 */
       var _capD=1-.74*Math.exp /* v6.11 左下暗冠再加深找回grad/ring */ /* v6.10c 暗冠再加深找回grad */ /* v6.10 左下暗冠再加深找回grad/ringCtr */ /* v6.09 左下暗冠再加深找回grad/ringCtr */ /* v6.08 左下暗冠加深找回grad/ringCtr */(-((vx+.46)*(vx+.46)+(vz-.46)*(vz-.46))/.20) /* v6.37 暗冠移到真左下 */ /* v6.10b 暗冠心回.46 */ /* v6.10 暗冠心外移收窄對齊lo環 */*t; /* v6.07 左下暗冠加深找回grad/ringCtr */ /* v6.01b 暗冠心外移集中lo環,減大叔dark溢出 */ /* v6.01 左下氧化暗冠加寬加深,lo採樣穩定落暗冠 */ /* v6.00 左下偏心氧化暗冠:頂面非均勻圓盤+lo側壓暗 */ /* v5.99 偏心高光斑:頂面高光偏右上非正中,hiCtr來源 */
       var _dAmp=1+1.7*CH.grime; _dirF=Math.pow(Math.max(.12,_dirF),_dAmp); _spot=1+(_spot-1)*_dAmp; _capD=Math.pow(Math.max(.08,_capD),_dAmp); /* v6.38 根因:大叔塞體三重乘算壓縮(頂點係數.50x材質色0x5f4834xtint~.8,帥哥.955x0x586460x~1.11)使方向梯度絕對幅僅帥哥約1/3.5,被膚面背景梯度淹沒=grad長期負;方向因子依grime指數補償回等幅,spot升/cap降均值近守恆不抬dark */
-      var _rim=1+.38*Math.pow(Math.min(1,_hr),3)*(1-t*.55); /* v6.37 塞體邊緣融膚:外緣提亮往膚色靠,輪廓不再硬邊貼紙環,中心深栓體 */ cols.push((.675+.67*t*t)*_rim /* v6.11b 基底再升守dark三批6.35 */ /* v6.11 R基底升守dark(dir/cap加深補償) */ /* v6.10d 基底再升守dark(after5 6.69) */ /* v6.10b R基底升守dark/orange回78 */ /* v6.09 R微降,基線orange78.0已近78.3不過推 */ /* v6.08 R微降收orange,spot加強補hiCtr */ /* v6.07c R底回升保hiCtr,去橘靠B升+crater冷lift */ /* v6.07 冠色降R收orange */*_gr*(.92+.16*_ox)*_crown*(.87+.13*t)*_dirF*_spot*_capD*(CH.grime>.5?.50:.955) /* v6.27 dark頂面係數.57->.50補償壓平守單批(after均值5.445未過門再加) */ /* v6.25 dark頂面係數.66->.60補償壓平 */ /* v6.24 dark再壓:pre兩批5.33/5.16未升,頂面.73->.66 */ /* v6.24 dark頂面係數.77->.73 */ /* v6.23 dark直攻塞體頂面:R係數.85->.77(after兩批dark5.12/5.43未穩過門再壓一階) */ /* v6.22 dark根因二段:量測證crater面積槓桿不動dark(5.07->5.12噪聲內),<70門檻像素實為塞體頂面,大叔塞體係數.90->.85推頂面像素過門,帥哥.955不動 */ /* v6.01i 大叔塞體壓深守dark5.5-6.5(after18 4.69),帥哥不動保反差 */,(.66+.46*t*t)*_gr /* v6.11b */ /* v6.11 G基底升守dark */ /* v6.10b G再升守dark<=6.5 */ /* v6.10 G基底升守dark(基線6.75超門) */ /* v6.09b G再升守dark<=6.5 */ /* v6.09 G升補亮度守dark */*(.94+.10*_ox)*(1+.07*(_crown-1))*(.87+.13*t)*_dirF*(1+.75*(_spot-1))*_capD*(CH.grime>.5?.50:.955) /* v6.27 dark頂面係數.57->.50補償壓平守單批(after均值5.445未過門再加) */ /* v6.25 dark頂面係數.66->.60補償壓平 */ /* v6.24 dark再壓:pre兩批5.33/5.16未升,頂面.73->.66 */ /* v6.24 dark頂面係數.77->.73 */ /* v6.23 dark直攻塞體頂面:R係數.85->.77(after兩批dark5.12/5.43未穩過門再壓一階) */ /* v6.22 dark根因二段:量測證crater面積槓桿不動dark(5.07->5.12噪聲內),<70門檻像素實為塞體頂面,大叔塞體係數.90->.85推頂面像素過門,帥哥.955不動 */ /* v6.01i 大叔塞體壓深守dark5.5-6.5(after18 4.69),帥哥不動保反差 */,(.66+.39*t*t)*_gr /* v6.11b */ /* v6.11 B基底升守dark+去橘 */ /* v6.10b B再升守dark */ /* v6.10 B基底升守dark+去橘 */ /* v6.09b B再升守dark */ /* v6.09 B微升去橘+補亮守dark */ /* v6.08 B再升去橘往78.3 */ /* v6.07 冠色升B去橘 */*(.96+.05*_ox)*(.87+.13*t)*_dirF*(1+.45*(_spot-1))*_capD*(CH.grime>.5?.50:1.98) /* v6.27 大叔塞體B同步.50;帥哥B1.92->1.98去橘輔 */ /* v6.25 大叔塞體B同步.60;帥哥B1.80->1.86去橘輔 */ /* v6.24 B同步.66 */ /* v6.24 大叔塞體B同步.73;帥哥B1.74->1.80去橘輔 */ /* v6.23 大叔塞體B同步.81守dark;帥哥塞體B1.68->1.74去橘輔 */ /* v6.22 大叔塞體B同步.85守dark */ /* v6.22 帥哥塞體B再升去橘輔 */ /* v6.21 帥哥塞體B再升去橘(輔) */ /* v6.20 帥哥塞體B再升去橘(輔) */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.12 帥哥塞體B再升去橘 */ /* v6.11b 帥哥B再升去橘81.0 */ /* v6.11 帥哥B再升去橘(orange81.5) */ /* v6.10c 帥哥B升去橘orange81.7 */ /* v6.01i 大叔塞體壓深守dark5.5-6.5(after18 4.69),帥哥不動保反差 */); /* v6.00 底色微提+整體.955守dark */ /* v5.98 穹頂梯度拉開+ v5.99 方向因子/偏心斑,整體.97補斑亮度守dark */ }
+      var _rim=1+.38*Math.pow(Math.min(1,_hr),3)*(1-t*.55); /* v6.37 塞體邊緣融膚:外緣提亮往膚色靠,輪廓不再硬邊貼紙環,中心深栓體 */ cols.push((.675+.67*t*t)*_rim /* v6.11b 基底再升守dark三批6.35 */ /* v6.11 R基底升守dark(dir/cap加深補償) */ /* v6.10d 基底再升守dark(after5 6.69) */ /* v6.10b R基底升守dark/orange回78 */ /* v6.09 R微降,基線orange78.0已近78.3不過推 */ /* v6.08 R微降收orange,spot加強補hiCtr */ /* v6.07c R底回升保hiCtr,去橘靠B升+crater冷lift */ /* v6.07 冠色降R收orange */*_gr*(.92+.16*_ox)*_crown*(.87+.13*t)*_dirF*_spot*_capD*(CH.grime>.5?.55:.955) /* v6.39 乘算鏈實算:大叔albedo乘積.0311 vs帥哥.1157(1/3.7),頂點方向因子hi9.56/lo~0已clipping加dAmp無效,抬係數.50->.55增絕對幅 */ /* v6.27 dark頂面係數.57->.50補償壓平守單批(after均值5.445未過門再加) */ /* v6.25 dark頂面係數.66->.60補償壓平 */ /* v6.24 dark再壓:pre兩批5.33/5.16未升,頂面.73->.66 */ /* v6.24 dark頂面係數.77->.73 */ /* v6.23 dark直攻塞體頂面:R係數.85->.77(after兩批dark5.12/5.43未穩過門再壓一階) */ /* v6.22 dark根因二段:量測證crater面積槓桿不動dark(5.07->5.12噪聲內),<70門檻像素實為塞體頂面,大叔塞體係數.90->.85推頂面像素過門,帥哥.955不動 */ /* v6.01i 大叔塞體壓深守dark5.5-6.5(after18 4.69),帥哥不動保反差 */,(.66+.46*t*t)*_gr /* v6.11b */ /* v6.11 G基底升守dark */ /* v6.10b G再升守dark<=6.5 */ /* v6.10 G基底升守dark(基線6.75超門) */ /* v6.09b G再升守dark<=6.5 */ /* v6.09 G升補亮度守dark */*(.94+.10*_ox)*(1+.07*(_crown-1))*(.87+.13*t)*_dirF*(1+.75*(_spot-1))*_capD*(CH.grime>.5?.55:.955) /* v6.39 乘算鏈實算:大叔albedo乘積.0311 vs帥哥.1157(1/3.7),頂點方向因子hi9.56/lo~0已clipping加dAmp無效,抬係數.50->.55增絕對幅 */ /* v6.27 dark頂面係數.57->.50補償壓平守單批(after均值5.445未過門再加) */ /* v6.25 dark頂面係數.66->.60補償壓平 */ /* v6.24 dark再壓:pre兩批5.33/5.16未升,頂面.73->.66 */ /* v6.24 dark頂面係數.77->.73 */ /* v6.23 dark直攻塞體頂面:R係數.85->.77(after兩批dark5.12/5.43未穩過門再壓一階) */ /* v6.22 dark根因二段:量測證crater面積槓桿不動dark(5.07->5.12噪聲內),<70門檻像素實為塞體頂面,大叔塞體係數.90->.85推頂面像素過門,帥哥.955不動 */ /* v6.01i 大叔塞體壓深守dark5.5-6.5(after18 4.69),帥哥不動保反差 */,(.66+.39*t*t)*_gr /* v6.11b */ /* v6.11 B基底升守dark+去橘 */ /* v6.10b B再升守dark */ /* v6.10 B基底升守dark+去橘 */ /* v6.09b B再升守dark */ /* v6.09 B微升去橘+補亮守dark */ /* v6.08 B再升去橘往78.3 */ /* v6.07 冠色升B去橘 */*(.96+.05*_ox)*(.87+.13*t)*_dirF*(1+.45*(_spot-1))*_capD*(CH.grime>.5?.55:1.98) /* v6.39 B同步 */ /* v6.27 大叔塞體B同步.50;帥哥B1.92->1.98去橘輔 */ /* v6.25 大叔塞體B同步.60;帥哥B1.80->1.86去橘輔 */ /* v6.24 B同步.66 */ /* v6.24 大叔塞體B同步.73;帥哥B1.74->1.80去橘輔 */ /* v6.23 大叔塞體B同步.81守dark;帥哥塞體B1.68->1.74去橘輔 */ /* v6.22 大叔塞體B同步.85守dark */ /* v6.22 帥哥塞體B再升去橘輔 */ /* v6.21 帥哥塞體B再升去橘(輔) */ /* v6.20 帥哥塞體B再升去橘(輔) */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.12 帥哥塞體B再升去橘 */ /* v6.11b 帥哥B再升去橘81.0 */ /* v6.11 帥哥B再升去橘(orange81.5) */ /* v6.10c 帥哥B升去橘orange81.7 */ /* v6.01i 大叔塞體壓深守dark5.5-6.5(after18 4.69),帥哥不動保反差 */); /* v6.00 底色微提+整體.955守dark */ /* v5.98 穹頂梯度拉開+ v5.99 方向因子/偏心斑,整體.97補斑亮度守dark */ }
     plugGeo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
     plugGeo.computeVertexNormals(); })();
   var craterGeo=new THREE.CircleGeometry(1,24); { var _cp2=craterGeo.attributes.position; for(var _ci2=0;_ci2<_cp2.count;_ci2++){ var _cx2=_cp2.getX(_ci2),_cy2=_cp2.getY(_ci2); _cp2.setZ(_ci2,-.16*(_cx2*_cx2+_cy2*_cy2)) /* v6.27 貼服彎幅.15->.16 */ /* v6.25 貼服彎幅.13->.14 */ /* v6.24 貼服彎幅.12->.13 */ /* v6.23 貼服彎幅.10->.12(.16曾裁邊,中間值) */ /* v6.22 彎幅.16->.10防環邊沉入皮膚被裁 */; } _cp2.needsUpdate=true; craterGeo.computeVertexNormals(); } /* v6.22 貼服曲面:crater/mound/flake共用碟面邊緣收回-.16r^2貼凸鼻面,不再切平面浮邊(中心仍透塞體) */
@@ -8864,7 +8783,7 @@ function buildNose3D(){
   /* v5.94 crater改環形深度:舊版實心深核蓋在黑頭上=扁圓盤+中心黑點。
      中心透出塞體頂面,暗環落在孔口接觸邊(r~.46),外圈羽化融皮膚 */
   _cg.addColorStop(0,'rgba(26,14,6,.16)');_cg.addColorStop(.30,'rgba(36,20,10,.19)'); /* v6.37 中心深度核加深:栓體埋在孔裡的深度漸層 */ /* v6.06 sRGB後中心暗紗蓋塞體致dark爆,中心alpha大幅降,深度靠接觸環 */ /* v5.95 中心透出塞體更多 */
-  _cg.addColorStop(.50,'rgba(22,12,5,.10)'); /* v6.38 對稱接觸環再減:環感殘因,深度靠中心核+方向月牙 */ /* v6.37 對稱接觸環減弱:環感主因,深度改靠中心核+方向月牙 */ /* v6.06 sRGB補償接觸環alpha.40->.34 */ /* v5.97 接觸環微加深補ringCtr */_cg.addColorStop(.62,'rgba(52,32,17,.11)'); /* v6.38 */ /* v6.37 */ /* v5.95 接觸環再減弱收斂dark%,環仍可讀保深度 */
+  _cg.addColorStop(.50,'rgba(22,12,5,.08)'); /* v6.39 對稱環再減,方向月牙承擔梯度 */ /* v6.38 對稱接觸環再減:環感殘因,深度靠中心核+方向月牙 */ /* v6.37 對稱接觸環減弱:環感主因,深度改靠中心核+方向月牙 */ /* v6.06 sRGB補償接觸環alpha.40->.34 */ /* v5.97 接觸環微加深補ringCtr */_cg.addColorStop(.62,'rgba(52,32,17,.09)'); /* v6.39 */ /* v6.38 */ /* v6.37 */ /* v5.95 接觸環再減弱收斂dark%,環仍可讀保深度 */
   _cg.addColorStop(.74,'rgba(120,72,44,.18)');_cg.addColorStop(.88,'rgba(202,128,92,.07)');_cg.addColorStop(1,'rgba(202,128,92,0)');
   _cx.fillStyle=_cg;_cx.fillRect(0,0,96,96);
   _cx.strokeStyle='rgba(40,24,12,.04)';_cx.lineWidth=1.6; /* v6.37 硬接觸圓環近移除 */ /* v6.06 接觸環再淡細+sRGB後不回硬邊 */ /* v6.05 接觸環再淡細:顆粒邊緣融入皮膚非種子硬邊 */
@@ -8887,9 +8806,9 @@ function buildNose3D(){
   /* v5.94 方向性深度(主光右上):孔內右上壁陰影/左下壁受光/左下外接觸影/右上孔緣亮邊,
      塞體與孔口有深度關係而非同心圓盤。craterRot收窄保光向一致 */
   _cx.lineCap='round';
-  _cx.strokeStyle='rgba(18,9,3,.17)';_cx.lineWidth=5; /* v6.01 右上孔壁影減弱:弧半徑正落hi採樣環,原.34把高光側壓暗洗grad */ /* v5.99 右上孔壁陰影再分層加深 */ /* v5.95 右上壁陰影減弱 */_cx.beginPath();_cx.arc(48,48,23,-2.0,.25);_cx.stroke();
+  _cx.strokeStyle='rgba(18,9,3,.09)';_cx.lineWidth=5; /* v6.39 右上孔壁影再減:採樣hi點落在crater環上,此影直接洗grad */ /* v6.01 右上孔壁影減弱:弧半徑正落hi採樣環,原.34把高光側壓暗洗grad */ /* v5.99 右上孔壁陰影再分層加深 */ /* v5.95 右上壁陰影減弱 */_cx.beginPath();_cx.arc(48,48,23,-2.0,.25);_cx.stroke();
   _cx.strokeStyle='rgba(255,214,170,.05)';_cx.lineWidth=4; /* v6.01 左下受光壁再減:正落lo採樣環把暗側提亮洗grad */ /* v5.99 左下受光壁回升 */ /* v5.94c 左下受光壁減弱,免洗掉側壁陰影梯度 */_cx.beginPath();_cx.arc(48,48,21,1.15,3.0);_cx.stroke();
-  _cx.strokeStyle='rgba(52,30,18,.31)';_cx.lineWidth=7; /* v6.07 接觸弧加深收窄找回ringCtr/grad,去橘 */ /* v6.06 接觸弧sRGB補償 */ /* v6.01b 接觸弧回守大叔dark<=6.5 */ /* v6.01 左下接觸影再加寬加深穩定lo */ /* v6.00b 收斂守大叔ringCtr/dark */ /* v6.00 左下接觸影加寬加深:帥哥小孔lo採樣(-3,+3px)落在影外量不到梯度 */_cx.beginPath();_cx.arc(48,48,33,1.35,2.95);_cx.stroke();
+  _cx.strokeStyle='rgba(52,30,18,.36)';_cx.lineWidth=7; /* v6.39 左下接觸弧加深,與右上減影成方向對(均值近守恆) */ /* v6.07 接觸弧加深收窄找回ringCtr/grad,去橘 */ /* v6.06 接觸弧sRGB補償 */ /* v6.01b 接觸弧回守大叔dark<=6.5 */ /* v6.01 左下接觸影再加寬加深穩定lo */ /* v6.00b 收斂守大叔ringCtr/dark */ /* v6.00 左下接觸影加寬加深:帥哥小孔lo採樣(-3,+3px)落在影外量不到梯度 */_cx.beginPath();_cx.arc(48,48,33,1.35,2.95);_cx.stroke();
   _cx.strokeStyle='rgba(58,30,16,.10)';_cx.lineWidth=6;_cx.beginPath();_cx.arc(48,48,40,1.5,2.8);_cx.stroke(); /* v6.00 接觸影外暈尾:不對稱影尾破圓盤 */
   _cx.strokeStyle='rgba(255,234,208,.06)';_cx.lineWidth=3; /* v6.36 孔緣亮邊.22->.06 */ /* v5.99 右上孔緣亮邊 */_cx.beginPath();_cx.arc(48,48,30,-1.85,-.15);_cx.stroke();
   /* v5.96 孔口皮膚微隆環(毛孔被塞撐開的皮膚唇):接觸環外一圈受光皮膚唇,
@@ -8899,14 +8818,14 @@ function buildNose3D(){
     _cx.lineWidth=3.4+(_lip%3)*1.5+Math.sin(_lip*1.9)*.8; _cx.beginPath(); /* v5.99 唇寬逐段不對稱 */
     _cx.arc(48,48,32+Math.sin(_lip*2.7)*2.6+Math.sin(_lip*1.3+1)*1.6,_la,_la+.21); _cx.stroke(); } /* v5.99 唇半徑雙頻不對稱,孔口非正圓 */
   var _lob=_cx.createRadialGradient(22,74,1,22,74,35); /* v6.01f 影團擴至lo採樣環(凍結量測證實原影團只到邊緣) */ /* v6.01c 影團加大加深:lo仍落在亮皮膚 */ /* v6.01 左下接觸影團:帥哥小塞lo採樣落在塞外皮膚,影團對齊該環才量得到梯度 */
-  _lob.addColorStop(0,'rgba(38,21,10,.24)');_lob.addColorStop(.55,'rgba(44,27,14,.15)'); /* v6.06 影團sRGB補償 */_lob.addColorStop(.85,'rgba(48,30,16,.09)'); /* v6.01i 影團.72->.38:截圖暗團變光暈圓盤回退 */_lob.addColorStop(1,'rgba(52,32,18,0)');
+  _lob.addColorStop(0,'rgba(38,21,10,.29)');_lob.addColorStop(.55,'rgba(44,27,14,.18)'); /* v6.39 左下影團加深 */ /* v6.06 影團sRGB補償 */_lob.addColorStop(.85,'rgba(48,30,16,.09)'); /* v6.01i 影團.72->.38:截圖暗團變光暈圓盤回退 */_lob.addColorStop(1,'rgba(52,32,18,0)');
   _cx.fillStyle=_lob;_cx.fillRect(0,0,96,96);
   var _hib=_cx.createRadialGradient(71,25,1,71,25,30); /* v6.01 右上孔緣受光團:與左下影團成方向對,破圓盤 */
-  _hib.addColorStop(0,'rgba(255,230,198,.14)');_hib.addColorStop(.6,'rgba(255,226,190,.06)'); /* v6.01i 受光團同步收斂 */ /* v6.01h 受光團收斂守dark */_hib.addColorStop(1,'rgba(255,226,190,0)');
+  _hib.addColorStop(0,'rgba(255,230,198,.19)');_hib.addColorStop(.6,'rgba(255,226,190,.09)'); /* v6.39 右上受光團加強 */ /* v6.01i 受光團同步收斂 */ /* v6.01h 受光團收斂守dark */_hib.addColorStop(1,'rgba(255,226,190,0)');
   _cx.fillStyle=_hib;_cx.fillRect(0,0,96,96);
   /* v6.05 孔口油光暈:右上孔緣一彎皮脂油光crescent(小範圍低alpha,守crater1.70hs
      不重演v6.01光暈圓盤),黑頭像嵌在油亮毛孔裡非種子撒在乾皮膚上 */
-  _cx.strokeStyle='rgba(255,232,196,.13)';_cx.lineWidth=3.2; /* v6.36 油光暈.44->.13去水泡亮彎 */ /* v6.11 油光暈再加強收窄找回hi */ /* v6.10 油光暈再加強找回hi */ /* v6.07 孔口油光暈加強:油亮毛孔唇找回hiCtr */_cx.beginPath();_cx.arc(48,48,25,-2.0,-.15);_cx.stroke();
+  _cx.strokeStyle='rgba(255,232,196,.17)';_cx.lineWidth=3.2; /* v6.39 油光crescent加強hi側 */ /* v6.36 油光暈.44->.13去水泡亮彎 */ /* v6.11 油光暈再加強收窄找回hi */ /* v6.10 油光暈再加強找回hi */ /* v6.07 孔口油光暈加強:油亮毛孔唇找回hiCtr */_cx.beginPath();_cx.arc(48,48,25,-2.0,-.15);_cx.stroke();
   _cx.strokeStyle='rgba(255,236,200,.03)';_cx.lineWidth=9; /* v6.36 */_cx.beginPath();_cx.arc(48,48,30,-1.85,-.3);_cx.stroke();
   _cx.strokeStyle='rgba(255,220,170,.04)';_cx.lineWidth=3; /* v6.36 */_cx.beginPath();_cx.arc(48,48,20,-1.7,-.45);_cx.stroke();
   _cx.globalCompositeOperation='destination-out';_cx.fillStyle='rgba(0,0,0,.45)';_cx.fillRect(0,0,96,96);_cx.globalCompositeOperation='source-over'; /* v6.06 sRGB補償終版:整張alpha x.55,圖案保留但暗紗不再蓋塞體(dark實測9.6->目標5.5-6.5) */
@@ -8930,7 +8849,7 @@ function buildNose3D(){
      周圍形變),突破後放鬆、癒合期慢慢消退;InstancedMesh一層不加物件數。
      中心受光隆起+外圈接觸陰影,黃條根部不再像插在平面上。 */
   var _mc=document.createElement('canvas');_mc.width=_mc.height=96;var _mx=_mc.getContext('2d');
-  var _mg=_mx.createRadialGradient(61,35,2,48,48,50) /* v6.38 隆起光心再偏右上對齊主光 */; /* v6.37 隆起光心偏移右上:接觸形變有光向非對稱圓盤 */
+  var _mg=_mx.createRadialGradient(64,32,2,48,48,50) /* v6.39 隆起光心再偏右上 */ /* v6.38 隆起光心再偏右上對齊主光 */; /* v6.37 隆起光心偏移右上:接觸形變有光向非對稱圓盤 */
   _mg.addColorStop(0,'rgba(255,214,178,.20)');_mg.addColorStop(.42,'rgba(246,178,140,.14)'); /* v6.36 mound亮心降,靜止非水泡 */
   _mg.addColorStop(.72,'rgba(198,104,68,.19)'); /* v6.37 暗圈減弱去盤感 */_mg.addColorStop(.9,'rgba(116,52,30,.18)'); /* v5.95 靜止mound暗圈減弱 */
   _mg.addColorStop(1,'rgba(120,58,36,0)');
@@ -9124,7 +9043,7 @@ function buildNose3D(){
      進度脹起->停留->乾縮;大叔油垢滲得多又久、帥哥少又快(grime 縮放,
      反差不漂移)。殘留條被擦/吸走後液珠仍在孔口(獨立於 strand)。 */
   seepInst=new THREE.InstancedMesh(headGeo,
-    new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.08,clearcoat:.9,clearcoatRoughness:.1,transparent:true,opacity:.88}),total);
+    new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.38 /* v6.39 滲液珠逐層查:rough.08+cc.9=鏡面白閃殘因 */,clearcoat:.25,clearcoatRoughness:.45,transparent:true,opacity:.82}),total);
   seepInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage); seepInst.frustumCulled=false; seepInst.renderOrder=3;
   plugs.forEach(function(p){ _pv.copy(p.pos); _sv.set(0,0,0);
     _m4.compose(_pv,p.quat,_sv); seepInst.setMatrixAt(p.idx,_m4);
@@ -9138,7 +9057,7 @@ function buildNose3D(){
      (扁橢圓薄片,無翹起時 visible=false 不佔 draw call),大小/翹角跟
      grime+分型縮放(大叔乾粗翹得大、帥哥細小,深層/大顆大、白頭小)。 */
   flakeInst=new THREE.InstancedMesh(headGeo,
-    new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.78,clearcoat:.18,clearcoatRoughness:.5,transparent:true,opacity:.8}),total); /* v5.83 薄片半透明+邊緣受光:舊 opacity.9 霧面與殘留捲曲條同貌難分,改透光薄片(受光邊在 heal 段逐幀提亮 instanceColor) */
+    new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.84,clearcoat:.08 /* v6.39 薄片cc/opacity降,透膚白碎片減 */,clearcoatRoughness:.6,transparent:true,opacity:.66}),total); /* v5.83 薄片半透明+邊緣受光:舊 opacity.9 霧面與殘留捲曲條同貌難分,改透光薄片(受光邊在 heal 段逐幀提亮 instanceColor) */
   flakeInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage); flakeInst.frustumCulled=false; flakeInst.renderOrder=3; flakeInst.visible=false;
   plugs.forEach(function(p){ _pv.copy(p.pos); _sv.set(0,0,0);
     _m4.compose(_pv,p.quat,_sv); flakeInst.setMatrixAt(p.idx,_m4);
@@ -9161,7 +9080,7 @@ function buildNose3D(){
      InstancedMesh 上限24,無鄰珠/面積工具時 visible=false 不佔 draw
      call;大叔油垢多鄰珠大又多、帥哥霧面少而小(grime 縮放反差不漂移)。 */
   neighOilInst=new THREE.InstancedMesh(headGeo,
-    new THREE.MeshPhysicalMaterial({color:0xd9a83e,transparent:true,opacity:.7,roughness:.08,clearcoat:.9,clearcoatRoughness:.08}),16); /* 截圖修正:鄰珠太像白珍珠,降透+上限16 */
+    new THREE.MeshPhysicalMaterial({color:0xb57f36 /* v6.39 鄰珠逐層查:亮黃+rough.08+cc.9=珍珠白閃 */,transparent:true,opacity:.62,roughness:.30,clearcoat:.30,clearcoatRoughness:.4}),16); /* 截圖修正:鄰珠太像白珍珠,降透+上限16 */
   neighOilInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage); neighOilInst.frustumCulled=false;
   neighOilInst.renderOrder=3; neighOilInst.visible=false;
   for(var _no=0;_no<16;_no++){ _pv.set(0,-99,0); _sv.set(0,0,0);
@@ -9564,12 +9483,12 @@ function buildNose3D(){
             compXP90:+a.map(function(p){return p._compX||1}).sort(function(x,y){return x-y})[Math.floor(a.length*.9)].toFixed(3),
             ellipseMean:+(a.reduce(function(x,p){return x+(p._compX||1)/(p._compY||1)},0)/a.length).toFixed(3)}; } /* v5.89 crater橢圓比分布 */
         var sx=function(p){return scr(p.pos.clone().applyMatrix4(noseGroup.matrixWorld)).x};
-        var L=side(function(p){return sx(p)<195}),R=side(function(p){return sx(p)>=195});
+        var L=side(function(p){return sx(p)<195}),R=side(function(p){return sx(p)>=195});var _xsAll=plugs.map(sx),_ax=(Math.min.apply(null,_xsAll)+Math.max.apply(null,_xsAll))/2;var L2=side(function(p){return sx(p)<_ax}),R2=side(function(p){return sx(p)>=_ax}); /* v6.39 eff軸心修正:鼻心x~180非螢幕中195,舊比系統性左高 */
         var LO=side(function(p){var x=sx(p);return x>=105&&x<145}),RO=side(function(p){var x=sx(p);return x>245&&x<=285}); /* v5.88 鼻翼帶:以195為軸對稱±(50..90)px=真鼻翼區(截圖左鼻翼乾淨、粉刺擠中央偏右,±15..50帶量到的是鼻頭斜坡非鼻翼) */
         var _lx=plugs.map(sx).filter(function(x){return x<195});
         return{left:L,right:R,leftAla:LO,rightAla:RO,
           grooveOut:{n:_lx.filter(function(x){return x<118}).length,frac:+(_lx.filter(function(x){return x<118}).length/Math.max(1,_lx.length)).toFixed(3),minX:Math.min.apply(null,_lx)}, /* v5.89 左溝外(螢幕x<118=鼻翼溝外緣/頰交界)比例 */
-          effRatio:L.effArea&&R.effArea?+(L.effArea/R.effArea).toFixed(3):null,
+          effRatio:L.effArea&&R.effArea?+(L.effArea/R.effArea).toFixed(3):null,axisX:+_ax.toFixed(1),effRatioAxis:L2.effArea&&R2.effArea?+(L2.effArea/R2.effArea).toFixed(3):null,leftAxisN:L2.n,rightAxisN:R2.n,
           visRatio:L.visArea&&R.visArea?+(L.visArea/R.visArea).toFixed(3):null,
           alaEffRatio:LO.effArea&&RO.effArea?+(LO.effArea/RO.effArea).toFixed(3):null}; })(),
       plugScr:plugs.map(function(p){var q=scr(p.pos.clone().applyMatrix4(noseGroup.matrixWorld));return [q.x,q.y,+p.pos.z.toFixed(2)]}), /* v5.87 分布直方圖量測 */
@@ -9610,10 +9529,11 @@ function buildNose3D(){
       var o=g.scene; o.position.set(pr[1],pr[2],pr[3]); o.scale.setScalar(pr[4]);
       o.rotation.x=pr[5]; o.rotation.y=pr[6]; scene.add(o); window.__propsLoaded++; },undefined,function(){}); }); },3500); }
   if(THREE.GLTFLoader){
-    new THREE.GLTFLoader().load('head-combined.glb',function(g){ /* v6.28 CharMorph+MakeHuman結合模型 */
+    var _hv=CH.id==='handsome'?'handsome':'uncle';
+    new THREE.GLTFLoader().load('head-'+_hv+'.glb',function(g){ /* v6.40 MPFB式參數產線兩顆頭(model-mpfb/build_heads.py):大叔老/重/寬顎退髮際,帥哥年輕/瘦/窄顎高顴骨濃髮,非同臉微調 */
       if(myGen!==gen)return;
       var head=g.scene; head.scale.setScalar(12); head.rotation.y=0; head.position.set(0,-19.43,.83); /* v6.28 對位:鼻尖(0,1.5979,.0972)x12+位移=(0,-.25,2.00)對齊舊世界座標,相機/工具偏移/粉刺尺寸邏輯不變 */
-      var _variant=(CH.id==='handsome'||CH.id==='mei'||CH.id==='qianjin')?'handsome':'uncle'; window.__modelVariant=_variant;
+      var _variant=CH.id==='handsome'?'handsome':'uncle'; window.__modelVariant=_variant;
       /* v6.28 結合模型:不做舊Mint頂點變形/頂點色(座標系不同會毀臉);大叔/帥哥靠專屬貼圖反差,髮眉睫眼保留GLB內嵌材質 */
       window.__charPaint={tz:null,stub:null,cheek:null,eye:null,naso:null,groove:null};
       head.traverse(function(o){ if(!o.isMesh)return;
@@ -9622,13 +9542,13 @@ function buildNose3D(){
           if(mat.name==='VitSkin'){ o.userData.isSkin=true;
             var m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:.06}); /* v6.31 油光根治:roughMap均值~.5乘算使有效roughness~.48塑膠光,改shader重映射下限(見onBeforeCompile)+env.14->.06 */
             var tl=new THREE.TextureLoader();
-            tl.load('skin-'+_variant+'-diffuse.jpg',function(t){t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.map=t;m.needsUpdate=true;},undefined,function(){});
-            tl.load('skin-'+_variant+'-normal.jpg',function(t){t.flipY=false;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.normalMap=t;m.normalScale=new THREE.Vector2(_variant==='uncle'?.82:.66,_variant==='uncle'?.82:.66); /* v6.32 霧面後略平:毛孔normal細節加回(大叔粗毛孔.82/帥哥.66),roughness下限.90/.95守bright/spec */m.needsUpdate=true;},undefined,function(){});
+            tl.load('skin-'+_variant+'-diffuse.jpg',function(t){t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());m.map=t; /* v6.39 diffuse aniso上限4省GPU採樣 */m.needsUpdate=true;},undefined,function(){});
+            tl.load('skin-'+_variant+'-normal.jpg',function(t){t.flipY=false;t.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());m.normalMap=t; /* v6.39 normal aniso上限2 */m.normalScale=new THREE.Vector2(_variant==='uncle'?.82:.66,_variant==='uncle'?.82:.66); /* v6.32 霧面後略平:毛孔normal細節加回(大叔粗毛孔.82/帥哥.66),roughness下限.90/.95守bright/spec */m.needsUpdate=true;},undefined,function(){});
             tl.load('skin-'+_variant+'-rough.jpg',function(t){t.flipY=false;t.anisotropy=renderer.capabilities.getMaxAnisotropy();m.roughnessMap=t;m.needsUpdate=true;},undefined,function(){});
             m.onBeforeCompile=function(sh){ sh.fragmentShader=sh.fragmentShader
               .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix('+(_variant==='uncle'?'.90':'.95')+',1.0,roughnessFactor);') /* v6.31 油光根治:roughness下限大叔.90/帥哥.95,保留貼圖變化但不再塑膠鏡面 */
               .replace('#include <dithering_fragment>',
-              'float _lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(_lum),'+(_variant==='uncle'?'.20':'.07') /* v6.38 大叔去飽和.16->.20攻orange51.7 */ /* v6.37 大叔去飽和.13->.16攻orange53.7 */+');gl_FragColor.rgb=gl_FragColor.rgb*1.015+vec3(.006);float _hl=max(0.0,dot(gl_FragColor.rgb,vec3(.299,.587,.114))-.70);gl_FragColor.rgb/=1.0+_hl*1.15;float _sh=1.0-dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb+=_sh*_sh*_sh*vec3(.060,.064,.076) /* v6.37 冷色暗部提亮加強攻dark34.7,B抬最多不升orange */; /* v6.36b 冷色暗部提亮:B抬最多,治dark不升orange(after三批orange54.4->55.5實測回修) */' /* v6.36 暗部提亮:(1-lum)^3只抬暗像素治dark38.84,亮部~0不退油光/不壓中間調 */ /* v6.35 高光rolloff:提亮後bright/spec上升(大叔.22/.09帥哥.64/.27),lum>.70軟壓縮只壓高光不壓中間調/不退回油光/不變暗沉;lift減半 */ /* v6.33 去橙去悶 */
+              'float _lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(_lum),'+(_variant==='uncle'?'.22':'.12') /* v6.39 大叔去飽和.20->.22/帥哥.07->.12攻orange49.8/44.2 */ /* v6.37 大叔去飽和.13->.16攻orange53.7 */+');gl_FragColor.rgb=gl_FragColor.rgb*1.015+vec3(.006);float _hl=max(0.0,dot(gl_FragColor.rgb,vec3(.299,.587,.114))-.70);gl_FragColor.rgb/=1.0+_hl*'+(_variant==='uncle'?'1.15':'1.25') /* v6.39 after批bright.34未降且grad受壓,rolloff1.50->1.25 */+'; /* v6.39 帥哥高光rolloff加強攻bright.34,大叔不動 */float _sh=1.0-dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb+=_sh*_sh*_sh*vec3(.060,.064,.076) /* v6.37 冷色暗部提亮加強攻dark34.7,B抬最多不升orange */; /* v6.36b 冷色暗部提亮:B抬最多,治dark不升orange(after三批orange54.4->55.5實測回修) */' /* v6.36 暗部提亮:(1-lum)^3只抬暗像素治dark38.84,亮部~0不退油光/不壓中間調 */ /* v6.35 高光rolloff:提亮後bright/spec上升(大叔.22/.09帥哥.64/.27),lum>.70軟壓縮只壓高光不壓中間調/不退回油光/不變暗沉;lift減半 */ /* v6.33 去橙去悶 */
               +'float fres=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);gl_FragColor.rgb+=vec3(.30,.12,.10)*fres*'+CH.sss.toFixed(2)+';\n#include <dithering_fragment>'); };
             return m;
           }
@@ -9638,7 +9558,7 @@ function buildNose3D(){
             return mm;
           }
           mat.metalness=0;
-          if(mat.name.indexOf('MH_Hair')===0){ mat.alphaTest=.10; mat.alphaToCoverage=true; mat.transparent=false; /* v6.36 alphaToCoverage:髮緣MSAA覆蓋羽化治鋸齒帽緣(alphaTest硬切主因) */ mat.side=THREE.DoubleSide; mat.roughness=1; mat.envMapIntensity=.04; if(_variant==='uncle')mat.color.setRGB(1.10,.97,.82); else mat.color.setRGB(.58,.64,.86); /* v6.38 髮色差異加大:大叔暖棕灰/帥哥冷黑,同髮補償 */ /* v6.36 大叔髮去紅棕帽(1.14紅乘算主因) */ /* v6.35 髮色已重寫進GLB像素(mean175灰->64深棕),材質色只做角色分化:大叔暖棕微灰油垢/帥哥冷黑棕,同髮差距縮小誠實未根治;alphaTest.30->.18配合alpha曲線髮緣少鋸齒 */ mat.onBeforeCompile=function(sh){ sh.fragmentShader=sh.fragmentShader.replace('#include <alphatest_fragment>','float _hs=fract(sin(dot(floor(vUv*vec2(1500.0,170.0)) /* v6.37 髮絲柱更細長:鋸齒塊->髮絲束 */ /* v6.36 hash細化:粗塊鋸齒->細髮絲 */,vec2(12.9898,78.233)))*43758.5453); diffuseColor.a*=0.80+0.40*_hs; /* v6.37 髮絲間隙拉開 */ /* v6.36 抖動幅度收,覆蓋羽化為主 */\n#include <alphatest_fragment>'); }; } /* v6.33 UV空間髮絲束打散(舊gl_FragCoord螢幕hash隨鏡頭閃爍鋸齒),髮絲柱狀漸隱 */ /* v6.32 髮際隨機抖動羽化:alphaTest.50硬鋸齒->.34+逐像素抖動,邊緣髮絲漸隱非帽緣 */ /* v6.31 髮際:alphaTest.42->.50+env1->.06去灰白sheen(開場灰髮根因)+rough1 */
+          if(mat.name.indexOf('MH_Hair')===0){ mat.alphaTest=.06 /* v6.39 髮alphaTest再降羽化帽緣 */; mat.alphaToCoverage=true; mat.transparent=false; /* v6.36 alphaToCoverage:髮緣MSAA覆蓋羽化治鋸齒帽緣(alphaTest硬切主因) */ mat.side=THREE.DoubleSide; mat.roughness=1; mat.envMapIntensity=.04; if(_variant==='uncle')mat.color.setRGB(1.06,.96,.86); else mat.color.setRGB(.54,.62,.88); /* v6.39 髮色差異續拉(大叔去紅/帥哥更冷黑) */ /* v6.38 髮色差異加大:大叔暖棕灰/帥哥冷黑,同髮補償 */ /* v6.36 大叔髮去紅棕帽(1.14紅乘算主因) */ /* v6.35 髮色已重寫進GLB像素(mean175灰->64深棕),材質色只做角色分化:大叔暖棕微灰油垢/帥哥冷黑棕,同髮差距縮小誠實未根治;alphaTest.30->.18配合alpha曲線髮緣少鋸齒 */ mat.onBeforeCompile=function(sh){ sh.fragmentShader=sh.fragmentShader.replace('#include <alphatest_fragment>','float _hs=fract(sin(dot(floor(vUv*vec2(1500.0,170.0)) /* v6.37 髮絲柱更細長:鋸齒塊->髮絲束 */ /* v6.36 hash細化:粗塊鋸齒->細髮絲 */,vec2(12.9898,78.233)))*43758.5453); diffuseColor.a*=0.66+0.58*_hs; /* v6.39 髮絲覆蓋變異拉寬,髮際漸隱非整齊帽緣 */ /* v6.37 髮絲間隙拉開 */ /* v6.36 抖動幅度收,覆蓋羽化為主 */\n#include <alphatest_fragment>'); }; } /* v6.33 UV空間髮絲束打散(舊gl_FragCoord螢幕hash隨鏡頭閃爍鋸齒),髮絲柱狀漸隱 */ /* v6.32 髮際隨機抖動羽化:alphaTest.50硬鋸齒->.34+逐像素抖動,邊緣髮絲漸隱非帽緣 */ /* v6.31 髮際:alphaTest.42->.50+env1->.06去灰白sheen(開場灰髮根因)+rough1 */
           if(mat.name==='MH_Eyebrow'){ mat.alphaTest=.06; mat.alphaToCoverage=true; mat.roughness=1; mat.envMapIntensity=.04; if(_variant==='uncle')mat.color.setRGB(1.05,.92,.80); else mat.color.setRGB(.82,.86,.98); } /* v6.36 眉alphaToCoverage+眉絲alpha條紋(GLB)+角色眉色分化,治實心眉塊 */ /* v6.35 眉像素定深棕(mean44,31,22)+factor改白不再雙乘純黑塊,alphaTest降露眉絲 */
           if(mat.name==='MH_Eyelash'){ mat.alphaTest=.06; mat.alphaToCoverage=true; /* v6.36 睫覆蓋羽化 */ mat.roughness=1; mat.envMapIntensity=.04; mat.color.setRGB(1,1,1); } /* v6.35 睫像素深棕(mean41,29,22)不再灰白乘黑尖刺 */
           return mat;
@@ -9649,10 +9569,7 @@ function buildNose3D(){
       head.traverse(function(o){ if(!o.isMesh)return; var nm2=o.name||'';
         var pa=o.geometry.attributes.position; if(!pa)return;
         if(o.userData.isSkin){ for(var i=0;i<pa.count;i++){ var x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);
-          var jaw=Math.max(0,Math.min(1,(1.60-y)/.09)); /* 下顎區權重 */
-          if(_variant==='uncle'){ x*=1+.13*jaw; /* v6.37 大叔下顎更寬垂與帥哥差異化 */ y-=.006*jaw*jaw; } else { x*=1-.09*jaw; /* v6.37 帥哥下顎更收 */ y+=.003*jaw; }
-          var cheek=Math.exp(-Math.pow((y-1.615)/.028,2));
-          x*=1+(_variant==='uncle'?.06:-.045)*cheek; /* v6.37 臉頰差異化加大(同臉補償,鼻區不動) */
+          /* v6.40 下顎/臉頰/顴骨/眉骨/鼻寬/髮際差異已烘焙進head-uncle/handsome.glb,不再即時微調雙重變形 */
           if(y>1.565&&y<1.595&&Math.abs(x)>.008&&Math.abs(x)<.028&&z>.055){ z-=.0045; y+=.0018; } /* 鼻孔凸起壓平上提 */
           if(y<1.505){ var nf=Math.min(1,(1.505-y)/.035); x*=1-.16*nf; z=z*(1-.10*nf)-.004*nf; y-=.028*nf*nf; } /* 頸截斷:收窄下拉漸隱於檯面下 */
           pa.setXYZ(i,x,y,z); } pa.needsUpdate=true; o.geometry.computeVertexNormals(); }
@@ -9733,7 +9650,7 @@ function buildNose3D(){
       var _finish=function(){ if(!plugs.length)makePlugs();
         showToast(CH.icon+' '+CH.name+'：先♨️熱敷，手指在下方、工具在上方逐根擠！共 '+total+' 根'); };
       if((CH.id==='uncle'||CH.id==='handsome')&&window.fetch){
-        fetch('roots-combined.json').then(function(r){return r.json();}).then(function(j){
+        fetch('roots-mpfb.json') /* v6.40 根同變形場轉換,鼻面對位保留 */.then(function(r){return r.json();}).then(function(j){
           var arr=j[CH.id]||[];
           if(arr.length===total){ exactRoots=arr.map(function(a){
             var wp=new THREE.Vector3(a[0]*12,a[1]*12-19.43,a[2]*12+.83);
@@ -9901,15 +9818,15 @@ function buildNose3D(){
     return t; })();
   window.__toolMat={metalContrast:_metalTex._contrast,plasticContrast:_plasticTex._contrast,metalness:.35,roughness:.38};
   function _castShadow(mesh,parent){ var sh=new THREE.Mesh(mesh.geometry,
-      new THREE.MeshBasicMaterial({color:0x1a0e08,transparent:true,opacity:.17,depthWrite:false}));
-    sh.position.copy(mesh.position).add(new THREE.Vector3(-.035,-.055,-.07));
+      new THREE.MeshBasicMaterial({color:0x1a0e08,transparent:true,opacity:.23 /* v6.39 工具接觸影加深,壓臉非浮貼 */,depthWrite:false}));
+    sh.position.copy(mesh.position).add(new THREE.Vector3(-.045,-.070,-.07)); /* v6.39 影偏移左下對齊主光右上 */
     sh.rotation.copy(mesh.rotation); sh.scale.copy(mesh.scale); sh.renderOrder=2; parent.add(sh); return sh; }
   /* v6.05 工具自身接觸剪影影:偏移暗層貼皮膚側,工具像壓在臉上非浮貼平面圖;每工具+1~2 draw僅顯示時 */
   toolGroup=new THREE.Group(); toolGroup.visible=false; scene.add(toolGroup);
-  var metal=new THREE.MeshStandardMaterial({map:_metalTex,bumpMap:_metalTex,bumpScale:.45,roughnessMap:_metalTex,roughness:.31,metalness:.75,envMap:_envTex,envMapIntensity:1.27 /* v6.38 工具鋼感 */ /* v6.37 工具鋼感 */}); /* v6.27 env1.06->1.10 */ /* v6.25 env.98->1.02 */ /* v6.24 env.94->.98 */ /* v6.23 env.90->.94 */ /* v6.22 env.86->.90 */ /* v6.21 env反射.82->.86 */ /* v6.20 env反射.78->.82 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.10 envMap真反射,metalness回升.55 */
+  var metal=new THREE.MeshStandardMaterial({map:_metalTex,bumpMap:_metalTex,bumpScale:.18 /* v6.39 金屬bump.45噪點sparkle降,拉絲可讀 */,roughnessMap:_metalTex,roughness:.34,metalness:.75,envMap:_envTex,envMapIntensity:1.18 /* v6.39 env收白爆 */ /* v6.38 工具鋼感 */ /* v6.37 工具鋼感 */}); /* v6.27 env1.06->1.10 */ /* v6.25 env.98->1.02 */ /* v6.24 env.94->.98 */ /* v6.23 env.90->.94 */ /* v6.22 env.86->.90 */ /* v6.21 env反射.82->.86 */ /* v6.20 env反射.78->.82 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.10 envMap真反射,metalness回升.55 */
   var bladeEdgeMat2=new THREE.MeshStandardMaterial({color:0xd9b77e,roughness:.28,metalness:.75,envMap:_envTex,envMapIntensity:.7}); /* v6.10 金邊env反射 */ /* v6.06 工具金箍/刃口共用(原bladeEdgeMat在刮板段) */ /* v6.05 烘焙受光漸層+降metalness:無envMap高metal發黑成印章 */ /* v5.90 工具實體拉絲鋼 */
   var loopG=new THREE.Group();
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(.155,.0165,12,40) /* v6.07 環管徑.021->.0165細鋼環 */, /* v6.06 環管徑.03->.021:真粉刺棒細鋼環非棒棒糖粗圈 */new THREE.MeshStandardMaterial({map:_metalTex,roughness:.32,metalness:.55,envMap:_envTex,envMapIntensity:1.24 /* v6.37 環鋼光 */ /* v6.27 環env1.12->1.16 */})); loopG.add(ring); /* v6.22 環env.92->.96 */ /* v6.21 環env反射.88->.92 */ /* v6.20 環env反射.84->.88 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.10 粉刺棒環env反射 */ /* v6.06 環影移除守drawPeak<=85(柄影保留) */
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.155,.0165,12,40) /* v6.07 環管徑.021->.0165細鋼環 */, /* v6.06 環管徑.03->.021:真粉刺棒細鋼環非棒棒糖粗圈 */new THREE.MeshStandardMaterial({map:_metalTex,roughness:.34,metalness:.55,envMap:_envTex,envMapIntensity:1.16 /* v6.39 環env收 */ /* v6.37 環鋼光 */ /* v6.27 環env1.12->1.16 */})); loopG.add(ring); /* v6.22 環env.92->.96 */ /* v6.21 環env反射.88->.92 */ /* v6.20 環env反射.84->.88 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.10 粉刺棒環env反射 */ /* v6.06 環影移除守drawPeak<=85(柄影保留) */
   var contact=new THREE.Mesh(new THREE.RingGeometry(.143,.151,40),new THREE.MeshBasicMaterial({color:0xff7453,transparent:true,opacity:.30, /* v6.07 判定圈再細淡不搶眼 */ /* v6.06 判定圈細淡:不再橘色甜甜圈蓋環 */side:THREE.DoubleSide,depthWrite:false})); contact.position.z=.012; loopG.add(contact); /* 接觸圈=判定中心,對齊觸點 */
   var handle=new THREE.Mesh(new THREE.CylinderGeometry(.027,.036,.78,14) /* v6.07 粉刺棒柄收細 */,metal);
   handle.position.set(.25,.27,0); handle.rotation.z=-.65; _castShadow(handle,loopG); loopG.add(handle);
@@ -9936,7 +9853,7 @@ function buildNose3D(){
     var vv=0;for(var q2=0;q2<128*128;q2++){var ll=.299*id[q2*4]+.587*id[q2*4+1]+.114*id[q2*4+2];vv+=(ll-mn)*(ll-mn);}
     window.__gripTex={contrast:+Math.sqrt(vv/(128*128)).toFixed(1),meanLum:+mn.toFixed(1),grooveN:7}; /* v6.09 鑷握量測(查無撞名) */
     return t; })();
-  var tweeMat=new THREE.MeshPhysicalMaterial({map:_gripTex,bumpMap:_gripTex,bumpScale:.6,roughnessMap:_gripTex,roughness:.42,metalness:.62,envMap:_envTex,envMapIntensity:1.10,clearcoat:.35 /* v6.37 鑷握 */ /* v6.27 鑷握env.98->1.02 */ /* v6.25 鑷握env.90->.94 */ /* v6.24 鑷握env.86->.90 */ /* v6.23 鑷握env.82->.86 */ /* v6.22 鑷握env.78->.82 */ /* v6.21 鑷握env反射.74->.78 */ /* v6.20 鑷握env反射.70->.74 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */,clearcoatRoughness:.3}); /* v6.10 鑷握env反射 */ /* v6.09 鑷握專屬貼圖+薄clearcoat */
+  var tweeMat=new THREE.MeshPhysicalMaterial({map:_gripTex,bumpMap:_gripTex,bumpScale:.25 /* v6.39 鑷握bump降噪 */,roughnessMap:_gripTex,roughness:.42,metalness:.62,envMap:_envTex,envMapIntensity:1.04,clearcoat:.30 /* v6.39 鑷握env/cc收 */ /* v6.37 鑷握 */ /* v6.27 鑷握env.98->1.02 */ /* v6.25 鑷握env.90->.94 */ /* v6.24 鑷握env.86->.90 */ /* v6.23 鑷握env.82->.86 */ /* v6.22 鑷握env.78->.82 */ /* v6.21 鑷握env反射.74->.78 */ /* v6.20 鑷握env反射.70->.74 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */,clearcoatRoughness:.3}); /* v6.10 鑷握env反射 */ /* v6.09 鑷握專屬貼圖+薄clearcoat */
   [-1,1].forEach(function(s){ /* v6.06 鑷子實體結構:扁寬握持段+收分尖端段+頂部連橋,非兩條垂直細線 */
     var _armShape=new THREE.Shape(); _armShape.moveTo(-.035,-.18); _armShape.lineTo(.035,-.18); _armShape.lineTo(.026,.16); _armShape.quadraticCurveTo(.024,.185,0,.185); _armShape.quadraticCurveTo(-.024,.185,-.026,.16); _armShape.closePath();
     var gripT=new THREE.Mesh(new THREE.ExtrudeGeometry(_armShape,{depth:.027,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2,steps:1}) /* v6.29 自建高模:鑷臂錐形擠出+倒角,非方盒 */,tweeMat); gripT.position.z=-.0135;
@@ -9983,7 +9900,7 @@ function buildNose3D(){
     return t; })();
   var _bladeShape=new THREE.Shape(); _bladeShape.moveTo(-.24,-.054); _bladeShape.lineTo(.24,-.054); _bladeShape.quadraticCurveTo(.255,-.02,.24,.03); _bladeShape.quadraticCurveTo(.20,.058,.10,.058); _bladeShape.lineTo(-.16,.058); _bladeShape.quadraticCurveTo(-.24,.05,-.24,-.054);
   var blade=new THREE.Mesh(new THREE.ExtrudeGeometry(_bladeShape,{depth:.013,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2,steps:1}) /* v6.29 自建高模:刮板圓角刃形擠出+倒角 */, 
-    new THREE.MeshPhysicalMaterial({map:_bladeTex,bumpMap:_bladeTex,bumpScale:.22,roughnessMap:_bladeTex /* v6.36 刃面bump收,拉絲非噪點 */,roughness:.22,metalness:.75,envMap:_envTex,envMapIntensity:1.36 /* v6.38 刃面 */ /* v6.37 刃面 */,clearcoat:.65 /* v6.35 刃面金屬感升 */ /* v6.27 刮板env1.08->1.12 */ /* v6.25 刮板env1.00->1.04 */ /* v6.24 刮板env.96->1.00 */ /* v6.23 刮板env.92->.96 */ /* v6.22 刮板env.88->.92 */ /* v6.21 刮板env反射.84->.88 */ /* v6.20 刮板env反射.80->.84 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */,clearcoatRoughness:.25})); /* v6.10 刮板刃面env反射 */
+    new THREE.MeshPhysicalMaterial({map:_bladeTex,bumpMap:_bladeTex,bumpScale:.12 /* v6.39 刃面bump降噪 */,roughnessMap:_bladeTex /* v6.36 刃面bump收,拉絲非噪點 */,roughness:.25,metalness:.75,envMap:_envTex,envMapIntensity:1.26 /* v6.39 刃env收白爆 */ /* v6.38 刃面 */ /* v6.37 刃面 */,clearcoat:.65 /* v6.35 刃面金屬感升 */ /* v6.27 刮板env1.08->1.12 */ /* v6.25 刮板env1.00->1.04 */ /* v6.24 刮板env.96->1.00 */ /* v6.23 刮板env.92->.96 */ /* v6.22 刮板env.88->.92 */ /* v6.21 刮板env反射.84->.88 */ /* v6.20 刮板env反射.80->.84 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */,clearcoatRoughness:.25})); /* v6.10 刮板刃面env反射 */
   blade.rotation.x=.50; blade.rotation.y=.62; /* v6.08 yaw再加大露側剖面+刃口反光,偏移不遮擠出不變 */ scrG.add(blade); _castShadow(blade,scrG);
   var bladeEdgeMat=new THREE.MeshStandardMaterial({color:0xd9b77e,roughness:.32,metalness:.85}); /* v5.84 刃口專屬材質:順刃亮金/逆刃泛紅,不共用托盤金邊 */
   var bladeEdge=new THREE.Mesh(new THREE.BoxGeometry(.48,.013,.016) /* v6.07 刃口薄金線 */,bladeEdgeMat); bladeEdge.position.set(-.05,-.06,.02); bladeEdge.rotation.x=.50; bladeEdge.rotation.y=.62; /* v6.06 刃口薄金線貼刃面下緣 */ scrG.add(bladeEdge);
@@ -10063,7 +9980,7 @@ function buildNose3D(){
   /* 羽化撕邊alpha梯度+織紋對比量測(比照wipeEdge/wipeTex) */
   var _patchTex=new THREE.CanvasTexture(_pc); _patchTex.encoding=THREE.sRGBEncoding; /* v6.04f 根因:canvas貼圖預設Linear被sRGB輸出gamma提亮成淺米團,壓深canvas治標;設sRGB後渲染色=烘焙色 */
   var patch=new THREE.Mesh(new THREE.RingGeometry(.001,.3,36,9),
-    new THREE.MeshBasicMaterial({map:_patchTex,transparent:true,opacity:.84,color:0xc99a7c /* v6.37 貼片更透更膚深,撕下非白團 */ /* v6.36 正面更透粉膚,撕下非實心團 */,side:THREE.FrontSide /* v6.35 半透粉膚:opacity.97->.92+色粉深,撕下非皺紙 */ /* v6.14 材質色粉化去tan */ /* v6.12 材質色再壓深 */ /* v6.11 材質色壓深去淡粉 */ /* v6.10 正面只渲正面,背面走膠面貼圖非鏡像淡粉圓盤 */,depthWrite:false}) /* v6.05 材質色少乘暗,透膚靠中心alpha.64 */ /* v6.04e */);
+    new THREE.MeshBasicMaterial({map:_patchTex,transparent:true,opacity:.80,color:0xbd8f6e /* v6.39 貼片正面再透再膚深,撕下非白團 */ /* v6.37 貼片更透更膚深,撕下非白團 */ /* v6.36 正面更透粉膚,撕下非實心團 */,side:THREE.FrontSide /* v6.35 半透粉膚:opacity.97->.92+色粉深,撕下非皺紙 */ /* v6.14 材質色粉化去tan */ /* v6.12 材質色再壓深 */ /* v6.11 材質色壓深去淡粉 */ /* v6.10 正面只渲正面,背面走膠面貼圖非鏡像淡粉圓盤 */,depthWrite:false}) /* v6.05 材質色少乘暗,透膚靠中心alpha.64 */ /* v6.04e */);
   /* v6.03 Basic+烘焙受光:織紋/壓印不被光照洗成白團;環格加密撕邊羽化更順 */
   /* v5.87 粉刺貼不規則撕邊:外環半徑依角度三頻噪聲起伏(內圈不動、越外越明顯),
      像手撕/模切不齊的貼片,不再正圓塑膠片;patchRing同函數變形邊緣對齊 */
@@ -10139,7 +10056,7 @@ function buildNose3D(){
       meanRGB:[+(mr/ln).toFixed(1),+(mg/ln).toFixed(1),+(mb/ln).toFixed(1)],pitN:pitN,
       centerLum:+(cl/Math.max(1,cn)).toFixed(1),edgeLum:+(el/Math.max(1,en)).toFixed(1)};
     var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t; })();
-  var patchThick=new THREE.Mesh(patch.geometry,new THREE.MeshBasicMaterial({map:_backTex,transparent:true,opacity:.94,side:THREE.BackSide,depthWrite:false})); /* v6.35 膠面半透 */ /* v6.10 膠面背面 */
+  var patchThick=new THREE.Mesh(patch.geometry,new THREE.MeshBasicMaterial({map:_backTex,transparent:true,opacity:.90 /* v6.39 膠面背面透度降 */,side:THREE.BackSide,depthWrite:false})); /* v6.35 膠面半透 */ /* v6.10 膠面背面 */
   patchThick.position.set(0,0,-.002);patchThick.scale.setScalar(1.0); /* v6.05 厚度層再薄:邊厚是花椰菜團主因之一 */ /* v6.04 厚度層變薄:監督截圖邊緣太厚 */patchThick.renderOrder=5.5; /* v6.10 膠面在纖維上、正面下 */
   var patchShadow=new THREE.Mesh(patch.geometry,new THREE.MeshBasicMaterial({map:_patchTex,transparent:true,opacity:.50,color:0x2a1a12,side:THREE.DoubleSide,depthWrite:false}));
   patchShadow.material.opacity=.20; /* v6.08 接觸影再淡 */patchShadow.position.set(.008,-.012,-.016);patchShadow.scale.setScalar(1.025); /* v6.05 接觸影收斂貼皮 */ /* v6.04 接觸影收斂貼皮 */patchShadow.renderOrder=3;
@@ -10213,9 +10130,9 @@ function buildNose3D(){
     new THREE.MeshBasicMaterial({transparent:true,opacity:.95,depthWrite:false}),_fiberN*3); /* v6.11 +根部黏液珠段同draw */
   strandTubes.frustumCulled=false;strandTubes.visible=false;strandTubes.renderOrder=5;stripG.add(strandTubes);
   _fiberSeeds.forEach(function(sd,i){ var sh=sd.shade;
-    strandTubes.setColorAt(i*3,_col.setRGB(.58*sh,.36*sh,.15*sh)); /* v6.35 絲色深琥珀去奶白條 */
-    strandTubes.setColorAt(i*3+1,_col.setRGB(.70*sh,.46*sh,.21*sh)); /* v6.35 */ /* v6.14 絲身受光段提亮,粗管有明暗非暗線 */
-    strandTubes.setColorAt(i*3+2,_col.setRGB(.46*sh,.27*sh,.11*sh)); /* v6.35 根珠深 */ }); /* v6.12 根珠更深琥珀對比 */ /* v6.11 根珠深琥珀 */
+    strandTubes.setColorAt(i*3,_col.setRGB(.49*sh,.31*sh,.13*sh)); /* v6.39 絲色再深去奶白 */ /* v6.35 絲色深琥珀去奶白條 */
+    strandTubes.setColorAt(i*3+1,_col.setRGB(.60*sh,.40*sh,.18*sh)); /* v6.39 */ /* v6.35 */ /* v6.14 絲身受光段提亮,粗管有明暗非暗線 */
+    strandTubes.setColorAt(i*3+2,_col.setRGB(.39*sh,.23*sh,.09*sh)); /* v6.39 */ /* v6.35 根珠深 */ }); /* v6.12 根珠更深琥珀對比 */ /* v6.11 根珠深琥珀 */
   if(strandTubes.instanceColor)strandTubes.instanceColor.needsUpdate=true;
   var strandTubeN=0,strandTubeR=.0140 /* v6.35 管徑.0132->.0140 */ /* v6.33 管徑.0124->.0132,390px主絲再粗 */ /* v6.32 管徑.0116->.0124 */ /* v6.31 管徑.0108->.0116,390px主絲可辨 */ /* v6.27 管徑.0104->.0108 */ /* v6.25 管徑.0096->.0100 */ /* v6.24 管徑.0092->.0096 */ /* v6.23 管徑.0088->.0092 */ /* v6.22 管徑.0084->.0088 */ /* v6.21 管徑.0080->.0084 */ /* v6.20 管徑.0076->.0080 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.15 管徑.0056->.0060 */ /* v6.14 管徑.0044->.0056 */,strandTubeRCV=0,strandBeadN=0,strandSagCV=0; /* v6.11 管徑.0032->.0044+變異/根珠量測(查無撞名) */
   (function(){ function _cv(a){var m=a.reduce(function(x,y){return x+y},0)/a.length;return +(Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m)},0)/a.length)/m).toFixed(3);}
@@ -10245,13 +10162,13 @@ function buildNose3D(){
     _lastPeel=peel;
     (function(){ var _cStep2=stripPeelVel>.7?.012:.02,_emit=0;
       while(_crackleAcc>=_cStep2&&_emit<10){ _crackleAcc-=_cStep2; _emit++;
-        var _slow2=stripPeelVel<.35,_cp2=_slow2?Math.round(380+stripPeelVel/.35*180 /* v6.38 慢撕crackle再低沉黏膠 */+Math.random()*120) /* v6.37 慢撕裂聲更低沉黏膠 */ /* v6.36 慢撕裂聲再低沉膠感 */ /* v6.35 慢撕裂聲低沉膠感 */
-          :Math.round(2950+Math.min(1,(stripPeelVel-.35)/.85)*1800+Math.random()*500);
+        var _slow2=stripPeelVel<.35,_cp2=_slow2?Math.round(340+stripPeelVel/.35*160 /* v6.39 慢撕crackle再低沉黏膠 */ /* v6.38 慢撕crackle再低沉黏膠 */+Math.random()*120) /* v6.37 慢撕裂聲更低沉黏膠 */ /* v6.36 慢撕裂聲再低沉膠感 */ /* v6.35 慢撕裂聲低沉膠感 */
+          :Math.round(2750+Math.min(1,(stripPeelVel-.35)/.85)*1650+Math.random()*450); /* v6.39 快撕crackle降尖 */
         tearCrackleN++; if(_slow2){tearCrackleSlowN++;_crackleSlowPitchSum+=_cp2;}else{tearCrackleFastN++;_crackleFastPitchSum+=_cp2;}
         if(!tearCracklePitchMin||_cp2<tearCracklePitchMin)tearCracklePitchMin=_cp2;
         if(_cp2>tearCracklePitchMax)tearCracklePitchMax=_cp2;
         if(typeof noiseBurst==='function')noiseBurst(_slow2?.026:.014,_cp2,_slow2?.024:.05); }
-      if((_emit>=2||(_emit&&stripPeelVel>.09))&&typeof vib==='function') /* v6.33 張力震以撕距批次為準:單次peel推進>=.04(_emit>=2)=膠層張力釋放,慢機事件時間戳也被主執行緒污染velMax僅.025,vel門檻單獨永遠不觸發;真機慢撕每幀_emit<=1不震、快撕批次大震 */{ var _pv2=stripPeelVel>.7?[12,36,12]:[4,18,4]; /* v6.38 peel張力震再分化 */ /* v6.37 慢撕雙段微震膠層黏著感/快撕強雙震 */ /* v6.36 快撕雙震/慢撕單震節奏分化,真機未驗 */ /* v6.35 張力震amp升,真機未驗誠實註 */
+      if((_emit>=2||(_emit&&stripPeelVel>.09))&&typeof vib==='function') /* v6.33 張力震以撕距批次為準:單次peel推進>=.04(_emit>=2)=膠層張力釋放,慢機事件時間戳也被主執行緒污染velMax僅.025,vel門檻單獨永遠不觸發;真機慢撕每幀_emit<=1不震、快撕批次大震 */{ var _pv2=stripPeelVel>.7?[12,36,12]:(stripPeelVel>.35?[8,24,8]:[4,18,4]); /* v6.39 peel震三段分化(慢/中/快) */ /* v6.38 peel張力震再分化 */ /* v6.37 慢撕雙段微震膠層黏著感/快撕強雙震 */ /* v6.36 快撕雙震/慢撕單震節奏分化,真機未驗 */ /* v6.35 張力震amp升,真機未驗誠實註 */
         vib(_pv2); peelTensionVibN++; if(_pv2>peelTensionVibMax)peelTensionVibMax=_pv2; }
       if(_crackleAcc>.08)_crackleAcc=.08; })(); /* v6.33 子步進發射,慢機大跳不漏觸感/裂聲 */
     var _spdN=Math.max(0,Math.min(1,stripPeelVel/1.2));
@@ -10588,7 +10505,7 @@ function buildNose3D(){
     var ov=document.createElement('div'); ov.id='noseChars';
     ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(18,12,10,.96);color:#FFF7EC;padding:56px 18px 18px;overflow:auto';
     var html='<div style="font-weight:900;font-size:17px;margin-bottom:4px">🧑 選客人</div>'
-      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・擠越多解鎖越多客人，每位臉型/油光/粉刺硬度都不同</div>';
+      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・兩位客人：油垢大叔與清爽帥哥，臉型/油光/粉刺硬度完全相反</div>';
     NOSE_CHARS.forEach(function(c){ var un=life>=c.unlock, cur=c.id===CH.id;
       html+='<div style="display:flex;gap:10px;align-items:center;background:rgba(255,247,236,'+(cur?'.14':'.06')+');border:1px solid rgba(217,183,126,'+(cur?'.9':'.35')+');border-radius:16px;padding:12px;margin-bottom:10px">'
         +'<div style="font-size:30px">'+c.icon+'</div><div style="flex:1"><div style="font-weight:900">'+c.name+(cur?'（使用中）':'')+'</div>'
@@ -10659,7 +10576,7 @@ function buildNose3D(){
      pileData 是唯一真相,pileGroup/tubePile 只剩定位+微震脈衝容器。 */
   var pileData={tray:[],tube:[]};
   var pileInst={tray:[],tube:[]};
-  var _pileMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.50,clearcoat:.36,clearcoatRoughness:.42,emissive:0x54320e,emissiveIntensity:.32 /* v6.38 堆積emissive.85->.32去奶白托底 */ /* v5.93 濾杯暖托底再加強,陰影不偏綠 */}); /* v5.92 堆積霧面+暖托底,濾杯裡不再像綠枝 */ /* v5.91 堆積霧面奶油+截圖修正保色不橄欖 */ /* v5.83 clearcoat 提高讓捲環/條段高光帶可辨形態,漫反射底不退步 */ /* v5.82 粗糙度提高讓漫反射吃光(舊rough.2/clearcoat.95只有鏡面點、團塊面全黑)+微暖自發光托底,帳目/件數不變 */
+  var _pileMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.62 /* v6.39 堆積cc.36鏡面白點減 */,clearcoat:.18,clearcoatRoughness:.5,emissive:0x54320e,emissiveIntensity:.22 /* v6.39 emissive再降去淡黃團 */ /* v6.38 堆積emissive.85->.32去奶白托底 */ /* v5.93 濾杯暖托底再加強,陰影不偏綠 */}); /* v5.92 堆積霧面+暖托底,濾杯裡不再像綠枝 */ /* v5.91 堆積霧面奶油+截圖修正保色不橄欖 */ /* v5.83 clearcoat 提高讓捲環/條段高光帶可辨形態,漫反射底不退步 */ /* v5.82 粗糙度提高讓漫反射吃光(舊rough.2/clearcoat.95只有鏡面點、團塊面全黑)+微暖自發光托底,帳目/件數不變 */
   [['tray',pileGroup,34],['tube',tubePile,40]].forEach(function(cfg){
     pileGeos.forEach(function(g){ var im=new THREE.InstancedMesh(g,_pileMat,cfg[2]);
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled=false; im.count=0;
@@ -11221,7 +11138,7 @@ function buildNose3D(){
       lastToolS=toolS?{x:toolS.x,y:toolS.y}:null;
       if(tool==='scraper'&&_scrapeDist>0){ scrapePathPx+=Math.round(_scrapeDist);
         _scrapeSndAcc+=_scrapeDist;
-        if(_scrapeSndAcc>26){ _scrapeSndAcc=0; scrapeSndN++; if(typeof noiseBurst==='function')noiseBurst(.045,2400+Math.random()*700,.07); } } /* 刃口摩擦唰聲跟刮距走 */
+        if(_scrapeSndAcc>26){ _scrapeSndAcc=0; scrapeSndN++; if(typeof noiseBurst==='function')noiseBurst(.045,2200+Math.random()*600,.07); /* v6.39 刃摩擦聲降尖 */ } } /* 刃口摩擦唰聲跟刮距走 */
       if(tool==='scraper'){ var _sv2=Math.hypot(lastDir.x,lastDir.y);
         var _moving=performance.now()-lastMoveWall<900&&_sv2>.2; /* v6.32 慢機幀距>350ms方向被判靜止eff.55,放寬900ms同鑷子先例 */
         if(!_moving)scrapeEffNow=.55;
@@ -11261,7 +11178,7 @@ function buildNose3D(){
           if(_wMove>1){ if(wipeEffNow>.5)wipeStats.scrubPx+=Math.round(_wMove); else wipeStats.pushPx+=Math.round(_wMove); }
           else wipeStats.soakN++;
           if(_wMove>1){ _wipeSndAcc+=_wMove;
-            if(_wipeSndAcc>34){ _wipeSndAcc=0; wipeSndN++; if(typeof noiseBurst==='function')noiseBurst(.05,1500+Math.random()*500,.06); } } /* v6.32 紙巾摩擦聲跟擦距走 */
+            if(_wipeSndAcc>34){ _wipeSndAcc=0; wipeSndN++; if(typeof noiseBurst==='function')noiseBurst(.05,1350+Math.random()*450,.06); /* v6.39 紙巾摩擦聲更悶 */ } } /* v6.32 紙巾摩擦聲跟擦距走 */
           var _wv=new THREE.Vector3(),_wr2=cv.getBoundingClientRect(),_wPrevS=lastWipeW;
           plugs.forEach(function(p){
             if(!p.residue)return;
