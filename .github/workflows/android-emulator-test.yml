@@ -118,6 +118,15 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew assembleRelease --stacktrace
           ls -lh app/build/outputs/apk/release/
 
+      # 供 Firebase Test Lab 真機 Robo 測試下載（signed release APK，同 1.6 版號/簽名）
+      - name: Upload release APK (for Firebase Test Lab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: shuya-release-apk
+          path: capacitor/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
