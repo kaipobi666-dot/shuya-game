@@ -74,7 +74,10 @@ if (voiceCount < 120) fail('voices/ 語音檔不足 120：' + voiceCount);
 const threeSrc = path.join(path.dirname(srcIndex), 'three.min.js');
 if (!fs.existsSync(threeSrc)) fail('找不到 three.min.js：' + threeSrc);
 fs.copyFileSync(threeSrc, path.join(wwwDir, 'three.min.js'));
-['GLTFLoader.js','head-cc0.glb','head-combined.glb','roots-combined.json','skin-face-diffuse.jpg','skin-face-normal.jpg','skin-face-rough.jpg','skin-uncle-diffuse.jpg','skin-uncle-normal.jpg','skin-uncle-rough.jpg','skin-handsome-diffuse.jpg','skin-handsome-normal.jpg','skin-handsome-rough.jpg','skin-mouth.jpg','face.jpg','face-blink.jpg','face-pain.jpg','face2.jpg','face2-blink.jpg','face2-pain.jpg','ear-canal.jpg','teeth.jpg','nails-long.jpg','paste-tube.jpg','soap.jpg','cry1.mp3','cry2.mp3','cry3.mp3','icon-180.png','icon-192.png','manifest.json'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(fs.existsSync(s2))fs.copyFileSync(s2,path.join(wwwDir,f));});
+// 必備資產缺一不可：缺了直接失敗並指名，避免靜默跳過產出缺資產的包
+// （2026-12-15 教訓：遠端 prepare-www 舊版未複製新雙頭，workflow Verify 的 ls 以 exit 2 失敗且看不出原因）
+['GLTFLoader.js','head-uncle.glb','head-handsome.glb','roots-mpfb.json','skin-uncle-diffuse.jpg','skin-handsome-diffuse.jpg'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(!fs.existsSync(s2))fail('必備資產缺失：'+f+'（repo 根目錄找不到，先上傳該檔再打包）');fs.copyFileSync(s2,path.join(wwwDir,f));});
+['head-cc0.glb','skin-face-diffuse.jpg','skin-face-normal.jpg','skin-face-rough.jpg','skin-uncle-normal.jpg','skin-uncle-rough.jpg','skin-handsome-normal.jpg','skin-handsome-rough.jpg','skin-mouth.jpg','face.jpg','face-blink.jpg','face-pain.jpg','face2.jpg','face2-blink.jpg','face2-pain.jpg','ear-canal.jpg','teeth.jpg','nails-long.jpg','paste-tube.jpg','soap.jpg','cry1.mp3','cry2.mp3','cry3.mp3','icon-180.png','icon-192.png','manifest.json'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(fs.existsSync(s2))fs.copyFileSync(s2,path.join(wwwDir,f));});
 ['props','sfx'].forEach(d=>{const s2=path.join(path.dirname(srcIndex),d);if(fs.existsSync(s2))fs.cpSync(s2,path.join(wwwDir,d),{recursive:true});});
 const out = fs.statSync(path.join(wwwDir, 'index.html'));
 console.log('[prepare-www] 完成：www/index.html ' + out.size + ' bytes（來源 ' + srcIndex + '）');
