@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+/* Android release 啟動閃退修復（2026-12-15，1.3/1.4 封測實機閃退）。
+   症狀：androidx.startup.StartupException -> WorkManagerInitializer ->
+         Failed to create an instance of androidx.work.impl.WorkDatabase (Room)
+   根因推論：Capacitor 範本 release minifyEnabled true + proguard-rules.pro 為空，
+   R8 把 Room 產生的 WorkDatabase_Impl 等反射載入類別裁掉/改名，啟動即崩；
+   debug 版不 minify 所以正常，iOS 無此問題。WorkManager 是 AdMob ads-mobile-sdk
+   等插件的傳遞依賴，本 App 未直接使用，但其 Initializer 在啟動時自動跑。
+   修法（雙保險）：
+   1) release minifyEnabled false（封測先求能開，體積略增可接受）
+   2) proguard-rules.pro 補 Room/WorkManager/Capacitor keep 規則，
+      日後若重新開啟 minify 也不會再裁掉。
+   冪等，可重複執行。用法：node scripts/patch-android-crashfix.js */
+const fs = require('fs');
+const path = require('path');
+const projectDir = path.resolve(__dirname, '..');
+const gradlePath = path.join(projectDir, 'android', 'app', 'build.gradle');
+const proguardPath = path.join(projectDir, 'android', 'app', 'proguard-rules.pro');
+function fail(m){console.error('[crashfix] 失敗：'+m);process.exit(1);}
+if(!fs.existsSync(gradlePath)) fail('找不到 '+gradlePath);
+let g=fs.readFileSync(gradlePath,'utf8');
+if(g.includes('minifyEnabled true')){g=g.replace(/minifyEnabled true/g,'minifyEnabled false');console.log('[crashfix] minifyEnabled -> false');}
+else console.log('[crashfix] minify 已非 true，不改');
+fs.writeFileSync(gradlePath,g,'utf8');
+const rules=[
+'',
+'# --- 2026-12-15 WorkManager/Room 啟動閃退修復 keep 規則 ---',
+'-keep class androidx.work.** { *; }',
+'-keep class androidx.room.** { *; }',
+'-keep class * extends androidx.room.RoomDatabase { *; }',
+'-keep class **_Impl { *; }',
+'-keep class com.getcapacitor.** { *; }',
+'-keepattributes Signature,InnerClasses,EnclosingMethod,RuntimeVisibleAnnotations,AnnotationDefault',
+'-dontwarn androidx.work.**',
+'-dontwarn androidx.room.**',
+''].join('\n');
+let p=fs.existsSync(proguardPath)?fs.readFileSync(proguardPath,'utf8'):'';
+if(!p.includes('WorkManager/Room 啟動閃退修復')){fs.appendFileSync(proguardPath,rules,'utf8');console.log('[crashfix] proguard keep 規則已補');}
+else console.log('[crashfix] proguard 規則已存在');
+console.log('[crashfix] 完成');

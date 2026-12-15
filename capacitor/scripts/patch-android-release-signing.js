@@ -37,11 +37,9 @@ const signingBlock = '    signingConfigs {\n'
 if (!g.includes('    buildTypes {')) fail('app/build.gradle 找不到 "    buildTypes {"，結構可能已變，停止。');
 g = g.replace('    buildTypes {', signingBlock + '    buildTypes {');
 
-if (!g.includes('            minifyEnabled true')) fail('app/build.gradle 找不到 release 的 "minifyEnabled true"，結構可能已變，停止。');
-g = g.replace(
-  '            minifyEnabled true',
-  '            signingConfig signingConfigs.release\n            minifyEnabled true'
-);
+const minifyLine = g.includes('            minifyEnabled true') ? '            minifyEnabled true' : '            minifyEnabled false';
+if (!g.includes(minifyLine)) fail('app/build.gradle 找不到 release 的 minifyEnabled，結構可能已變，停止。');
+g = g.replace(minifyLine, '            signingConfig signingConfigs.release\n' + minifyLine);
 
 fs.writeFileSync(gradlePath, g, 'utf8');
 console.log('[patch-signing] 已加入 release 簽名設定（讀取 KEYSTORE_FILE / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD）。');
