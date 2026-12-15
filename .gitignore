@@ -6,3 +6,15 @@ capacitor/ios/DerivedData/
 
 # Capacitor sync 產生的 symlink（dangling 時會讓 GitHub Pages artifact 打包失敗）
 capacitor/ios/App/CapApp-SPM/symlinks/
+
+# 簽名與密鑰：永不進 repo（keystore 只走 GitHub Actions secrets）
+*.keystore
+*.jks
+keystore-base64.txt
+keystore-info.json
+pw.txt
+alias.txt
+.env
+.env.*
+capacitor/android/app/build/
+capacitor/node_modules/
