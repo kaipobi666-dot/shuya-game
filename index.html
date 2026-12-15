@@ -2187,9 +2187,8 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
 
   <!-- Zones -->
   <nav class="zones" id="zones">
-    <button class="zone active" data-zone="spa">🧖 舒壓館<small>擠痘・切肥皂・清耳朵・更多</small></button>
-    <button class="zone" data-zone="bubble">🫧 捏泡泡<small>泡泡紙捏好捏滿</small></button>
-    <button class="zone" data-zone="toy">🧸 玩具<small>陀螺・史萊姆・按壓・更多</small></button>
+    <button class="zone active" data-zone="spa">🧖 舒壓館<small>擠痘・拔鬍子・清耳朵・更多</small></button>
+    <button class="zone" data-zone="toy">🧸 玩具<small>史萊姆・按壓・開關・更多</small></button>
   </nav>
 
   <!-- Mode + level -->
@@ -2243,7 +2242,7 @@ body.in-game .stats,body.in-game #leaderBtn,body.in-game .card-head,body.in-game
   </div>
 
   <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.33 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v6.34 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2577,7 +2576,7 @@ var perfectSpecimens={}, equippedTitle=''; /* v5.47 完美通關限定標本+稱
 /* v5.36 各玩法獨立關卡：每種美容玩法自己的 level/max/stars，互不同步。
    level/maxLevelReached/stars 是「目前玩法」的檢視，切換玩法時同步進出。
    工具解鎖看總進度（任一玩法最高關），不逼每種玩法重練解鎖。 */
-var SPA_GAMES=['pimple','nose3d','hair','tartar','soap','paste','ear','nail']; /* v5.57 +3D鼻頭粉刺 */
+var SPA_GAMES=['pimple','nose3d','hair','tartar','ear']; /* v5.57 +3D鼻頭粉刺 */
 var levelProgress={};
 SPA_GAMES.forEach(function(k){ levelProgress[k]={level:1,max:1,stars:{}}; });
 function progOf(key){ if(!levelProgress[key])levelProgress[key]={level:1,max:1,stars:{}}; return levelProgress[key]; }
@@ -2598,13 +2597,12 @@ var COIN_SHOP_ITEMS=[
   {id:'dailyPack',icon:'🎁',tag:'每日加購',name:'每日禮包',desc:'今日加購限定，每天限買 1 次：清屏炸彈 x1＋雙倍卡 30 分鐘，單買要 350，禮包只要 100。',price:100,kind:'daily'},
   {id:'monthCard',icon:'🗓️',tag:'療程卡・包套價',name:'舒壓療程卡（月卡）',desc:'包套邏輯：買下立即領 300 鑽石回本，之後每天領 50，30 天共領 1,800，包套價只要 800。',price:800,kind:'month',cashOnly:true},
   {id:'seasonPass',icon:'🎫',tag:'通行證・30天',name:'舒壓通行證',desc:'30 天賽季：每過 2 關升 1 級（共 10 級）。免費軌領金幣，付費軌加領鑽石/炸彈/雙倍卡，滿級共領 800 鑽石＋道具，買了玩越多領越多。',price:1500,kind:'pass',cashOnly:true},
-  {id:'starterBundle',icon:'🧧',tag:'新客體驗價',name:'新手大禮包',desc:'黃金工具特效＋彩虹泡泡紙＋清屏炸彈 x2＋雙倍卡，單買 1,300，組合只要 700。',price:700,kind:'bundle'},
+  {id:'starterBundle',icon:'🧧',tag:'新客體驗價',name:'新手大禮包',desc:'黃金工具特效＋清屏炸彈 x2＋雙倍卡，組合只要 700。',price:700,kind:'bundle'},
   {id:'bombPack',icon:'🧨',tag:'組合包',name:'清屏炸彈 x5',desc:'一次補滿 5 顆清屏炸彈，單買 750，組合包 600，挑戰救命不求人。',price:600,kind:'bomb5'},
   {id:'vipBadge',icon:'👑',tag:'💎鑽石限定',name:'👑 尊榮徽章',desc:'頂部鑽石旁掛上 👑 金徽章，排面拉滿。',price:1000,kind:'equip',cashOnly:true},
   {id:'goldenTools',icon:'✨',tag:'工具皮膚',name:'黃金工具特效',desc:'所有工具鍍金發光，操作時噴出閃光粒子，擠起來超有排面。',price:500,kind:'equip',group:'toolSkin'},
   {id:'diamondTools',icon:'💎',tag:'💎鑽石限定',name:'鑽石工具皮膚',desc:'工具變鑽石冰藍光澤，閃到眼睛睜不開，頂級玩家專屬。',price:900,kind:'equip',group:'toolSkin',cashOnly:true},
   {id:'candyTools',icon:'🍬',tag:'工具皮膚',name:'糖果工具皮膚',desc:'工具變粉紅糖果色，擠痘痘都變甜甜的，少女心大爆發。',price:350,kind:'equip',group:'toolSkin'},
-  {id:'rainbowBubbles',icon:'🌈',tag:'限定外觀',name:'彩虹泡泡紙',desc:'整張泡泡紙變彩虹色，每一顆都是不同顏色，捏起來更療癒。',price:300,kind:'equip'},
   {id:'neonStage',icon:'🪩',tag:'舞台背景',name:'霓虹舞台背景',desc:'舞台變夜店霓虹燈，青色與粉紅光暈包圍整張臉和場景。',price:600,kind:'equip',group:'stage'},
   {id:'sakuraStage',icon:'🌸',tag:'舞台背景',name:'櫻花舞台背景',desc:'舞台變粉紅櫻花季，整張臉都浪漫起來，截圖超好看。',price:450,kind:'equip',group:'stage'},
   {id:'oceanStage',icon:'🌊',tag:'舞台背景',name:'海洋舞台背景',desc:'舞台變清涼海底世界，藍光波紋包圍場景，夏天最消暑。',price:450,kind:'equip',group:'stage'},
@@ -2688,16 +2686,12 @@ var ACHIEVEMENTS=[
   {id:'a2',icon:'💥',name:'擠痘達人',desc:'累計擠爆 50 顆痘痘',check:function(){return stats.pops>=50}},
   {id:'a3',icon:'🔥',name:'連擊高手',desc:'達成 10 連擊',check:function(){return stats.comboMax>=10}},
   {id:'a4',icon:'🌋',name:'連擊傳說',desc:'達成 30 連擊',check:function(){return stats.comboMax>=30}},
-  {id:'a5',icon:'🫧',name:'泡泡殺手',desc:'捏破 200 顆泡泡',check:function(){return stats.bubbles>=200}},
   {id:'a6',icon:'🌱',name:'闖關新手',desc:'通過第 1 關',check:function(){return stats.levelsCleared>=1}},
   {id:'a7',icon:'🏔️',name:'闖關高手',desc:'通過第 10 關',check:function(){return stats.levelsCleared>=10}},
   {id:'a8',icon:'👑',name:'舒壓之王',desc:'任一玩法通過第 60 關',check:function(){return totalLevelProgress()>=60&&stats.levelsCleared>=60}},
   {id:'a9',icon:'🎁',name:'寶箱獵人',desc:'開啟每日寶箱',check:function(){return stats.chestOpened>=1}},
   {id:'a11',icon:'🧸',name:'玩具收藏家',desc:'新玩具累計玩 40 下（紓壓球／按鍵盤／開關盒／彩虹彈簧）',check:function(){return stats.squishes+stats.keyPresses+stats.switchFlips+stats.springPulls>=40}},
-  {id:'a12',icon:'🧼',name:'切皂高手',desc:'切開 20 片肥皂',check:function(){return stats.soaps>=20}},
-  {id:'a13',icon:'🪥',name:'牙膏大師',desc:'擠出 20 坨牙膏',check:function(){return stats.pastes>=20}},
   {id:'a14',icon:'👂',name:'清耳專家',desc:'清出 20 塊耳垢',check:function(){return stats.wax>=20}},
-  {id:'a15',icon:'💅',name:'美甲達人',desc:'修好 20 片指甲',check:function(){return stats.nails>=20}},
   {id:'a16',icon:'🎡',name:'幸運兒',desc:'轉動幸運轉盤 3 次',check:function(){return stats.wheelSpins>=3}},
   {id:'a17',icon:'🛠️',name:'工具收藏家',desc:'用金幣購買 1 件工具',check:function(){return stats.toolsBought>=1}},
   {id:'a18',icon:'🎬',name:'獎勵達人',desc:'看贊助訊息／獎勵廣告賺金幣 3 次',check:function(){return stats.adCoins>=3}},
@@ -2705,27 +2699,21 @@ var ACHIEVEMENTS=[
   {id:'a20',icon:'🎉',name:'活動玩家',desc:'領取一次限時活動獎勵',check:function(){return stats.eventClaims>=1}},
   {id:'a21',icon:'🧪',name:'完美初體驗',desc:'三星完美通關，取得第 1 件限定標本',check:function(){return perfectCount()>=1}},
   {id:'a22',icon:'🏅',name:'標本獵人',desc:'集滿 10 件完美限定標本',check:function(){return perfectCount()>=10}},
-  {id:'a23',icon:'🏆',name:'全標本制霸',desc:'集滿 42 件完美限定標本（7 玩法×6 章）',check:function(){return perfectCount()>=42}}
+  {id:'a23',icon:'🏆',name:'全標本制霸',desc:'集滿 24 件完美限定標本（4 玩法×6 章）',check:function(){return perfectCount()>=42}}
 ];
 var earnedAch={};
 var COMBO_TITLES=[[100,'👑 神之手指'],[75,'🌌 巔峰造極'],[50,'✨ 傳說之手'],[35,'🌋 連擊狂人'],[20,'🧘 舒壓大師'],[10,'🎯 擠痘高手'],[5,'🔥 漸入佳境'],[3,'👆 手感來了']];
 
 var ZONES={
-  spa:{games:['pimple','nose3d','hair','tartar','soap','paste','ear','nail']},
-  bubble:{games:['bubble']},
-  toy:{games:['spinner','slime','popit','squish','keys','switches','spring']}
+  spa:{games:['pimple','nose3d','hair','tartar','ear']},
+  toy:{games:['slime','popit','squish','keys','switches','spring']}
 };
 var GAMES={
   pimple:{gesture:'👆 長按擠痘・推粉刺',icon:'🫧',tab:'擠痘痘清粉刺',sub:'啵！整根拔起',title:'擠痘痘清粉刺',desc:'同一張臉痘痘粉刺一起清 — 長按慢慢擠爆痘痘、推擠把粉刺栓整根擠出來，工具共用。白頭越大顆分數越高，深色大粉刺要用鑷子以上的工具，關卡越後面還會出現黃金痘痘。',hint:'痘痘：慢慢施壓、適時放手休息，擠太久會紅腫扣分（敏=敏感肌更易流血）；按空也會紅、斷連擊。粉刺：按住兩側慢慢推，深色粉刺用鑷子最快，棉片擠痘效率差。',reset:'↺ 換一張臉'},
   nose3d:{gesture:'⭕ 按住圈環逐根擠',icon:'👃',tab:'3D鼻頭粉刺',sub:'逐根擠出黃條',title:'3D 鼻頭粉刺',desc:'3D 側臉鼻子滿滿粉刺 — 粉刺棒圈環逐根擠出黃條堆積、鑷子夾單根、吸引器整片吸進透明管。剩下/擠出根數即時計數。',hint:'按住不放慢慢擠，黃條整根出來才算；吸引器吸最快，鑷子最精準。',reset:'↺ 換一顆鼻子'},
   hair:{gesture:'↔️ 拖曳拉拔',icon:'🧔',tab:'拔鬍子',sub:'連根拔起',title:'拔鬍子',desc:'大叔鬍子濃密粗硬，一根根捏住連根拔起 — 帶著毛囊一起出來，臉變乾淨超有成就感。',hint:'順著毛生長方向往外慢慢拖拉，皮膚被拉起、毛根拉出才算拔掉；逆毛硬拔會斷毛更痛，粗鬍要拉更遠。',reset:'↺ 換一張臉'},
   tartar:{gesture:'🦷 按住黃色結石・拖曳挑除',icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'像洗牙：長按水柱沖洗軟化結石，再拖曳挑除，髒污一塊塊掉下來。',reset:'↺ 換一排牙'},
-  soap:{gesture:'🧼 按住肥皂片・來回拖切',icon:'🧼',tab:'切肥皂',sub:'唰唰唰',title:'切肥皂',desc:'一刀一片，肥皂片整齊切開最療癒 — 厚片要多切一下，工具越好切得越俐落，還有黃金肥皂片。',hint:'按住肥皂片來回拖切，刀口慢慢深入，切開最療癒。',reset:'↺ 換一塊肥皂'},
-  paste:{gesture:'🪥 按住牙膏管身・拖曳滾壓',icon:'🪥',tab:'擠牙膏',sub:'擠好擠滿',title:'擠牙膏',desc:'按住牙膏管慢慢擠，薄荷牙膏一節一節擠到牙刷上，擠滿整排最舒壓。',hint:'按住管身慢慢擠，沿著管身拖曳滾壓擠得更快。',reset:'↺ 換一條牙膏'},
   ear:{gesture:'👂 按住耳垢・往外拖挖',icon:'👂',tab:'清耳朵',sub:'挖好挖滿',title:'清耳朵',desc:'把耳垢一塊一塊挖出來 — 深處的大塊耳垢要用鑷子以上的工具，挖乾淨耳朵超清爽。',hint:'按住耳垢往外拖挖，慢慢掏出來。深層耳垢需要鑷子。',reset:'↺ 換一隻耳朵'},
-  nail:{gesture:'👆 長按壓剪',icon:'💅',tab:'修指甲',sub:'剪剪剪',title:'修指甲',desc:'指甲一片一片修整齊 — 喀嚓一聲剪掉多餘的指尖，黃金指甲最值分。',hint:'按住指甲慢慢壓剪，裂紋擴散後喀嚓斷開、指甲變短。',reset:'↺ 換一雙手'},
-  bubble:{gesture:'👆 點擊／滑過捏破',icon:'🫧',tab:'泡泡紙',sub:'捏好捏滿',title:'捏泡泡紙',desc:'整張泡泡紙隨你捏 — 按住滑過去連環捏破，連擊音階越捏越高，整張捏完換新的一張。',hint:'按住不放滑過去，一次捏破一整排最療癒。',reset:'↺ 換一張泡泡紙'},
-  spinner:{gesture:'↔️ 快速甩動',icon:'🌀',tab:'指尖陀螺',sub:'轉到飛起',title:'指尖陀螺',desc:'抓住陀螺用力一甩 — 轉速越快分數越高，累計圈數換金幣。收藏裡可以換陀螺造型。',hint:'快速拖曳放開，陀螺會轉得超快。',reset:'↺ 停下陀螺'},
   slime:{gesture:'↔️ 拉開放手',icon:'🟢',tab:'史萊姆',sub:'戳戳拉拉',title:'史萊姆',desc:'戳它、拉它、捏它 — 軟軟的史萊姆怎麼玩都不會壞，戳出啵啵聲最舒壓。',hint:'按住往外拉再放開，會彈回去晃來晃去。',reset:'↺ 換一坨史萊姆'},
   popit:{gesture:'👆 點擊按壓',icon:'🔴',tab:'按壓玩具',sub:'啵啵啵',title:'按壓玩具',desc:'彩虹按壓玩具一顆一顆壓下去 — 全部壓完翻面再來一輪，強迫症最愛。',hint:'一排一排壓，全部壓完有獎勵。',reset:'↺ 翻面重來'},
   squish:{gesture:'👆 長按捏扁',icon:'🍑',tab:'紓壓球',sub:'捏捏捏',title:'紓壓球',desc:'軟軟的紓壓球用力捏下去 — 按住越久捏得越扁，放開彈回來晃呀晃，壓力跟著一起彈走。',hint:'按住不放捏到底，再放開看它彈回來。',reset:'↺ 換一顆球'},
@@ -2856,7 +2844,7 @@ function addScore(base,x,y){
   var mult=combo>=10?3:(combo>=5?2:1); var pts=base*mult;
   score+=pts; levelGain+=pts;
   relief=Math.min(100,relief+2);
-  if(combo===10||combo===25||combo===50){ var fever=earnCoins(Math.round((combo===10?5:(combo===25?15:40))*(zone==='toy'||zone==='bubble'?.5:1))); /* v5.81 B8 玩具/泡泡連擊獎勵減半,旗艦/舒壓館不變 */ coins+=fever; showToast('🔥 '+combo+' 連擊獎勵 +'+fever+' 幣！'); }
+  if(combo===10||combo===25||combo===50){ var fever=earnCoins(Math.round((combo===10?5:(combo===25?15:40))*(zone==='toy'?.5:1))); /* v5.81 B8 玩具/泡泡連擊獎勵減半,旗艦/舒壓館不變 */ coins+=fever; showToast('🔥 '+combo+' 連擊獎勵 +'+fever+' 幣！'); }
   var wrap=$('stageWrap');
   if(wrap){
     wrap.classList.toggle('combo-glow',combo>=5);
@@ -3530,14 +3518,14 @@ var CLIENTS=[
  {name:'痘疤老妖',icon:'👹',mode:'pimple',mech:'hard',counter:'laser',hint:'痘疤硬化，雷射淨膚',unlock:60},
  {name:'濕疹王',icon:'👑',mode:'pimple',mech:'sensitive',counter:'towel',hint:'濕疹紅癢，鎮定優先',unlock:20},
  {name:'牙垢收藏家',icon:'🦷',mode:'tartar',mech:'hard',counter:'needle',hint:'牙結石收藏，粉刺棒逐塊挑掉',unlock:5},
- {name:'腳氣大師',icon:'🦶',mode:'nail',mech:'toxic',counter:'towel',hint:'腳氣悶臭，鎮定再修甲',unlock:10},
+ {name:'腳氣大師',icon:'🦶',mode:'ear',mech:'toxic',counter:'towel',hint:'腳氣悶臭，鎮定再清理',unlock:10},
  {name:'鼻屎雕塑家',icon:'👃',mode:'ear',mech:'sticky',counter:'tweezer',hint:'黏膩結塊，鑷子夾出',unlock:15},
  {name:'頭皮屑暴風雪',icon:'❄️',mode:'hair',mech:'sensitive',counter:'towel',hint:'頭皮屑如雪，輕拔慢來',unlock:20},
  {name:'狐臭香水師',icon:'🧴',mode:'hair',mech:'slip',counter:'pad',hint:'香水蓋油，吸油再拔腋毛鬍渣',unlock:30},
  {name:'膿包收集狂',icon:'🧪',mode:'pimple',mech:'pressure',counter:'iceClip',hint:'膿包高壓，噴濺警告',unlock:40},
  {name:'耳垢建築工人',icon:'👂',mode:'ear',mech:'hard',counter:'tweezer',hint:'耳垢蓋大樓，逐層挖',unlock:1},
  {name:'口臭哲學家',icon:'🗣️',mode:'tartar',mech:'toxic',counter:'towel',hint:'口臭源頭牙垢，先鎮定沖洗',unlock:30},
- {name:'腳皮撕皮人',icon:'🦵',mode:'nail',mech:'sensitive',counter:'towel',hint:'腳皮脆弱，慢慢修',unlock:20}
+ {name:'腳皮撕皮人',icon:'🦵',mode:'ear',mech:'sensitive',counter:'towel',hint:'皮膚脆弱，慢慢清理',unlock:20}
 ];
 var _curClient=CLIENTS[0];
 /* v5.52 全30位客戶各自語音包（voices/ 120 檔、30 種聲線）台詞表；p=合成備援音調 r=錄製語速。 */
@@ -6065,7 +6053,7 @@ function buildSpring(){
 }
 
 /* ================= Navigation: zones, modes, games ================= */
-var BUILDERS={pimple:buildPimple,hair:buildHair,tartar:buildTartar,soap:buildSoap,paste:buildPaste,ear:buildEar,nail:buildNail,bubble:buildBubble,spinner:buildSpinner,slime:buildSlime,popit:buildPopit,squish:buildSquish,keys:buildKeys,switches:buildSwitches,spring:buildSpring};
+var BUILDERS={pimple:buildPimple,hair:buildHair,tartar:buildTartar,ear:buildEar,slime:buildSlime,popit:buildPopit,squish:buildSquish,keys:buildKeys,switches:buildSwitches,spring:buildSpring};
 function renderTabs(){
   var tabs=$('tabs'); tabs.innerHTML='';
   var games=ZONES[zone].games;
@@ -6314,7 +6302,7 @@ function renderCollection(){
       grid.appendChild(d);
     });
   }else if(colTab==='specimen'){
-    var SPEC=[['🫧','膿包標本',stats.pops,50],['⚫','黑頭標本',stats.blackheads,30],['🧔','鬍渣標本',stats.plucks,30],['🦷','牙結石標本',stats.tartar,20],['👂','耳垢標本',stats.wax,20],['💅','指甲標本',stats.nails,20],['🧼','肥皂片標本',stats.soaps,20],['🏆','術後對比相簿',stats.levelsCleared,10]];
+    var SPEC=[['🫧','膿包標本',stats.pops,50],['⚫','黑頭標本',stats.blackheads,30],['🧔','鬍渣標本',stats.plucks,30],['🦷','牙結石標本',stats.tartar,20],['👂','耳垢標本',stats.wax,20],['🏆','術後對比相簿',stats.levelsCleared,10]];
     SPEC.forEach(function(sp){ all++; var has=sp[2]>=sp[3]; if(has)owned++;
       var d=document.createElement('div'); d.className='col-item'+(has?'':' locked');
       d.innerHTML='<span class="ic">'+sp[0]+'</span><b>'+sp[1]+'</b><small>已收集 '+sp[2]+' / '+sp[3]+(has?' ✅ 入櫃':'')+'</small>';
@@ -6367,18 +6355,13 @@ var TASK_POOL=[
   {icon:'🕳️',name:'清掉 12 顆粉刺',target:12,reward:30,get:function(){return stats.blackheads}},
   {icon:'〰️',name:'拔掉 12 根毛',target:12,reward:25,get:function(){return stats.plucks}},
   {icon:'🦷',name:'刮掉 6 塊牙結石',target:6,reward:30,get:function(){return stats.tartar}},
-  {icon:'🫧',name:'捏破 80 顆泡泡',target:80,reward:25,get:function(){return stats.bubbles}},
-  {icon:'🌀',name:'陀螺累計轉 60 圈',target:60,reward:25,get:function(){return Math.floor(stats.spinnerTurns)}},
   {icon:'🟢',name:'戳史萊姆 20 下',target:20,reward:20,get:function(){return stats.slimePokes}},
   {icon:'🔥',name:'達成 12 連擊',target:12,reward:35,get:function(){return dailyComboMax}},
   {icon:'🍑',name:'捏紓壓球 15 下',target:15,reward:20,get:function(){return stats.squishes}},
   {icon:'⌨️',name:'按鍵盤按 40 下',target:40,reward:20,get:function(){return stats.keyPresses}},
   {icon:'🎛️',name:'撥開關 18 次',target:18,reward:20,get:function(){return stats.switchFlips}},
   {icon:'🌈',name:'拉彩虹彈簧 12 次',target:12,reward:20,get:function(){return stats.springPulls}},
-  {icon:'🧼',name:'切開 12 片肥皂',target:12,reward:30,get:function(){return stats.soaps}},
-  {icon:'🪥',name:'擠出 12 坨牙膏',target:12,reward:30,get:function(){return stats.pastes}},
-  {icon:'👂',name:'清出 10 塊耳垢',target:10,reward:30,get:function(){return stats.wax}},
-  {icon:'💅',name:'修好 12 片指甲',target:12,reward:30,get:function(){return stats.nails}}
+  {icon:'👂',name:'清出 10 塊耳垢',target:10,reward:30,get:function(){return stats.wax}}
 ];
 var dailyTasks=[];
 var dailyTaskBase={}; /* cumulative-stat value at start of today, per task name */
@@ -6394,7 +6377,7 @@ function dailyTaskProgress(t){
   }
 })();
 function dailyChallengeDef(){
-  var games=['pimple','hair','tartar','soap','paste','ear','nail'];
+  var games=['pimple','hair','tartar','ear'];
   var g=games[dayOfYear()%games.length];
   var lv=4+(dayOfYear()%8);
   var tot=g==='pimple'?Math.min(34,17+lv):g==='hair'?Math.min(26,11+lv):g==='tartar'?14:Math.min(20,11+lv);
@@ -6831,7 +6814,7 @@ function buyCoinItem(id){
     COIN_SHOP_ITEMS.forEach(function(x){ if(x.group==='toolSkin'&&x.id!=='goldenTools')coinShop.equipped[x.id]=false; });
     coinShop.bombs+=2;
     coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000;
-    showToast('🧧 新手大禮包到手：黃金工具＋彩虹泡泡紙已裝備、炸彈 +2、雙倍卡啟用！');
+    showToast('🧧 新手大禮包到手：黃金工具已裝備、炸彈 +2、雙倍卡啟用！');
   }else if(item.kind==='bomb5'){
     coinShop.bombs+=5;
     showToast('🧨 清屏炸彈 +5（持有 '+coinShop.bombs+' 個）');
@@ -7157,10 +7140,8 @@ function checkFriendChallenge(){
 /* --- limited-time event (rotates daily, counts from page open) --- */
 function totalClears(){ return stats.pops+stats.blackheads+stats.plucks+stats.tartar+stats.soaps+stats.pastes+stats.wax+stats.nails+stats.bubbles; }
 var EVENT_DEFS=[
-  {icon:'🧼',title:'切皂大作戰',desc:'活動期間累計清除 40 個目標，領 80 幣。',target:40,reward:80,game:'soap'},
   {icon:'👂',title:'清耳嘉年華',desc:'活動期間累計清除 35 個目標，領 70 幣。',target:35,reward:70,game:'ear'},
   {icon:'🫧',title:'黃金擠痘日',desc:'活動期間累計清除 45 個目標，領 90 幣。',target:45,reward:90,game:'pimple'},
-  {icon:'💅',title:'美甲派對',desc:'活動期間累計清除 35 個目標，領 70 幣。',target:35,reward:70,game:'nail'}
 ];
 var eventClaimed=false, eventBase=0, eventTimer=null;
 function currentEvent(){ return EVENT_DEFS[dayOfYear()%EVENT_DEFS.length]; }
@@ -7599,7 +7580,7 @@ function requestInterstitialAd(){
     g.fillText('第 '+level+' 關 · 最高連擊 '+stats.comboMax,400,580);
     g.fillText('舒壓值 '+relief+'% · 金幣 '+coins,400,670);
     g.font='700 40px sans-serif'; g.fillStyle='#A85B1E';
-    g.fillText('擠痘痘 · 清粉刺 · 切肥皂',400,800);
+    g.fillText('擠痘痘 · 清粉刺 · 拔鬍子',400,800);
     g.fillText('慢慢擠，看膿流出來，超舒壓',400,870);
     var a=document.createElement('a');
     a.download='popo-shuya-score.png';
@@ -7723,7 +7704,7 @@ function requestInterstitialAd(){
   var bar=document.createElement('div'); bar.className='brand-bar';
   bar.innerHTML='<div class="brand-logo">啵啵<em>舒壓館</em></div>'+
     '<div class="brand-tag">慢慢擠 · 超舒壓</div>'+
-    '<div class="brand-sub">擠痘痘 清粉刺<br>切肥皂 挖耳垢</div>';
+    '<div class="brand-sub">擠痘痘 清粉刺<br>拔鬍子 挖耳垢</div>';
   wrap.insertBefore(bar,wrap.firstChild);
 })();
 
@@ -7790,7 +7771,7 @@ function requestInterstitialAd(){
   if(pro){ pro.classList.add('shop-embedded'); pro.classList.remove('show'); shopHolder.appendChild(pro); }
   /* v5.27 今日推薦：玩法頁下半部原本大片空白，改放每日輪替推薦玩法，給回訪玩家一個今天先玩什麼的理由 */
   try{
-    var picks=['pimple','hair','tartar','soap','paste','ear','nail'];
+    var picks=['pimple','hair','tartar','ear'];
     var now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
     var key=picks[doy%picks.length], g=GAMES[key];
     var card=document.createElement('div'); card.className='daily-pick';
@@ -7801,10 +7782,10 @@ function requestInterstitialAd(){
     secs[0].appendChild(card);
     /* v6.21 修06:05玩法頁近空白:今日推薦下方補模式格直達(原tabs/zones被v5.62收選單display:none,路徑太深) */
     var grid=document.createElement('div'); grid.className='mode-quick-grid'; grid.id='modeQuickGrid';
-    ['nose3d','pimple','hair','tartar','ear','nail','soap','paste','bubble','spinner'].forEach(function(k){ var gg=GAMES[k]; if(!gg)return;
+    ['nose3d','pimple','hair','tartar','ear'].forEach(function(k){ var gg=GAMES[k]; if(!gg)return;
       var mb=document.createElement('button'); mb.className='mode-quick'; mb.dataset.mode=k;
       mb.innerHTML='<span>'+gg.icon+'</span><b>'+gg.tab+'</b><small>'+gg.sub+'</small>';
-      mb.addEventListener('click',function(){ zone=(k==='bubble'?'bubble':(k==='spinner'?'toy':'spa')); dailyOverride=null; loadGame(k); window.scrollTo({top:0,behavior:'smooth'}); });
+      mb.addEventListener('click',function(){ zone='spa'; dailyOverride=null; loadGame(k); window.scrollTo({top:0,behavior:'smooth'}); });
       grid.appendChild(mb); });
     secs[0].appendChild(grid);
   }catch(e){}
@@ -7984,8 +7965,7 @@ function requestInterstitialAd(){
     var mins=Math.floor(playSec/60);
     var cells=[
       [stats.pops,'擠爆痘痘'],[stats.blackheads,'清粉刺'],[stats.plucks,'拔鬍子'],
-      [stats.soaps,'切肥皂'],[stats.wax,'挖耳垢'],[stats.nails,'修指甲'],
-      [stats.comboMax,'最高連擊'],[stats.levelsCleared,'完成關卡'],[mins+' 分','遊玩時間']
+      [stats.wax,'挖耳垢'],      [stats.comboMax,'最高連擊'],[stats.levelsCleared,'完成關卡'],[mins+' 分','遊玩時間']
     ];
     var _rt=document.getElementById('recordTitle');
     if(_rt){ var _t=(typeof currentPerfectTitle==='function')?currentPerfectTitle():null;
@@ -8265,7 +8245,7 @@ function requestInterstitialAd(){
   var mm=document.createElement('div'); mm.className='mode-menu'; mm.id='modeMenu';
   var items=[['nose3d','spa','flag']].concat(
     ZONES.spa.games.filter(function(k){return k!=='nose3d';}).map(function(k){return [k,'spa',''];}),
-    [['bubble','bubble','']], ZONES.toy.games.map(function(k){return [k,'toy',''];}));
+    ZONES.toy.games.map(function(k){return [k,'toy',''];}));
   mm.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(24,15,11,.86);display:none;align-items:flex-end;justify-content:center';
   mm.innerHTML='<div class="modes-sheet" style="background:#FFF7EC;color:#3A2415;width:min(430px,94vw);max-height:84vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;box-sizing:border-box"><h3>☰ 更多玩法</h3><p>主打 3D 鼻頭粉刺；其他舒壓玩法都在這裡</p><div class="mode-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
     +items.map(function(it){var g=GAMES[it[0]];return '<button class="'+it[2]+'" data-go="'+it[0]+'" data-zone="'+it[1]+'">'+g.icon+' '+g.tab+'<small>'+g.sub+'</small></button>';}).join('')
