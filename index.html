@@ -2259,7 +2259,7 @@ body.in-game .bottom-stack,body.pressing-ui .bottom-stack,body.idle-ui .bottom-s
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；工具用金幣購買後永久擁有，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.76 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v6.77 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2572,7 +2572,7 @@ function loginRewardToday(){ return LOGIN_REWARDS[(Math.max(1,streak)-1)%7]; }
 var zone='spa', current='nose3d' /* v6.71 2D擠痘痘清粉刺刪,預設3D */, level=1, maxLevelReached=1; /* v6.59 闖關已刪:level僅內部難度階(隨清完臉數緩升,封頂30),不顯示不存檔不鎖工具 */
 var stars={}, proTrial=false, selectedTool='finger', trialTools={};
 /* v6.59 闖關進度全刪:無各玩法關卡/星星/解鎖門檻;工具直接用幣買,難度隨清完臉數緩升 */
-var SPA_GAMES=['nose3d','hair','tartar','ear']; /* v6.71 刪2D舊版擠痘痘清粉刺 */
+var SPA_GAMES=['nose3d']; /* v6.77 主款只擠粉刺,其他模式獨立App */
 var levelProgress={};
 function difficultyTier(){ return 1+Math.min(29,Math.floor(((typeof stats!=='undefined'&&stats.levelsCleared)||0)/2)); }
 function progOf(key){ return {level:1,max:1,stars:{}}; }
@@ -2675,19 +2675,10 @@ var earnedAch={};
 var COMBO_TITLES=[[100,'👑 神之手指'],[75,'🌌 巔峰造極'],[50,'✨ 傳說之手'],[35,'🌋 連擊狂人'],[20,'🧘 舒壓大師'],[10,'🎯 擠痘高手'],[5,'🔥 漸入佳境'],[3,'👆 手感來了']];
 
 var ZONES={
-  spa:{games:['nose3d','hair','tartar','ear']},
+  spa:{games:['nose3d']},
 };
 var GAMES={
   nose3d:{gesture:'⭕ 按住圈環逐根擠',icon:'👃',tab:'3D鼻頭粉刺',sub:'逐根擠出黃條',title:'3D 鼻頭粉刺',desc:'3D 側臉鼻子滿滿粉刺 — 粉刺棒圈環逐根擠出黃條堆積、鑷子夾單根、吸引器整片吸進透明管。剩下/擠出根數即時計數。',hint:'按住不放慢慢擠，黃條整根出來才算；吸引器吸最快，鑷子最精準。',reset:'↺ 換一顆鼻子'},
-  hair:{gesture:'↔️ 拖曳拉拔',icon:'🧔',tab:'拔鬍子',sub:'連根拔起',title:'拔鬍子',desc:'大叔鬍子濃密粗硬，一根根捏住連根拔起 — 帶著毛囊一起出來，臉變乾淨超有成就感。',hint:'順著毛生長方向往外慢慢拖拉，皮膚被拉起、毛根拉出才算拔掉；逆毛硬拔會斷毛更痛，粗鬍要拉更遠。',reset:'↺ 換一張臉'},
-  tartar:{gesture:'🦷 按住黃色結石・拖曳挑除',icon:'🦷',tab:'清牙結石',sub:'刮到發亮',title:'清除牙結石',desc:'把牙齒邊緣的黃色結石一點一點刮掉 — 每塊結石要刮 3 下才會整塊剝落，工具越好刮得越快，清完牙齒亮晶晶。',hint:'像洗牙：長按水柱沖洗軟化結石，再拖曳挑除，髒污一塊塊掉下來。',reset:'↺ 換一排牙'},
-  ear:{gesture:'👂 按住耳垢・往外拖挖',icon:'👂',tab:'清耳朵',sub:'挖好挖滿',title:'清耳朵',desc:'把耳垢一塊一塊挖出來 — 深處的大塊耳垢要用鑷子以上的工具，挖乾淨耳朵超清爽。',hint:'按住耳垢往外拖挖，慢慢掏出來。深層耳垢需要鑷子。',reset:'↺ 換一隻耳朵'},
-  slime:{gesture:'↔️ 拉開放手',icon:'🟢',tab:'史萊姆',sub:'戳戳拉拉',title:'史萊姆',desc:'戳它、拉它、捏它 — 軟軟的史萊姆怎麼玩都不會壞，戳出啵啵聲最舒壓。',hint:'按住往外拉再放開，會彈回去晃來晃去。',reset:'↺ 換一坨史萊姆'},
-  popit:{gesture:'👆 點擊按壓',icon:'🔴',tab:'按壓玩具',sub:'啵啵啵',title:'按壓玩具',desc:'彩虹按壓玩具一顆一顆壓下去 — 全部壓完翻面再來一輪，強迫症最愛。',hint:'一排一排壓，全部壓完有獎勵。',reset:'↺ 翻面重來'},
-  squish:{gesture:'👆 長按捏扁',icon:'🍑',tab:'紓壓球',sub:'捏捏捏',title:'紓壓球',desc:'軟軟的紓壓球用力捏下去 — 按住越久捏得越扁，放開彈回來晃呀晃，壓力跟著一起彈走。',hint:'按住不放捏到底，再放開看它彈回來。',reset:'↺ 換一顆球'},
-  keys:{gesture:'👆 點擊／滑過連按',icon:'⌨️',tab:'按鍵盤',sub:'喀噠喀噠',title:'按鍵盤',desc:'機械鍵盤的鍵帽一顆顆按下去 — 喀噠喀噠的聲音最療癒，按住滑過去連環按更過癮。',hint:'按住滑過去，一次按完一整排。',reset:'↺ 換一組鍵帽'},
-  switches:{gesture:'👆 點擊撥開關',icon:'🎛️',tab:'開關盒',sub:'開開關關',title:'開關盒',desc:'六個開關撥來撥去，燈一盞盞亮起來 — 全部打開有獎勵，強迫症的快樂就是這麼簡單。',hint:'把六個開關全部打開，領獎勵。',reset:'↺ 全部關掉'},
-  spring:{gesture:'↕️ 下拉放開',icon:'🌈',tab:'彩虹彈簧',sub:'拉拉彈彈',title:'彩虹彈簧',desc:'彩虹彈簧往下拉長再放開 — 啵嚶啵嚶彈回去，拉得越長彈得越歡。',hint:'按住往下拉到底，放開聽它啵嚶。',reset:'↺ 收好彈簧'}
 };
 
 
@@ -5889,7 +5880,7 @@ var _stageGen=0; /* v5.32 切換模式/客人世代號，舊延遲特效不得�
    initFine 微粒層全部納入。純音效/元素移除類 setTimeout 不影響舞台狀態,不在此列。 */
 function modeLater(fn,ms){ var g=_stageGen,k=current;
   return setTimeout(function(){ if(g!==_stageGen||k!==current)return; fn(); },ms); }
-function loadGame(key,opts){ if(key==='pimple'||!GAMES[key])key='nose3d'; /* v6.71 舊存檔/舊挑戰碼防呆 */ if(typeof collapseDock==='function')collapseDock();
+function loadGame(key,opts){ if(key!=='nose3d')key='nose3d'; /* v6.77 主款只擠粉刺,舊存檔/挑戰碼一律導回 */ /* v6.71 舊存檔/舊挑戰碼防呆 */ if(typeof collapseDock==='function')collapseDock();
   if(typeof cancelAutoNext==='function')cancelAutoNext(); /* v5.78 切模式取消結算自動下一關,不得對新模式 level++ */
   _stageGen++; _sq=null; _bh=null; _fx=null; _pinch=null; if(typeof _pointers!=='undefined')_pointers.clear();
   if(_padOwner)clearFingerPads(_padOwner);
@@ -6093,10 +6084,10 @@ function dayOfYear(){ var n=new Date(); return Math.floor((n-new Date(n.getFullY
 var TASK_POOL=[
   {icon:'👃',name:'擠出 15 根粉刺',target:15,reward:30,get:function(){return stats.blackheads}} /* v6.71 刪2D後每日任務改3D可達 */,
   {icon:'🕳️',name:'清掉 12 顆粉刺',target:12,reward:30,get:function(){return stats.blackheads}},
-  {icon:'〰️',name:'拔掉 12 根毛',target:12,reward:25,get:function(){return stats.plucks}},
-  {icon:'🦷',name:'刮掉 6 塊牙結石',target:6,reward:30,get:function(){return stats.tartar}},
+  {icon:'〰️',name:'擠出 25 根粉刺',target:25,reward:25,get:function(){return stats.blackheads}},
+  {icon:'✨',name:'清掉 20 顆粉刺',target:20,reward:30,get:function(){return stats.blackheads}},
   {icon:'🔥',name:'達成 12 連擊',target:12,reward:35,get:function(){return dailyComboMax}},
-  {icon:'👂',name:'清出 10 塊耳垢',target:10,reward:30,get:function(){return stats.wax}}
+  {icon:'🏆',name:'擠出 40 根粉刺',target:40,reward:30,get:function(){return stats.blackheads}}
 ];
 var dailyTasks=[];
 var dailyTaskBase={}; /* cumulative-stat value at start of today, per task name */
@@ -6112,7 +6103,7 @@ function dailyTaskProgress(t){
   }
 })();
 function dailyChallengeDef(){
-  var games=['nose3d','hair','tartar','ear'];
+  var games=['nose3d'];
   var g=games[dayOfYear()%games.length];
   var lv=4+(dayOfYear()%8);
   var tot=g==='nose3d'?Math.min(34,17+lv):g==='hair'?Math.min(26,11+lv):g==='tartar'?14:Math.min(20,11+lv);
@@ -6794,7 +6785,7 @@ function checkFriendChallenge(){
 /* --- limited-time event (rotates daily, counts from page open) --- */
 function totalClears(){ return stats.pops+stats.blackheads+stats.plucks+stats.tartar+stats.soaps+stats.pastes+stats.wax+stats.nails+stats.bubbles; }
 var EVENT_DEFS=[
-  {icon:'👂',title:'清耳嘉年華',desc:'活動期間累計清除 35 個目標，領 70 幣。',target:35,reward:70,game:'ear'},
+  {icon:'👃',title:'粉刺嘉年華',desc:'活動期間累計清除 35 個目標，領 70 幣。',target:35,reward:70,game:'nose3d'},
   {icon:'👃',title:'鼻頭粉刺日',desc:'活動期間累計清除 45 個目標，領 90 幣。',target:45,reward:90,game:'nose3d'},
 ];
 var eventClaimed=false, eventBase=0, eventTimer=null;
@@ -7223,7 +7214,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=6.76',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=6.77',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -7309,7 +7300,7 @@ function requestInterstitialAd(){
   var bar=document.createElement('div'); bar.className='brand-bar';
   bar.innerHTML='<div class="brand-logo">啵啵<em>舒壓館</em></div>'+
     '<div class="brand-tag">慢慢擠 · 超舒壓</div>'+
-    '<div class="brand-sub">擠痘痘 清粉刺<br>拔鬍子 挖耳垢</div>';
+    '<div class="brand-sub">擠痘痘 清粉刺<br>只擠粉刺痘痘</div>';
   wrap.insertBefore(bar,wrap.firstChild);
 })();
 
@@ -7327,7 +7318,7 @@ function requestInterstitialAd(){
   wrap.insertBefore(hud,wrap.firstChild);
   if(play)wrap.insertBefore(play,hud.nextSibling);
   var label=document.createElement('div'); label.className='section-label';
-  label.innerHTML='更多玩法 <small>分區 · 模式 · 任務 · 收藏</small>';
+  label.innerHTML='獎勵 · 商城 · 紀錄';
   var stats=document.querySelector('.stats');
   if(stats)wrap.insertBefore(label,stats);
   setInterval(function(){
@@ -7364,7 +7355,6 @@ function requestInterstitialAd(){
   var placeholder=document.createElement('div');
   wrap.insertBefore(placeholder,anchor);
   var secs=[
-    section('🎮 玩法分區','想玩哪一種', [zones,tabs]),
     section('🎁 每日與獎勵','任務、轉盤、活動', [actions,fun]),
     section('🛒 商城','儲值 · 工具 · 禮包道具', [shopHolder]),
     section('📊 我的紀錄','分數、連擊、舒壓值、幣、個人最佳', [stats,leaderBtn,ad])
@@ -7374,26 +7364,6 @@ function requestInterstitialAd(){
   /* v5.38 商城介面嵌入商城分頁（原彈窗內容整組搬入，功能不變） */
   var pro=$('proOverlay');
   if(pro){ pro.classList.add('shop-embedded'); pro.classList.remove('show'); shopHolder.appendChild(pro); }
-  /* v5.27 今日推薦：玩法頁下半部原本大片空白，改放每日輪替推薦玩法，給回訪玩家一個今天先玩什麼的理由 */
-  try{
-    var picks=['nose3d','hair','tartar','ear'];
-    var now=new Date(), doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
-    var key=picks[doy%picks.length], g=GAMES[key];
-    var card=document.createElement('div'); card.className='daily-pick';
-    card.innerHTML='<div class="dp-ic">'+g.icon+'</div><div class="dp-txt"><b>🎯 今日推薦：'+g.tab+'</b><small>'+g.sub+'</small></div>';
-    var btn=document.createElement('button'); btn.textContent='開始玩 ▶';
-    btn.addEventListener('click',function(){ zone='spa'; dailyOverride=null; document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone==='spa'); }); loadGame(key); });
-    card.appendChild(btn);
-    secs[0].appendChild(card);
-    /* v6.21 修06:05玩法頁近空白:今日推薦下方補模式格直達(原tabs/zones被v5.62收選單display:none,路徑太深) */
-    var grid=document.createElement('div'); grid.className='mode-quick-grid'; grid.id='modeQuickGrid';
-    ['nose3d','hair','tartar','ear'].forEach(function(k){ var gg=GAMES[k]; if(!gg)return;
-      var mb=document.createElement('button'); mb.className='mode-quick'; mb.dataset.mode=k;
-      mb.innerHTML='<span>'+gg.icon+'</span><b>'+gg.tab+'</b><small>'+gg.sub+'</small>';
-      mb.addEventListener('click',function(){ zone='spa'; dailyOverride=null; loadGame(k); window.scrollTo({top:0,behavior:'smooth'}); });
-      grid.appendChild(mb); });
-    secs[0].appendChild(grid);
-  }catch(e){}
 })(); /* v6.59 進度列/關卡盒已刪 */
 
 /* v5.0 大方向分類固定在下方 */
@@ -7401,10 +7371,9 @@ function requestInterstitialAd(){
   var stack=document.querySelector('.bottom-stack'); if(!stack)return;
   var items=[
     {ic:'🏠',label:'遊戲',target:function(){window.scrollTo({top:0,behavior:'smooth'});}},
-    {ic:'🎮',label:'玩法',idx:0},
-    {ic:'🎁',label:'獎勵',idx:1},
-    {ic:'🛒',label:'商城',idx:2},
-    {ic:'📊',label:'紀錄',idx:3}
+    {ic:'🎁',label:'獎勵',idx:0},
+    {ic:'🛒',label:'商城',idx:1},
+    {ic:'📊',label:'紀錄',idx:2}
   ];
   var nav=document.createElement('nav'); nav.className='cat-nav';
   nav.setAttribute('aria-label','大方向分類');
@@ -7477,7 +7446,7 @@ function requestInterstitialAd(){
 
 /* v5.3 分頁切換（取代捲動） */
 (function(){
-  var views=['game','play','reward','shop','record']; /* v5.38 遊戲＋關卡合併 */
+  var views=['game','reward','shop','record']; /* v6.77 刪玩法頁 */ /* v5.38 遊戲＋關卡合併 */
   document.body.setAttribute('data-view','game');
   function show(i){
     document.body.setAttribute('data-view',views[i]); if(views[i]!=='game')document.body.classList.remove('in-game'); /* v6.71 切離遊戲解除鎖捲 */
@@ -7540,8 +7509,7 @@ function requestInterstitialAd(){
   function renderRecords(){
     var mins=Math.floor(playSec/60);
     var cells=[
-      [stats.pops,'擠爆痘痘'],[stats.blackheads,'清粉刺'],[stats.plucks,'拔鬍子'],
-      [stats.wax,'挖耳垢'],      [stats.comboMax,'最高連擊'],[stats.levelsCleared,'清完臉數'],[mins+' 分','遊玩時間']
+      [stats.pops,'擠爆痘痘'],[stats.blackheads,'清粉刺'],[stats.comboMax,'最高連擊'],[stats.levelsCleared,'清完臉數'],[mins+' 分','遊玩時間']
     ];
     var _rt=document.getElementById('recordTitle');
     if(_rt)_rt.textContent='累計清粉刺 '+stats.blackheads+' 根・清完 '+stats.levelsCleared+' 張臉';
@@ -7809,29 +7777,14 @@ function requestInterstitialAd(){
 (function(){
   var play=document.getElementById('play'); if(!play)return;
   var hero=document.createElement('section'); hero.className='home-hero';
-  hero.innerHTML='<img src="face.jpg" alt="客人預覽"><div><h1>啵啵舒壓館</h1><p>👃 3D 鼻頭粉刺 · 逐根擠出黃條，工具收集戰利品</p><button class="home-start" id="homeStart">▶ 開始遊戲</button><br><button class="home-more" id="homeMore">☰ 更多玩法</button></div>';
+  hero.innerHTML='<img src="face.jpg" alt="客人預覽"><div><h1>啵啵舒壓館</h1><p>👃 3D 鼻頭粉刺 · 逐根擠出黃條，工具收集戰利品</p><button class="home-start" id="homeStart">▶ 開始遊戲</button></div>';
   play.parentNode.insertBefore(hero,play); if('scrollRestoration' in history)history.scrollRestoration='manual'; window.scrollTo(0,0); document.body.classList.add('in-game'); /* v6.41 開場直達全屏臉,不顯示上卡 */
   function startGame(){ document.body.classList.add('in-game'); if(typeof fitStage==='function')fitStage(); /* v5.68 進遊戲才全幅(首頁建置時非in-game,高度507) */ play.scrollIntoView({behavior:'smooth',block:'start'}); }
   function goMode(key,zn){ try{ zone=ZONES[zn]?zn:'spa'; /* v6.59 刪玩具區後舊data-zone防呆 */ dailyOverride=null;
       document.querySelectorAll('.zone').forEach(function(b){b.classList.toggle('active',b.dataset.zone===zn);});
       if(window.current!==key||key!=='nose3d')loadGame(key); }catch(e){} startGame(); }
   document.getElementById('homeStart').addEventListener('click',function(){ goMode('nose3d','spa'); });
-  /* 更多玩法選單:其他模式全收這裡,首頁只留開始 */
-  var mm=document.createElement('div'); mm.className='mode-menu'; mm.id='modeMenu';
-  var items=[['nose3d','spa','flag']].concat(
-    ZONES.spa.games.filter(function(k){return k!=='nose3d';}).map(function(k){return [k,'spa',''];}));
-  mm.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(24,15,11,.86);display:none;align-items:flex-end;justify-content:center';
-  mm.innerHTML='<div class="modes-sheet" style="background:#FFF7EC;color:#3A2415;width:min(430px,94vw);max-height:84vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;box-sizing:border-box"><h3>☰ 更多玩法</h3><p>主打 3D 鼻頭粉刺；其他舒壓玩法都在這裡</p><div class="mode-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
-    +items.map(function(it){var g=GAMES[it[0]];return '<button class="'+it[2]+'" data-go="'+it[0]+'" data-zone="'+it[1]+'">'+g.icon+' '+g.tab+'<small>'+g.sub+'</small></button>';}).join('')
-    +'</div><button class="mode-close" id="modeClose">關閉</button></div>';
-  document.body.appendChild(mm);
-  function openModes(){ mm.style.display='flex'; mm.classList.add('show'); }
-  window.__openModes=openModes;
-  document.getElementById('homeMore').addEventListener('click',openModes);
-  mm.addEventListener('click',function(e){ if(e.target===mm){mm.style.display='none';mm.classList.remove('show');} });
-  document.getElementById('modeClose').addEventListener('click',function(){ mm.style.display='none'; mm.classList.remove('show'); });
-  mm.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){
-    mm.style.display='none'; mm.classList.remove('show'); goMode(b.dataset.go,b.dataset.zone); }); });
+  /* v6.77 更多玩法選單刪,主款只擠粉刺 */
   /* 觸碰舞台＝進入遊戲沉浸；結算/切頁退出 */
   var stage=document.getElementById('stage');
   if(stage)stage.addEventListener('pointerdown',function(){var was=document.body.classList.contains('in-game');document.body.classList.add('in-game');if(typeof fitStage==='function')fitStage();
@@ -11585,17 +11538,7 @@ if(window.current==='nose3d'&&!document.getElementById('nose3dCanvas'))loadGame(
    計分/金幣/進度/計時沿用既有系統;2D builder死碼不可達。 ===== */
 (function(){
 var stage=document.getElementById('stage'); if(!stage)return;
-if(typeof GAMES!=='undefined'){
-  GAMES.hair.tab='3D拔鬍子'; GAMES.hair.title='3D 拔鬍子';
-  GAMES.hair.desc='3D 下巴滿滿粗鬍 — 捏住一根往外慢慢拉，皮膚被拉起、毛囊連根拔出，拔掉的鬍子堆進收集盤。';
-  GAMES.hair.gesture='↔️ 按住鬍子往外拖拉';
-  GAMES.tartar.tab='3D清牙結石'; GAMES.tartar.title='3D 清牙結石';
-  GAMES.tartar.desc='3D 牙列牙齦溝滿滿黃褐結石 — 按住拖曳刮擦，水柱沖洗、結石裂開剝落掉進收集盤，牙齒越刮越亮。';
-  GAMES.tartar.gesture='🦷 按住結石拖曳刮擦';
-  GAMES.ear.tab='3D清耳朵'; GAMES.ear.title='3D 清耳朵';
-  GAMES.ear.desc='3D 耳廓耳道深處塞滿耳垢 — 按住一塊往外慢慢掏，整塊挖出堆進收集盤，耳朵清爽。';
-  GAMES.ear.gesture='👂 按住耳垢往外拖挖';
-}
+/* v6.77 其他模式已刪,不再寫入GAMES */
 var raf=0,renderer=null,scene=null,camera=null,targets=[],gen=0,mode=null;
 var drag=null,pile=null,toolG=null,jet=null,stainMats=[],dbg={};
 function stop(){ gen++; if(raf)cancelAnimationFrame(raf); raf=0;
