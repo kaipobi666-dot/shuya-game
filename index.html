@@ -9449,8 +9449,8 @@ function buildNose3D(){
     var dishPx=64, dishPy=Math.max(150,H-164), /* v6.66 收集盤左移上提離工具列更遠不擋臉 */ /* v6.63 收集盤雙高度(844/660)完整在工具列上方不被切 */ tp=at(dishPx,dishPy), cs=(camera.position.z-COLZ)/5.45;
     trayX=tp.x; trayY=tp.y; glassX=tp.x; glassY=tp.y;
     trayGroup.position.set(trayX,trayY,COLZ); trayGroup.scale.setScalar(.95*cs);
-    pileGroup.position.set(trayX,trayY+.035*cs,COLZ); pileGroup.scale.setScalar(.78*cs);
-    tubePile.position.set(trayX,trayY+.02*cs,COLZ); tubePile.scale.setScalar(.5*cs);
+    pileGroup.position.set(trayX-.04*cs,trayY+.005*cs,COLZ); /* v6.73 堆心對齊盤心(投影偏移修正) */ pileGroup.scale.setScalar(.78*cs); pileGroup.userData.base=.78*cs;
+    tubePile.position.set(trayX-.04*cs,trayY+.005*cs,COLZ); tubePile.scale.setScalar(.78*cs); tubePile.userData.base=.78*cs; /* v6.73 吸引器堆同盤座標同縮放(舊.5cs縮成盤心小柱被盤壁擋住看不見) */
     window.__collectorLock={cs:+cs.toFixed(3),dishPx:dishPx,dishPy:dishPy,W:W,H:H,trayX:+trayX.toFixed(3),trayY:+trayY.toFixed(3)}; }
   placeCollectors();
   /* 工具模型（跟隨手指） */
@@ -10402,17 +10402,17 @@ function buildNose3D(){
   var _pileStrandGeo=new THREE.SphereGeometry(.04,12,9); _pileStrandGeo.scale(2.3,.42,.55); /* v5.91 堆積條細長:長寬比3.0->5.5 */
   var pileGeos=[new THREE.TorusGeometry(.052,.011,8,18,Math.PI*1.85),
     _pileStrandGeo,new THREE.TorusGeometry(.036,.013,8,14,Math.PI*1.1)]; /* v5.91 捲環管徑變細不成大團塊 */
-  var pileCols=[0xa1762e,0x8f6228,0xb08642,0x815a24,0x9a6e2e]; /* v6.44 堆積再深 */ /* v6.43 堆積色階再深約12%去淡黃團 */ /* v6.38 根因:堆積色階淺奶黃(f2d492-fbeec6)+emissive.85=擠出堆淡黃團,改深琥珀色階與擠出條同源 */ /* v5.93 堆積色階暖移去橄欖 */ /* v5.92 堆積奶油色階再提亮去橄欖綠枝感 */ /* v5.82 提亮色階+v5.83 擴亮/深兩端拉開逐件差異,仍琥珀不漂移成珍珠 */
+  var pileCols=[0xd9b264,0xc49a44,0xe6c87e,0xb8893a,0xcea653]; /* v6.73 堆積奶油琥珀提亮對灰盤有對比(舊深褐盤內看不見) */ /* v6.44 堆積再深 */ /* v6.43 堆積色階再深約12%去淡黃團 */ /* v6.38 根因:堆積色階淺奶黃(f2d492-fbeec6)+emissive.85=擠出堆淡黃團,改深琥珀色階與擠出條同源 */ /* v5.93 堆積色階暖移去橄欖 */ /* v5.92 堆積奶油色階再提亮去橄欖綠枝感 */ /* v5.82 提亮色階+v5.83 擴亮/深兩端拉開逐件差異,仍琥珀不漂移成珍珠 */
   /* v5.79 B10:堆積件逐件 Mesh(托盤上限34+濾杯40,吸引器期間濾杯堆
      逐件都是 draw call)改每收集器 x 每幾何 1 個 InstancedMesh(共6),
      色澤走 instanceColor;件數/落下/壓扁/壓實/帳目邏輯全保留,只換渲染載體。
      pileData 是唯一真相,pileGroup/tubePile 只剩定位+微震脈衝容器。 */
   var pileData={tray:[],tube:[]};
   var pileInst={tray:[],tube:[]};
-  var _pileMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.68 /* v6.41 堆積再霧 */,clearcoat:.12,clearcoatRoughness:.55,emissive:0x382008,emissiveIntensity:.09 /* v6.43 堆積emissive再降 */ /* v6.42 堆積emissive再降 */ /* v6.41 emissive再降去淡黃團 */ /* v6.39 emissive再降去淡黃團 */ /* v6.38 堆積emissive.85->.32去奶白托底 */ /* v5.93 濾杯暖托底再加強,陰影不偏綠 */}); /* v5.92 堆積霧面+暖托底,濾杯裡不再像綠枝 */ /* v5.91 堆積霧面奶油+截圖修正保色不橄欖 */ /* v5.83 clearcoat 提高讓捲環/條段高光帶可辨形態,漫反射底不退步 */ /* v5.82 粗糙度提高讓漫反射吃光(舊rough.2/clearcoat.95只有鏡面點、團塊面全黑)+微暖自發光托底,帳目/件數不變 */
+  var _pileMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.68 /* v6.41 堆積再霧 */,clearcoat:.12,clearcoatRoughness:.55,emissive:0x8a5f1c,emissiveIntensity:.38,depthTest:false /* v6.73 堆積不被盤前緣遮擋,盤內堆積必看得見 */ /* v6.73 堆積自發光提亮:盤在鏡頭前光照不到呈黑色看不見 */ /* v6.43 堆積emissive再降 */ /* v6.42 堆積emissive再降 */ /* v6.41 emissive再降去淡黃團 */ /* v6.39 emissive再降去淡黃團 */ /* v6.38 堆積emissive.85->.32去奶白托底 */ /* v5.93 濾杯暖托底再加強,陰影不偏綠 */}); /* v5.92 堆積霧面+暖托底,濾杯裡不再像綠枝 */ /* v5.91 堆積霧面奶油+截圖修正保色不橄欖 */ /* v5.83 clearcoat 提高讓捲環/條段高光帶可辨形態,漫反射底不退步 */ /* v5.82 粗糙度提高讓漫反射吃光(舊rough.2/clearcoat.95只有鏡面點、團塊面全黑)+微暖自發光托底,帳目/件數不變 */
   [['tray',pileGroup,34],['tube',tubePile,40]].forEach(function(cfg){
     pileGeos.forEach(function(g){ var im=new THREE.InstancedMesh(g,_pileMat,cfg[2]);
-      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled=false; im.count=0;
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled=false; im.count=0; im.renderOrder=6;
       for(var _ps=0;_ps<cfg[2];_ps++)im.setColorAt(_ps,_col.setHex(0xffffff)); /* v5.79 先建 instanceColor,否則材質先編譯成無實例色版本,堆積件變白(試玩截圖實證) */
       if(im.instanceColor)im.instanceColor.needsUpdate=true;
       cfg[1].add(im); pileInst[cfg[0]].push(im); }); });
@@ -10432,13 +10432,13 @@ function buildNose3D(){
       pos:new THREE.Vector3(),rot:{x:0,y:Math.random()*6.28,z:(Math.random()-.5)*.8}, /* v5.83 逐件朝向分散但躺平(截圖修正:全角度旋轉讓條段直立像葉子) */
       scale:new THREE.Vector3(1.0+Math.random()*.7,.34+Math.random()*.22,.62+Math.random()*.4)}; /* v5.91 逐條細長:長+18%/厚-24%/寬-25% */
     d.rot.x=d.geo===1?(Math.random()-.5)*.8:1.15+Math.random()*.65; /* v5.83 捲環/鉤環躺平、條段貼盤,形態可辨不直立 */
-    d.scale.multiplyScalar(intoTube?.6:.82); /* v5.70 貼合縮小後杯/盤 */
+    d.scale.multiplyScalar(intoTube?.72:.78); /* v6.73 堆積件放大看得見 */ /* v5.70 貼合縮小後杯/盤 */
     if(data.length>=(intoTube?40:34))data.shift();
     if(intoTube){ var n=data.length;
-      var _wa=Math.random()*6.283,_wr=.045+Math.random()*.03; /* v5.91 逐條貼濾杯壁累積:環狀貼壁+切線朝向,不堆中央大團 */
-      d.pos.set(Math.cos(_wa)*_wr,.03+.34*(1-Math.exp(-n/16)),Math.sin(_wa)*_wr); d.rot.y=-_wa+Math.PI/2+(Math.random()-.5)*.5; /* v5.77 堆高對數曲線 */
+      var _wa=Math.random()*6.283,_wr=Math.sqrt(Math.random())*.18; /* v6.73 單一收集盤:吸引器堆鋪滿盤面(舊貼濾杯壁半徑.045-.075+縮放.5=盤心小柱看不見) */
+      d.pos.set(Math.cos(_wa)*_wr,.04+.06*(1-Math.exp(-n/14)),Math.sin(_wa)*_wr*.55); /* v6.73 堆基抬高越過盤前緣遮擋,堆成小山看得見 */ d.rot.y=-_wa+Math.PI/2+(Math.random()-.5)*.5;
     }else{ var k=data.length;
-      d.pos.set((Math.random()-.5)*.22,.025+.16*(1-Math.exp(-k/18)),(Math.random()-.5)*.12); }
+      d.pos.set((Math.random()-.5)*.36,.04+.06*(1-Math.exp(-k/14)),(Math.random()-.5)*.18); /* v6.73 堆鋪滿盤面寬度,盤內看得見一層 */ } /* v6.73 堆基抬到盤緣上+.05鋪滿盤面,堆高可見 */
     data.push(d);
     /* v5.77 堆積壓實:新件重量壓扁下層(越底層越扁,上限-28%),帳目/件數不變 */
     var _compBase=.28*(1-Math.exp(-data.length/11));
@@ -10448,7 +10448,7 @@ function buildNose3D(){
       _cm.baseScale.y=_cm.origY*_comp;
       if(!pileAnims.some(function(a2){return a2.d===_cm;}))_cm.scale.y=_cm.baseScale.y;
       if(1-_comp>pileCompactMax)pileCompactMax=+(1-_comp).toFixed(3); }
-    var _ty=d.pos.y; d.pos.y=_ty+.24;
+    var _ty=d.pos.y; d.pos.y=_ty+.12; /* v6.73 落下距離縮短快落盤 */
     d.baseScale=d.scale.clone();
     pileAnims.push({d:d,key:key,vy:0,targetY:_ty,squash:0,spin:(Math.random()-.5)*3});
     pileSync(key);
@@ -11542,7 +11542,7 @@ function buildNose3D(){
     });
     [pileGroup,tubePile].forEach(function(g){ if(!g)return;
       var _pu=g.userData.pulse||0; if(_pu>0){ g.userData.pulse=Math.max(0,_pu-dt*4);
-        g.scale.set(1+.05*_pu,1-.07*_pu,1); if(g.userData.pulse===0)g.scale.set(1,1,1); } });
+        var _bs=g.userData.base||1; g.scale.set(_bs*(1+.05*_pu),_bs*(1-.07*_pu),_bs); if(g.userData.pulse===0)g.scale.setScalar(_bs); /* v6.73 脈衝相對基準縮放:舊版寫死scale~1蓋掉placeCollectors的.46/.30,堆積件爆大飛出盤外/盤內看不見 */ } });
     syncResidueInst(); mucusUpdate(dt); /* v5.80 殘留池化+黏液拉絲 */
     renderer.render(scene,camera);
   }
