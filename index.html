@@ -2243,6 +2243,17 @@ body.pressing-ui .stage-toolbar,body.pressing-ui #quickBar button,body.pressing-
 #bootSplash .boot-bar{width:min(210px,56vw);height:6px;border-radius:999px;background:rgba(255,247,236,.18);overflow:hidden}
 #bootSplash .boot-fill{height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,#D9B77E,#FF7453);transition:width .35s ease}
 @media (prefers-reduced-motion:reduce){#bootSplash .boot-dot{animation:none}}
+/* v7.13 iOS介面怪修:切回遊戲頁in-game未恢復→hud頂欄回來+舞台100dvh超高可捲,頂欄/工具列輪流被切(用戶影片實證);遊戲頁無條件鎖高鎖捲藏hud,不依賴in-game;svh防Safari工具列伸縮跳版;頂部控件加safe-area避瀏海 */
+body[data-view="game"]{overflow:hidden!important;height:100dvh;height:100svh;touch-action:none}
+html:has(>body[data-view="game"]){scrollbar-gutter:auto;overflow:hidden}
+body[data-view="game"] .hud-bar{display:none!important}
+body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
+.stage{height:100dvh!important;height:100svh!important;min-height:100dvh!important;min-height:100svh!important}
+#play .progress-row{height:calc(28px + env(safe-area-inset-top,0px))!important;padding-top:calc(3px + env(safe-area-inset-top,0px))!important}
+#quickBar{top:calc(36px + env(safe-area-inset-top,0px))!important}
+#nose3dHud{top:calc(72px + env(safe-area-inset-top,0px))!important}
+#noseSideBtns{top:calc(104px + env(safe-area-inset-top,0px))!important}
+.bomb-btn{top:calc(36px + env(safe-area-inset-top,0px))!important}
 </style>
 </head>
 <body>
@@ -2327,7 +2338,7 @@ body.pressing-ui .stage-toolbar,body.pressing-ui #quickBar button,body.pressing-
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v7.12 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v7.13 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -7046,7 +7057,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=7.12',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=7.13',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -7281,7 +7292,7 @@ function requestInterstitialAd(){
   var views=['game','reward','shop','record']; /* v6.77 刪玩法頁 */ /* v5.38 遊戲＋關卡合併 */
   document.body.setAttribute('data-view','game');
   function show(i){
-    document.body.setAttribute('data-view',views[i]); if(views[i]!=='game')document.body.classList.remove('in-game'); /* v6.71 切離遊戲解除鎖捲 */
+    document.body.setAttribute('data-view',views[i]); if(views[i]!=='game')document.body.classList.remove('in-game'); else document.body.classList.add('in-game'); /* v7.13 切回遊戲恢復in-game,防hud回來超高可捲 */
     document.querySelectorAll('.overlay').forEach(function(o){o.classList.remove('show');}); /* v5.30 真人試玩:切分頁關彈窗 */
     if(i===0&&window.__flushPendingBuild)window.__flushPendingBuild();
     if(views[i]==='shop'&&typeof renderShopState==='function')renderShopState(); /* v5.38 商城分頁切入時渲染分類/商品 */
