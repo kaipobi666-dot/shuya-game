@@ -467,14 +467,6 @@ if(!window.IS_NATIVE){
   .cliff .sil{position:relative;width:56px;height:56px;flex:none;border-radius:16px;background:var(--card2);display:grid;place-items:center;font-size:30px;overflow:hidden}
   .cliff .sil .half{position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,rgba(43,33,24,.82) 54%);display:grid;place-items:center;color:#FFD873;font-weight:900;font-size:22px;padding-left:26px}
   .cliff b{font-size:14px} .cliff p{margin:2px 0 0;font-size:12px}
-  /* level map */
-  .chapter{margin-top:16px;text-align:left}
-  .chapter h4{margin:0 0 8px;font-size:14px}
-  .lvl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .lvl{border:1.5px solid var(--line);background:var(--card2);border-radius:14px;padding:8px 2px;cursor:pointer;font-weight:900;font-size:15px;color:var(--ink)}
-  .lvl small{display:block;font-size:10px;color:var(--gold);letter-spacing:1px;min-height:13px}
-  .lvl.cur{border-color:var(--accent);background:#FFF0E8}
-  .lvl.locked{opacity:.45;cursor:default}
   /* collection */
   .col-tabs{display:flex;gap:6px;margin:12px 0}
   .col-tabs button{flex:1;border:1.5px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 2px;font-weight:800;font-size:12px;cursor:pointer;color:var(--ink)}
@@ -2182,14 +2174,11 @@ body[data-view="game"] .stats,body[data-view="game"] #leaderBtn,body[data-view="
   </div>
 
   <!-- Zones -->
-  <nav class="zones" id="zones">
-    <button class="zone active" data-zone="spa">🧖 舒壓館<small>擠痘・拔鬍子・清耳朵・更多</small></button>
-    <button class="zone" data-zone="toy">🧸 玩具<small>史萊姆・按壓・開關・更多</small></button>
-  </nav>
+  <!-- v6.58 玩具區已刪(與擠粉刺主打無關) -->
 
   <!-- Mode + level -->
   <div class="mode-row" id="modeRow">
-    <button class="level-btn" id="levelBtn">第 1 關 <span class="stars" id="levelStars"></span> ▾</button>
+    <button class="level-btn" id="levelBtn" style="pointer-events:none">第 1 關 <span class="stars" id="levelStars"></span></button>
   </div>
 
   <!-- Game card -->
@@ -2237,8 +2226,8 @@ body[data-view="game"] .stats,body[data-view="game"] #leaderBtn,body[data-view="
     iOS App Store 與 Google Play 雙平台版本正在準備上架，永久去廣告與鑽石包將在 App 版開放購買。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
   </div>
 
-  <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星，玩具區隨便玩；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.55 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  <p class="foot-note">🧖 打開直接玩：舒壓館每關計時清乾淨拚星星；工具用金幣購買後永久擁有、卡關幫你過關，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
+  啵啵舒壓館 v6.58 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2298,15 +2287,7 @@ body[data-view="game"] .stats,body[data-view="game"] #leaderBtn,body[data-view="
   </div>
 </div>
 
-<!-- Level map -->
-<div class="overlay" id="levelOverlay">
-  <div class="modal">
-    <button class="close-x" data-close="levelOverlay">✕</button>
-    <h2>🗺️ 闖關地圖</h2>
-    <p>闖關解鎖：通關才開下一關，已通關的關卡可重玩拚 3 星。每關計時清乾淨；卡關時解鎖工具就能過關。</p>
-    <div id="levelMap"></div>
-  </div>
-</div>
+<!-- v6.57 闖關地圖已刪(用戶指示) -->
 
 <!-- Collection -->
 <div class="overlay" id="collectionOverlay">
@@ -2318,7 +2299,6 @@ body[data-view="game"] .stats,body[data-view="game"] #leaderBtn,body[data-view="
       <button data-col="clients" class="on">🧖 客戶檔案</button>
       <button data-col="tools">🛠️ 工具</button>
       <button data-col="skins">🎨 皮膚</button>
-      <button data-col="toys">🧸 玩具造型</button>
       <button data-col="specimen">🧪 標本</button>
       <button data-col="ach">🏅 成就</button>
     </div>
@@ -2369,7 +2349,6 @@ body[data-view="game"] .stats,body[data-view="game"] #leaderBtn,body[data-view="
       <p class="best-note" id="leaderBestNote"></p>
     </div>
     <div class="league-box" id="leagueBox"></div>
-    <button class="btn primary" id="leaderChallengeBtn" style="width:100%;margin-top:14px">⏱ 去闖關刷紀錄</button>
   </div>
 </div>
 
@@ -2699,7 +2678,6 @@ var COMBO_TITLES=[[100,'👑 神之手指'],[75,'🌌 巔峰造極'],[50,'✨ �
 
 var ZONES={
   spa:{games:['pimple','nose3d','hair','tartar','ear']},
-  toy:{games:['slime','popit','squish','keys','switches','spring']}
 };
 var GAMES={
   pimple:{gesture:'👆 長按擠痘・推粉刺',icon:'🫧',tab:'擠痘痘清粉刺',sub:'啵！整根拔起',title:'擠痘痘清粉刺',desc:'同一張臉痘痘粉刺一起清 — 長按慢慢擠爆痘痘、推擠把粉刺栓整根擠出來，工具共用。白頭越大顆分數越高，深色大粉刺要用鑷子以上的工具，關卡越後面還會出現黃金痘痘。',hint:'痘痘：慢慢施壓、適時放手休息，擠太久會紅腫扣分（敏=敏感肌更易流血）；按空也會紅、斷連擊。粉刺：按住兩側慢慢推，深色粉刺用鑷子最快，棉片擠痘效率差。',reset:'↺ 換一張臉'},
@@ -3324,7 +3302,7 @@ function openLeaderboard(){ renderLeaderboard(); openOverlay('leaderOverlay'); }
 $('leaderBtn').addEventListener('click',openLeaderboard);
 $('dailyLeaderBtn').addEventListener('click',openLeaderboard);
 $('leaderSubmitBtn').addEventListener('click',submitRealLeaderboard);
-$('leaderChallengeBtn').addEventListener('click',function(){
+var _lcb=$('leaderChallengeBtn'); if(_lcb)_lcb.addEventListener('click',function(){
   closeOverlay('leaderOverlay'); closeOverlay('dailyOverlay');
   dailyOverride=null;
   if(zone!=='spa') setZone('spa'); else loadGame(current);
@@ -3488,15 +3466,15 @@ function applySkin(){
 /* v4.0 客人輪換：油膩大叔／帥哥交替登場，各自的地標與痘痘分布區 */
 
 /* v6.41 客戶只剩2位(大叔/帥哥),圖鑑同步2位 */
-var CLIENTS=[ /* v6.41 用戶定案刪減到2角色:油垢大叔/清爽帥哥,voice=沿用既有語音包編號 */
+var CLIENTS=[ /* v6.41 用戶定案刪減到2角色:油垢大叔/乾扁小哥,voice=沿用既有語音包編號 */
  {name:'油垢大叔',icon:'🧔',mode:'pimple',mech:'slip',counter:'tweezer',hint:'油光滿面黑頭又大又深，鑷子夾穩慢慢擠',unlock:1,voice:13},
- {name:'清爽帥哥',icon:'✨',mode:'pimple',mech:'sensitive',counter:'towel',hint:'乾淨霧面小粉刺，輕擠慢來',unlock:1,voice:11}
+ {name:'乾扁小哥',icon:'✨',mode:'pimple',mech:'sensitive',counter:'towel',hint:'乾淨霧面小粉刺，輕擠慢來',unlock:1,voice:11}
 ];
 var _curClient=CLIENTS[0];
 /* v6.41 2角色台詞表,語音沿用既有包 */
 var CLIENT_VOICES={ /* v6.41 只剩2角色台詞 */
  '油垢大叔':{p:.6,r:.95,pain:['啊！油都噴出來了','哎喲，輕一點啦'],relief:'呼，臉終於不油了',hi:'老闆，我臉超油，拜託了'},
- '清爽帥哥':{p:.88,r:1.1,pain:['嘶——輕一點','哎喲，慢慢來'],relief:'呼，乾淨了',hi:'幫我清乾淨，謝謝'}
+ '乾扁小哥':{p:.88,r:1.1,pain:['嘶——輕一點','哎喲，慢慢來'],relief:'呼，乾淨了',hi:'幫我清乾淨，謝謝'}
 };
 var _voiceAt=0,_greetPending=false,_popVoiceN=0,_voiceAudio=null;
 /* v5.52 每位客戶比照大叔有自己的語音包：voices/vNN-{p1,p2,relief,hi}.mp3，
@@ -6072,7 +6050,7 @@ function toyHit(){
   if(_toyCount>=50){_toyCount=0;addCoins(5,true);showToast('🎯 玩具目標達成 50 下！+5 金幣');sndWin();} /* v5.81 B8 玩具刷幣收斂:50下+5(舊30下+10) */
 }
 function setZone(z){
-  zone=z; dailyOverride=null; _toyCount=0;
+  if(!ZONES[z])z='spa'; zone=z; dailyOverride=null; _toyCount=0;
   document.querySelectorAll('.zone').forEach(function(b){ b.classList.toggle('active',b.dataset.zone===z); });
   $('modeRow').style.display='flex';
   /* 在玩法頁選分區時留在玩法頁選細項，建置延後到回遊戲頁（舞台可見）才做 */
@@ -6124,40 +6102,7 @@ stage.addEventListener('pointerdown',function(e){
   }
 });
 
-/* ================= Level map ================= */
-function renderLevelMap(){
-  var mapKey=SPA_GAMES.indexOf(current)>=0?current:'pimple';
-  var _h=document.querySelector('#levelOverlay h2'); if(_h)_h.textContent=GAMES[mapKey].icon+' '+GAMES[mapKey].tab+' 闖關地圖';
-  var _p=document.querySelector('#levelOverlay .modal p');   if(_p)_p.textContent='每種玩法關卡獨立進度，互不同步。通關才開下一關，已通關可重玩拚星星；工具解鎖看任一玩法的最高關。';
-  var map=$('levelMap'); map.innerHTML='';
-  CHAPTERS.forEach(function(ch){
-    var div=document.createElement('div'); div.className='chapter';
-    var _sp=perfectSpecimenDef(mapKey,CHAPTERS.indexOf(ch)), _hasSp=!!perfectSpecimens[_sp.key];
-    div.innerHTML='<h4>'+ch.name+'</h4>'+(ch.desc?'<p>'+ch.desc+'</p>':'')+'<p>'+_sp.icon+' 本章限定標本「'+_sp.name+'」：'+(_hasSp?'✅ 已入櫃':'任一關 ⭐⭐⭐ 三星取得')+'</p>';
-    var grid=document.createElement('div'); grid.className='lvl-grid';
-    for(var lv=ch.from;lv<=ch.to;lv++){
-      (function(lv){
-        var b=document.createElement('button');
-        var st=stars[lv]||0;
-        var unlocked=lv<=progOf(mapKey).max; /* v5.38 闖關解鎖：未通關前一關不能選 */
-        b.className='lvl'+(lv===level?' cur':'')+(isBossLevel(lv)?' boss':'')+(unlocked?'':' locked');
-        if(!unlocked)b.setAttribute('aria-disabled','true');
-        b.innerHTML=(unlocked?(isBossLevel(lv)?'👑':''):'🔒')+lv+'<small>'+(st?'★'.repeat(st)+'☆'.repeat(3-st):(unlocked?(isBossLevel(lv)?'Boss':''):'未解鎖'))+'</small>';
-        b.addEventListener('click',function(){
-          if(lv>progOf(mapKey).max){ showToast('🔒 第 '+lv+' 關未解鎖 — 先通關第 '+(lv-1)+' 關'); return; }
-          progOf(mapKey).level=lv; level=lv; /* 同步全域 level，否則 saveGame 的 persist 會把選擇覆寫回去 */
-          dailyOverride=null; closeOverlay('levelOverlay'); saveGame();
-          if(zone!=='spa') setZone('spa'); else loadGame(current);
-          showToast('第 '+lv+' 關 — '+chapterOf(lv).name);
-        });
-        grid.appendChild(b);
-      })(lv);
-    }
-    div.appendChild(grid); map.appendChild(div);
-  });
-}
-$('levelBtn').addEventListener('click',function(){ renderLevelMap(); openOverlay('levelOverlay'); });
-
+/* v6.57 闖關地圖已刪:renderLevelMap/levelOverlay入口移除,關卡進度照常推進 */
 /* ================= Collection ================= */
 var colTab='clients';
 function renderCollection(){
@@ -7722,12 +7667,7 @@ function requestInterstitialAd(){
     if(playCard&&playCard.parentNode)playCard.parentNode.insertBefore(levelBox,playCard.nextSibling);
     else wrap.appendChild(levelBox);
     if(modeRow)levelBox.appendChild(modeRow);
-    var mc=document.createElement('div'); mc.className='mode-cards';
-    var b=document.createElement('button'); b.className='mode-card';
-    b.innerHTML='<span class="mc-ic">🗺️</span><span><b>闖關地圖</b><small>通關才開下一關，已通關可重玩拚星星；擠太久會紅腫、按空扣分，卡關可解鎖工具幫你過關。</small></span><span class="mc-go">查看 ▶</span>';
-    b.addEventListener('click',function(){ var lb=$('levelBtn'); if(lb)lb.click(); });
-    mc.appendChild(b);
-    levelBox.appendChild(mc);
+    /* v6.57 闖關地圖入口卡已刪 */
     var mp=document.createElement('details'); mp.className='fold'; mp.id='modeProgress';
     levelBox.appendChild(mp);
     var upd=function(){ try{
@@ -8170,8 +8110,7 @@ function requestInterstitialAd(){
   /* 更多玩法選單:其他模式全收這裡,首頁只留開始 */
   var mm=document.createElement('div'); mm.className='mode-menu'; mm.id='modeMenu';
   var items=[['nose3d','spa','flag']].concat(
-    ZONES.spa.games.filter(function(k){return k!=='nose3d';}).map(function(k){return [k,'spa',''];}),
-    ZONES.toy.games.map(function(k){return [k,'toy',''];}));
+    ZONES.spa.games.filter(function(k){return k!=='nose3d';}).map(function(k){return [k,'spa',''];}));
   mm.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(24,15,11,.86);display:none;align-items:flex-end;justify-content:center';
   mm.innerHTML='<div class="modes-sheet" style="background:#FFF7EC;color:#3A2415;width:min(430px,94vw);max-height:84vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;box-sizing:border-box"><h3>☰ 更多玩法</h3><p>主打 3D 鼻頭粉刺；其他舒壓玩法都在這裡</p><div class="mode-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
     +items.map(function(it){var g=GAMES[it[0]];return '<button class="'+it[2]+'" data-go="'+it[0]+'" data-zone="'+it[1]+'">'+g.icon+' '+g.tab+'<small>'+g.sub+'</small></button>';}).join('')
@@ -8591,17 +8530,17 @@ window._healthCheck={lowEnd:!!lowEnd,levelType:levelType};
 var stage=document.getElementById('stage'); if(!stage)return;
 var raf=0,renderer=null,scene=null,camera=null,plugs=[],tool='loop',pressing=false,pointerW=null,pressPt=null,pointerS=null;
 var pileGroup=null,tubePile=null,toolGroup=null,toolParts={},dent=null,redGlow=null,noseGroup=null,extracted=0,coinTick=0,gen=0;
-var pressS=null,longestMm=0,collected={tray:0,tube:0,wipe:0,strip:0,scraper:0},vacLevel=1,hotUntil=0,stripState=0,stripT=0,beforeShot=null,album=[],lastMove=null,moveSpeed=0,pressT0=0;
+var pressS=null,longestMm=0,collected={tray:0,tube:0,wipe:0,strip:0,scraper:0},vacLevel=1,hotUntil=0,stripState=0,stripT=0,stripAnchor=null,stripApplyT0=0,beforeShot=null,album=[],lastMove=null,moveSpeed=0,pressT0=0;
 function stop(){ gen++; if(raf)cancelAnimationFrame(raf); raf=0;
   if(renderer){ try{renderer.dispose();}catch(e){} renderer=null; } plugs=[]; }
 window.__nose3dStop=stop;
 /* v5.73 大叔/帥哥雙基準同時迭代保留反差:油垢大叔預設主角(迭代基準=髒亂油垢,
-   不准越做越帥),清爽帥哥1000根解鎖(乾淨霧面/窄鼻/小粉刺)。同一CC0底模以
+   不准越做越帥),乾扁小哥1000根解鎖(乾淨霧面/窄鼻/小粉刺)。同一CC0底模以
    頂點變形(鼻翼/臉頰下垂sag/下顎)+頂點色(鬍渣stubble/T區油垢grime)+膚色/
    油光粗糙度+毛孔凹凸pore+粉刺密度/硬度/大小區分,不假裝不同掃描臉。 */
 var NOSE_CHARS=[
  {id:'uncle',icon:'🧔',name:'油垢大叔',desc:'主角・油光滿面鬍渣未刮，黑頭又大又深，擠起來最過癮',unlock:0,tint:0xeacdb4 /* v5.91 大叔再去橘:暖米偏粉(R-G 37->29/G-B 41->25),仍比帥哥深 */,rough:.68,nose:1.28,cheek:1.27,jaw:1.16,density:1.12,hard:1.08,big:.22,white:.07,mm:.5,sss:.26,grime:1,stubble:1,sag:1.25,pore:1.38,glow:0} /* v5.86 大叔更油垢:膚色更黃暗/更油亮/鼻翼臉頰更寬/下垂粗毛孔再拉開,不准漂帥 */,
- {id:'handsome',icon:'✨',name:'清爽帥哥',desc:'乾淨霧面窄鼻小粉刺，和大叔完全相反的療癒',unlock:1000,tint:0xdee8f8 /* v6.27 帥哥底色再冷移(R-B -22->-26)去橘,大叔不動 */ /* v6.25 帥哥底色再冷移(R-B -14->-18)去橘,大叔不動 */ /* v6.24 帥哥底色再冷移(R-B -8->-14)去橘,大叔不動 */ /* v6.23 帥哥底色再冷移(R-B -2->-8)去橘,大叔不動 */ /* v6.22 帥哥底色再冷移(R-B 4->-2)去橘,大叔不動 */ /* v6.21 帥哥皮膚底色再冷移去橘(R-B 7->4),仍粉白乾淨與大叔反差 */ /* v6.20 帥哥皮膚底色冷移去橘(R-B 17->7,orange皮膚底色主導非只crater),仍粉白乾淨與大叔反差 */ /* v5.91 */,rough:1.38,nose:.84,cheek:.88,jaw:.99,density:.68,hard:.74,big:.03,white:.10,mm:-.6,sss:.12,grime:0,stubble:0,sag:-.95,pore:.58,glow:1} /* v5.86 帥哥更帥:膚色更白淨/更霧面/窄鼻收臉頰/下顎線立體/上提細毛孔,與大叔反差拉滿 */,];
+ {id:'handsome',icon:'✨',name:'乾扁小哥',desc:'乾扁瘦臉窄鼻小粉刺，和大叔完全相反的療癒',unlock:1000,tint:0xdee8f8 /* v6.27 帥哥底色再冷移(R-B -22->-26)去橘,大叔不動 */ /* v6.25 帥哥底色再冷移(R-B -14->-18)去橘,大叔不動 */ /* v6.24 帥哥底色再冷移(R-B -8->-14)去橘,大叔不動 */ /* v6.23 帥哥底色再冷移(R-B -2->-8)去橘,大叔不動 */ /* v6.22 帥哥底色再冷移(R-B 4->-2)去橘,大叔不動 */ /* v6.21 帥哥皮膚底色再冷移去橘(R-B 7->4),仍粉白乾淨與大叔反差 */ /* v6.20 帥哥皮膚底色冷移去橘(R-B 17->7,orange皮膚底色主導非只crater),仍粉白乾淨與大叔反差 */ /* v5.91 */,rough:1.38,nose:.84,cheek:.88,jaw:.99,density:.68,hard:.74,big:.03,white:.10,mm:-.6,sss:.12,grime:0,stubble:0,sag:-.95,pore:.58,glow:1} /* v5.86 帥哥更帥:膚色更白淨/更霧面/窄鼻收臉頰/下顎線立體/上提細毛孔,與大叔反差拉滿 */,];
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
 function curChar(){ var id=localStorage.getItem('shuyaNoseChar')||'uncle',life=noseLife();
@@ -9462,7 +9401,7 @@ function buildNose3D(){
       scrapeEffNow:+scrapeEffNow.toFixed(3),scrapeBadN:scrapeBadN,
       scrapeEff:Object.keys(scrapeEff).reduce(function(a,k){var b=scrapeEff[k];
         a[k]={n:b.n,effAvg:b.n?+(b.eff/b.n).toFixed(3):0,gain:+b.gain.toFixed(3)};return a},{}),
-      stripTearLog:stripTearLog,stripState:stripState,stripPeel:+stripPeel.toFixed(3),stripPeelMax:stripPeelMax,stripDir:stripDir,stripCurlMax:stripCurlMax,stripSpringN:stripSpringN,
+      stripTearLog:stripTearLog,stripState:stripState,stripHandVis:(typeof stripHand!=='undefined'?stripHand.visible:false),view3d:(typeof view3d!=='undefined'?{yaw:+view3d.yaw.toFixed(3),pitch:+view3d.pitch.toFixed(3),zoom:+view3d.zoom.toFixed(3)}:null),stripPeel:+stripPeel.toFixed(3),stripPeelMax:stripPeelMax,stripDir:stripDir,stripCurlMax:stripCurlMax,stripSpringN:stripSpringN,
       poreHoleMax:poreHoleMax,poreCloseN:poreCloseN,
       samplePool:window.__samplePool||null,poolCand:window.__poolCand||null,patchEdge:window.__patchEdge||null, /* v5.87 左右平衡/撕邊量測 */
       stripTex:window.__stripTex||null,stripEdge:window.__stripEdge||null,stripStrandN:(typeof stripStrandN!=='undefined'?stripStrandN:0),stripStrandMaxLen:(typeof stripStrandMaxLen!=='undefined'?stripStrandMaxLen:0),stripSnapN:(typeof stripSnapN!=='undefined'?stripSnapN:0),stripRootNMax:(typeof stripRootNMax!=='undefined'?stripRootNMax:0),progMinSeen:progMinSeen,negGainN:negGainN,
@@ -9826,59 +9765,79 @@ function buildNose3D(){
   var metal=new THREE.MeshStandardMaterial({map:_metalTex,bumpMap:_metalTex,bumpScale:.05,roughnessMap:_metalTex,roughness:.34,metalness:.88,envMap:_envTex,envMapIntensity:.95 /* v6.56 拋光不鏽鋼:低粗糙高金屬+env真反射,去霧灰塑膠感 */ /* v6.55 鋼再霧 /* v6.54 鋼再霧 /* v6.53 鋼再霧 /* v6.52 鋼再霧 */ /* v6.51 鋼再霧 */ /* v6.50 鋼再霧 */ /* v6.49 鋼再霧 */ /* v6.48 鋼再霧 */ /* v6.47 工具鋼再霧 */ /* v6.46 工具鋼再霧 */ /* v6.45 工具鋼再霧 */ /* v6.44 工具鋼再霧 */ /* v6.43 工具鋼霧面再進 */ /* v6.42 工具鋼再收白爆霧面 */ /* v6.41 工具鋼收白爆 */ /* v6.39 env收白爆 */ /* v6.38 工具鋼感 */ /* v6.37 工具鋼感 */}); /* v6.27 env1.06->1.10 */ /* v6.25 env.98->1.02 */ /* v6.24 env.94->.98 */ /* v6.23 env.90->.94 */ /* v6.22 env.86->.90 */ /* v6.21 env反射.82->.86 */ /* v6.20 env反射.78->.82 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.10 envMap真反射,metalness回升.55 */
   var bladeEdgeMat2=new THREE.MeshStandardMaterial({color:0xd9b77e,roughness:.28,metalness:.75,envMap:_envTex,envMapIntensity:.7}); /* v6.10 金邊env反射 */ /* v6.06 工具金箍/刃口共用(原bladeEdgeMat在刮板段) */ /* v6.05 烘焙受光漸層+降metalness:無envMap高metal發黑成印章 */ /* v5.90 工具實體拉絲鋼 */
   var loopG=new THREE.Group();
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(.140,.013,28,80) /* v6.56 真粉刺棒小細環 */ /* v6.55 環高模分段 /* v6.54 環高模分段 /* v6.53 環高模分段 /* v6.52 環高模分段 */ /* v6.07 環管徑.021->.0165細鋼環 */, /* v6.06 環管徑.03->.021:真粉刺棒細鋼環非棒棒糖粗圈 */new THREE.MeshStandardMaterial({map:_metalTex,roughness:.65,metalness:.40,envMap:_envTex,envMapIntensity:.69 /* v6.51 環收 */ /* v6.50 環收 */ /* v6.49 環收 */ /* v6.48 環收 */ /* v6.47 環收 */ /* v6.46 環收 */ /* v6.45 環收 */ /* v6.44 環收 */ /* v6.43 環鋼收白爆 */ /* v6.41 環env收 */ /* v6.39 環env收 */ /* v6.37 環鋼光 */ /* v6.27 環env1.12->1.16 */})); loopG.add(ring); /* v6.22 環env.92->.96 */ /* v6.21 環env反射.88->.92 */ /* v6.20 環env反射.84->.88 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.10 粉刺棒環env反射 */ /* v6.06 環影移除守drawPeak<=85(柄影保留) */
-  var contact=new THREE.Mesh(new THREE.RingGeometry(.128,.136,40),new THREE.MeshBasicMaterial({color:0xff7453,transparent:true,opacity:.30, /* v6.07 判定圈再細淡不搶眼 */ /* v6.06 判定圈細淡:不再橘色甜甜圈蓋環 */side:THREE.DoubleSide,depthWrite:false})); contact.position.z=.012; loopG.add(contact); /* 接觸圈=判定中心,對齊觸點 */
-  var handle=new THREE.Mesh(new THREE.CylinderGeometry(.024,.032,.78,32) /* v6.55 柄高模 /* v6.54 柄高模 /* v6.53 柄高模 /* v6.52 柄高模 */ /* v6.07 粉刺棒柄收細 */,metal);
-  handle.position.set(.25,.27,0); handle.rotation.z=-.65; handle.scale.z=.48; _castShadow(handle,loopG); loopG.add(handle); /* v6.56 扁柄非圓棍 */
-  for(var _kn=0;_kn<5;_kn++){ var _kr=new THREE.Mesh(new THREE.TorusGeometry(.0265,.0035,8,24),metal); var _kt=.34+_kn*.055; _kr.position.set(.25+Math.sin(.65)*_kt,.27+Math.cos(.65)*_kt,0); _kr.rotation.z=-.65; _kr.rotation.y=Math.PI/2; _kr.scale.z=.55; loopG.add(_kr); } /* v6.56 滾花握把環 */
-  var _needle=new THREE.Mesh(new THREE.ConeGeometry(.007,.16,12),metal); _needle.position.set(.25+Math.sin(.65)*.46,.27+Math.cos(.65)*.46,0); _needle.rotation.z=-.65-Math.PI; loopG.add(_needle); /* v6.56 另一端針尾(真粉刺棒雙頭) */
-  var collar=new THREE.Mesh(new THREE.CylinderGeometry(.045,.052,.11,14),metal); /* v6.06 環-柄連接座:環腳插入柄端套筒,非斜棍黏圓環 */
-  collar.position.set(.108,.128,0); collar.scale.setScalar(.78); collar.rotation.z=-.65; loopG.add(collar);
-  var ferrule=new THREE.Mesh(new THREE.TorusGeometry(.046,.009,8,20),bladeEdgeMat2); ferrule.position.set(.132,.158,0); ferrule.scale.setScalar(.78); ferrule.rotation.x=Math.PI/2; ferrule.rotation.y=.65; loopG.add(ferrule); /* v6.06 套筒金箍圈 */
+  /* v6.57 粉刺棒縮小細膩(用戶:太大):環徑.140->.082真實小環+橢圓環+細頸絲+細扁柄,整體不擋鼻 */
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.082,.0068,20,72),
+    new THREE.MeshStandardMaterial({color:0xe8eef2,roughness:.22,metalness:.92,envMap:_envTex,envMapIntensity:1.0}));
+  ring.scale.set(.92,1.12,1); loopG.add(ring);
+  var contact=new THREE.Mesh(new THREE.RingGeometry(.074,.079,40),new THREE.MeshBasicMaterial({color:0xff7453,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));
+  contact.scale.set(.92,1.12,1); contact.position.z=.010; loopG.add(contact);
+  [-1,1].forEach(function(sg){ var neckW=new THREE.Mesh(new THREE.CylinderGeometry(.0045,.0055,.13,8),metal);
+    neckW.position.set(sg*.038,.115,0); neckW.rotation.z=sg*.30; loopG.add(neckW); }); /* 環腳雙頸絲收進柄端 */
+  var handle=new THREE.Mesh(new THREE.CylinderGeometry(.0135,.017,.60,24),metal);
+  handle.position.set(.185,.30,0); handle.rotation.z=-.60; handle.scale.z=.52; _castShadow(handle,loopG); loopG.add(handle);
+  for(var _kn=0;_kn<6;_kn++){ var _kr=new THREE.Mesh(new THREE.TorusGeometry(.0155,.0022,8,20),metal); var _kt=.10+_kn*.042;
+    _kr.position.set(.185+Math.sin(.60)*_kt,.30+Math.cos(.60)*_kt,0); _kr.rotation.z=-.60; _kr.rotation.y=Math.PI/2; _kr.scale.z=.55; loopG.add(_kr); } /* 細滾花握紋 */
+  var _needle=new THREE.Mesh(new THREE.ConeGeometry(.0045,.13,10),metal);
+  _needle.position.set(.185+Math.sin(.60)*.36,.30+Math.cos(.60)*.36,0); _needle.rotation.z=-.60-Math.PI; loopG.add(_needle); /* 針尾 */
+  var collar=new THREE.Mesh(new THREE.CylinderGeometry(.020,.024,.07,14),metal);
+  collar.position.set(.062,.145,0); collar.rotation.z=-.60; loopG.add(collar);
+  var ferrule=new THREE.Mesh(new THREE.TorusGeometry(.021,.004,8,20),bladeEdgeMat2);
+  ferrule.position.set(.078,.168,0); ferrule.rotation.x=Math.PI/2; ferrule.rotation.y=.60; loopG.add(ferrule);
   toolParts.loop=loopG; toolGroup.add(loopG);
   var tweeG=new THREE.Group();
-  /* v6.09 鑷子握持專屬方向受光貼圖(比照刮板bladeTex):舊共用金屬漸層握持段
-     正面讀不出防滑刻紋。烘焙縱向受光帶+橫向防滑刻紋暗帶/亮邊+兩側背光邊 */
-  var _gripTex=(function(){ var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');
-    var g=x.createLinearGradient(0,0,128,0);
-    g.addColorStop(0,'#46525a');g.addColorStop(.26,'#93a7b2');g.addColorStop(.44,'#eef4f8');
-    g.addColorStop(.56,'#c7d4dc');g.addColorStop(.82,'#72828c');g.addColorStop(1,'#39434a');
-    x.fillStyle=g;x.fillRect(0,0,128,128); /* 縱向受光帶:扁片握持厚度可讀 */
-    for(var i=0;i<150;i++){ var lx=(i*37)%128; x.strokeStyle=i%2?'rgba(255,255,255,.11)':'rgba(30,40,46,.11)';
-      x.lineWidth=.7;x.beginPath();x.moveTo(lx,0);x.lineTo(lx+((i*13)%5)-2,128);x.stroke(); } /* 縱向拉絲 */
-    for(var r2=0;r2<7;r2++){ var ry=12+r2*17;
-      x.strokeStyle='rgba(22,30,36,.62)';x.lineWidth=4;x.beginPath();x.moveTo(6,ry);x.lineTo(122,ry);x.stroke();
-      x.strokeStyle='rgba(248,252,255,.78)';x.lineWidth=1.6;x.beginPath();x.moveTo(6,ry+3.4);x.lineTo(122,ry+3.4);x.stroke(); } /* 防滑刻紋:暗溝+下緣亮邊 */
-    var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
-    var id=x.getImageData(0,0,128,128).data,mn=0;
-    for(var q=0;q<128*128;q++)mn+=.299*id[q*4]+.587*id[q*4+1]+.114*id[q*4+2];mn/=128*128;
-    var vv=0;for(var q2=0;q2<128*128;q2++){var ll=.299*id[q2*4]+.587*id[q2*4+1]+.114*id[q2*4+2];vv+=(ll-mn)*(ll-mn);}
-    window.__gripTex={contrast:+Math.sqrt(vv/(128*128)).toFixed(1),meanLum:+mn.toFixed(1),grooveN:7}; /* v6.09 鑷握量測(查無撞名) */
-    return t; })();
-  var tweeMat=new THREE.MeshPhysicalMaterial({map:_gripTex,bumpMap:_gripTex,bumpScale:.25 /* v6.39 鑷握bump降噪 */,roughnessMap:_gripTex,roughness:.36,metalness:.86,envMap:_envTex,envMapIntensity:.92,clearcoat:.06 /* v6.56 鑷拋光鋼 */ /* v6.55 鑷握收 /* v6.54 鑷握收 /* v6.53 鑷握收 /* v6.52 鑷握收 */ /* v6.51 鑷握收 */ /* v6.50 鑷握收 */ /* v6.49 鑷握收 */ /* v6.48 鑷握收 */ /* v6.47 鑷握收 */ /* v6.46 鑷握收 */ /* v6.44 鑷握收 */ /* v6.43 鑷握收 */ /* v6.41 鑷握env/cc收 */ /* v6.39 鑷握env/cc收 */ /* v6.37 鑷握 */ /* v6.27 鑷握env.98->1.02 */ /* v6.25 鑷握env.90->.94 */ /* v6.24 鑷握env.86->.90 */ /* v6.23 鑷握env.82->.86 */ /* v6.22 鑷握env.78->.82 */ /* v6.21 鑷握env反射.74->.78 */ /* v6.20 鑷握env反射.70->.74 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */,clearcoatRoughness:.3}); /* v6.10 鑷握env反射 */ /* v6.09 鑷握專屬貼圖+薄clearcoat */
-  [-1,1].forEach(function(s){ /* v6.06 鑷子實體結構:扁寬握持段+收分尖端段+頂部連橋,非兩條垂直細線 */
-    var _armShape=new THREE.Shape(); _armShape.moveTo(-.027,-.18); _armShape.lineTo(.027,-.18); _armShape.lineTo(.019,.16); _armShape.quadraticCurveTo(.017,.185,0,.185); _armShape.quadraticCurveTo(-.017,.185,-.019,.16); /* v6.56 鑷臂收窄 */ _armShape.closePath();
-    var gripT=new THREE.Mesh(new THREE.ExtrudeGeometry(_armShape,{depth:.027,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2,steps:1}) /* v6.29 自建高模:鑷臂錐形擠出+倒角,非方盒 */,tweeMat); gripT.position.z=-.0135;
-    gripT.position.set(s*.070,.40,0); gripT.rotation.z=s*.085; gripT.name='arm'+s; tweeG.add(gripT); _castShadow(gripT,tweeG);
-    var tipT=new THREE.Mesh(new THREE.CylinderGeometry(.0028,.021,.36,12) /* v6.56 鑷尖細長 */ /* v6.07 鑷尖基部加寬連握持 */,tweeMat); /* 尖端收分.024->.006 */
-    tipT.scale.z=.42; tipT.position.set(s*.024,.07,0); tipT.rotation.z=s*.11; /* v6.56 尖端內彎收攏 */ tweeG.add(tipT);
-    for(var _gr=0;_gr<3;_gr++){ var ridge=new THREE.Mesh(new THREE.BoxGeometry(.056,.010,.027) /* v6.07 防滑紋跟握持寬 */,bladeEdgeMat2); /* 握持防滑紋 */
-      ridge.position.set(s*(.078-_gr*.004),.34+_gr*.07,.001); ridge.rotation.z=s*.085; tweeG.add(ridge); } });
-  var bridge=new THREE.Mesh(new THREE.BoxGeometry(.155,.042,.024) /* v6.07 鑷尾連橋加寬 */,tweeMat); bridge.position.set(0,.585,0); tweeG.add(bridge); /* v6.06 鑷尾連橋:兩臂同源可讀 */
+  /* v6.57 鑷子重做(用戶:長得不像):真斜口鑷=兩片扁鋼臂頂部相連、握持段寬、
+     向下收分、斜口尖端在中心相合;亮拋光鋼非黑方塊,防滑紋細刻在握持段 */
+  var tweeMat=new THREE.MeshPhysicalMaterial({color:0x87939d,roughness:.46,metalness:.85,envMap:_envTex,envMapIntensity:.55,clearcoat:.15,clearcoatRoughness:.3});
+  var tweeDark=new THREE.MeshStandardMaterial({color:0x7e8a92,roughness:.45,metalness:.85,envMap:_envTex,envMapIntensity:.7});
+  [-1,1].forEach(function(s){
+    var arm=new THREE.Group(); arm.name='arm'+s; arm.position.set(0,.92,0);
+    var sh=new THREE.Shape(); /* 座標:原點=頂部連橋,y向下為負,尖端y=-.92相合於中心 */
+    sh.moveTo(s*.012,0);                       /* 頂部內緣 */
+    sh.quadraticCurveTo(s*.040,-.10,s*.044,-.30);  /* 內緣下行微外張(彈性弓) */
+    sh.quadraticCurveTo(s*.038,-.55,s*.016,-.80);  /* 收分向尖 */
+    sh.lineTo(s*.003,-.92);                    /* 尖端內角相合 */
+    sh.lineTo(s*.034,-.855);                   /* 斜口外角(斜切面) */
+    sh.quadraticCurveTo(s*.108,-.58,s*.124,-.32);  /* 外緣握持最寬 */
+    sh.quadraticCurveTo(s*.112,-.12,s*.058,-.015); /* 外緣收回頂部 */
+    sh.quadraticCurveTo(s*.030,.012,s*.012,0);
+    var armMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.016,bevelEnabled:true,bevelThickness:.0035,bevelSize:.0035,bevelSegments:2,steps:1}),tweeMat);
+    armMesh.position.z=-.008; arm.add(armMesh);
+    for(var _gr=0;_gr<5;_gr++){ var ridge=new THREE.Mesh(new THREE.BoxGeometry(.058,.006,.004),tweeDark);
+      ridge.position.set(s*.082,-.30-_gr*.055,.011); ridge.rotation.z=s*.06; arm.add(ridge); } /* 握持防滑細刻紋 */
+    var tipEdge=new THREE.Mesh(new THREE.BoxGeometry(.030,.005,.017),tweeDark);
+    tipEdge.position.set(s*.018,-.888,0); tipEdge.rotation.z=s*-.62; arm.add(tipEdge); /* 斜口咬合邊 */
+    tweeG.add(arm);
+    var _sh2=new THREE.Mesh(armMesh.geometry,new THREE.MeshBasicMaterial({color:0x1a0e08,transparent:true,opacity:.35,depthWrite:false}));
+    _sh2.position.set(-.045,.92-.06,-.07); _sh2.renderOrder=2; tweeG.add(_sh2);
+  });
+  var bridge=new THREE.Mesh(new THREE.CylinderGeometry(.030,.030,.105,16),tweeMat);
+  bridge.rotation.z=Math.PI/2; bridge.scale.z=.55; bridge.position.set(0,.925,0); tweeG.add(bridge); /* 頂部連橋圓弧 */
+  tweeG.scale.set(1.35,.82,.95); /* 寬扁短:像真鑷子非迴紋針 */
   toolParts.tweezer=tweeG; toolGroup.add(tweeG);
   var vacG=new THREE.Group();
-  var nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.07,.145,.34,60,1,true) /* v6.55 吸頭高模 /* v6.54 吸頭高模 /* v6.53 吸頭高模 /* v6.52 吸頭高模 */ /* v5.90 吸頭比例縮小 */,
-    new THREE.MeshPhysicalMaterial({map:_plasticTex,transparent:true,opacity:.34,roughness:.14,side:THREE.DoubleSide,clearcoat:.85 /* v6.56 透明壓克力吸頭看得見吸出物 */ /* v6.55 吸頭更透 /* v6.54 吸頭更透 /* v6.53 吸頭更透 /* v6.52 吸頭更透 */ /* v6.51 吸頭更透 */ /* v6.50 吸頭更透 */ /* v6.49 吸頭更透 */ /* v6.48 吸頭更透 */ /* v6.47 吸頭更透 */ /* v6.46 吸頭更透看吸出物 */,clearcoatRoughness:.4}) /* v6.05 吸頭塑膠漸層+環紋刻度+密封圈:不再白斜棒圓圈 */ /* v5.90 吸頭白色塑膠實體不透明 */); /* v5.70 吸頭縮小變透:舊版白團蓋鼻頭看不到黃條 */
-  nozzle.rotation.x=Math.PI/2; vacG.add(nozzle); _castShadow(nozzle,vacG);
-  var _lip=new THREE.Mesh(new THREE.TorusGeometry(.142,.014,12,44),new THREE.MeshPhysicalMaterial({color:0xe8ded2,roughness:.55,clearcoat:.25})); _lip.position.z=.17; vacG.add(_lip); /* v6.56 矽膠密封唇貼皮膚 */
-  var hose=new THREE.Mesh(new THREE.CylinderGeometry(.062,.062,.72,16), /* v5.90 軟管細短 */ /* v5.66 軟管縮短不戳眼 */
-    new THREE.MeshStandardMaterial({map:_plasticTex,roughness:.52,metalness:.05}) /* v5.90 軟管不透明塑膠 */);
-  hose.position.set(.3,.34,-.12); hose.rotation.z=-.92; hose.scale.y=.78; _castShadow(hose,vacG); /* v5.67 軟管再縮短偏外,不遮眼不戳臉 */ vacG.add(hose);
-  var collector=new THREE.Mesh(new THREE.CylinderGeometry(.085,.075,.30,24,1,true),
-    new THREE.MeshPhysicalMaterial({color:0xf4fbff,transparent:true,opacity:.15,roughness:.12 /* v6.46 收集管更透 */ /* v6.37 收集管更透看見吸出物堆積 */,metalness:0,clearcoat:.8 /* v6.36 收集管更透,吸出物可見 */,side:THREE.DoubleSide,depthWrite:false}));
-  collector.position.set(.16,.20,-.06); collector.rotation.z=-.92; vacG.add(collector); /* v6.29 吸頭透明收集管:吸出物進管可見 */
-  var filterRing=new THREE.Mesh(new THREE.TorusGeometry(.082,.012,10,28),bladeEdgeMat2);
-  filterRing.position.set(.075,.135,-.06); filterRing.rotation.y=.65; vacG.add(filterRing); /* v6.29 濾網金環 */
+  /* v6.57 吸引器半透明管精緻不擋畫面(用戶):吸頭縮小+全管半透明(修舊版幀內
+     opacity被強制.94不透明根因)+細管斜出畫面右上+管環刻度+內管可見吸出物 */
+  var _glassMat=function(op){ return new THREE.MeshPhysicalMaterial({color:0xdff2f8,transparent:true,opacity:op,roughness:.10,metalness:0,clearcoat:.9,clearcoatRoughness:.25,side:THREE.DoubleSide,depthWrite:false}); };
+  var nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.052,.102,.25,48,1,true),_glassMat(.34));
+  nozzle.rotation.x=Math.PI/2; vacG.add(nozzle);
+  var _lip=new THREE.Mesh(new THREE.TorusGeometry(.100,.010,12,44),
+    new THREE.MeshPhysicalMaterial({color:0xf0e6da,transparent:true,opacity:.75,roughness:.5,clearcoat:.3}));
+  _lip.position.z=.125; vacG.add(_lip); /* 矽膠密封唇 */
+  var _neckRing=new THREE.Mesh(new THREE.TorusGeometry(.054,.007,10,32),
+    new THREE.MeshStandardMaterial({color:0xc9d6de,roughness:.3,metalness:.8,envMap:_envTex,envMapIntensity:.8}));
+  _neckRing.position.z=-.125; vacG.add(_neckRing);
+  var hose=new THREE.Mesh(new THREE.CylinderGeometry(.036,.036,.66,20,1,true),_glassMat(.38));
+  hose.position.set(.26,.30,-.10); hose.rotation.z=-.98; vacG.add(hose); /* 半透明細管斜出 */
+  var hoseInner=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.62,14,1,true),_glassMat(.18));
+  hoseInner.position.copy(hose.position); hoseInner.rotation.copy(hose.rotation); vacG.add(hoseInner);
+  [.18,.34,.50].forEach(function(_ht){ var _hr=new THREE.Mesh(new THREE.TorusGeometry(.037,.004,8,24),_glassMat(.55));
+    _hr.position.set(.26-Math.sin(.98)*(_ht-.33)*-.999,.30+Math.cos(.98)*(_ht-.33),-.10);
+    _hr.position.set(.26+Math.sin(.98)*(_ht-.33),.30+Math.cos(.98)*(_ht-.33),-.10);
+    _hr.rotation.z=-.98; _hr.rotation.x=Math.PI/2; _hr.rotation.order='ZYX'; vacG.add(_hr); }); /* 管身刻度環 */
+  var collector=new THREE.Mesh(new THREE.CylinderGeometry(.058,.050,.24,24,1,true),_glassMat(.24));
+  collector.position.set(.115,.155,-.05); collector.rotation.z=-.98; vacG.add(collector); /* 透明收集管 */
+  var filterRing=new THREE.Mesh(new THREE.TorusGeometry(.056,.007,10,28),bladeEdgeMat2);
+  filterRing.position.set(.045,.10,-.05); filterRing.rotation.y=.65; vacG.add(filterRing);
   toolParts.vacuum=vacG; toolGroup.add(vacG);
   var scrG=new THREE.Group();
   /* v6.08 刮板刃面專屬方向受光貼圖:舊共用金屬漸層正面看是灰盤。刃面烘焙
@@ -10109,6 +10068,33 @@ function buildNose3D(){
     stripRoots.instanceMatrix.needsUpdate=true;
     stripRootN=_vis;if(_vis>stripRootNMax)stripRootNMax=_vis; }
   updateStripRoots(0,1);
+  /* v6.57 手撕/按壓手指:兩指腹+指甲,貼上時抹平、撕下時捏住掀起邊跟拖曳走 */
+  var stripHand=new THREE.Group(); stripHand.visible=false;
+  [-1,1].forEach(function(sg){
+    var fg=new THREE.Group();
+    var pad=new THREE.Mesh(new THREE.SphereGeometry(.075,20,16),
+      new THREE.MeshStandardMaterial({color:0xc98a5a,roughness:.66,metalness:0}));
+    pad.scale.set(1.0,1.35,.72); fg.add(pad);
+    var nail=new THREE.Mesh(new THREE.SphereGeometry(.042,16,12),
+      new THREE.MeshStandardMaterial({color:0xf4dbc6,roughness:.32,metalness:0}));
+    nail.scale.set(.62,.85,.26); nail.position.set(0,.055,.040); fg.add(nail);
+    var knuckle=new THREE.Mesh(new THREE.CylinderGeometry(.062,.070,.17,16),
+      new THREE.MeshStandardMaterial({color:0xbd7f4f,roughness:.68,metalness:0}));
+    knuckle.position.set(sg*.030,.145,-.03); knuckle.rotation.z=sg*-.18; fg.add(knuckle);
+    fg.name='finger'+sg; stripHand.add(fg);
+  });
+  stripHand.renderOrder=8; stripG.add(stripHand);
+  function updateStripHand(mode,prog,peel,dir){
+    if(mode==='hide'){ stripHand.visible=false; return; }
+    stripHand.visible=true;
+    stripHand.children.forEach(function(fg,i){ var sg=i===0?-1:1;
+      if(mode==='apply'){ fg.position.set(sg*(.035+.135*prog),-.01,.085-.035*prog); fg.rotation.z=sg*-.22; fg.rotation.x=-.25; }
+      else { var front=.30-peel*.62;
+        fg.position.set(sg*.052,dir*(front+.015),.055+peel*.14);
+        fg.rotation.z=sg*-.16; fg.rotation.x=dir*-.30; }
+    });
+  }
+  window.__stripHand=stripHand;
   toolParts.strip=stripG; toolGroup.add(stripG);
   /* v5.88 旗艦細膩度:粉刺貼撕起時撕邊膠質纖維細絲。真實撕貼掀起前緣與皮膚間
      會拉出半透明膠絲、越撕越長再逐根斷,舊版貼片捲曲但與皮膚間是空的。
@@ -10508,7 +10494,7 @@ function buildNose3D(){
     var ov=document.createElement('div'); ov.id='noseChars';
     ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(18,12,10,.96);color:#FFF7EC;padding:56px 18px 18px;overflow:auto';
     var html='<div style="font-weight:900;font-size:17px;margin-bottom:4px">🧑 選客人</div>'
-      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・兩位客人：油垢大叔與清爽帥哥，臉型/油光/粉刺硬度完全相反</div>';
+      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・兩位客人：油垢大叔與乾扁小哥，臉型/油光/粉刺硬度完全相反</div>';
     NOSE_CHARS.forEach(function(c){ var un=life>=c.unlock, cur=c.id===CH.id;
       html+='<div style="display:flex;gap:10px;align-items:center;background:rgba(255,247,236,'+(cur?'.14':'.06')+');border:1px solid rgba(217,183,126,'+(cur?'.9':'.35')+');border-radius:16px;padding:12px;margin-bottom:10px">'
         +'<div style="font-size:30px">'+c.icon+'</div><div style="flex:1"><div style="font-weight:900">'+c.name+(cur?'（使用中）':'')+'</div>'
@@ -10749,10 +10735,72 @@ function buildNose3D(){
     return rayAt(pointerNDC.x,pointerNDC.y,2.0);
   }
   var cv=renderer.domElement;
+  /* v6.58 視角控制(用戶):雙指捏合放大縮小+雙指拖曳3D各角度旋轉;
+     按🔄視角進調整模式單指拖曳旋轉、雙指縮放,按✓固定退出;
+     調整完固定不彈回並存localStorage,下次開啟保持。⌂還原。 */
+  var view3d={yaw:0,pitch:0,zoom:1},viewMode=false,_vPtrs=new Map(),_vPinch=null,_vDrag=null;
+  try{ var _viewSv=JSON.parse(localStorage.getItem('shuyaView3d')||'null');
+    if(_viewSv){ view3d.yaw=Math.max(-1.4,Math.min(1.4,+_viewSv.yaw||0));
+      view3d.pitch=Math.max(-1,Math.min(1,+_sv.pitch||0));
+      view3d.zoom=Math.max(.6,Math.min(2.2,+_sv.zoom||1)); } }catch(_e){}
+  function saveView3d(){ try{localStorage.setItem('shuyaView3d',JSON.stringify(view3d));}catch(_e){}
+    var rb=document.getElementById('viewReset');
+    if(rb)rb.classList.toggle('show',Math.abs(view3d.yaw)>.02||Math.abs(view3d.pitch)>.02||Math.abs(view3d.zoom-1)>.02); }
+  window.__view3d=view3d;
+  var _vBtn=document.createElement('button'); _vBtn.id='viewModeBtn'; _vBtn.textContent='🔄 視角';
+  _vBtn.setAttribute('aria-label','調整3D視角');
+  _vBtn.style.cssText='position:absolute;right:10px;top:58px;z-index:31;border:1.5px solid rgba(255,247,236,.35);background:rgba(40,26,20,.78);color:#FFF7EC;border-radius:999px;padding:7px 12px;font-weight:900;font-size:13px;cursor:pointer';
+  (cv.parentElement||document.body).appendChild(_vBtn);
+  _vBtn.addEventListener('click',function(){ viewMode=!viewMode;
+    _vBtn.textContent=viewMode?'✓ 固定':'🔄 視角';
+    _vBtn.style.background=viewMode?'#FF7453':'rgba(40,26,20,.78)';
+    showToast(viewMode?'🔄 拖曳旋轉3D角度、雙指放大縮小，調好按✓固定':'📌 視角已固定');
+    if(!viewMode)saveView3d(); });
+  var _vr=document.getElementById('viewReset');
+  if(_vr)_vr.addEventListener('click',function(){ view3d.yaw=0;view3d.pitch=0;view3d.zoom=1;saveView3d();showToast('⌂ 視角已還原'); });
+  saveView3d();
+  function _vApplyDrag(dx,dy){ view3d.yaw=Math.max(-1.4,Math.min(1.4,view3d.yaw+dx*.005));
+    view3d.pitch=Math.max(-1,Math.min(1,view3d.pitch+dy*.005)); }
+  window.addEventListener('pointerdown',function(e){
+    if(e.target!==cv)return;
+    _vPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(_vPtrs.size===2){ pressing=false; toolGroup.visible=false;
+      var pts=[..._vPtrs.values()];
+      _vPinch={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
+        mx:(pts[0].x+pts[1].x)/2,my:(pts[0].y+pts[1].y)/2,zoom:view3d.zoom};
+      e.preventDefault(); e.stopPropagation(); }
+    else if(viewMode){ _vDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+      e.preventDefault(); e.stopPropagation(); }
+  },true);
+  window.addEventListener('pointermove',function(e){
+    if(!_vPtrs.has(e.pointerId))return;
+    _vPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(_vPtrs.size===2&&_vPinch){ var pts=[..._vPtrs.values()];
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      var mx=(pts[0].x+pts[1].x)/2,my=(pts[0].y+pts[1].y)/2;
+      if(_vPinch.d>10)view3d.zoom=Math.max(.6,Math.min(2.2,_vPinch.zoom*d/_vPinch.d));
+      _vApplyDrag(mx-_vPinch.mx,my-_vPinch.my); _vPinch.mx=mx; _vPinch.my=my;
+      e.preventDefault(); e.stopPropagation(); }
+    else if(viewMode&&_vDrag&&e.pointerId===_vDrag.id){
+      _vApplyDrag(e.clientX-_vDrag.x,e.clientY-_vDrag.y);
+      _vDrag.x=e.clientX; _vDrag.y=e.clientY;
+      e.preventDefault(); e.stopPropagation(); }
+  },true);
+  ['pointerup','pointercancel'].forEach(function(ev){
+    window.addEventListener(ev,function(e){
+      var wasGesture=_vPtrs.size>=2||(viewMode&&_vDrag&&e.pointerId===_vDrag.id);
+      _vPtrs.delete(e.pointerId);
+      if(_vPtrs.size<2)_vPinch=null;
+      if(_vDrag&&e.pointerId===_vDrag.id)_vDrag=null;
+      if(wasGesture){ saveView3d(); e.stopPropagation(); }
+    },true); });
+  cv.addEventListener('wheel',function(e){ e.preventDefault();
+    view3d.zoom=Math.max(.6,Math.min(2.2,view3d.zoom*(e.deltaY<0?1.08:.93))); saveView3d();
+  },{passive:false});
   cv.addEventListener('pointerdown',function(e){ e.preventDefault(); try{cv.setPointerCapture(e.pointerId);}catch(_e){}
     pressing=true; pressEmptySince=0; pressFeedbackDone=false; lastActionT=Date.now(); pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY}; pressPt=pointerW.clone(); pressS={x:e.clientX,y:e.clientY}; lastMove={x:e.clientX,y:e.clientY,t:e.timeStamp||performance.now()}; /* v5.74 用事件時間戳算速度:低幀率下handler執行時間會把速度算慢,打滑/刮板門檻失真 */ moveSpeed=0; pressT0=Date.now(); _evtPathPx=0; _evtRevPending=0; /* v6.33 */
     if(!offsetHinted&&toolOffset>0&&tool!=='strip'){ offsetHinted=true; showToast('👆 手指在下方操作，工具自動浮在上方不擋畫面（相簿可微調）'); }
-    if(tool==='strip'&&stripState===0){ stripState=1; stripT=Date.now(); showToast('🩹 粉刺貼貼上了…等 3 秒黏牢再拖曳撕下'); }
+    if(tool==='strip'&&stripState===0){ stripState=3; stripApplyT0=Date.now(); stripAnchor=pointerNDC?{x:pointerNDC.x,y:pointerNDC.y}:null; showToast('🩹 把粉刺貼貼上鼻子…手指按壓抹平貼合'); } /* v6.57 先貼上畫面:貼上動畫->等黏牢->手撕 */
     else if(tool==='strip'&&stripState===2){ stripPressT=e.timeStamp||performance.now(); stripMoveT=stripPressT; stripJump=0; } /* v5.84 撕除速度用事件時間戳(慢機幀延遲不污染) */
     if(typeof sndSqueeze==='function')sndSqueeze(); });
   cv.addEventListener('pointermove',function(e){ pointerW=toWorld(e); pointerS={x:e.clientX,y:e.clientY};
@@ -11036,8 +11084,9 @@ function buildNose3D(){
     var _breath=Math.sin(breathPhase*2.2); if(window.__auditFreeze){ if(!window.__frzPose)window.__frzPose={b:0,r:0} /* v6.48 audit freeze固定位姿:舊抓隨機呼吸/轉頭相位=brightFace批次噪聲根源之一 */; _breath=window.__frzPose.b; } /* v6.01 audit凍結當前位姿:plugScr與截圖同位姿,批次噪聲根源(frameMs~600ms呼吸相位翻轉) */
     noseGroup.position.y=_breath*.014*(1+sighT*1.6);
     noseGroup.position.z=-.035*_mp+_breath*.006;
-    noseGroup.rotation.y=(window.__auditFreeze&&window.__frzPose?window.__frzPose.r:Math.sin(t*.35)*.02)+_mp*.012*Math.sin(deformAng);
-    noseGroup.rotation.x=-.014*_mp+_breath*.004;
+    noseGroup.rotation.y=(window.__auditFreeze&&window.__frzPose?window.__frzPose.r:Math.sin(t*.35)*.02)+_mp*.012*Math.sin(deformAng)+(typeof view3d!=='undefined'?view3d.yaw:0);
+    noseGroup.rotation.x=-.014*_mp+_breath*.004+(typeof view3d!=='undefined'?view3d.pitch:0);
+    if(typeof view3d!=='undefined'&&camera){ camera.position.z=7.05/view3d.zoom; camera.lookAt(0,-.30,0); }
     noseGroup.scale.setScalar(1+_breath*.0035*(1+sighT));
     if(Math.abs(noseGroup.position.y)>breathAmpMax)breathAmpMax=+Math.abs(noseGroup.position.y).toFixed(4);
     if(.035*_mp>flinchMax)flinchMax=.035*_mp;
@@ -11049,10 +11098,10 @@ function buildNose3D(){
       toolGroup.rotation.y=-.16+Math.max(-.14,Math.min(.14,-pointerVel.x*.08)); /* v6.05 工具3/4透視角:正對鏡頭=平面卡通,微側轉讀得到厚度/受光面 */ /* 工具朝移動反方向傾,像手拿著拖 */
       pointerVel.x*=.92; pointerVel.y*=.92;
       /* v5.64 工具接觸點對齊手指觸點:同射線同深度投影重合,無+.27偏移/無lerp拖尾(舊版按鼻頭工具落在鼻下、柄浮眼邊) */
-      if(pointerNDC)toolGroup.position.copy(rayAt(pointerNDC.x,pointerNDC.y,2.12)) /* z在鼻尖皮膚前方,否則圈環埋進頭部被遮 */;
+      if(tool==='strip'&&stripState>=1&&stripAnchor)toolGroup.position.copy(rayAt(stripAnchor.x,stripAnchor.y,2.12)); else if(pointerNDC)toolGroup.position.copy(rayAt(pointerNDC.x,pointerNDC.y,2.12)) /* z在鼻尖皮膚前方,否則圈環埋進頭部被遮 */;
       Object.keys(toolParts).forEach(function(k){ toolParts[k].visible=(k===tool); });
       /* v5.79 接觸光環跟工具別/施力走;吸頭按壓變透看見吸入黃條 */
-      var _fxCfg={loop:[1,0xff7453,1,1],tweezer:[.55,0xdfe9f2,1,.9],vacuum:[1.3,0x5ab4f0,1,1],
+      var _fxCfg={loop:[.68,0xff7453,1,.55],tweezer:[.55,0xdfe9f2,1,.9],vacuum:[.95,0x5ab4f0,1,.8],
         scraper:[1.6,0xd9b77e,.42,.9],strip:[1.45,0xe8d3ae,.85,.5],wipe:[1.35,0xffffff,.75,.45]} /* v6.33 接觸環貼刃面寬扁比例(判定足跡同步) */[tool]||[1,0xff7453,1,1]; /* v5.79 貼/巾環縮小變淡,試玩截圖大白圈擋嘴 */
       toolFxTool=tool;
       /* v5.86 工具接觸油脂轉移:真實壓油皮工具邊緣會沾一圈皮脂(琥珀色濕亮),
@@ -11065,7 +11114,7 @@ function buildNose3D(){
       toolFx.material.color.setHex(_fxCfg[1]).lerp(new THREE.Color(0xc98a2e),oilTransfer*.65);
       toolFxOp+=(((pressing?.38+.5*_mp:.16)*_fxCfg[3])-toolFxOp)*.3;
       toolFx.material.opacity=toolFxOp;
-      vacNozzleMat.opacity+=(((tool==='vacuum'&&pressing)?.88:.94)-vacNozzleMat.opacity)*.25; /* v5.90 吸頭按壓仍實體 */
+      vacNozzleMat.opacity+=(((tool==='vacuum'&&pressing)?.42:.34)-vacNozzleMat.opacity)*.25; /* v6.57 半透明吸頭不擋畫面(舊.94不透明根因) */
       if(tool==='tweezer'){ var squeeze=pressing?.02:.1;
         toolParts.tweezer.children.forEach(function(a){ if(a.name.indexOf('arm')===0)a.rotation.z=(a.name==='arm1'?1:-1)*squeeze; }); /* v6.05 只動鑷臂本體,剪影影clone不跟著轉 */ }
       if(pointerNDC){ var _dp=rayAt(pointerNDC.x,pointerNDC.y,2.04); dent.position.copy(_dp);
@@ -11234,7 +11283,7 @@ function buildNose3D(){
             if(Math.random()<_brokenFrac){ broken++; finishPlug(p,'stripFast'); }
             else { got++; finishPlug(p,'strip'); } } });
           stripTearLog.push({speed:+_tearSp.toFixed(3),ms:Math.round(_tearMs),jump:Math.round(stripJump),dx:Math.round(_tearDx),dy:Math.round(_tearDy),dir:_tearDy<0?'up':'down',peelMax:stripPeelMax,cap:_cap,got:got,broken:broken,side:_sideT});
-          stripState=0; stripPeel=0; stripPeelT0=0; deformPatch(0,1); patch.scale.set(1,1,1);
+          stripState=0; stripPeel=0; stripPeelT0=0; stripAnchor=null; deformPatch(0,1); patch.scale.set(1,1,1); patch.material.opacity=.56; updateStripHand('hide');
           startStripFilm(); /* v5.89 撕完殘膠泛紅開始乾退 */
           showToast(broken?('🩹 撕太快斷了！黏出 '+got+' 根、'+broken+' 根斷在皮膚上，用濕紙巾補清')
             :('🩹 慢撕黏出 '+got+' 根，整片黏在貼布背面')); paintHud();
@@ -11563,6 +11612,22 @@ function buildNose3D(){
       else { stripFilm.material.opacity=stripFilmOp;
         var _shrink=.82+.18*Math.min(1,stripFilmOp/(.16+.12*CH.grime)); /* v6.08 乾退比例同步新alpha */
         stripFilm.scale.set(.30*_shrink,.24*_shrink,1); } } /* v5.89 殘膠乾退:不透明度指數衰減+面積縮至82% */
+    /* v6.57 粉刺貼流程:0拿著->3貼上抹平(0.9s)->1等黏牢濕潤加深(3s)->2手捏邊撕 */
+    if(tool==='strip'){
+      if(stripState===0){ stripG.rotation.x=-.38; stripG.position.z=.07; patch.material.opacity=.50; updateStripHand('hide'); }
+      else if(stripState===3){ var _ap=Math.min(1,(Date.now()-stripApplyT0)/900),_ae=_ap*_ap*(3-2*_ap);
+        stripG.rotation.x=-.38*(1-_ae); stripG.position.z=.07*(1-_ae);
+        patch.scale.setScalar(1.14-.14*_ae); patch.material.opacity=.42+.22*_ae;
+        updateStripHand('apply',_ae,0,1);
+        if(_ap>=1){ stripState=1; stripT=Date.now(); patch.scale.set(1,1,1);
+          showToast('🩹 貼好了！等 3 秒黏牢，貼片會慢慢濕透貼合'); if(typeof vib==='function')vib(18); } }
+      else if(stripState===1){ stripG.rotation.x=0; stripG.position.z=0;
+        var _wp=Math.min(1,(Date.now()-stripT)/3000);
+        patch.material.opacity=.64+.10*_wp; updateStripHand('hide');
+        if(_wp>=1){ stripState=2; showToast('🩹 黏牢了！用手指捏住邊緣，慢慢往上或往下撕下（慢撕黏出多）'); } }
+      else if(stripState===2){ stripG.rotation.x=0; stripG.position.z=0;
+        if(stripPeel>.03)updateStripHand('tear',0,stripPeel,stripDir||1); else updateStripHand('hide'); }
+    } else updateStripHand('hide');
     if(!pressing&&stripPeel>0){ stripPeel=Math.max(0,stripPeel-dt*2.6); deformPatch(stripPeel,stripDir||1);
       if(stripPeel===0){ stripSpringN++; stripPeelT0=0; patch.scale.set(1,1,1); } } /* v5.86 未撕滿放手:捲曲邊緣彈回貼平,不瞬間消失 */
     sprayInst.visible=spray.some(function(x){return x.life>0}); /* v5.82 無噴濺不佔 */
