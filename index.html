@@ -8741,7 +8741,7 @@ function buildNose3D(){
     steamInst.userData.seeds.push({a:Math.random()*6.283,r:.12+Math.random()*.5,ph:Math.random(),sp:.5+Math.random()*.7,zone:_st%3});
   noseGroup.add(steamInst);
   heatFlush=new THREE.Mesh(craterGeo,new THREE.MeshBasicMaterial({map:moundTex,color:0xff6a4a,transparent:true,opacity:0,depthWrite:false}));
-  heatFlush.position.set(.72,-.05,1.62); heatFlush.scale.set(.8,.66,1); heatFlush.renderOrder=2; heatFlush.visible=false;
+  heatFlush.position.set(.72,-.05,1.62); heatFlush.scale.set(.34,.28,1); /* v6.73 熱敷泛紅橢圓縮小,舊.8x.66整臉一塊印子 */ heatFlush.renderOrder=2; heatFlush.visible=false;
   noseGroup.add(heatFlush);
   /* v5.80 粉刺棒逐根峰值收斂:殘留條逐根 3 件 Mesh(tube/curl/drop)累積
      是逐根擠壓末段 drawCalls 80-91 主因(殘留越多越爆)。改三層
@@ -8787,7 +8787,7 @@ function buildNose3D(){
         dentSim669:(function(){ function sim(hz){ var d=1,k=6,h=1/hz,t=0; while(d>.1&&t<3){ d+=(0-d)*(1-Math.exp(-k*h)); t+=h; } return +t.toFixed(3); }
           return{settle10pct60:sim(60),settle10pct120:sim(120),diffMs:Math.round(Math.abs(sim(60)-sim(120))*1000),overshoot:0}; })()},
       v670:{brow:'featheredStrands+sy.60/.50',dirCap:1.38,spotCap:1.28,moundOp:.30,desat:[.30,.27],warmShadow:true,vacBodyScale:.76,dirtAspectCap:1.53,sprayLenCap:2.1,toastBottom:196}, /* v6.70 P0結構修量測 */
-      v668:{offsetDefault:32,toolOffset:toolOffset,toolEff:Math.round(toolEff||0),fingerToContactPx:(toolS&&pointerS)?Math.round(pointerS.y-toolS.y):null,dentAtContact:true,contactTool:tool,dentFoot:dentFoot.map(function(v){return +v.toFixed(2)}),vacTube:{pile:collected.tube,chamberVisible:(typeof vacChamberDirt!=='undefined'?vacChamberDirt.count:0),flowVisible:(typeof vacFlow!=='undefined'?vacFlow.count:0),transparentTube:true}}, /* v6.68 小偏移+凹陷跟接觸面量測 */
+      v673:{offsetDefault:80,markFix:'dentOp.36/redOp.30/imprintOp.13-.33/dentScale.36+.48/heatFlush.34x.28op.12',toolOffset:toolOffset},v668:{offsetDefault:32,toolOffset:toolOffset,toolEff:Math.round(toolEff||0),fingerToContactPx:(toolS&&pointerS)?Math.round(pointerS.y-toolS.y):null,dentAtContact:true,contactTool:tool,dentFoot:dentFoot.map(function(v){return +v.toFixed(2)}),vacTube:{pile:collected.tube,chamberVisible:(typeof vacChamberDirt!=='undefined'?vacChamberDirt.count:0),flowVisible:(typeof vacFlow!=='undefined'?vacFlow.count:0),transparentTube:true}}, /* v6.68 小偏移+凹陷跟接觸面量測 */
       lastCand:lastCand,candMaxByTool:candMaxByTool,
       kindYieldMs:Object.keys(kindYield).reduce(function(a,k){a[k]={n:kindYield[k].n,avgMs:kindYield[k].n?Math.round(kindYield[k].ms/kindYield[k].n):0};return a},{}),
       kindYieldAt:Object.keys(kindYield).reduce(function(a,k){var arr=plugs.filter(function(p){return p.kind===k});a[k]=arr.length?+(arr.reduce(function(x,p){return x+p.yieldAt},0)/arr.length).toFixed(3):0;return a},{}),
@@ -10139,15 +10139,15 @@ function buildNose3D(){
   /* 按壓凹痕＋紅暈 */
   var _dc=document.createElement('canvas'); _dc.width=_dc.height=128; /* v6.67 P0可見壓凹:中心暗凹+外圈亮隆起環+泛紅邊,肉眼可辨非只量測 */
   var _dx=_dc.getContext('2d'),_dg=_dx.createRadialGradient(64,64,4,64,64,64);
-  _dg.addColorStop(0,'rgba(84,32,14,.50)'); _dg.addColorStop(.34,'rgba(120,52,26,.42)');
-  _dg.addColorStop(.55,'rgba(255,226,196,.36)'); _dg.addColorStop(.72,'rgba(214,96,58,.38)');
-  _dg.addColorStop(.88,'rgba(198,84,52,.16)'); _dg.addColorStop(1,'rgba(198,84,52,0)');
+  _dg.addColorStop(0,'rgba(84,32,14,.26)'); _dg.addColorStop(.34,'rgba(120,52,26,.20)'); /* v6.73 按壓中間印子修:中心暗塊減半 */
+  _dg.addColorStop(.55,'rgba(255,226,196,.13)'); _dg.addColorStop(.72,'rgba(214,96,58,.16)'); /* v6.73 亮隆起環/紅邊淡化不讀成一塊印子 */
+  _dg.addColorStop(.88,'rgba(198,84,52,.06)'); _dg.addColorStop(1,'rgba(198,84,52,0)');
   _dx.fillStyle=_dg; _dx.fillRect(0,0,128,128);
   var _dentTex=new THREE.CanvasTexture(_dc);
   var _bc=document.createElement('canvas'); _bc.width=_bc.height=128; /* v6.69 吸引器反向剖面:中心微凸亮+外圈壓痕,吸力往外拉非壓凹 */
   var _bx=_bc.getContext('2d'),_bg=_bx.createRadialGradient(64,64,4,64,64,64);
-  _bg.addColorStop(0,'rgba(255,238,214,.55)'); _bg.addColorStop(.42,'rgba(255,214,178,.34)');
-  _bg.addColorStop(.68,'rgba(214,96,58,.34)'); _bg.addColorStop(.88,'rgba(198,84,52,.14)'); _bg.addColorStop(1,'rgba(198,84,52,0)');
+  _bg.addColorStop(0,'rgba(255,238,214,.20)'); _bg.addColorStop(.42,'rgba(255,214,178,.14)'); /* v6.73 吸引器中心亮塊淡化 */
+  _bg.addColorStop(.68,'rgba(214,96,58,.15)'); _bg.addColorStop(.88,'rgba(198,84,52,.05)'); _bg.addColorStop(1,'rgba(198,84,52,0)');
   _bx.fillStyle=_bg; _bx.fillRect(0,0,128,128);
   var _bulgeTex=new THREE.CanvasTexture(_bc);
   dent=new THREE.Mesh(new THREE.PlaneGeometry(.25,.25),
@@ -10155,7 +10155,7 @@ function buildNose3D(){
   dent.position.z=1.72; scene.add(dent);
   var rc=document.createElement('canvas'); rc.width=rc.height=128;
   var rx=rc.getContext('2d'), rg=rx.createRadialGradient(64,64,4,64,64,64);
-  rg.addColorStop(0,'rgba(230,70,50,.75)'); rg.addColorStop(1,'rgba(230,70,50,0)');
+  rg.addColorStop(0,'rgba(230,70,50,.38)'); /* v6.73 泛紅中心減半 */ rg.addColorStop(1,'rgba(230,70,50,0)');
   rx.fillStyle=rg; rx.fillRect(0,0,128,128);
   redGlow=new THREE.Mesh(new THREE.PlaneGeometry(.25,.25), /* v6.67 泛紅圈放大貼目標可見 */ /* v5.91 泛紅圈縮小 */
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(rc),transparent:true,opacity:0,depthWrite:false}));
@@ -10173,8 +10173,8 @@ function buildNose3D(){
      2.6-4.0秒漸退(大叔粗皮留痕久/帥哥快退);6格池輪替,不加UI不擋臉 */
   var _ic=document.createElement('canvas'); _ic.width=_ic.height=128;
   var _ix=_ic.getContext('2d'),_ig=_ix.createRadialGradient(64,64,10,64,64,64);
-  _ig.addColorStop(0,'rgba(255,232,205,.55)'); _ig.addColorStop(.55,'rgba(244,190,150,.30)');
-  _ig.addColorStop(.78,'rgba(198,84,52,.55)'); _ig.addColorStop(.92,'rgba(198,84,52,.18)'); _ig.addColorStop(1,'rgba(198,84,52,0)');
+  _ig.addColorStop(0,'rgba(255,232,205,.20)'); _ig.addColorStop(.55,'rgba(244,190,150,.12)'); /* v6.73 壓痕亮心淡化 */
+  _ig.addColorStop(.78,'rgba(198,84,52,.22)'); _ig.addColorStop(.92,'rgba(198,84,52,.07)'); _ig.addColorStop(1,'rgba(198,84,52,0)');
   _ix.fillStyle=_ig; _ix.fillRect(0,0,128,128);
   var _imTex=new THREE.CanvasTexture(_ic);
   for(var _ii=0;_ii<6;_ii++){ var _im=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),
@@ -10234,10 +10234,10 @@ function buildNose3D(){
     _off.innerHTML='<span>🖐️偏移</span><button id="offMinus" style="border:0;border-radius:999px;padding:2px 7px;font-weight:900">−</button><span id="offVal"></span><button id="offPlus" style="border:0;border-radius:999px;padding:2px 7px;font-weight:900">＋</button><button id="offAuto" style="border:0;border-radius:999px;padding:2px 7px;font-weight:900">自動</button>';
     side.appendChild(_off);
     var _paint=function(){ _off.querySelector('#offVal').textContent=toolOffset+'px'; };
-    var _set=function(v){ toolOffset=Math.max(0,Math.min(80,Math.round(v))); localStorage.setItem('shuyaToolOffsetV671',toolOffset); _paint(); showToast('🖐️ 工具在手指上方 '+toolOffset+'px，凹陷在工具接觸點'); };
+    var _set=function(v){ toolOffset=Math.max(0,Math.min(96,Math.round(v))); localStorage.setItem('shuyaToolOffsetV673',toolOffset); _paint(); showToast('🖐️ 工具在手指上方 '+toolOffset+'px，凹陷在工具接觸點'); };
     _off.querySelector('#offMinus').addEventListener('click',function(){_set(toolOffset-8);});
     _off.querySelector('#offPlus').addEventListener('click',function(){_set(toolOffset+8);});
-    _off.querySelector('#offAuto').addEventListener('click',function(){_set(48);});
+    _off.querySelector('#offAuto').addEventListener('click',function(){_set(80);}); /* v6.73 自動=偏移80px(用戶指定) */
     _tg.addEventListener('click',function(){ _off.style.display=_open?'flex':'none'; _paint(); });
     _paint(); })(); /* v6.71 偏移控制移出相簿,☰設定內可見可手動 */
   /* v5.72 工具位子:工具自動浮在手指上方,手指不擋療癒畫面;虛線+指點連接兩者,按壓時才顯示不佔畫面 */
@@ -10275,11 +10275,11 @@ function buildNose3D(){
     ov.querySelector('#baJudge').addEventListener('click',function(){ judgeMul=judgeMul>=1.3?.8:judgeMul+.25;
       localStorage.setItem('shuyaJudge',judgeMul); showToast('判定範圍 '+(judgeMul<1?'嚴格':judgeMul>1.15?'寬鬆':'標準')); });
     var paintOff=function(){ ov.querySelector('#baOffVal').textContent=toolOffset>0?('工具在手指上方 '+toolOffset+'px'):'工具貼著手指'; }; /* v6.68 */
-    var setOff=function(v){ toolOffset=Math.max(0,Math.min(80,Math.round(v))); localStorage.setItem('shuyaToolOffsetV671',toolOffset); paintOff();
+    var setOff=function(v){ toolOffset=Math.max(0,Math.min(96,Math.round(v))); localStorage.setItem('shuyaToolOffsetV673',toolOffset); paintOff();
       showToast(toolOffset>0?('🖐️ 工具在手指上方 '+toolOffset+'px，凹陷在工具接觸點'):'🖐️ 工具貼著手指'); }; /* v6.68 */
     ov.querySelector('#baOffMinus').addEventListener('click',function(){ setOff(toolOffset-8); });
     ov.querySelector('#baOffPlus').addEventListener('click',function(){ setOff(toolOffset+8); });
-    ov.querySelector('#baOffAuto').addEventListener('click',function(){ setOff(48); }); /* v6.71 自動=偏移48px */
+    ov.querySelector('#baOffAuto').addEventListener('click',function(){ setOff(80); }); /* v6.73 自動=偏移80px(用戶指定) */
     paintOff();
     ov.querySelector('#baQuality').addEventListener('click',function(){ qualityHi=!qualityHi;
       localStorage.setItem('shuyaQuality',qualityHi?'hi':'eco');
@@ -10559,8 +10559,8 @@ function buildNose3D(){
   var judgeMul=parseFloat(localStorage.getItem('shuyaJudge')||'1'); /* 參數可調:判定寬鬆度 */
   /* v5.72 工具位子:預設自動浮手指上方84px(手指不擋擠出療癒畫面),相簿可微調0-140px並保存;
      近畫面頂部自動收縮偏移,工具不鑽進HUD。判定/凹痕/紅暈全跟工具點,不跟手指點。 */
-  var toolOffset=parseFloat(localStorage.getItem('shuyaToolOffsetV671')); /* v6.71 預設自動偏移48px不擋療癒畫面,設定內手動0-80 */ /* v6.68 用戶:工具小偏移不擋手指(舊84太大工具跑眉心/0貼手指擋療癒),預設32px;新key不沿用V667的0,相簿手動微調0-56保留。判定/凹陷/泛紅/壓痕全跟工具接觸點,不跟手指點 */
-  if(isNaN(toolOffset))toolOffset=48; toolOffset=Math.max(0,Math.min(80,toolOffset));
+  var toolOffset=parseFloat(localStorage.getItem('shuyaToolOffsetV673')); /* v6.73 用戶指定預設自動偏移80px,新key不沿用舊48,手動0-96 */ /* v6.71 預設自動偏移48px不擋療癒畫面,設定內手動0-80 */ /* v6.68 用戶:工具小偏移不擋手指(舊84太大工具跑眉心/0貼手指擋療癒),預設32px;新key不沿用V667的0,相簿手動微調0-56保留。判定/凹陷/泛紅/壓痕全跟工具接觸點,不跟手指點 */
+  if(isNaN(toolOffset))toolOffset=80; toolOffset=Math.max(0,Math.min(96,toolOffset));
   var toolEff=0,toolS=null,offsetHinted=false,contactNDC=null,dentFoot=[1,1]; /* v6.68 contactNDC=工具接觸面中心(strip用錨點),dentFoot=各工具接觸足跡 */
   var dentDepth=0,dentRed=0,dentDepthMax=0,dentReleaseT=null,dentSettleMs=null; /* v6.69 指南單一depth驅動凹陷/隆起/泛紅,target輸入/depth逐幀指數衰減 */
   var DENT_CFG={loop:{cap:1,kUp:6,sign:1},tweezer:{cap:.7,kUp:8,sign:1},vacuum:{cap:.5,kUp:5,sign:-1},scraper:{cap:.8,kUp:6,sign:1},strip:{cap:.6,kUp:5,sign:1},wipe:{cap:.55,kUp:5,sign:1}}; /* v6.69 指南工具參數表:吸引器反向微凸幅度減半 */
@@ -10886,7 +10886,7 @@ function buildNose3D(){
     /* v5.83 熱敷可視化每幀:蒸氣絲數/不透明度+泛紅全跟 heatLevel 衰減取樣 */
     steamActive=heatLevel>.02?Math.max(1,Math.round(24*heatLevel*(.55+.45*CH.grime))):0;
     steamOp=heatLevel>.02?.17*heatLevel*(.6+.4*CH.grime):0; /* v5.83 試玩截圖修正:蒸氣不透明度.36像白斑貼臉,降至.17細絲感 */
-    flushOp=heatLevel>.02?.30*heatLevel*(.65+.35*CH.grime):0;
+    flushOp=heatLevel>.02?.12*heatLevel*(.65+.35*CH.grime):0; /* v6.73 熱敷泛紅淡化 */
     if(steamActive>steamActiveMax)steamActiveMax=steamActive;
     if(steamOp>steamOpMax)steamOpMax=+steamOp.toFixed(3);
     if(flushOp>flushOpMax)flushOpMax=+flushOp.toFixed(3);
@@ -10903,7 +10903,7 @@ function buildNose3D(){
           _m4.compose(_pv,_qz.identity(),_sv); steamInst.setMatrixAt(si,_m4); });
         steamInst.instanceMatrix.needsUpdate=true; } }
     if(heatFlush){ heatFlush.visible=flushOp>0; heatFlush.material.opacity=flushOp;
-      var _fp=1+.05*Math.sin(t*2.4)*heatLevel; heatFlush.scale.set(.8*_fp,.66*_fp,1); }
+      var _fp=1+.05*Math.sin(t*2.4)*heatLevel; heatFlush.scale.set(.34*_fp,.28*_fp,1); }
     var _nowMs=performance.now(); /* v5.76 幀時間取樣(效能守門,不每幀新建:環形緩衝120) */
     if(lastFrameT){ var _fms=_nowMs-lastFrameT; frameMsEma=frameMsEma*.92+_fms*.08;
       frameMsBuf.push(_fms); if(frameMsBuf.length>120)frameMsBuf.shift(); }
@@ -11002,17 +11002,17 @@ function buildNose3D(){
     dentRed+=(_rTgt-dentRed)*(1-Math.exp(-(_rTgt>dentRed?10:_dcfg.kUp*.6)*dt));
     var _wantTex=_dcfg.sign<0?_bulgeTex:_dentTex;
     if(dent.material.map!==_wantTex){ dent.material.map=_wantTex; dent.material.needsUpdate=true; }
-    dent.material.opacity=.68*Math.min(1,dentDepth*1.15);
-    var targetOp=.68*dentRed; /* v6.69 泛紅同源 */
+    dent.material.opacity=.36*Math.min(1,dentDepth*1.15); /* v6.73 凹陷盤透明度減半 */
+    var targetOp=.30*dentRed; /* v6.73 泛紅減半 */ /* v6.69 泛紅同源 */
     var _vel=Math.hypot(pointerVel.x,pointerVel.y);
     if(pressing&&_vel>.015)deformAng=Math.atan2(-pointerVel.y,pointerVel.x);
     var _dTarget=pressing?Math.min(.38,.1+_mp*.2+Math.min(.14,_vel*.3)):0;
     deformAmt+=(_dTarget-deformAmt)*(1-Math.exp(-(pressing?14:6)*dt)); if(deformAmt>deformMax)deformMax=+deformAmt.toFixed(3); /* v6.69 */
-    dentFoot={loop:[1,1],tweezer:[.55,.85],vacuum:[1.3,1.3],scraper:[1.75,.55],strip:[1.65,1.05],wipe:[1.55,1.15]}[tool]||[1,1]; /* v6.68 凹陷形狀跟接觸面:環圓/鑷小/吸頭大圓/刮刃寬扁/貼巾大面 */
+    dentFoot={loop:[.85,.85],tweezer:[.5,.75],vacuum:[1,1],scraper:[1.4,.5],strip:[1.3,.9],wipe:[1.25,.95]} /* v6.73 足跡縮小 */[tool]||[1,1]; /* v6.68 凹陷形狀跟接觸面:環圓/鑷小/吸頭大圓/刮刃寬扁/貼巾大面 */
     dent.rotation.z=deformAng;
-    dent.scale.set((.55+.85*dentDepth+deformAmt*.6)*dentFoot[0],(.55+.65*dentDepth-deformAmt*.3)*dentFoot[1],1); /* v6.69 凹陷大小跟depth不跟進度,放開逐幀縮回 */
+    dent.scale.set((.36+.48*dentDepth+deformAmt*.35)*dentFoot[0],(.36+.38*dentDepth-deformAmt*.18)*dentFoot[1],1); /* v6.73 凹陷盤縮小約四成,貼工具接觸面非整片印子 */ /* v6.69 凹陷大小跟depth不跟進度,放開逐幀縮回 */
     redGlow.rotation.z=deformAng;
-    redGlow.scale.set((.8+.7*dentRed)*(1+deformAmt*.55)*dentFoot[0],(.8+.7*dentRed)*(1-deformAmt*.32)*dentFoot[1],1); /* v6.69 泛紅範圍略大於凹陷,同源 */
+    redGlow.scale.set((.5+.42*dentRed)*(1+deformAmt*.35)*dentFoot[0],(.5+.42*dentRed)*(1-deformAmt*.2)*dentFoot[1],1); /* v6.73 泛紅圈縮小 */ /* v6.69 泛紅範圍略大於凹陷,同源 */
     /* v5.76 接觸陰影跟工具點:施力(_mp)越大越深越小;面積工具陰影較大較淡 */
     if(contactNDC){ var _shp=rayAt(contactNDC.x,contactNDC.y,2.015); /* v6.68 */
       toolShadow.position.set(_shp.x+.035,_shp.y-.045,2.015); }
@@ -11028,10 +11028,10 @@ function buildNose3D(){
         imprintCur.life=1; imprintCur.dur=2.6+1.4*CH.grime; imprintN++; }
       var _imp=rayAt(contactNDC.x,contactNDC.y,2.008); /* v6.68 */
       imprintCur.m.position.set(_imp.x,_imp.y,2.008); imprintCur.m.visible=true;
-      var _impBase=(tool==='vacuum'?.82:tool==='scraper'?.78:tool==='wipe'||tool==='strip'?.86:tool==='tweezer'?.36:.54); /* v5.91 壓痕再縮貼工具尺寸 */
+      var _impBase=(tool==='vacuum'?.55:tool==='scraper'?.52:tool==='wipe'||tool==='strip'?.58:tool==='tweezer'?.26:.38); /* v6.73 壓痕縮小 */ /* v5.91 壓痕再縮貼工具尺寸 */
       imprintCur.m.scale.set(_impBase*(1+_mp*.25)*(1+deformAmt*.5),_impBase*(1+_mp*.25)*(tool==='scraper'?.62:1-deformAmt*.3),1);
       imprintCur.m.rotation.z=deformAng;
-      imprintCur.baseOp=(.36+.55*_mp) /* v6.67 壓痕留痕加強 */ /* v6.63 壓痕再加強 */ /* v6.60草稿 壓痕加強 */*(tool==='wipe'||tool==='strip'?.5:1)*(1+.35*oilTransfer); /* v5.86 油壓痕更濕更明顯 */
+      imprintCur.baseOp=(.13+.20*_mp) /* v6.73 壓痕濃度大減 */ /* v6.67 壓痕留痕加強 */ /* v6.63 壓痕再加強 */ /* v6.60草稿 壓痕加強 */*(tool==='wipe'||tool==='strip'?.5:1)*(1+.35*oilTransfer); /* v5.86 油壓痕更濕更明顯 */
       imprintCur.m.material.opacity=imprintCur.baseOp; }
     else if(imprintCur)imprintCur=null;
     var _impActive=0;
@@ -11053,7 +11053,7 @@ function buildNose3D(){
         for(var wi3=0;wi3<Math.min(24,collected.wipe);wi3++){ var wx=-.16+(wi3%6)*.065,wy=-.10+Math.floor(wi3/6)*.065;
           m5.makeScale(1.5,.8,.35); m5.setPosition(wx,wy,.012); ws.setMatrixAt(wi3,m5); }
         ws.count=Math.min(24,collected.wipe); ws.instanceMatrix.needsUpdate=true; } })(); /* v6.32 堆積同步 */
-    contact.scale.setScalar(1+Math.sin(t*9)*.05*_mp); contact.material.opacity=.55+.4*_mp; /* 接觸圈隨壓力脈動 */
+    contact.scale.setScalar(1+Math.sin(t*9)*.05*_mp); contact.material.opacity=.22+.18*_mp; /* v6.73 接觸圈淡化 */ /* 接觸圈隨壓力脈動 */
     redGlow.material.opacity=targetOp; /* v6.69 已由dentRed指數衰減,不再逐幀lerp */
     if(pressing&&pointerW){
       var hot=heatMult; /* v5.82 冷卻曲線倍率(舊定值1.7懸崖) */
