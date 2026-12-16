@@ -2287,7 +2287,7 @@ body.no-ads[data-view="shop"] .wrap,body.no-ads[data-view="record"] .wrap{paddin
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.86 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v6.87 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -7004,7 +7004,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=6.86',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=6.87',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -8128,7 +8128,7 @@ function buildNose3D(){
   var craterMat=new THREE.MeshBasicMaterial({map:craterTex,transparent:true,opacity:(CH.grime>.5?.40:.37) /* v6.67 特寫下crater淡化去水泡圓盤 */ /* v6.35 crater亮環紗降:水泡環感主因 */,color:(CH.grime>.5?new THREE.Color(1.17,1.26,1.41):new THREE.Color(0.92,1.21,2.88) /* v6.27 帥哥crater冷lift B2.80->2.88 */ /* v6.25 帥哥crater冷lift B2.64->2.72 */ /* v6.24 帥哥crater冷lift B2.56->2.64 */ /* v6.23 帥哥crater冷lift B2.48->2.56輔助去橘 */ /* v6.22 dark根因:大叔crater接觸影alpha.80->.88補壓平縮掉的暗面積,帥哥.80不動守反差;帥哥crater冷lift B2.40->2.48輔助去橘 */ /* v6.21 大叔crater再微壓深dark回5.5門內,帥哥crater冷lift再推去橘 */ /* v6.20 大叔crater微壓深dark回5.5門內(R降多守orange不回橘),帥哥crater冷lift再推去橘 */ /* v6.19 */ /* v6.18 */ /* v6.17 */ /* v6.16 */ /* v6.12 帥哥crater冷lift再推去橘81.0 */ /* v6.11b */) /* v6.11 crater冷lift帥哥專屬加深去橘,大叔不動守orange/dark */ /* v6.10 crater冷lift再推收orange */ /* v6.09 crater冷lift微推收orange */ /* v6.08 crater冷lift再推收orange */ /* v6.07 crater材質色去橘(R<B)收orange往78.3 */,depthWrite:false}); /* v6.06 sRGB補償實測:opacity.74時dark5.43->9.61爆守門,降.55+材質色>1提亮影色守dark5.5-6.5 */ /* v5.92 crater opacity.72->.80,核心對比.547->.68(半徑2.65hs+逐根變異保留,深而不均勻) */
   /* v5.71 效能池化:200根x(黑頭+凹痕)=400個可見Mesh改2個InstancedMesh,
      逐根顏色/縮放/癒合色澤走instanceColor+instanceMatrix,不加draw call */
-  var headInst=null,whiteInst=null,craterInst=null,moundInst=null,seepInst=null,flakeInst=null,flakeShadowInst=null,steamInst=null,heatFlush=null,neighOilInst=null; /* v5.84 鄰近油珠層 */ /* v5.79 滲液珠/v5.81 薄片/v5.83 薄片投影+熱敷蒸氣泛紅層 */
+  var headInst=null,whiteInst=null,craterInst=null,moundInst=null,seepInst=null,flakeInst=null,flakeShadowInst=null,steamInst=null,heatFlush=null,neighOilInst=null,holeInst=null; /* v6.87 專用深色坑洞層 */ /* v5.84 鄰近油珠層 */ /* v5.79 滲液珠/v5.81 薄片/v5.83 薄片投影+熱敷蒸氣泛紅層 */
   var resTubeInst=null,resCurlInst=null,resDropInst=null; /* v5.80 殘留條池化三層 */
   /* v5.75 白頭去珍珠感:專屬幾何(頂端微凹+微裂溝+表面不平)與霧面材質,
      不再跟黑頭共用亮面clearcoat——舊版白頭像珍珠/塑膠珠(誠實差距) */
@@ -8223,6 +8223,19 @@ function buildNose3D(){
     if(!craterInst)return;
     craterInst.setColorAt(p.idx,_col.setRGB(r,g,b));
     if(craterInst.instanceColor)craterInst.instanceColor.needsUpdate=true; }
+  /* v6.87 比照參考截圖吸完坑洞:專用深色坑洞層(舊共用crater opacity.40太淡看不見),
+     深褐黑中心+紅褐緣,擠完立刻出現,癒合只縮到65%留著不消失 */
+  function setHole(p,scaleMul,bright){
+    if(!holeInst)return;
+    _pv.copy(p.pos).addScaledVector(p.dir,.004);
+    var _hs2=p.hs*1.5*scaleMul;
+    _sv.set(_hs2*(p._compX||1),_hs2*(p._compY||1),_hs2);
+    _qm.copy(p.craterQuat);
+    _m4.compose(_pv,_qm,_sv); holeInst.setMatrixAt(p.idx,_m4);
+    holeInst.instanceMatrix.needsUpdate=true;
+    var _b=bright===undefined?1:bright;
+    holeInst.setColorAt(p.idx,_col.setRGB(_b,_b*.92,_b*.88));
+    if(holeInst.instanceColor)holeInst.instanceColor.needsUpdate=true; }
   var zones=[{c:alaC,r:.42,w:.42},{c:tipC,r:.6,w:.34},{c:bridgeC,r:.5,w:.16},{c:new THREE.Vector3(-.55,-.35,.55),r:.85,w:.08}]; /* 密度梯度：鼻翼最密→臉頰漸疏 */
   function makePlugs(){
   var guard=0,failStreak=0; /* v5.87 連續失敗自適應放寬:帥哥窄鼻象限池枯竭總數掉98,放寬間距/梯度保136 */
@@ -8331,7 +8344,20 @@ function buildNose3D(){
     setCraterTint(p,p._ct[0],p._ct[1],p._ct[2]); /* v5.91 逐根色調變異融毛孔;v5.96 存基底色供擠壓泛白後還原 */ setMound(p,0); }); /* v5.74 深層型孔口先天更紅 */
   if(headInst.instanceColor)headInst.instanceColor.needsUpdate=true;
   if(whiteInst.instanceColor)whiteInst.instanceColor.needsUpdate=true;
-  noseGroup.add(moundInst); noseGroup.add(craterInst); noseGroup.add(headInst); noseGroup.add(whiteInst);
+  if(holeInst){noseGroup.remove(holeInst);holeInst=null;}
+  var _hc=document.createElement('canvas');_hc.width=_hc.height=96;var _hx=_hc.getContext('2d');
+  var _hg=_hx.createRadialGradient(48,48,2,48,48,47);
+  _hg.addColorStop(0,'rgba(22,10,4,.97)');_hg.addColorStop(.45,'rgba(38,18,8,.94)');
+  _hg.addColorStop(.72,'rgba(84,40,20,.72)');_hg.addColorStop(.9,'rgba(120,62,34,.28)');_hg.addColorStop(1,'rgba(120,62,34,0)');
+  _hx.fillStyle=_hg;_hx.fillRect(0,0,96,96);
+  var _holeTex=new THREE.CanvasTexture(_hc);_holeTex.encoding=THREE.sRGBEncoding;
+  holeInst=new THREE.InstancedMesh(craterGeo,new THREE.MeshBasicMaterial({map:_holeTex,transparent:true,opacity:.95,depthWrite:false}),total);
+  holeInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);holeInst.frustumCulled=false;holeInst.renderOrder=2;
+  plugs.forEach(function(p){ _pv.copy(p.pos);_sv.set(0,0,0);_m4.compose(_pv,p.quat,_sv);
+    holeInst.setMatrixAt(p.idx,_m4); holeInst.setColorAt(p.idx,_col.setRGB(1,1,1)); });
+  holeInst.instanceMatrix.needsUpdate=true;
+  if(holeInst.instanceColor)holeInst.instanceColor.needsUpdate=true;
+  noseGroup.add(moundInst); noseGroup.add(craterInst); noseGroup.add(holeInst); noseGroup.add(headInst); noseGroup.add(whiteInst);
   /* v5.79 擠出後孔口滲液珠:真實擠完毛孔會滲一顆小液珠停留、慢慢乾掉,
      不是擠完就乾淨定格。InstancedMesh 一層(1 draw call),逐根跟癒合
      進度脹起->停留->乾縮;大叔油垢滲得多又久、帥哥少又快(grime 縮放,
@@ -9011,7 +9037,7 @@ function buildNose3D(){
   var trayGroup=new THREE.Group(); scene.add(trayGroup);
   var tray=new THREE.Mesh(new THREE.CylinderGeometry(.2,.15,.085,32),steelMat); trayGroup.add(tray);
   var trayInner=new THREE.Mesh(new THREE.CircleGeometry(.165,28),
-    new THREE.MeshStandardMaterial({color:0x8d99a3,roughness:.42,metalness:.7}));
+    new THREE.MeshStandardMaterial({color:0xf2ede2,roughness:.5,metalness:.05})); /* v6.87 白盤襯黃條 */
   trayInner.rotation.x=-Math.PI/2; trayInner.position.y=.044; trayGroup.add(trayInner);
   var trayRim=new THREE.Mesh(new THREE.TorusGeometry(.2,.016,10,36),goldMat);
   trayRim.rotation.x=Math.PI/2; trayRim.position.y=.043; trayGroup.add(trayRim);
@@ -9089,7 +9115,7 @@ function buildNose3D(){
     lip.position.set(0,.026,.255); g.add(lip);
     var front=new THREE.Mesh(new THREE.BoxGeometry(w,.13,.028),_standFrontMat); front.position.set(0,-.10,.21); /* v6.60 櫃面收矮 */ g.add(front); /* v6.10 前立面+2draw */ /* 前緣受光唇邊:檯面厚度/透視可讀 */
     g.rotation.x=-.18; scene.add(g); return g; }
-  var trayStand=_stand(.44),glassStand=_stand(.38); glassGroup.visible=false; trayStand.visible=false; glassStand.visible=false; /* v6.61 托盤濾杯合併單一收集盤:濾杯/檯座隱藏,堆積全進同一盤 */
+  var trayStand=_stand(.44),glassStand=_stand(.38); trayStand.visible=false; glassStand.visible=false; /* v6.87 glassGroup改收集倉顯示 */ /* v6.61 托盤濾杯合併單一收集盤:濾杯/檯座隱藏,堆積全進同一盤 */
   function placeCollectors(){ var W=stage.clientWidth||390,H=stage.clientHeight||836;
     /* v6.61 單一收集盤鎖定左下工具列上方:目標座標依舞台實際高度H算(舊寫死y700,
        Safari瀏覽器列使dvh變小,盤被推出舞台/工具列切掉,用戶截圖實證)。
@@ -9098,9 +9124,11 @@ function buildNose3D(){
     function at(px,py){ var v=new THREE.Vector3(px/W*2-1,1-py/H*2,.5).unproject(camera);
       var d=v.sub(camera.position), t=(COLZ-camera.position.z)/d.z;
       return camera.position.clone().add(d.multiplyScalar(t)); }
-    var dishPx=142, dishPy=Math.max(150,H-196), /* v6.66 收集盤左移上提離工具列更遠不擋臉 */ /* v6.63 收集盤雙高度(844/660)完整在工具列上方不被切 */ tp=at(dishPx,dishPy), cs=(camera.position.z-COLZ)/5.45;
+    var dishPx=78, dishPy=Math.min(H-240,Math.max(300,H*.46)), /* v6.87 比照截圖收集盤左側中段透明倉+白盤 */ /* v6.66 收集盤左移上提離工具列更遠不擋臉 */ /* v6.63 收集盤雙高度(844/660)完整在工具列上方不被切 */ tp=at(dishPx,dishPy), cs=(camera.position.z-COLZ)/5.45;
     trayX=tp.x; trayY=tp.y; glassX=tp.x; glassY=tp.y;
     trayGroup.position.set(trayX,trayY,COLZ); trayGroup.scale.setScalar(1.45*cs);
+    glassGroup.visible=true; glassGroup.position.set(trayX,trayY+.17*cs,COLZ-.01);
+    glassGroup.scale.set(1.38*cs,.98*cs,1.38*cs); /* v6.87 倉縮小不遮眼 */ /* v6.87 透明倉罩住條狀堆積像截圖 */
     pileGroup.position.set(trayX-.04*cs,trayY+.005*cs,COLZ); /* v6.73 堆心對齊盤心(投影偏移修正) */ pileGroup.scale.setScalar(1.18*cs); pileGroup.userData.base=1.18*cs;
     tubePile.position.set(trayX-.04*cs,trayY+.005*cs,COLZ); tubePile.scale.setScalar(1.18*cs); tubePile.userData.base=1.18*cs; /* v6.73 吸引器堆同盤座標同縮放(舊.5cs縮成盤心小柱被盤壁擋住看不見) */
     window.__collectorLock={cs:+cs.toFixed(3),dishPx:dishPx,dishPy:dishPy,W:W,H:H,trayX:+trayX.toFixed(3),trayY:+trayY.toFixed(3)}; }
@@ -9265,7 +9293,7 @@ function buildNose3D(){
      管內流動髒條按壓時沿管上行進倉,不再吸到接觸點就消失。 */
   var _tubeA=new THREE.Vector3(.015,.02,.03),_tubeB=new THREE.Vector3(.235,.375,.03);
   var _tubeDir=_tubeB.clone().sub(_tubeA),_tubeLen=_tubeDir.length();
-  var _vacTube=new THREE.Mesh(new THREE.CylinderGeometry(.040,.046,_tubeLen,24,1,true),_glassMat(.26));
+  var _vacTube=new THREE.Mesh(new THREE.CylinderGeometry(.052,.058,_tubeLen,24,1,true),_glassMat(.22) /* v6.87 透明管加粗看得見吸流 */);
   _vacTube.position.copy(_tubeA).add(_tubeB).multiplyScalar(.5);
   _vacTube.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),_tubeDir.clone().normalize());
   _vacTube.renderOrder=6; vacG.add(_vacTube);
@@ -9279,17 +9307,17 @@ function buildNose3D(){
   var vacChamberDirt=new THREE.InstancedMesh(_dirtGeo,_dirtMat,40);
   vacChamberDirt.frustumCulled=false; vacChamberDirt.renderOrder=3; vacChamberDirt.count=0;
   (function(){ var _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_c=new THREE.Color();
-    var _cols=[0x7d5a30,0x8a6535,0x63461f,0x94703c,0x6e4f28]; /* v6.70 收集條深褐蠟色去金 */
+    var _cols=[0xe9d189,0xdfc06e,0xd4ae54,0xf2e0a2,0xe3c87c]; /* v6.87 倉內淡黃條 */ /* v6.70 收集條深褐蠟色去金 */
     for(var i=0;i<40;i++){ var _a=i*2.39996,_r=.012+((i*37)%10)/10*.038,_layer=Math.floor(i/7);
       var _lx=Math.cos(_a)*_r,_lz=Math.sin(_a)*_r*.8,_ly=-.075+_layer*.026+((i*13)%5)*.004;
       /* 倉軸傾斜-.62:局部(x,y)->世界偏移 */
       var _wx=.275+_lx*Math.cos(.62)+_ly*Math.sin(.62),_wy=.455-_lx*Math.sin(.62)+_ly*Math.cos(.62);
       _e.set((i%5)*.7,i*1.3,(i%3)*.9); _q.setFromEuler(_e);
-      _m.compose(new THREE.Vector3(_wx,_wy,.03+_lz),_q,new THREE.Vector3(.85,1.05+((i*7)%4)*.16,.85) /* v6.70 倉內條狀物長寬比封頂~1.5,修爆刺穿倉 */);
+      _m.compose(new THREE.Vector3(_wx,_wy,.03+_lz),_q,new THREE.Vector3(.8,1.9+((i*7)%4)*.35,.8) /* v6.87 倉內條狀拉長 */ /* v6.70 倉內條狀物長寬比封頂~1.5,修爆刺穿倉 */);
       vacChamberDirt.setMatrixAt(i,_m); vacChamberDirt.setColorAt(i,_c.setHex(_cols[i%5])); }
     if(vacChamberDirt.instanceColor)vacChamberDirt.instanceColor.needsUpdate=true; })();
   vacG.add(vacChamberDirt);
-  var vacFlow=new THREE.InstancedMesh(_dirtGeo,_dirtMat,10);
+  var vacFlow=new THREE.InstancedMesh(_dirtGeo,_dirtMat,14); /* v6.87 吸流條14根 */
   vacFlow.frustumCulled=false; vacFlow.renderOrder=3; vacFlow.count=0; vacG.add(vacFlow);
   var vacFlowOn=0;
   toolParts.vacuum=vacG; toolGroup.add(vacG);
@@ -10065,10 +10093,10 @@ function buildNose3D(){
      改三種可辨形態:大捲環(arc1.85細管=捲起的長條)/拉長條段(球體預拉伸1.7x扁=躺平黃條段)/
      小鉤環(arc1.1=短條彎鉤),逐件方向/捲曲/高光差異拉開;色階擴 5 階(含亮高光階與深階)
      逐件隨機,托盤裁切色彩變異提升、近黑維持低(v5.82 提亮不退步) */
-  var _pileStrandGeo=new THREE.SphereGeometry(.04,12,9); _pileStrandGeo.scale(2.3,.42,.55); /* v5.91 堆積條細長:長寬比3.0->5.5 */
+  var _pileStrandGeo=new THREE.SphereGeometry(.04,12,9); _pileStrandGeo.scale(3.4,.34,.45); /* v6.87 條更長更細 */ /* v5.91 堆積條細長:長寬比3.0->5.5 */
   var pileGeos=[new THREE.TorusGeometry(.052,.011,8,18,Math.PI*1.85),
     _pileStrandGeo,new THREE.TorusGeometry(.036,.013,8,14,Math.PI*1.1)]; /* v5.91 捲環管徑變細不成大團塊 */
-  var pileCols=[0xd9b264,0xc49a44,0xe6c87e,0xb8893a,0xcea653]; /* v6.73 堆積奶油琥珀提亮對灰盤有對比(舊深褐盤內看不見) */ /* v6.44 堆積再深 */ /* v6.43 堆積色階再深約12%去淡黃團 */ /* v6.38 根因:堆積色階淺奶黃(f2d492-fbeec6)+emissive.85=擠出堆淡黃團,改深琥珀色階與擠出條同源 */ /* v5.93 堆積色階暖移去橄欖 */ /* v5.92 堆積奶油色階再提亮去橄欖綠枝感 */ /* v5.82 提亮色階+v5.83 擴亮/深兩端拉開逐件差異,仍琥珀不漂移成珍珠 */
+  var pileCols=[0xe9d189,0xdfc06e,0xf2e0a2,0xd4ae54,0xe3c87c]; /* v6.87 截圖淡黃條狀堆 */ /* v6.73 堆積奶油琥珀提亮對灰盤有對比(舊深褐盤內看不見) */ /* v6.44 堆積再深 */ /* v6.43 堆積色階再深約12%去淡黃團 */ /* v6.38 根因:堆積色階淺奶黃(f2d492-fbeec6)+emissive.85=擠出堆淡黃團,改深琥珀色階與擠出條同源 */ /* v5.93 堆積色階暖移去橄欖 */ /* v5.92 堆積奶油色階再提亮去橄欖綠枝感 */ /* v5.82 提亮色階+v5.83 擴亮/深兩端拉開逐件差異,仍琥珀不漂移成珍珠 */
   /* v5.79 B10:堆積件逐件 Mesh(托盤上限34+濾杯40,吸引器期間濾杯堆
      逐件都是 draw call)改每收集器 x 每幾何 1 個 InstancedMesh(共6),
      色澤走 instanceColor;件數/落下/壓扁/壓實/帳目邏輯全保留,只換渲染載體。
@@ -10098,13 +10126,13 @@ function buildNose3D(){
       pos:new THREE.Vector3(),rot:{x:0,y:Math.random()*6.28,z:(Math.random()-.5)*.8}, /* v5.83 逐件朝向分散但躺平(截圖修正:全角度旋轉讓條段直立像葉子) */
       scale:new THREE.Vector3(1.0+Math.random()*.7,.34+Math.random()*.22,.62+Math.random()*.4)}; /* v5.91 逐條細長:長+18%/厚-24%/寬-25% */
     d.rot.x=d.geo===1?(Math.random()-.5)*.8:1.15+Math.random()*.65; /* v5.83 捲環/鉤環躺平、條段貼盤,形態可辨不直立 */
-    d.scale.multiplyScalar(intoTube?1.05:1.12); /* v6.73 堆積件放大看得見 */ /* v5.70 貼合縮小後杯/盤 */
+    d.scale.multiplyScalar(intoTube?1.35:1.3); /* v6.87 條放大看得見 */ /* v6.73 堆積件放大看得見 */ /* v5.70 貼合縮小後杯/盤 */
     if(data.length>=(intoTube?40:34))data.shift();
     if(intoTube){ var n=data.length;
       var _wa=Math.random()*6.283,_wr=Math.sqrt(Math.random())*.18; /* v6.73 單一收集盤:吸引器堆鋪滿盤面(舊貼濾杯壁半徑.045-.075+縮放.5=盤心小柱看不見) */
-      d.pos.set(Math.cos(_wa)*_wr,.04+.06*(1-Math.exp(-n/14)),Math.sin(_wa)*_wr*.55); /* v6.73 堆基抬高越過盤前緣遮擋,堆成小山看得見 */ d.rot.y=-_wa+Math.PI/2+(Math.random()-.5)*.5;
+      d.pos.set(Math.cos(_wa)*_wr,.10+.13*(1-Math.exp(-n/12)),Math.sin(_wa)*_wr*.55); /* v6.87 堆成小山高出盤面 */ /* v6.73 堆基抬高越過盤前緣遮擋,堆成小山看得見 */ d.rot.y=-_wa+Math.PI/2+(Math.random()-.5)*.5;
     }else{ var k=data.length;
-      d.pos.set((Math.random()-.5)*.36,.04+.06*(1-Math.exp(-k/14)),(Math.random()-.5)*.18); /* v6.73 堆鋪滿盤面寬度,盤內看得見一層 */ } /* v6.73 堆基抬到盤緣上+.05鋪滿盤面,堆高可見 */
+      d.pos.set((Math.random()-.5)*.34,.10+.13*(1-Math.exp(-k/12)),(Math.random()-.5)*.17); /* v6.87 堆高 */ /* v6.73 堆鋪滿盤面寬度,盤內看得見一層 */ } /* v6.73 堆基抬到盤緣上+.05鋪滿盤面,堆高可見 */
     data.push(d);
     /* v5.77 堆積壓實:新件重量壓扁下層(越底層越扁,上限-28%),帳目/件數不變 */
     var _compBase=.28*(1-Math.exp(-data.length/11));
@@ -10182,7 +10210,7 @@ function buildNose3D(){
     p.curl.visible=true; p.curl.position.y=p.len*.4; p.residue=true; if(p.oil)p.oil.visible=false; if(p.bulgeM)p.bulgeM.visible=false; if(p.drop2)p.drop2.visible=false; if(p.neck)p.neck.visible=false; if(p.glint)p.glint.visible=false; p.vis=0; p.visV=0; if(p.segs)p.segs.forEach(function(rg3){rg3.visible=false;}); p.drop.visible=true; p.drop.position.y=p.len*.4+.02;
     p._hole=(p.kind==='deep'?2.35:p.kind==='big'?2.15:p.kind==='white'?1.45:1.9)*(.82+.36*CH.grime); p._holeClosed=false;
     if(p._hole>poreHoleMax)poreHoleMax=+p._hole.toFixed(3);
-    setCraterInst(p,p._hole); setCraterTint(p,.9,.45,.4); setMound(p,.85); /* v5.86 剛擠完:孔口殘洞張開(深層/大顆洞大、白頭小、大叔粗毛孔更大)+洞內暗+紅腫隆起 */
+    setCraterInst(p,p._hole); setCraterTint(p,.9,.45,.4); setHole(p,1,1); setMound(p,.85); /* v6.87 擠完坑洞立刻深色出現 */ /* v5.86 剛擠完:孔口殘洞張開(深層/大顆洞大、白頭小、大叔粗毛孔更大)+洞內暗+紅腫隆起 */
     var _ft0=performance.now(),_ff0=frameNo; /* v5.76 擠出/斷裂段同步量測起點 */
     extracted++; cleared++; burst(p.pos,p.dir,1,0,viscOf(p),via); /* v5.90 擠完只冒黏珠貼皮/吸入,不噴飛 */ p._flash=1; snapN++; p.recoilT=1; /* v5.75 細絲斷裂:兩端回縮動畫起點(見frame) */
     p.rippleT=1; p.rippleAmp=.5; rippleN++; /* v5.76 擠出後皮膚回彈波紋由孔口向外擴散衰減 */
@@ -10644,13 +10672,13 @@ function buildNose3D(){
       /* v6.68 透明管流動+收集倉堆積:堆積數跟 collected.tube 帳目走,按壓有進度時髒條沿管上行 */
       vacChamberDirt.count=Math.min(40,collected.tube||0);
       vacFlowOn=(tool==='vacuum'&&pressing&&_mp>.04)?Math.min(1,vacFlowOn+dt*3):Math.max(0,vacFlowOn-dt*2);
-      vacFlow.count=vacFlowOn>.05?10:0;
+      vacFlow.count=vacFlowOn>.05?14:0;
       if(vacFlow.count){ var _fm=new THREE.Matrix4(),_fq=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),_tubeDir.clone().normalize()),_fc=new THREE.Color();
-        for(var _fi=0;_fi<10;_fi++){ var _ph=(t*.55+_fi/10)%1;
+        for(var _fi=0;_fi<14;_fi++){ var _ph=(t*.8+_fi/14)%1; /* v6.87 吸流加速 */
           var _fp=_tubeA.clone().lerp(_tubeB,_ph); _fp.x+=Math.sin(_ph*20+_fi)*.008; _fp.z+=Math.cos(_ph*17+_fi)*.008;
           var _fs=(.55+.45*Math.sin(_ph*Math.PI))*vacFlowOn;
-          _fm.compose(_fp,_fq,new THREE.Vector3(_fs,_fs*1.55,_fs)); /* v6.70 管內流動條不拉長成刺 */ vacFlow.setMatrixAt(_fi,_fm);
-          vacFlow.setColorAt(_fi,_fc.setHex([0x8f6228,0xa1762e,0x6e4a1e][_fi%3])); }
+          _fm.compose(_fp,_fq,new THREE.Vector3(_fs*1.15,_fs*3.0,_fs*1.15)); /* v6.87 管內黃條拉長被吸上去 */ /* v6.70 管內流動條不拉長成刺 */ vacFlow.setMatrixAt(_fi,_fm);
+          vacFlow.setColorAt(_fi,_fc.setHex([0xe9d189,0xdfc06e,0xf2e0a2][_fi%3])); /* v6.87 淡黃條 */ }
         vacFlow.instanceMatrix.needsUpdate=true; if(vacFlow.instanceColor)vacFlow.instanceColor.needsUpdate=true; }
       if(tool==='tweezer'){ var squeeze=pressing?.02:.1;
         toolParts.tweezer.children.forEach(function(a){ if(a.name.indexOf('arm')===0)a.rotation.z=(a.name==='arm1'?1:-1)*squeeze; }); /* v6.05 只動鑷臂本體,剪影影clone不跟著轉 */ }
@@ -10672,7 +10700,7 @@ function buildNose3D(){
     dentRed+=(_rTgt-dentRed)*(1-Math.exp(-(_rTgt>dentRed?10:_dcfg.kUp*.6)*dt));
     var _wantTex=_dcfg.sign<0?_bulgeTex:_dentTex;
     if(dent.material.map!==_wantTex){ dent.material.map=_wantTex; dent.material.needsUpdate=true; }
-    dent.material.opacity=.36*Math.min(1,dentDepth*1.15); /* v6.73 凹陷盤透明度減半 */
+    dent.material.opacity=(_dcfg.sign<0?.60:tool==='loop'?.50:.36)*Math.min(1,dentDepth*1.15); /* v6.87 擠凹吸凸可見:吸凸亮隆起/粉刺棒凹陷加強 */ /* v6.73 凹陷盤透明度減半 */
     var targetOp=.30*dentRed; /* v6.73 泛紅減半 */ /* v6.69 泛紅同源 */
     var _vel=Math.hypot(pointerVel.x,pointerVel.y);
     if(pressing&&_vel>.015)deformAng=Math.atan2(-pointerVel.y,pointerVel.x);
@@ -10888,7 +10916,7 @@ function buildNose3D(){
             if(q._tent>tentMax)tentMax=+q._tent.toFixed(3);
             if(q._tent>(q._tentPeak||0))q._tentPeak=q._tent;
             if(q._tent>.2)_tn++;
-            if(q.prog<.05)setMound(q,q._tent*.55); });
+            if(q.prog<.05)setMound(q,q._tent*.95) /* v6.87 吸起隆起加強 */; });
           if(_tn>tentActiveMax)tentActiveMax=_tn; }
         /* v5.85 鑷子夾取角度:夾住冒頭往外上方拉 eff1.3、原地夾緊.85、
            橫拖.55、往下壓.32;橫拖/往下壓持續累積滑脫,滿了黃條滑回
@@ -11054,8 +11082,8 @@ function buildNose3D(){
         var _closeK=.55+.75*(1-CH.grime);
         p._hole=_holeBase*Math.pow(1-p.heal,_closeK) +1.28*(1-Math.pow(1-p.heal,_closeK)); /* v6.82 孔痕地板.62->.98清完洞口留著 */
         if(p._hole>poreHoleMax)poreHoleMax=+p._hole.toFixed(3);
-        if(p.heal>=1&&!p._holeClosed){ p._holeClosed=true; poreCloseN++; }
-        setCraterInst(p,p._hole+(p._flash||0)*.8);
+        if(p.heal>=1&&!p._holeClosed){ p._holeClosed=true; poreCloseN++; setHole(p,.65,1.55); } /* v6.87 癒合完坑疤留著 */
+        setCraterInst(p,p._hole+(p._flash||0)*.8); setHole(p,1-.35*p.heal,1+.55*p.heal); /* v6.87 坑洞縮到65%留著,色只微亮不消失 */
         /* v5.83 擠出後充血回充:heal 初期泛紅峰值(heal~.27)再漸退,帥哥更明顯 */
         p._blanch=0;
         p._hyper=Math.sin(Math.PI*Math.min(1,p.heal/.55))*(.74+.26*(1-CH.grime)); /* v6.44 */ /* v6.43 */
@@ -11208,7 +11236,7 @@ function buildNose3D(){
         p._tent*=Math.exp(-dt*8);
         if(p._tent<.02){ p._tent=0;
           if((p._tentPeak||0)>.3){ tentRecoilN++; p._tentPeak=0; } }
-        setMound(p,Math.max(p.done?.85*Math.pow(1-p.heal,2):(p.prog||0),p._tent*.55)); }
+        setMound(p,Math.max(p.done?.85*Math.pow(1-p.heal,2):(p.prog||0),p._tent*.95)); }
     });
     [pileGroup,tubePile].forEach(function(g){ if(!g)return;
       var _pu=g.userData.pulse||0; if(_pu>0){ g.userData.pulse=Math.max(0,_pu-dt*4);
