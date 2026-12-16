@@ -1,4 +1,4 @@
-const CACHE='popo-shuya-v6.81';
+const CACHE='popo-shuya-v6.75';
 const ASSETS=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png',
  './face.jpg','./face-pain.jpg','./face-blink.jpg','./face2.jpg','./face2-pain.jpg','./face2-blink.jpg',
  './teeth.jpg','./ear-canal.jpg','./nails-long.jpg','./soap.jpg','./paste-tube.jpg','./cry1.mp3','./cry2.mp3','./cry3.mp3'];
@@ -26,7 +26,7 @@ self.addEventListener('fetch',e=>{
   // Network-first: always try live, fall back to cache when offline.
   e.respondWith((async()=>{
     try{
-      const res=await fetch(e.request,(e.request.mode==='navigate'||/index\.html$/.test(new URL(e.request.url).pathname))?{cache:'no-store'}:undefined); /* v6.75 導覽繞快取強制新版 */
+      const res=await fetch(e.request);
       if(res.status===200){
         try{
           const cache=await caches.open(CACHE);
