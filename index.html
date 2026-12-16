@@ -2292,7 +2292,7 @@ body.pressing-ui .stage-toolbar,body.pressing-ui #quickBar button,body.pressing-
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v7.04 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v7.05 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -7019,7 +7019,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=7.04',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=7.05',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -8954,7 +8954,7 @@ function buildNose3D(){
     function _interp(_pts,_u){ for(var _i2=1;_i2<_pts.length;_i2++){ if(_u<=_pts[_i2][0]){ var _f=(_u-_pts[_i2-1][0])/(_pts[_i2][0]-_pts[_i2-1][0]); _f=_f*_f*(3-2*_f); return _pts[_i2-1][1]+(_pts[_i2][1]-_pts[_i2-1][1])*_f; } } return _pts[_pts.length-1][1]; }
     function _arch(_u){ return _interp(_archPts,1-_u); } function _halfW(_u){ return _interp(_halfPts,1-_u); } /* v7.02 眉形拱線:截圖證眉頭在u=1端,拱線反向映射眉頭圓低/眉峰抬/眉尾收尖下垂,寬頭17身24尾4非楔形塊 */
     var _ug=_bx.createLinearGradient(0,_cy-26,0,_cy+26);
-    _ug.addColorStop(0,'rgba(46,32,20,0)');_ug.addColorStop(.16,'rgba(96,72,48,.72)');_ug.addColorStop(.5,'rgba(88,65,42,.72)');_ug.addColorStop(.84,'rgba(96,72,48,.72)'); /* v7.03b 眉底色提亮讓深絲流可讀 alpha.72不變 */_ug.addColorStop(1,'rgba(46,32,20,0)'); /* v7.03 眉底平台均勻治斑駁 baseAlpha.72鎖定 */ /* baseAlpha.72濃密鎖定不收薄 */
+    _ug.addColorStop(0,'rgba(46,32,20,0)');_ug.addColorStop(.16,'rgba(72,50,32,.88)');_ug.addColorStop(.5,'rgba(64,44,28,.88)');_ug.addColorStop(.84,'rgba(72,50,32,.88)'); /* v7.05 眉底加深加實,三角色都看得見,禁再淡化 */_ug.addColorStop(1,'rgba(46,32,20,0)'); /* v7.03 眉底平台均勻治斑駁 baseAlpha.72鎖定 */ /* baseAlpha.72濃密鎖定不收薄 */
     _bx.fillStyle=_ug;_bx.beginPath();
     for(var _bu=0;_bu<=40;_bu++){ var _uu=_bu/40,_bxp=6+_uu*500,_byp=_cy+_arch(_uu)-_halfW(_uu); if(_bu===0)_bx.moveTo(_bxp,_byp); else _bx.lineTo(_bxp,_byp); }
     for(var _bu2=40;_bu2>=0;_bu2--){ var _uu2=_bu2/40; _bx.lineTo(6+_uu2*500,_cy+_arch(_uu2)+_halfW(_uu2)); }
@@ -8976,8 +8976,8 @@ function buildNose3D(){
     _bx.globalCompositeOperation='destination-out';for(var _cb=0;_cb<180;_cb++) /* v7.03 絲間間隙900->180治斑點缺口 */{var _gu=_brnd(),_cx3=10+_gu*492,_cy3=_cy+_arch(_gu)+((_brnd()+_brnd())/2-.5)*56*_halfW(_gu)/24; /* v7.02 間隙沿拱線 */_bx.fillStyle='rgba(0,0,0,'+(.04+_brnd()*.05)+')';_bx.beginPath();_bx.ellipse(_cx3,_cy3,1.5+_brnd()*3,1+_brnd()*1.6,(_brnd()-.5)*.5,0,7);_bx.fill();}_bx.globalCompositeOperation='source-over'; /* v6.99 眉簇間隙打散實心帶,絲數/base不變濃密不收薄 */
     var _wg=_bx.createLinearGradient(0,_cy-34,0,_cy+34);_wg.addColorStop(0,'rgba(96,68,44,0)');_wg.addColorStop(.5,'rgba(96,68,44,.05)') /* v7.00 柔洗近刪去塊狀帶 */ /* v6.99 柔洗降,錐形絲自帶層次 */;_wg.addColorStop(1,'rgba(96,68,44,0)');_bx.fillStyle=_wg;_bx.fillRect(6,_cy-34,500,68); /* v6.98 柔洗層壓筆觸刮痕融成眉帶 */ });
   var _bt=new THREE.CanvasTexture(_bc);_bt.encoding=THREE.sRGBEncoding;_bt.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-  window.__browTex=_bt; window.__browTexInfo={bands:[.415,.685],strands:19000,baseAlpha:.72,lineW:[.22,2.0],taper:'root.9-2.0->tip.22 alpha-62%',flowJitter:.14,darkFrac:.34,headFeather:42,envFloor:.50,lock:'v703-even-strata-no-gap',clumpBreak2:180,strandAlpha2:[.55,.85],archPeak:-11,tailHalf:4,headHalf:17,bodyHalf:24,clumpBreak:900,lineW2:[.18,1.3],strandAlpha:[.42,.68],baseH:52}; /* v6.99 濃密鎖定不收薄,錐形順流絲 */ /* v6.96 回歸鎖定:眉完整濃密,禁再收薄淡化 */ }
-  mat.map=window.__browTex; mat.alphaTest=.04; mat.alphaToCoverage=false; mat.transparent=true; mat.opacity=1;
+  window.__browTex=_bt; window.__browTexInfo={bands:[.415,.685],strands:19000,baseAlpha:.88,lineW:[.22,2.0],taper:'root.9-2.0->tip.22 alpha-62%',flowJitter:.14,darkFrac:.34,headFeather:42,envFloor:.50,lock:'v705-all-char-brow-visible',clumpBreak2:180,strandAlpha2:[.55,.85],archPeak:-11,tailHalf:4,headHalf:17,bodyHalf:24,clumpBreak:900,lineW2:[.18,1.3],strandAlpha:[.42,.68],baseH:52}; /* v6.99 濃密鎖定不收薄,錐形順流絲 */ /* v6.96 回歸鎖定:眉完整濃密,禁再收薄淡化 */ }
+  mat.map=window.__browTex; mat.alphaTest=.02; mat.alphaToCoverage=false; mat.transparent=true; mat.opacity=1; mat.depthWrite=false; mat.polygonOffset=true; mat.polygonOffsetFactor=-4; mat.polygonOffsetUnits=-4; /* v7.05 眉不被額頭皮膚吞掉,鎖定可見 */
   mat.roughness=.94; mat.envMapIntensity=.02; mat.color.setRGB(1,.97,.94); mat.needsUpdate=true; } /* v6.56 眉根因:原貼圖alpha>128僅0.23%+coverage沖淡看不到,改濃密程序眉絲+關coverage */ /* v6.36 眉alphaToCoverage+眉絲alpha條紋(GLB)+角色眉色分化,治實心眉塊 */ /* v6.35 眉像素定深棕(mean44,31,22)+factor改白不再雙乘純黑塊,alphaTest降露眉絲 */
           if(mat.name==='MH_Eyelash'){ mat.alphaTest=.02; mat.alphaToCoverage=false; mat.transparent=true; mat.opacity=.65; mat.roughness=.95; /* v6.66 睫毛底層加濃 */ /* v6.63 睫毛底層加濃配程序164根 */ mat.envMapIntensity=.03; mat.color.setRGB(.34,.27,.22); /* 對齊修:原貼圖只作襯底免雙層錯位 */ mat.needsUpdate=true; } /* v6.60草稿 睫毛完整:原稀疏貼圖降為底層+程序逐根上46下36/眼補滿,關coverage */ /* v6.35 睫像素深棕(mean41,29,22)不再灰白乘黑尖刺 */
           return mat;
@@ -8993,7 +8993,7 @@ function buildNose3D(){
           if(y<1.505){ var nf=Math.min(1,(1.505-y)/.035); x*=1-.16*nf; z=z*(1-.10*nf)-.004*nf; y-=.028*nf*nf; } /* 頸截斷:收窄下拉漸隱於檯面下 */
           pa.setXYZ(i,x,y,z); } pa.needsUpdate=true; var _na=o.geometry.attributes.normal; if(_na&&_na.array instanceof Int8Array){var _nf=new Float32Array(_na.array.length); for(var _ni=0;_ni<_nf.length;_ni++)_nf[_ni]=_na.array[_ni]/127; o.geometry.setAttribute('normal',new THREE.BufferAttribute(_nf,3));} /* v6.53 GLB法線int8量化:computeVertexNormals寫float前先反量化,否則截斷爆白 */ o.geometry.computeVertexNormals(); }
         else if(nm2==='Eyebrows'||nm2==='Eyelashes'){ var cy=0; for(var j=0;j<pa.count;j++)cy+=pa.getY(j); cy/=pa.count;
-          var sy=nm2==='Eyebrows'?(_variant==='uncle'?.78:.88) /* v7.03b 小哥眉.70->.88加厚 */ /* v7.03 小哥眉.62->.70加厚、大叔.72->.76 */ /* v6.96 眉帶加厚完整鎖定,禁<.62 */ /* v6.94 眉帶回厚配眉絲羽化配眉絲羽化,非整塊壓額頭 */ /* v6.93 眉厚回.62/.54 */:1.02; /* v6.93 眉壓薄回中.42->.54 */ /* v6.91 眉再壓薄.60->.42去整塊壓額頭 */ /* v6.70 眉再壓薄:截圖整塊壓額頭 */ /* v6.60草稿 睫毛不壓薄 */ for(var k=0;k<pa.count;k++){pa.setY(k,cy+(pa.getY(k)-cy)*sy+(nm2==='Eyebrows'?-.002:0)); if(nm2==='Eyebrows'){pa.setX(k,pa.getX(k)*1.03); pa.setZ(k,pa.getZ(k)+.004);}} pa.needsUpdate=true; /* v6.56 眉加厚上提外擴前推貼眉骨,雙角色明顯(大叔粗眉/帥哥修眉) */ } /* 眉加厚/睫收尖刺 */
+          var sy=nm2==='Eyebrows'?(_variant==='uncle'?.92:1.55) /* v7.05 小哥眉幾何被額頭吞只剩細線,加厚1.55;大叔.92完整 */ /* v7.03b 小哥眉.70->.88加厚 */ /* v7.03 小哥眉.62->.70加厚、大叔.72->.76 */ /* v6.96 眉帶加厚完整鎖定,禁<.62 */ /* v6.94 眉帶回厚配眉絲羽化配眉絲羽化,非整塊壓額頭 */ /* v6.93 眉厚回.62/.54 */:1.02; /* v6.93 眉壓薄回中.42->.54 */ /* v6.91 眉再壓薄.60->.42去整塊壓額頭 */ /* v6.70 眉再壓薄:截圖整塊壓額頭 */ /* v6.60草稿 睫毛不壓薄 */ for(var k=0;k<pa.count;k++){pa.setY(k,cy+(pa.getY(k)-cy)*sy+(nm2==='Eyebrows'?(_variant==='uncle'?-.002:-.012):0)); if(nm2==='Eyebrows'){pa.setX(k,pa.getX(k)*(_variant==='uncle'?1.03:1.08)); pa.setZ(k,pa.getZ(k)+(_variant==='uncle'?.006:.016)); o.renderOrder=3;} /* v7.05 小哥眉下移入畫+前推離額頭,鎖定不消失 */} pa.needsUpdate=true; /* v6.56 眉加厚上提外擴前推貼眉骨,雙角色明顯(大叔粗眉/帥哥修眉) */ } /* 眉加厚/睫收尖刺 */
         else if(nm2==='Hair_short02'){ for(var h=0;h<pa.count;h++){ var hx=pa.getX(h),hy=pa.getY(h),hz=pa.getZ(h);
           if(hy<1.66&&hz>.02)hy+=.004;
           if(Math.abs(hx)>.07&&hy<1.64&&hz>.01)hy+=.009 /* v6.37 太陽穴收分加深 */*Math.min(1,(Math.abs(hx)-.07)/.03); /* v6.33 鬢角/太陽穴收分:側髮際上提成形,非直線帽緣兩側 */
