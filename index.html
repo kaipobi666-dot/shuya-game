@@ -2253,7 +2253,7 @@ body.in-game .bottom-stack,body.pressing-ui .bottom-stack,body.idle-ui .bottom-s
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；工具用金幣購買後永久擁有，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.71 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
+  啵啵舒壓館 v6.75 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告版位：頂部橫幅 · 原生廣告 · 過關插頁 · 底部固定橫幅</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -7210,7 +7210,17 @@ function requestInterstitialAd(){
 /* v4.5 PWA＋環境音＋今日紀錄 */
 (function(){
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    /* v6.75 強制新版:繞HTTP快取查sw+新SW接管自動重載一次,治卡舊版 */
+    var _swReloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(_swReloaded)return; _swReloaded=true;
+      try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js?v=6.75',{updateViaCache:'none'}).then(function(reg){
+      reg.update();
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
+    }).catch(function(){});
   }
   /* 環境音：柔和 pad 和弦循環，點音效鈕旁的 🎵 開關 */
   var bgmOn=false,bgmNodes=null;
