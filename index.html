@@ -2223,6 +2223,8 @@ body.no-ads[data-view="shop"] .wrap,body.no-ads[data-view="record"] .wrap{paddin
 .cat-nav button:nth-child(1),.cat-nav button:nth-child(4){background:rgb(43,33,24);opacity:1}
 .cat-nav button:nth-child(2),.cat-nav button:nth-child(3){background:rgba(43,33,24,.5);opacity:.72}
 .cat-nav button.on{opacity:1}
+/* v6.84 紀錄頁簡化:只留綁定/恢復購買/刪除資料(統計卡/排行榜/商店卡隱藏,stats節點保留供HUD讀值) */
+.cat-section .stats,#leaderBtn,.store-card,.native-ad{display:none!important}
 </style>
 </head>
 <body>
@@ -2283,7 +2285,7 @@ body.no-ads[data-view="shop"] .wrap,body.no-ads[data-view="record"] .wrap{paddin
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.83 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v6.84 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -7001,7 +7003,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=6.83',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=6.84',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -7143,7 +7145,7 @@ function requestInterstitialAd(){
   var secs=[
     section('🎁 每日與獎勵','任務、轉盤', [actions,fun]),
     section('🛒 商城','儲值 · 外觀 · 道具', [shopHolder]),
-    section('📊 我的紀錄','分數、連擊、舒壓值、幣、個人最佳', [stats,leaderBtn,ad])
+    section('👤 帳號','綁定 · 恢復購買 · 刪除資料', [stats,leaderBtn,ad]) /* v6.84 紀錄頁簡化只留綁定/恢復/刪除 */
   ];
   secs.forEach(function(sec){ wrap.insertBefore(sec,placeholder); });
   placeholder.remove();
@@ -7200,8 +7202,9 @@ function requestInterstitialAd(){
   },{passive:true});
 })();
 
-/* v5.1 意見回饋入口 */
+/* v5.1 意見回饋入口 v6.84 紀錄頁簡化刪除 */
 (function(){
+  return;
   var secs=document.querySelectorAll('.cat-section');
   var last=secs[secs.length-1]; if(!last)return;
   var a=document.createElement('a');
@@ -7286,77 +7289,9 @@ function requestInterstitialAd(){
       localStorage.setItem('playSeconds',String(playSec));
     }
   },5000);
-  var card=document.createElement('div'); card.className='account-card';
-  card.innerHTML='<h4>👤 遊客帳號 '+gid+'</h4><p id="recordTitle"></p>'+
-    '<p>免登入・進度自動雲端備份</p>';
-  last.appendChild(card);
-  var grid=document.createElement('div'); grid.className='record-grid'; grid.id='recordGrid';
-  last.appendChild(grid);
-  function renderRecords(){
-    var mins=Math.floor(playSec/60);
-    var cells=[
-      [stats.pops,'擠爆痘痘'],[stats.blackheads,'清粉刺'],[stats.comboMax,'最高連擊'],[stats.levelsCleared,'清完臉數'],[mins+' 分','遊玩時間']
-    ];
-    var _rt=document.getElementById('recordTitle');
-    if(_rt)_rt.textContent='累計清粉刺 '+stats.blackheads+' 根・清完 '+stats.levelsCleared+' 張臉';
-    grid.innerHTML=cells.map(function(c){
-      return '<div class="record-cell"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';
-    }).join('');
-  }
-  renderRecords();
-  setInterval(renderRecords,4000);
-  /* 設定：音效 / 震動 */
+  /* v6.84 紀錄頁簡化:帳號卡/生涯格/音效震動設定/備份還原存檔UI全刪,只留綁定/恢復/刪除 */
   var vibOn=localStorage.getItem('vibOn')!=='0';
   window.__vibOn=function(){return vibOn;};
-  function settingRow(label,get,set){
-    var row=document.createElement('div'); row.className='setting-row';
-    row.innerHTML='<span>'+label+'</span>';
-    var b=document.createElement('button');
-    function paint(){ b.textContent=get()?'開':'關'; b.classList.toggle('on',get()); }
-    b.addEventListener('click',function(){ set(!get()); paint(); });
-    paint(); row.appendChild(b);
-    return row;
-  }
-  last.appendChild(settingRow('🔊 音效',function(){return soundOn;},function(v){
-    soundOn=v; var sb=$('soundBtn'); if(sb)sb.textContent=v?'🔊':'🔇'; saveGame();
-  }));
-  last.appendChild(settingRow('📳 震動回饋',function(){return vibOn;},function(v){
-    vibOn=v; localStorage.setItem('vibOn',v?'1':'0'); if(v)vib(30);
-  }));
-  /* 存檔備份 / 還原 */
-  var row=document.createElement('div');
-  row.style.cssText='display:flex;gap:10px;margin-top:12px';
-  var exp=document.createElement('button'); exp.className='btn ghost'; exp.textContent='⬇️ 備份存檔';
-  exp.addEventListener('click',function(){
-    saveGame();
-    var raw=localStorage.getItem('shuya_save_v1')||'{}';
-    var blob=new Blob([raw],{type:'application/json'});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='popo-shuya-save.json';
-    a.click();
-    showToast('⬇️ 存檔已下載，換裝置時用「還原存檔」讀回');
-  });
-  var imp=document.createElement('button'); imp.className='btn ghost'; imp.textContent='⬆️ 還原存檔';
-  var file=document.createElement('input'); file.type='file'; file.accept='.json,application/json';
-  file.style.display='none';
-  imp.addEventListener('click',function(){file.click();});
-  file.addEventListener('change',function(){
-    var f=file.files[0]; if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){
-      try{
-        var data=JSON.parse(r.result);
-        if(!data||typeof data.coins!=='number')throw new Error('bad');
-        localStorage.setItem('shuya_save_v1',r.result);
-        showToast('✅ 存檔還原成功，重新載入中…');
-        setTimeout(function(){location.reload();},800);
-      }catch(e){ showToast('⚠️ 這個檔案不是有效的存檔'); }
-    };
-    r.readAsText(f);
-  });
-  row.appendChild(exp); row.appendChild(imp); row.appendChild(file);
-  last.appendChild(row);
 })();
 
 /* v5.5 App 必備補齊：綁定入口、存檔碼、通知、刪除帳號、恢復購買 */
@@ -7374,46 +7309,12 @@ function requestInterstitialAd(){
   /* v5.53 真綁定：匿名升級 link Google/Apple（同一 uid、雲端存檔保留）＋換裝置登入還原 */
   var authBox=document.createElement('div'); last.appendChild(authBox);
   if(window.ShuyaAuth)ShuyaAuth.renderInto(authBox);
-  btn('☁️ 複製雲端存檔碼','ghost',function(){
-    saveGame();
-    var raw=localStorage.getItem('shuya_save_v1')||'{}';
-    var code=btoa(unescape(encodeURIComponent(raw)));
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(function(){
-        showToast('☁️ 存檔碼已複製，貼到新裝置的「貼上存檔碼」即可同步');
-      },function(){ prompt('複製你的存檔碼：',code); });
-    }else prompt('複製你的存檔碼：',code);
-  });
-  btn('📥 貼上存檔碼還原','ghost',function(){
-    var code=prompt('貼上存檔碼：');
-    if(!code)return;
-    try{
-      var raw=decodeURIComponent(escape(atob(code.trim())));
-      var data=JSON.parse(raw);
-      if(!data||typeof data.coins!=='number')throw new Error('bad');
-      localStorage.setItem('shuya_save_v1',raw);
-      showToast('✅ 存檔還原成功，重新載入中…');
-      setTimeout(function(){location.reload();},800);
-    }catch(e){ showToast('⚠️ 存檔碼不正確'); }
-  });
-  btn('🔔 每日任務提醒','ghost',function(){
-    if(!('Notification' in window)){ showToast('這個瀏覽器不支援通知'); return; }
-    if(Notification.permission==='granted'){
-      localStorage.setItem('notifyDaily','1');
-      showToast('🔔 已開啟，每日任務更新時提醒你');
-      return;
-    }
-    Notification.requestPermission().then(function(p){
-      if(p==='granted'){
-        localStorage.setItem('notifyDaily','1');
-        new Notification('啵啵舒壓館',{body:'提醒已開啟，明天記得回來擠痘痘 🧖'});
-      }else showToast('通知未開啟，之後想開再點一次');
-    });
-  });
+  /* v6.84 存檔碼複製/貼上/每日提醒刪 */
   var restoreBtn=btn('🧾 恢復購買（永久去廣告）','ghost',function(){
-    showToast('📱 App 版訂閱後，可在此恢復已購買的 Pro');
-  });
-  restoreBtn.classList.add('pro-restore-btn'); /* Pro UI 隱藏（IAP 未實作） */
+    if(!IS_NATIVE){ showToast('↩️ 請在 App 內恢復購買（iOS / Android 版）'); return; }
+    if(window.ShuyaStore&&typeof window.ShuyaStore.restorePurchases==='function')window.ShuyaStore.restorePurchases();
+    else showToast('商店載入中，請稍後再試');
+  }); /* v6.84 恢復購買接真 store-bridge(原假 toast) */
   btn('🗑️ 刪除帳號與所有資料','ghost',function(){
     if(!confirm('確定要刪除遊客帳號與全部遊戲資料嗎？此動作無法復原。'))return;
     if(!confirm('再確認一次：分數、金幣、收藏、紀錄全部刪除？'))return;
