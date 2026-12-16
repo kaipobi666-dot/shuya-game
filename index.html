@@ -2032,7 +2032,7 @@ body.in-game #levelBox{display:none!important}
 .done .need-badge,.done .sens-badge,.done .prog-badge{display:none!important}
 /* 商城卡重做：已擁有/目前裝備/價格、分類橫列、餘額不重複、圖示統一質感 */
 .coin-shop-head{display:none!important}
-.shop-cats{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.shop-cats{display:flex!important;flex-wrap:wrap!important;overflow:visible;padding-bottom:4px} /* v6.80 分類全顯示不切道具 */
 .shop-cats::-webkit-scrollbar{display:none}
 .shop-cat{flex:none}
 .coin-item{border-radius:20px;padding:16px 12px 14px}
@@ -2250,7 +2250,7 @@ body.in-game .bottom-stack,body.pressing-ui .bottom-stack,body.idle-ui .bottom-s
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.79 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁（無固定廣告）</span></p>
+  啵啵舒壓館 v6.80 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁（無固定廣告）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2545,23 +2545,16 @@ var unlockedSkins={peach:true,sakura:true,wheat:true,milktea:true,lavender:true,
 var unlockedToys={spin_red:true,spin_rainbow:true,spin_gold:true,spin_mint:true,spin_star:true,slime_mint:true,slime_berry:true,slime_star:true,slime_gold:true,slime_grape:true};
 var selectedSkin='peach', selectedSpin='spin_red', selectedSlime='slime_mint';
 /* v5.8 金幣商城狀態：永久外觀/客人可裝備切換，雙倍卡與炸彈為消耗道具 */
-var coinShop={owned:{},equipped:{},doubleUntil:0,bombs:0,firstTopupDone:false,firstDouble:{},dailyPackDate:''}; /* v6.60 月卡/通行證欄位刪(無UI入口死碼) */
+var coinShop={owned:{},equipped:{},doubleUntil:0,bombs:0,firstTopupDone:false,firstDouble:{}}; /* v6.60 月卡/通行證欄位刪(無UI入口死碼) */
 var COIN_SHOP_ITEMS=[
-  {id:'dailyPack',icon:'🎁',tag:'每日加購',name:'每日禮包',desc:'今日加購限定，每天限買 1 次：清屏炸彈 x1＋雙倍卡 30 分鐘，單買 220，禮包 180（約8折）。',price:180,kind:'daily'},
-  {id:'starterBundle',icon:'🧧',tag:'新客體驗價',name:'新手大禮包',desc:'清屏炸彈 x2＋雙倍卡 30 分鐘，單買 320，組合 260（約8折）。',price:260,kind:'bundle'},
-  {id:'bombPack',icon:'🧨',tag:'組合包',name:'清屏炸彈 x5',desc:'一次補滿 5 顆清屏炸彈，單買 500，組合包 400（8折），挑戰救命不求人。',price:400,kind:'bomb5'},
   {id:'asmrSound',icon:'🎧',tag:'音效包',name:'ASMR 音效包',desc:'擠爆、捏泡泡多一層清脆回響，戴耳機舒壓感直接翻倍。',price:400,kind:'equip'},
   {id:'emojiPack',icon:'😍',tag:'表情包',name:'表情包特效',desc:'每次操作噴出隨機表情符號，😍🤩🥳 滿天飛，爽感看得見。',price:300,kind:'equip'},
   {id:'doubleCard',icon:'⏰',tag:'熱賣',name:'雙倍金幣卡',desc:'啟用後 30 分鐘，所有遊戲金幣收益 x2；重複買會延長效期。',price:120,kind:'double'},
   {id:'clearBomb',icon:'💣',tag:'救命',name:'一鍵清屏炸彈',desc:'挑戰快來不及就按下去，剩餘目標全部清掉。',price:100,kind:'bomb'},
-  {id:'first30Pack',icon:'🎁',tag:'首儲禮包',name:'首儲 30 禮包',desc:'清屏炸彈 x3＋雙倍卡，單買 420，禮包 340（約8折），買斷無訂閱。',price:340,kind:'first30'},
-  {id:'rescueCard',icon:'🆘',tag:'救命',name:'救命卡 x3',desc:'救命卡：清屏炸彈 x3，單買 300，組合 240（8折），失敗畫面直接救命。',price:240,kind:'rescue'},
-  {id:'godToolPack',icon:'⚡',tag:'秒殺神器',name:'秒殺神器包',desc:'清屏炸彈 x10＋雙倍卡，單買 1120，組合 900（約8折），Boss 臉秒清。',price:900,kind:'godpack'},
   {id:'permBoost',icon:'📈',tag:'永久加成',name:'永久金幣 +10%',desc:'買斷永久加成：所有金幣收益 +10%，不訂閱不續費。',price:300,kind:'equip'},
   {id:'goldToolSkin',icon:'✨',tag:'工具外觀',name:'香檳金工具外觀',desc:'工具鍍香檳金光澤，擠壓速度 +3%（小幅，不買也能完整玩）。',price:350,kind:'equip',group:'toolSkin'},
   {id:'roseToolSkin',icon:'🌸',tag:'工具外觀',name:'玫瑰金工具外觀',desc:'工具玫瑰金光澤，擠壓速度 +3%（小幅，不買也能完整玩）。',price:350,kind:'equip',group:'toolSkin'},
-  {id:'spaCharSkin',icon:'🧖',tag:'角色外觀',name:'舒壓館頭巾外觀',desc:'角色舒壓館造型，金幣收益 +3%（小幅，不買也能完整玩）。',price:450,kind:'equip'},
-  {id:'supportPack',icon:'❤️',tag:'支持開發者',name:'支持開發者禮包',desc:'謝謝支持！炸彈 x2＋雙倍卡，單買 320，組合 260（約8折），買斷無訂閱。',price:260,kind:'support'}
+  {id:'spaCharSkin',icon:'🧖',tag:'角色外觀',name:'舒壓館頭巾外觀',desc:'角色舒壓館造型，金幣收益 +3%（小幅，不買也能完整玩）。',price:450,kind:'equip'}
 ];
 var stats={pops:0,blackheads:0,plucks:0,tartar:0,bubbles:0,slimePokes:0,spinnerTurns:0,squishes:0,keyPresses:0,switchFlips:0,springPulls:0,comboMax:0,levelsCleared:0,chestOpened:0,challengeCleared:0,challengeWins:0,soaps:0,pastes:0,wax:0,nails:0,wheelSpins:0,adCoins:0,toolsBought:0,friendWins:0,eventClaims:0,shares:0};
 var timerId=null, timeLeft=0, timeTotal=0, comboDecayId=null;
@@ -6123,15 +6116,15 @@ function applyCoinCosmetics(){ document.body.classList.toggle('coin-diamond-tool
   var ft=$('firstTopupBanner'); if(ft)ft.style.display=(coinShop.firstTopupDone||Object.keys(coinShop.firstDouble||{}).length)?'none':''; /* v6.79 首儲全帳號一次 */
   refreshBombBtn(); refreshStats();
 }
-/* v6.60 商城分類（總覽/儲值/工具/禮包道具）＋價格排序 */
+/* v6.80 商城分類（總覽/去廣告金幣包/外觀/道具）＋價格排序,炸彈只留單顆不重複賣禮包 */
 var _shopCat='all', _shopSort='rec';
 var SHOP_CATS=[
   {id:'all',icon:'🧭',name:'總覽'},
   {id:'topup',icon:'🪙',name:'去廣告・金幣包'},
   {id:'cosmetic',icon:'✨',name:'外觀'},
-  {id:'bundle',icon:'🎁',name:'禮包道具'}
-]; /* v6.78 商城三區:去廣告+金幣包/外觀(小幅加成)/禮包道具;工具全開放不賣 */
-function shopCatOf(item){ return item.kind==='equip'?'cosmetic':'bundle'; } /* v6.78 外觀獨立區 */
+  {id:'items',icon:'🧰',name:'道具'}
+]; /* v6.78 商城三區:去廣告+金幣包/外觀(小幅加成)/道具(v6.80炸彈禮包重複刪,只留單顆);工具全開放不賣 */
+function shopCatOf(item){ return item.kind==='equip'?'cosmetic':'items'; } /* v6.78 外觀獨立區 */
 function shopCatCount(id){
   if(id==='topup')return 5; /* 永久去廣告＋4 金幣包 */
   if(id==='all')return 5+COIN_SHOP_ITEMS.length;
@@ -6179,8 +6172,8 @@ function sortShopPacks(){
 function setShopCat(cat){
   _shopCat=cat; _shopTab=cat==='topup'?'cash':'coin';
   var coinP=$('coinShopPanel'), cashP=$('cashShopPanel');
-  if(cashP&&coinP&&cashP.parentNode===coinP.parentNode&&cashP.compareDocumentPosition(coinP)&Node.DOCUMENT_POSITION_FOLLOWING)
-    cashP.parentNode.insertBefore(cashP,coinP); /* 總覽時儲值區在上 */
+  if(cashP&&coinP&&cashP.parentNode===coinP.parentNode)
+    cashP.parentNode.insertBefore(cashP,coinP); /* v6.80 總覽儲值區在上,外觀道具在下,各出現一次 */
   cashP.style.display=(cat==='all'||cat==='topup')?'':'none';
   coinP.style.display=cat==='topup'?'none':'';
   renderShopCats(); sortShopPacks(); renderCoinShop();
@@ -6193,7 +6186,7 @@ function renderCoinShop(){
   if(st)st.textContent=coinDoubleText();
   var grid=$('coinShopGrid'); if(!grid)return;
   grid.innerHTML=''; grid.style.display='block';
-  var cats=_shopCat==='all'?['cosmetic','bundle']:(_shopCat==='topup'?[]:[_shopCat]); /* v6.78 無工具區 */
+  var cats=_shopCat==='all'?['cosmetic','items']:(_shopCat==='topup'?[]:[_shopCat]); /* v6.78 無工具區 */
   cats.forEach(function(catId){
     var cat=SHOP_CATS.filter(function(c){return c.id===catId})[0];
     var head=document.createElement('div'); head.className='shop-sec-head'; head.dataset.cat=catId;
@@ -6237,17 +6230,6 @@ function renderCoinShop(){
       state=owned?(equipped?'✅ 已裝備':'已擁有'):'';
       btnText=owned?(equipped?'卸下':'裝備'):(payBreakdownText(itemPrice(item))+' 購買');
       if(owned)btnCls+=' '+(equipped?'unequip':'equip');
-    }else if(item.kind==='daily'){
-      var boughtToday=coinShop.dailyPackDate===todayStr();
-      state=boughtToday?'✅ 今日已購買，明天再來':'每日限購 1 次・現省 250';
-      btnText=boughtToday?'今日已買':payBreakdownText(itemPrice(item))+' 買禮包';
-      if(boughtToday)btnCls+=' cant';
-    }else if(item.kind==='bundle'){
-      state='組合現省 600・內容永久擁有';
-      btnText=payBreakdownText(itemPrice(item))+' 買禮包';
-    }else if(item.kind==='bomb5'){
-      state='持有 '+coinShop.bombs+' 個・現省 150';
-      btnText=payBreakdownText(itemPrice(item))+' 買 5 個';
     }else if(item.kind==='double'){
       state=coinDoubleActive()?coinDoubleText():'30 分鐘收益 x2';
       btnText=payBreakdownText(itemPrice(item))+(coinDoubleActive()?' 延長 30 分鐘':' 啟用');
@@ -6280,7 +6262,7 @@ function renderCoinShop(){
   if(_shopSort==='rec'){
     var hero=[].slice.call(grid.querySelectorAll('.coin-item:not(.owned)')).filter(function(c){var b=c.querySelector('.coin-buy');return b&&!b.classList.contains('cant');})[0]; /* 只推薦現在買得起/已解鎖的 */
     if(hero){ hero.classList.add('rec-hero');
-      if(_shopCat==='all')grid.insertBefore(hero,grid.firstChild); /* 總覽時推薦放最頂，一眼看到 */
+      /* v6.80 推薦大卡留在所屬區內,不抽到區標題上方(上下看似重複) */
       var badge=document.createElement('span'); badge.className='rec-badge';
       badge.textContent='推薦'; hero.appendChild(badge); }
   }
@@ -6288,7 +6270,6 @@ function renderCoinShop(){
 /* v6.60 通行證領取死碼全刪 */
 function buyCoinItem(id){
   var item=coinItemById(id); if(!item)return;
-  if(item.kind==='daily'&&coinShop.dailyPackDate===todayStr()){ showToast('🎁 每日禮包今日已買，明天再來'); return; }
   if(item.kind==='equip'&&coinShop.owned[id]){
     coinShop.equipped[id]=!coinShop.equipped[id];
     if(coinShop.equipped[id]&&item.group)COIN_SHOP_ITEMS.forEach(function(x){ if(x.group===item.group&&x.id!==id)coinShop.equipped[x.id]=false; });
@@ -6306,27 +6287,9 @@ function buyCoinItem(id){
     coinShop.owned[id]=true; coinShop.equipped[id]=true;
     if(item.group)COIN_SHOP_ITEMS.forEach(function(x){ if(x.group===item.group&&x.id!==id)coinShop.equipped[x.id]=false; });
     showToast(item.icon+' 買到了「'+item.name+'」，已自動裝備！');
-  }else if(item.kind==='daily'){
-    coinShop.dailyPackDate=todayStr(); coinShop.bombs++;
-    coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000;
-    showToast('🎁 每日禮包到手：清屏炸彈 +1、雙倍卡 30 分鐘啟用！');
-  }else if(item.kind==='bundle'){
-    /* v6.59 新手包只給炸彈+雙倍 */
-    coinShop.bombs+=2;
-    coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000;
-    showToast('🧧 新手大禮包到手：炸彈 +2、雙倍卡啟用！');
-  }else if(item.kind==='bomb5'){
-    coinShop.bombs+=5;
-    showToast('🧨 清屏炸彈 +5（持有 '+coinShop.bombs+' 個）');
   }else if(item.kind==='double'){
     coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000;
     showToast('⏰ 雙倍金幣卡啟用！30 分鐘收益 x2');
-  }else if(item.kind==='first30'||item.kind==='support'){
-    coinShop.bombs+=(item.kind==='first30'?3:2);
-    coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000;
-    showToast(item.icon+' '+item.name+'到手！徽章裝備、炸彈入袋、雙倍卡啟用');
-  }else if(item.kind==='rescue'){ coinShop.bombs+=3; showToast('🆘 救命卡 x3 入袋（持有 '+coinShop.bombs+'）');
-  }else if(item.kind==='godpack'){ coinShop.bombs+=10; coinShop.doubleUntil=Math.max(Date.now(),coinShop.doubleUntil)+30*60*1000; showToast('⚡ 秒殺神器包：炸彈 x10＋雙倍卡！');
   }else if(item.kind==='bomb'){
     coinShop.bombs++;
     showToast('💣 清屏炸彈 +1（持有 '+coinShop.bombs+' 個）');
@@ -6335,7 +6298,7 @@ function buyCoinItem(id){
 }
 function refreshBombBtn(){
   var b=$('bombBtn'); if(!b)return;
-  var show=zone==='spa'&&coinShop.bombs>0&&total>0&&cleared<total&&!_bombBusy;
+  var show=zone==='spa'&&coinShop.bombs>0&&typeof total!=='undefined'&&total>0&&cleared<total&&!_bombBusy; /* v6.80 nose3d未設total,買炸彈防ReferenceError */
   b.classList.toggle('show',!!show);
   b.textContent='💣 清屏 x'+coinShop.bombs;
   var bf=$('bombFailBtn');
@@ -6727,7 +6690,6 @@ function loadSave(){
       coinShop.doubleUntil=Math.max(0,Number(data.coinShop.doubleUntil)||0);
       coinShop.bombs=Math.max(0,Math.floor(saveNum(data.coinShop.bombs,0)));
       coinShop.firstTopupDone=!!data.coinShop.firstTopupDone;
-      coinShop.dailyPackDate=typeof data.coinShop.dailyPackDate==='string'?data.coinShop.dailyPackDate:'';
       coinShop.firstDouble=isObj(data.coinShop.firstDouble)?data.coinShop.firstDouble:{};
       if(coinShop.firstTopupDone&&!Object.keys(coinShop.firstDouble).length)coinShop.firstDouble={500:true};
     }
@@ -7005,7 +6967,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=6.79',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=6.80',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -7146,7 +7108,7 @@ function requestInterstitialAd(){
   wrap.insertBefore(placeholder,anchor);
   var secs=[
     section('🎁 每日與獎勵','任務、轉盤', [actions,fun]),
-    section('🛒 商城','儲值 · 工具 · 禮包道具', [shopHolder]),
+    section('🛒 商城','儲值 · 外觀 · 道具', [shopHolder]),
     section('📊 我的紀錄','分數、連擊、舒壓值、幣、個人最佳', [stats,leaderBtn,ad])
   ];
   secs.forEach(function(sec){ wrap.insertBefore(sec,placeholder); });
