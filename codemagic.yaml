@@ -35,7 +35,7 @@ workflows:
           node scripts/prepare-www.js ../index.html
           cp ../privacy.html www/ 2>/dev/null || true
           for f in www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg; do test -s "$f" || { echo "必備資產缺失：$f"; exit 1; }; done
-          grep -o 'v6.41' www/index.html | head -1
+          grep -o 'v7.10' www/index.html | head -1
       - name: Capacitor sync iOS
         script: |
           cd capacitor
@@ -50,7 +50,7 @@ workflows:
       - name: Set build number
         script: |
           cd capacitor/ios/App
-          agvtool new-marketing-version 1.6
+          agvtool new-marketing-version 1.7
           agvtool new-version -all $((BUILD_NUMBER + 100))
       - name: Set up code signing
         script: |
