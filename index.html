@@ -2219,10 +2219,12 @@ body.no-ads[data-view="shop"] .wrap,body.no-ads[data-view="record"] .wrap{paddin
 .cat-nav{opacity:1!important;background:rgb(26,16,11)}
 .cat-nav-inner{background:rgb(26,16,11)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .page-bottom-ad{background:rgb(20,12,8)!important}
-/* 四框透明度:1不透明 2半 3半 4不透明 */
-.cat-nav button:nth-child(1),.cat-nav button:nth-child(4){background:rgb(43,33,24);opacity:1}
-.cat-nav button:nth-child(2),.cat-nav button:nth-child(3){background:rgba(43,33,24,.5);opacity:.72}
-.cat-nav button.on{opacity:1}
+/* v6.86 四框透明度(截圖四橫框,非底導覽四格):1頂進度不透明 2上操作半透明 3下工具半透明 4底導覽不透明 */
+#play .progress-row{background:rgb(40,26,20)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#quickBar button,#viewModeBtn,#nose3dHud,#noseSideBtns button,.stage-toolbar button{background:rgba(40,26,20,.5)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#nose3dTools button{background:rgba(30,22,18,.5)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cat-nav,.cat-nav-inner,.cat-nav button{background:rgb(26,16,11)!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.cat-nav button.on{background:rgb(74,44,32)!important;opacity:1!important}
 /* v6.84 紀錄頁簡化:只留綁定/恢復購買/刪除資料(統計卡/排行榜/商店卡隱藏,stats節點保留供HUD讀值) */
 .cat-section .stats,#leaderBtn,.store-card,.native-ad{display:none!important}
 </style>
@@ -2285,7 +2287,7 @@ body.no-ads[data-view="shop"] .wrap,body.no-ads[data-view="record"] .wrap{paddin
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v6.85 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v6.86 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2582,11 +2584,8 @@ var selectedSkin='peach', selectedSpin='spin_red', selectedSlime='slime_mint';
 /* v5.8 金幣商城狀態：永久外觀/客人可裝備切換，雙倍卡與炸彈為消耗道具 */
 var coinShop={owned:{},equipped:{},doubleUntil:0,bombs:0,firstTopupDone:false,firstDouble:{}}; /* v6.60 月卡/通行證欄位刪(無UI入口死碼) */
 var COIN_SHOP_ITEMS=[
-  {id:'asmrSound',icon:'🎧',tag:'音效包',name:'ASMR 音效包',desc:'擠爆、捏泡泡多一層清脆回響，戴耳機舒壓感直接翻倍。',price:600,kind:'equip'},
-  {id:'emojiPack',icon:'😍',tag:'表情包',name:'表情包特效',desc:'每次操作噴出隨機表情符號，😍🤩🥳 滿天飛，爽感看得見。',price:500,kind:'equip'},
   {id:'doubleCard',icon:'⏰',tag:'熱賣',name:'雙倍金幣卡',desc:'啟用後 30 分鐘，所有遊戲金幣收益 x2；重複買會延長效期。',price:150,kind:'double'},
   {id:'clearBomb',icon:'💣',tag:'救命',name:'一鍵清屏炸彈',desc:'挑戰快來不及就按下去，剩餘目標全部清掉。',price:80,kind:'bomb'},
-  {id:'permBoost',icon:'📈',tag:'永久加成',name:'永久金幣 +10%',desc:'買斷永久加成：所有金幣收益 +10%，不訂閱不續費。',price:1000,kind:'equip'},
   {id:'goldToolSkin',icon:'✨',tag:'工具外觀',name:'香檳金工具外觀',desc:'工具鍍香檳金光澤，擠壓速度 +3%（小幅，不買也能完整玩）。',price:700,kind:'equip',group:'toolSkin'},
   {id:'roseToolSkin',icon:'🌸',tag:'工具外觀',name:'玫瑰金工具外觀',desc:'工具玫瑰金光澤，擠壓速度 +3%（小幅，不買也能完整玩）。',price:700,kind:'equip',group:'toolSkin'},
   {id:'spaCharSkin',icon:'🧖',tag:'角色外觀',name:'舒壓館頭巾外觀',desc:'角色舒壓館造型，金幣收益 +3%（小幅，不買也能完整玩）。',price:900,kind:'equip'}
@@ -2736,7 +2735,7 @@ function sndSwitch(on){ noiseBurst(.05,on?3000:1900,.24); tone(on?980:640,on?640
 function sndBoing(stretch){ var f=140+Math.min(stretch,1)*160; tone(f,f*2.6,.28,'sine',.18); setTimeout(function(){tone(f*2.2,f*1.2,.22,'sine',.10)},90); vib([8,18,12]); }
 function sndSlice(){ noiseSweep(.13,3200,900,.20); noiseBurst(.05,2600,.10); vib(9); }
 function sndClip(){ noiseBurst(.04,3400,.26); tone(1500,700,.06,'square',.10); vib([7,16,12]); }
-function sndAsmr(){ if(coinEquipped('asmrSound')){ noiseBurst(.05,3600,.10); setTimeout(function(){tone(1900,2400,.08,'sine',.05)},40); } }
+function sndAsmr(){ noiseBurst(.05,3600,.10); setTimeout(function(){tone(1900,2400,.08,'sine',.05)},40); } /* v6.86 ASMR音效免費內建,不賣音效包 */
 function sndCoin(){ tone(1180,1180,.07,'square',.08); setTimeout(function(){tone(1560,1560,.12,'square',.08)},70); }
 function sndWin(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){tone(f,f,.22,'triangle',.16)},i*110); }); }
 /* v6.29 CC0實錄音效層:擠壓/啵/吸出/撕貼(sfx/,授權見sfx/LICENSES.md),載入失敗自動回合成音 */
@@ -2809,7 +2808,7 @@ function addScore(base,x,y){
   return pts;
 }
 function coinDoubleActive(){ return coinShop.doubleUntil>Date.now(); }
-function earnCoins(n){ if(n<=0)return n; var m=(coinDoubleActive()?2:1)*(coinEquipped('permBoost')?1.1:1)*(coinEquipped('spaCharSkin')?1.03:1); /* v6.78 角色外觀+3% */ if(selectedTool==='goldTweezer'&&toolUsable(toolById('goldTweezer')))m*=1.2; return Math.round(n*m); }
+function earnCoins(n){ if(n<=0)return n; var m=(coinDoubleActive()?2:1)*(coinEquipped('spaCharSkin')?1.03:1); /* v6.86 永久+10%刪 */ /* v6.78 角色外觀+3% */ if(selectedTool==='goldTweezer'&&toolUsable(toolById('goldTweezer')))m*=1.2; return Math.round(n*m); }
 /* v5.45 VIP 系統移除：價格固定原價、廣告額度固定、金幣加成只剩雙倍卡/黃金鑷子 */
 function itemPrice(item){ return item.price; }
 function addCoins(n,quiet,raw){
@@ -6150,19 +6149,24 @@ function applyCoinCosmetics(){ document.body.classList.toggle('coin-diamond-tool
 var _shopCat='all', _shopSort='rec';
 var SHOP_CATS=[
   {id:'all',icon:'🧭',name:'總覽'},
-  {id:'topup',icon:'🪙',name:'去廣告・金幣包'},
-  {id:'cosmetic',icon:'✨',name:'外觀'},
-  {id:'items',icon:'🧰',name:'道具'}
-]; /* v6.78 商城三區:去廣告+金幣包/外觀(小幅加成)/道具(v6.80炸彈禮包重複刪,只留單顆);工具全開放不賣 */
-function shopCatOf(item){ return item.kind==='equip'?'cosmetic':'items'; } /* v6.78 外觀獨立區 */
+  {id:'noads',icon:'🚫',name:'去廣告'},
+  {id:'content',icon:'🧖',name:'新內容'},
+  {id:'coins',icon:'🪙',name:'金幣包'},
+  {id:'look',icon:'✨',name:'外觀道具'}
+]; /* v6.86 商城四區(比照top舒壓遊戲):去廣告/新內容/金幣包/外觀道具;刪永久+10%表情包ASMR音效包;新內容未做完不賣 */
+function shopCatOf(item){ return 'look'; } /* v6.86 外觀+道具合併一區 */
 function shopCatCount(id){
-  if(id==='topup')return 5; /* 永久去廣告＋4 金幣包 */
-  if(id==='all')return 5+COIN_SHOP_ITEMS.length;
-  return COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===id}).length;
+  if(id==='noads')return 1;
+  if(id==='content')return 1; /* 製作中1項,未上架 */
+  if(id==='coins')return 4;
+  if(id==='all')return 1+1+4+COIN_SHOP_ITEMS.length;
+  return COIN_SHOP_ITEMS.length;
 }
 function shopCatPriceRange(id){
   var ps=[];
-  if(id==='topup')return 'NT$30 起';
+  if(id==='noads')return 'NT$90 起';
+  if(id==='content')return '製作中';
+  if(id==='coins')return 'NT$30 起';
   else ps=COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===id}).map(function(x){return itemPrice(x)});
   ps=ps.filter(function(x){return x>0});
   if(!ps.length)return '免費';
@@ -6200,15 +6204,17 @@ function sortShopPacks(){
   packs.forEach(function(x){ box.appendChild(x); });
 }
 function setShopCat(cat){
-  _shopCat=cat; _shopTab=cat==='topup'?'cash':'coin';
+  _shopCat=cat; _shopTab=(cat==='noads'||cat==='coins')?'cash':'coin';
   var coinP=$('coinShopPanel'), cashP=$('cashShopPanel');
   if(cashP&&coinP&&cashP.parentNode===coinP.parentNode)
-    cashP.parentNode.insertBefore(cashP,coinP); /* v6.80 總覽儲值區在上,外觀道具在下,各出現一次 */
-  cashP.style.display=(cat==='all'||cat==='topup')?'':'none';
-  coinP.style.display=cat==='topup'?'none':'';
+    cashP.parentNode.insertBefore(cashP,coinP); /* v6.86 總覽順序:去廣告/金幣包在上,新內容/外觀道具在下,各出現一次 */
+  cashP.style.display=(cat==='all'||cat==='noads'||cat==='coins')?'':'none';
+  coinP.style.display=(cat==='all'||cat==='content'||cat==='look')?'':'none';
+  var na=cashP.querySelector('.shop-noads'); if(na)na.style.display=(cat==='all'||cat==='noads')?'':'none';
+  ['.shop-coins','#firstTopupBanner'].forEach(function(sel){ var el=cashP.querySelector(sel); if(el)el.style.display=(cat==='all'||cat==='coins')?'':'none'; });
   renderShopCats(); sortShopPacks(); renderCoinShop();
 }
-function setShopTab(tab){ setShopCat(tab==='cash'?'topup':'all'); }
+function setShopTab(tab){ setShopCat(tab==='cash'?'coins':'all'); }
 function renderCoinShop(){
   var bal=$('coinShopBalance'); if(bal)bal.textContent=coins.toLocaleString();
   var cbal=$('cashShopBalance'); if(cbal)cbal.textContent=cash.toLocaleString();
@@ -6216,7 +6222,7 @@ function renderCoinShop(){
   if(st)st.textContent=coinDoubleText();
   var grid=$('coinShopGrid'); if(!grid)return;
   grid.innerHTML=''; grid.style.display='block';
-  var cats=_shopCat==='all'?['cosmetic','items']:(_shopCat==='topup'?[]:[_shopCat]); /* v6.78 無工具區 */
+  var cats=_shopCat==='all'?['content','look']:(['content','look'].indexOf(_shopCat)>=0?[_shopCat]:[]); /* v6.86 四區 */
   cats.forEach(function(catId){
     var cat=SHOP_CATS.filter(function(c){return c.id===catId})[0];
     var head=document.createElement('div'); head.className='shop-sec-head'; head.dataset.cat=catId;
@@ -6246,6 +6252,12 @@ function renderCoinShop(){
         card.appendChild(btn); sec.appendChild(card);
       });
       return;
+    }
+    if(catId==='content'){ /* v6.86 新臉/特殊部位包製作中,未做完不賣(商城真實) */
+      var cc=document.createElement('div'); cc.className='coin-item'; cc.dataset.item='content-soon';
+      cc.innerHTML='<span class="coin-tag">製作中</span><span class="coin-icon">🧖</span><b>新臉・特殊部位包</b><p class="coin-desc">草莓鼻、巨型粉刺等新內容製作中。做完、試玩通過才上架，不先賣。</p><span class="coin-state">尚未上架</span>';
+      var cb=document.createElement('button'); cb.className='coin-buy cant'; cb.disabled=true; cb.textContent='尚未上架';
+      cc.appendChild(cb); sec.appendChild(cc); return;
     }
     var items=COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===catId});
     if(_shopSort==='asc')items.sort(function(a,b){return itemPrice(a)-itemPrice(b)});
@@ -6334,15 +6346,6 @@ function refreshBombBtn(){
   var bf=$('bombFailBtn');
   if(bf){ bf.style.display=coinShop.bombs>0?'block':'none'; bf.textContent='💣 用清屏炸彈救命（剩 '+coinShop.bombs+' 個）'; }
 }
-function spawnEmojiPop(x,y){
-  if(!coinEquipped('emojiPack'))return;
-  var em=['😍','🤩','🥳','😆','✨','💖','🫧'];
-  var sp=document.createElement('span'); sp.className='emoji-pop';
-  sp.textContent=em[Math.floor(Math.random()*em.length)];
-  sp.style.left=x+'px'; sp.style.top=y+'px';
-  stage.appendChild(sp);
-  setTimeout(function(el){el.remove()},1000,sp);
-}
 function useClearBomb(){
   if(_bombBusy)return;
   if(zone!=='spa'||total<=0||cleared>=total){ showToast('現在沒有可清的目標'); return; }
@@ -6405,7 +6408,6 @@ stage.addEventListener('pointerdown',function(e){
   if(zone!=='spa')return;
   var r=stage.getBoundingClientRect();
   var px=(e.clientX-r.left)/Math.max(.1,_view.s), py=(e.clientY-r.top)/Math.max(.1,_view.s);
-  spawnEmojiPop(px,py); /* v6.60 金粉死碼刪(工具皮膚已刪) */
 });
 setInterval(function(){ refreshStats(); if(document.body.getAttribute('data-view')==='shop'&&_shopTab==='coin')renderCoinShop(); },30000);
 
@@ -6718,6 +6720,8 @@ function loadSave(){
     if(TOOLS.some(function(x){return x.id===data.selectedTool}))selectedTool=data.selectedTool;
     if(isObj(data.coinShop)){
       coinShop.owned=boolMap(data.coinShop.owned);
+      /* v6.86 刪永久+10%/表情包/ASMR音效包:已買全額退金幣(1000/500/600),不沒收 */
+      [['permBoost',1000],['emojiPack',500],['asmrSound',600]].forEach(function(r){ if(coinShop.owned[r[0]]){ coins+=r[1]; delete coinShop.owned[r[0]]; } });
       var eq=isObj(data.coinShop.equipped)?data.coinShop.equipped:{};
       COIN_SHOP_ITEMS.forEach(function(it){ if(it.kind==='equip')coinShop.equipped[it.id]=!!eq[it.id]&&!!coinShop.owned[it.id]; });
       coinShop.doubleUntil=Math.max(0,Number(data.coinShop.doubleUntil)||0);
@@ -7000,7 +7004,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=6.85',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=6.86',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
@@ -7115,7 +7119,7 @@ function requestInterstitialAd(){
     if(cn)$('hudCoins').textContent=cn.textContent;
   },400);
   var pill=$('hudCashPill');
-  if(pill)pill.addEventListener('click',function(){ if(typeof openShop==='function')openShop('topup'); }); /* v5.38 走商城分頁 */
+  if(pill)pill.addEventListener('click',function(){ if(typeof openShop==='function')openShop('coins'); }); /* v5.38 走商城分頁 */
   window.scrollTo(0,0);
 })();
 
