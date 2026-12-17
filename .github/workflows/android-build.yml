@@ -82,8 +82,8 @@ jobs:
       - name: Copy google-services.json + bump version
         run: |
           cp google-services.json android/app/google-services.json
-          sed -i 's/versionCode [0-9]*/versionCode 9/' android/app/build.gradle
-          sed -i 's/versionName "[^"]*"/versionName "1.8"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 10/' android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "1.9"/' android/app/build.gradle
           grep -E 'versionCode|versionName' android/app/build.gradle
 
       # 啟動閃退防線：缺 google-services 或 www 資產就直接失敗，不產出會閃退的包
