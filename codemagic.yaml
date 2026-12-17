@@ -35,7 +35,7 @@ workflows:
           node scripts/prepare-www.js ../index.html
           cp ../privacy.html www/ 2>/dev/null || true
           for f in www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg; do test -s "$f" || { echo "必備資產缺失：$f"; exit 1; }; done
-          grep -o 'v7.13' www/index.html | head -1
+          grep -o 'v7.32' www/index.html | head -1
       - name: Capacitor sync iOS
         script: |
           cd capacitor
@@ -50,7 +50,7 @@ workflows:
       - name: Set build number
         script: |
           cd capacitor/ios/App
-          agvtool new-marketing-version 1.8
+          agvtool new-marketing-version 1.9
           agvtool new-version -all $((BUILD_NUMBER + 100))
       - name: Set up code signing
         script: |
@@ -73,5 +73,5 @@ workflows:
         auth: integration
         # 內部測試不需要 beta review；submit_to_testflight=true 會送外部審查（缺測試資訊會失敗）
         submit_to_testflight: false
-        beta_groups:
-          - Internal Testers
+        # 不要填 beta_groups: Internal Testers：內部群組自動分發，
+        # 指定加入會讓 Codemagic post-processing 失敗（#64、#65 已連續兩次）
