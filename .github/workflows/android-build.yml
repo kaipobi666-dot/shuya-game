@@ -78,11 +78,30 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      # 統一封面+名稱：與 iOS/網頁一致（啵啵舒壓館-擠粉刺痘痘）
+      - name: Patch icon + app name
+        run: |
+          pip install -q pillow
+          python3 - <<'PYEOF'
+          from PIL import Image, ImageDraw
+          im=Image.open('../icon-512.png').convert('RGB')
+          for d,s in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
+              base=f'android/app/src/main/res/mipmap-{d}'
+              im.resize((s,s),Image.LANCZOS).save(f'{base}/ic_launcher.png')
+              r=im.resize((s,s),Image.LANCZOS).convert('RGBA')
+              m=Image.new('L',(s,s),0); ImageDraw.Draw(m).ellipse((0,0,s,s),fill=255); r.putalpha(m)
+              r.save(f'{base}/ic_launcher_round.png')
+              fs=int(s/48*108); im.resize((fs,fs),Image.LANCZOS).save(f'{base}/ic_launcher_foreground.png')
+          p='android/app/src/main/res/values/strings.xml'
+          t=open(p).read().replace('>啵啵舒壓館<','>啵啵舒壓館-擠粉刺痘痘<')
+          open(p,'w').write(t); print(t)
+          PYEOF
+
       # cap add 新產生的 android/ 沒有 google-services.json，缺了 SocialLogin/Firebase 啟動可能閃退
       - name: Copy google-services.json + bump version
         run: |
           cp google-services.json android/app/google-services.json
-          sed -i 's/versionCode [0-9]*/versionCode 10/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 11/' android/app/build.gradle
           sed -i 's/versionName "[^"]*"/versionName "1.9"/' android/app/build.gradle
           grep -E 'versionCode|versionName' android/app/build.gradle
 
