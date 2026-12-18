@@ -35,11 +35,12 @@ workflows:
           node scripts/prepare-www.js ../index.html
           cp ../privacy.html www/ 2>/dev/null || true
           for f in www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg; do test -s "$f" || { echo "必備資產缺失：$f"; exit 1; }; done
-          grep -o 'v7.32' www/index.html | head -1
+          grep -o 'v7.34' www/index.html | head -1
       - name: Capacitor sync iOS
         script: |
           cd capacitor
           npx cap sync ios
+          node scripts/patch-mediation.js ios
       - name: Install CocoaPods (if Podfile exists)
         script: |
           if [ -f capacitor/ios/App/Podfile ]; then
