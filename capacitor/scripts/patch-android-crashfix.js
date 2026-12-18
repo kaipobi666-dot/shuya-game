@@ -38,3 +38,7 @@ let p=fs.existsSync(proguardPath)?fs.readFileSync(proguardPath,'utf8'):'';
 if(!p.includes('WorkManager/Room 啟動閃退修復')){fs.appendFileSync(proguardPath,rules,'utf8');console.log('[crashfix] proguard keep 規則已補');}
 else console.log('[crashfix] proguard 規則已存在');
 console.log('[crashfix] 完成');
+// AdMob Mediation adapters (Unity+Meta): workflow 無法經 connector 改,
+// 由本 script(打包流程既有步驟)順帶注入,見 patch-mediation.js。
+try { require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'patch-mediation.js'),'android'],{stdio:'inherit'}); }
+catch(e){ console.error('[crashfix] mediation 注入失敗'); process.exit(1); }
