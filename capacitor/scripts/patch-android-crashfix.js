@@ -39,15 +39,18 @@ if(!p.includes('WorkManager/Room 啟動閃退修復')){fs.appendFileSync(proguar
 else console.log('[crashfix] proguard 規則已存在');
 
 // --- 2026-12-18 1.9 真機屢次停止運作硬化 ---
-// 1) Capacitor 9 範本 target/compileSdk 37(Android 17 預覽行為)在真機
-//    (Android 15/16)觸發未驗證相容路徑;降回 Play 現行 36。
+// 1) Capacitor 9 範本 targetSdk 37(Android 17 預覽行為)在真機
+//    (Android 15/16)觸發未驗證相容路徑;target 降回 Play 現行 36。
+//    compileSdk 必須維持 37:androidx core 1.19.1 要求 compileSdk 37,
+//    降 36 會 build 失敗(2026-12-18 實測)。compile 只影響編譯期 API,
+//    不改變真機執行行為,與 target 分開設定。
 const varsPath = path.join(projectDir,'android','variables.gradle');
 if (fs.existsSync(varsPath)) {
   let v = fs.readFileSync(varsPath,'utf8');
-  v = v.replace(/compileSdkVersion = 37/,'compileSdkVersion = 36')
-       .replace(/targetSdkVersion = 37/,'targetSdkVersion = 36');
+  v = v.replace(/compileSdkVersion = \d+/,'compileSdkVersion = 37')
+       .replace(/targetSdkVersion = \d+/,'targetSdkVersion = 36');
   fs.writeFileSync(varsPath,v,'utf8');
-  console.log('[crashfix] compile/targetSdk -> 36');
+  console.log('[crashfix] compileSdk -> 37, targetSdk -> 36');
 }
 // 2) WebGL 3D 頭模+貼圖在低階機記憶體壓力大,黑屏後被系統殺;
 //    largeHeap + hardwareAccelerated 明確開啟。
