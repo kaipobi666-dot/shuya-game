@@ -37,6 +37,42 @@ const rules=[
 let p=fs.existsSync(proguardPath)?fs.readFileSync(proguardPath,'utf8'):'';
 if(!p.includes('WorkManager/Room 啟動閃退修復')){fs.appendFileSync(proguardPath,rules,'utf8');console.log('[crashfix] proguard keep 規則已補');}
 else console.log('[crashfix] proguard 規則已存在');
+
+// --- 2026-12-18 1.9 真機屢次停止運作硬化 ---
+// 1) Capacitor 9 範本 target/compileSdk 37(Android 17 預覽行為)在真機
+//    (Android 15/16)觸發未驗證相容路徑;降回 Play 現行 36。
+const varsPath = path.join(projectDir,'android','variables.gradle');
+if (fs.existsSync(varsPath)) {
+  let v = fs.readFileSync(varsPath,'utf8');
+  v = v.replace(/compileSdkVersion = 37/,'compileSdkVersion = 36')
+       .replace(/targetSdkVersion = 37/,'targetSdkVersion = 36');
+  fs.writeFileSync(varsPath,v,'utf8');
+  console.log('[crashfix] compile/targetSdk -> 36');
+}
+// 2) WebGL 3D 頭模+貼圖在低階機記憶體壓力大,黑屏後被系統殺;
+//    largeHeap + hardwareAccelerated 明確開啟。
+const manifestPath = path.join(projectDir,'android','app','src','main','AndroidManifest.xml');
+if (fs.existsSync(manifestPath)) {
+  let m = fs.readFileSync(manifestPath,'utf8');
+  if (!m.includes('android:largeHeap')) {
+    m = m.replace('<application','<application\n        android:largeHeap="true"\n        android:hardwareAccelerated="true"');
+    fs.writeFileSync(manifestPath,m,'utf8');
+    console.log('[crashfix] largeHeap/hardwareAccelerated 已加');
+  }
+}
+// 3) minify 必須 false,否則直接失敗不產出會閃退的包
+if (fs.readFileSync(gradlePath,'utf8').includes('minifyEnabled true')) fail('minifyEnabled 仍為 true');
+// 4) 修復包 versionCode 12:1.9 封測已用 11,同號 Play 退件。
+//    workflow 檔無法經 connector 改,其 sed 寫 11 且在本 script 之前跑,
+//    故在此覆寫為 12(versionName 維持 1.9)。
+{
+  let g2 = fs.readFileSync(gradlePath,'utf8');
+  g2 = g2.replace(/versionCode \d+/,'versionCode 12')
+         .replace(/versionName "[^"]*"/,'versionName "1.9"');
+  fs.writeFileSync(gradlePath,g2,'utf8');
+  console.log('[crashfix] versionCode -> 12, versionName -> 1.9');
+}
+
 console.log('[crashfix] 完成');
 // AdMob Mediation adapters (Unity+Meta): workflow 無法經 connector 改,
 // 由本 script(打包流程既有步驟)順帶注入,見 patch-mediation.js。
