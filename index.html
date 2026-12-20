@@ -2262,6 +2262,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
 #viewModeBtn{top:calc(76px + env(safe-area-inset-top,0px))!important}
 #closeupBtn{top:calc(116px + env(safe-area-inset-top,0px))!important;background:rgba(40,26,20,.5)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #noseSideToggle{order:-1}
+#homeInviteBtn{position:absolute;right:10px;top:calc(156px + env(safe-area-inset-top,0px));z-index:33;border:1.5px solid rgba(255,247,236,.85);background:#FF7453;color:#fff;border-radius:999px;padding:9px 13px;font-weight:900;font-size:13.5px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #noseHeatBtn{position:fixed;left:8px;bottom:calc(282px + env(safe-area-inset-bottom,0px));z-index:21}
 </style>
 </head>
@@ -2347,7 +2348,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v8.05 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v8.05.1 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -7556,6 +7557,19 @@ function requestInterstitialAd(){
   var qFace=qbtn('quickFace','換臉','換一張臉');
   var qSound=qbtn('quickSound',(typeof soundOn!=='undefined'&&soundOn)?'🔊':'🔇','音效開關');
   var wrap=document.getElementById('stageWrap'); if(wrap)wrap.appendChild(bar); /* v6.59 wrap定義(並行草稿漏定義致pageerror) */
+  /* v8.05.1 邀請鈕上首頁:舊版只藏選客人overlay用戶找不到。右欄換臉/視角/特寫下方常駐珊瑚鈕 */
+  var qInvite=document.createElement('button'); qInvite.id='homeInviteBtn';
+  var _rc=(new URLSearchParams(location.search)).get('room')||'';
+  qInvite.textContent=_rc?('👥 房間 '+_rc+'・邀朋友'):'👥 邀朋友一起擠';
+  qInvite.setAttribute('aria-label','邀朋友一起擠，產生分享連結');
+  if(wrap)wrap.appendChild(qInvite);
+  qInvite.addEventListener('click',function(){
+    if(window.__roomInvite){ window.__roomInvite(); return; }
+    var code=_rc||Math.random().toString(36).slice(2,8).toUpperCase();
+    var url=location.origin+location.pathname+'?room='+code;
+    if(navigator.share)navigator.share({title:'啵啵舒壓館',text:'來跟我一起清同一張臉！房間 '+code,url:url}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(url);
+    qInvite.textContent='👥 房間 '+code+'・邀朋友'; });
   qFace.addEventListener('click',function(){ var b=document.getElementById('resetBtn'); if(b)b.click(); });
   qSound.addEventListener('click',function(){ var b=document.getElementById('soundBtn'); if(b)b.click();
     qSound.textContent=(typeof soundOn!=='undefined'&&soundOn)?'🔊':'🔇'; });
@@ -10388,7 +10402,7 @@ function buildNose3D(){
     ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(18,12,10,.96);color:#FFF7EC;padding:56px 18px 18px;overflow:auto';
     var html='<div style="font-weight:900;font-size:17px;margin-bottom:4px">🧑 選客人</div>'
       +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・經典3臉＋新世代9臉</div>'
-      +'<button id="roomInviteBtn" style="margin:0 0 12px 8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,183,126,.6);background:rgba(255,116,83,.25);color:#FFF7EC;font-weight:900">👥 邀朋友一起擠</button>'
+      +'<button id="roomInviteBtn" style="display:block;width:100%;margin:0 0 12px;padding:13px 14px;border-radius:999px;border:1.5px solid rgba(255,247,236,.85);background:#FF7453;color:#fff;font-weight:900;font-size:15px">👥 邀朋友一起擠（分享連結同房清臉）</button>'
       +'<button id="twVoiceBtn" style="margin-bottom:12px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,183,126,.6);background:rgba(255,247,236,.08);color:#FFF7EC;font-weight:900">台灣腔語音：'+(localStorage.getItem('shuyaTwVoice')==='0'?'關':'開')+'</button>';
     var _lastSeries=''; NOSE_CHARS.forEach(function(c){ if(c.series!==_lastSeries){ _lastSeries=c.series; html+='<div style="font-weight:900;margin:10px 0 8px;color:#D9B77E">'+(c.series==='classic'?'經典角色':'新世代角色')+'</div>'; } var un=life>=c.unlock&&faceOwned(c), cur=c.id===CH.id;
       html+='<div style="display:flex;gap:10px;align-items:center;background:rgba(255,247,236,'+(cur?'.14':'.06')+');border:1px solid rgba(217,183,126,'+(cur?'.9':'.35')+');border-radius:16px;padding:12px;margin-bottom:10px">'
@@ -10485,13 +10499,13 @@ function buildNose3D(){
       pos:new THREE.Vector3(),rot:{x:0,y:Math.random()*6.28,z:(Math.random()-.5)*.35} /* v6.96 條躺平少交叉翹起 */, /* v5.83 逐件朝向分散但躺平(截圖修正:全角度旋轉讓條段直立像葉子) */
       scale:new THREE.Vector3(.88+Math.random()*.34,1.05+Math.random()*.45,.95+Math.random()*.40) /* v6.97 堆條加粗加厚盤內可見條堆(舊細小黃星),長度守盤徑不溢緣 */ /* v6.96 堆條短於盤徑落盤內 */}; /* v6.92 條拉長增厚盤內讀得出條 */ /* v5.91 逐條細長:長+18%/厚-24%/寬-25% */
     d.rot.x=d.geo===1?(Math.random()-.5)*.8:1.15+Math.random()*.65; /* v5.83 捲環/鉤環躺平、條段貼盤,形態可辨不直立 */
-    d.scale.multiplyScalar(intoTube?1.00:.94); /* v7.10 堆件收斂 */ /* v6.91 堆積件放大,小淺盤內單根也看得見 */ /* v6.89 堆積條縮小非黃閃電 */ /* v6.87 條放大看得見 */ /* v6.73 堆積件放大看得見 */ /* v5.70 貼合縮小後杯/盤 */
+    d.scale.multiplyScalar(intoTube?1.05:1.18); /* v8.05.1 堆件放大盤內可辨 */ /* v7.10 堆件收斂 */ /* v6.91 堆積件放大,小淺盤內單根也看得見 */ /* v6.89 堆積條縮小非黃閃電 */ /* v6.87 條放大看得見 */ /* v6.73 堆積件放大看得見 */ /* v5.70 貼合縮小後杯/盤 */
     if(data.length>=(intoTube?40:34))data.shift();
     if(intoTube){ var n=data.length;
       var _wa=Math.random()*6.283,_wr=Math.sqrt(Math.random())*.036; /* v7.10 堆半徑收盤心 v7.03 堆再收盤心 */ /* v7.02 堆收盤心不溢 */ /* v7.00 堆收盤內不溢 */ /* v6.97 落點鋪盤面.040->.072 */ /* v6.96 落點收盤心 */ /* v6.89 堆不外溢盤外 */ /* v6.73 單一收集盤:吸引器堆鋪滿盤面(舊貼濾杯壁半徑.045-.075+縮放.5=盤心小柱看不見) */
       d.pos.set(Math.cos(_wa)*_wr,.052+.075*(1-Math.exp(-n/12)),Math.sin(_wa)*_wr*.55); /* v6.97 */ /* v6.96 堆高在盤緣內自然累積 */ /* v6.92 條落在盤面非浮空 */ /* v6.92 堆抬高越盤緣 */ /* v6.87 堆成小山高出盤面 */ /* v6.73 堆基抬高越過盤前緣遮擋,堆成小山看得見 */ d.rot.y=-_wa+Math.PI/2+(Math.random()-.5)*.5;
     }else{ var k=data.length;
-      d.pos.set((Math.random()-.5)*.088,.052+.065*(1-Math.exp(-k/12)),(Math.random()-.5)*.062); /* v7.10 堆落點收斂不溢 */ /* v6.96 */ /* v6.87 堆高 */ /* v6.73 堆鋪滿盤面寬度,盤內看得見一層 */ } /* v6.73 堆基抬到盤緣上+.05鋪滿盤面,堆高可見 */
+      d.pos.set((Math.random()-.5)*.11,.052+.115*(1-Math.exp(-k/12)),(Math.random()-.5)*.075); /* v8.05.1 堆高加倍盤內看得見小山 */ /* v7.10 堆落點收斂不溢 */ /* v6.96 */ /* v6.87 堆高 */ /* v6.73 堆鋪滿盤面寬度,盤內看得見一層 */ } /* v6.73 堆基抬到盤緣上+.05鋪滿盤面,堆高可見 */
     data.push(d);
     /* v5.77 堆積壓實:新件重量壓扁下層(越底層越扁,上限-28%),帳目/件數不變 */
     var _compBase=.28*(1-Math.exp(-data.length/11));
@@ -10501,9 +10515,9 @@ function buildNose3D(){
       _cm.baseScale.y=_cm.origY*_comp;
       if(!pileAnims.some(function(a2){return a2.d===_cm;}))_cm.scale.y=_cm.baseScale.y;
       if(1-_comp>pileCompactMax)pileCompactMax=+(1-_comp).toFixed(3); }
-    var _ty=d.pos.y; d.pos.y=_ty+.12; /* v6.73 落下距離縮短快落盤 */
+    var _ty=d.pos.y,_tx=d.pos.x; d.pos.y=_ty+.38; d.pos.x=_tx+.20; /* v8.05.1 從臉方向飛入盤:高處+右偏,落下同時滑入盤心 */
     d.baseScale=d.scale.clone();
-    pileAnims.push({d:d,key:key,vy:0,targetY:_ty,squash:0,spin:(Math.random()-.5)*3});
+    pileAnims.push({d:d,key:key,vy:0,targetY:_ty,targetX:_tx,squash:0,spin:(Math.random()-.5)*3});
     pileSync(key); if(typeof vib==='function')vib([5,12,5,12,7]); /* v6.97 落盤觸感雙段 */ window.__pileVibN /* v6.96 落盤雙輕震 */=(window.__pileVibN||0)+1; /* v6.91 落盤輕震觸感 */
   }
   var spray=[]; /* v5.65 爽感:擠出噴濺粒子池 */
@@ -10584,9 +10598,11 @@ function buildNose3D(){
       showToast('🎉 解鎖新客人 '+c.icon+' '+c.name+'！點左側角色鈕換人'); });
     combo++; if(combo>stats.comboMax)stats.comboMax=combo;
     score+=2; levelGain+=2;
-    if(via==='stripFast'){ pilePiece(false); collected.tray++; } /* v5.84 快撕斷裂:黃條斷在皮膚上成殘留,帳目進托盤等濕紙巾轉移,不消失 */
-    else if(via==='strip'){ collected.strip++; p.residue=false; p.strand.visible=false; }
-    else if(via==='vacuum'||tool==='vacuum'){ pilePiece(true); collected.tube++; p.residue=false; p.strand.visible=false; } else if(via==='scraper'){ collected.scraper++; if(extracted%3===1){ p.residue=true; p._residueFrom='scraper'; p.cleaned=false; p.strand.visible=true; } else { p.residue=false; p.strand.visible=false; } } /* v7.26 刮板塗抹殘留:約1/3刮出物塗抹留在皮膚,濕巾主流程自然有殘留可擦(真實邏輯) */ /* v6.32 刮出物黏刃面入刮板帳(舊版誤入托盤且留殘留,刮板帳永遠0) */ else { pilePiece(false); collected.tray++; }
+    /* v8.05.1 收集盤修:舊版只有吸引器/快撕進盤,粉刺棒/鑷子/刮板/粉刺貼擠完只留皮膚殘留,
+       用戶擠一堆盤子永遠空。改每根擠出都飛入收集盤堆積,帳目同步 */
+    if(via==='vacuum'||tool==='vacuum'){ pilePiece(true); collected.tube++; }
+    else{ pilePiece(false); collected.tray++; if(via==='strip')collected.strip++; if(via==='scraper')collected.scraper++; }
+    p.residue=false; p.strand.visible=false; p.cleaned=true;
     if(++coinTick>=10){ coinTick=0; addCoins(1,true); } /* v6.78 經濟:每10根+1幣,清臉+20,廣告+15,外觀350-450 */
     if(typeof sndPop==='function'&&!window.__bombBatch)sndPop(p.perfect?3:(p.mm>5?2:1));
     /* v5.74 聽覺細膩度:每種工具擠出聲不同(鑷子彈出/刮板唰/吸引器吸入/貼布撕/粉刺棒濕擠),不重複震動 */
@@ -11391,7 +11407,7 @@ function buildNose3D(){
           else{ if(_an.bounced)pileBounceSettleN++; pileAnims.splice(_pa,1); } } }
       else{ /* v6.09 落件積分子步進(<=1/60):swiftshader大dt下vy.52一幀被重力吃掉,彈跳不可見/量不到 */
         var _steps=Math.max(1,Math.ceil(dt/(1/60))),_h=dt/_steps,_landed=false;
-        for(var _si2=0;_si2<_steps;_si2++){ _an.vy-=3.2*_h; _an.d.pos.y+=_an.vy*_h; _an.d.rot.y+=_an.spin*_h;
+        for(var _si2=0;_si2<_steps;_si2++){ _an.vy-=3.2*_h; _an.d.pos.y+=_an.vy*_h; _an.d.rot.y+=_an.spin*_h; if(_an.targetX!==undefined)_an.d.pos.x+=(_an.targetX-_an.d.pos.x)*Math.min(1,_h*5); /* v8.05.1 飛入滑向盤心 */
           if(_an.bounced&&_an.d.pos.y-_an.targetY>pileBouncePeak)pileBouncePeak=+(_an.d.pos.y-_an.targetY).toFixed(3); /* v6.09 二次彈跳跳高實測 */
           if(_an.d.pos.y<=_an.targetY&&_an.vy<0){_landed=true;break;} }
         if(_landed){ _an.d.pos.y=_an.targetY; _an.squash=_an.bounced?.55:1; pileSquashN++;
