@@ -2347,7 +2347,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v8.01 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v8.02 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -6219,7 +6219,7 @@ var SHOP_CATS=[
 function shopCatOf(item){ return 'look'; } /* v6.86 外觀+道具合併一區 */
 function shopCatCount(id){
   if(id==='noads')return 1;
-  if(id==='content')return 4; /* v8.01 經典+新世代4張可買臉 */
+  if(id==='content')return 4; /* v8.02 經典+新世代4張可買臉 */
   if(id==='coins')return 4;
   if(id==='all')return 1+4+4+COIN_SHOP_ITEMS.length;
   return COIN_SHOP_ITEMS.length;
@@ -6315,7 +6315,7 @@ function renderCoinShop(){
       });
       return;
     }
-    if(catId==='content'){ /* v8.01 新臉區:經典草莓鼻+新世代3臉,原商城版面不變 */
+    if(catId==='content'){ /* v8.02 新臉區:經典草莓鼻+新世代3臉,原商城版面不變 */
       var FACES=[{id:'berry',name:'經典-草莓鼻特輯',icon:'🍓',desc:'經典角色・鼻頭泛紅、毛孔粗大，420顆黑頭。買斷永久，買完到換臉選用。',key:'shuyaBerryOwned'},
         {id:'gnm-berry',name:'新世代-草莓鼻',icon:'🍓',desc:'新世代角色・鼻頭泛紅毛孔粗大，520顆密密麻麻。買斷永久。',key:'shuyaFaceOwned_gnm-berry'},
         {id:'gnm-wide',name:'新世代-寬顎大哥',icon:'🦁',desc:'新世代角色・寬顎方臉，340顆大顆黑頭。買斷永久。',key:'shuyaFaceOwned_gnm-wide'},
@@ -7949,12 +7949,12 @@ var NOSE_CHARS=[
  {id:'uncle',series:'classic',base:'uncle',plugs:360,icon:'🧔',name:'經典-油垢大叔',desc:'主角・油光滿面鬍渣未刮，黑頭又大又深，擠起來最過癮',unlock:0,tint:0xeacdb4 /* v5.91 大叔再去橘:暖米偏粉(R-G 37->29/G-B 41->25),仍比帥哥深 */,rough:.68,nose:1.28,cheek:1.27,jaw:1.16,density:1.12,hard:1.08,big:.22,white:.07,mm:.5,sss:.26,grime:1,stubble:1,sag:1.25,pore:1.38,glow:0} /* v5.86 大叔更油垢:膚色更黃暗/更油亮/鼻翼臉頰更寬/下垂粗毛孔再拉開,不准漂帥 */,
  {id:'handsome',series:'classic',base:'handsome',plugs:220,icon:'✨',name:'經典-乾扁小哥',desc:'乾扁瘦臉窄鼻小粉刺，和大叔完全相反的療癒',unlock:1000,tint:0xdee8f8 /* v6.27 帥哥底色再冷移(R-B -22->-26)去橘,大叔不動 */ /* v6.25 帥哥底色再冷移(R-B -14->-18)去橘,大叔不動 */ /* v6.24 帥哥底色再冷移(R-B -8->-14)去橘,大叔不動 */ /* v6.23 帥哥底色再冷移(R-B -2->-8)去橘,大叔不動 */ /* v6.22 帥哥底色再冷移(R-B 4->-2)去橘,大叔不動 */ /* v6.21 帥哥皮膚底色再冷移去橘(R-B 7->4),仍粉白乾淨與大叔反差 */ /* v6.20 帥哥皮膚底色冷移去橘(R-B 17->7,orange皮膚底色主導非只crater),仍粉白乾淨與大叔反差 */ /* v5.91 */,rough:1.38,nose:.84,cheek:.88,jaw:.99,density:.68,hard:.74,big:.03,white:.10,mm:-.6,sss:.12,grime:0,stubble:0,sag:-.95,pore:.58,glow:1} /* v5.86 帥哥更帥:膚色更白淨/更霧面/窄鼻收臉頰/下顎線立體/上提細毛孔,與大叔反差拉滿 */,
  {id:'berry',series:'classic',base:'uncle',plugs:420,icon:'🍓',name:'經典-草莓鼻特輯',desc:'新臉・鼻頭泛紅毛孔粗大，黑頭密密麻麻又大顆，清完一排排坑洞最療癒',unlock:0,coin:1200,tint:0xf2c4b2,rough:.82,nose:1.38,cheek:1.12,jaw:1.05,density:1.28,hard:.94,big:.26,white:.08,mm:.8,sss:.42,grime:.72,stubble:.25,sag:.5,pore:1.72,glow:0} /* v6.88 新臉草莓鼻:商城新內容真賣真玩,泛紅粗毛孔大黑頭420根 */,
- {id:'gnm-uncle',series:'gnm',base:'uncle',plugs:420,icon:'🧔',name:'新世代-油垢大叔',desc:'新世代・東亞臉型油光黑頭，鼻翼密集',unlock:0,tint:0xe8c8a8,rough:.7,nose:1.22,cheek:1.2,jaw:1.12,density:1.15,hard:1.05,big:.2,white:.07,mm:.5,sss:.26,grime:.95,stubble:.9,sag:1.1,pore:1.3,glow:0},
- {id:'gnm-young',series:'gnm',base:'handsome',plugs:260,icon:'✨',name:'新世代-乾扁小哥',desc:'新世代・瘦臉窄鼻小粉刺',unlock:0,tint:0xdfe6f2,rough:1.3,nose:.88,cheek:.9,jaw:.98,density:.75,hard:.78,big:.05,white:.1,mm:-.4,sss:.14,grime:.1,stubble:0,sag:-.8,pore:.65,glow:1},
- {id:'gnm-berry',series:'gnm',base:'uncle',plugs:520,icon:'🍓',name:'新世代-草莓鼻',desc:'新世代・鼻頭泛紅毛孔粗大，520顆密密麻麻',unlock:0,coin:1200,tint:0xf0bfa8,rough:.8,nose:1.42,cheek:1.14,jaw:1.06,density:1.35,hard:.95,big:.27,white:.08,mm:.8,sss:.42,grime:.75,stubble:.25,sag:.5,pore:1.8,glow:0},
- {id:'gnm-wide',series:'gnm',base:'uncle',plugs:340,icon:'🦁',name:'新世代-寬顎大哥',desc:'新世代・寬顎方臉，黑頭大顆',unlock:0,coin:1200,tint:0xe6c39c,rough:.75,nose:1.18,cheek:1.32,jaw:1.3,density:.95,hard:1.1,big:.24,white:.06,mm:.6,sss:.22,grime:.8,stubble:.7,sag:.7,pore:1.2,glow:0},
- {id:'gnm-long',series:'gnm',base:'handsome',plugs:300,icon:'🦒',name:'新世代-長臉青年',desc:'新世代・長臉窄頰，粉刺集中鼻翼',unlock:0,coin:1200,tint:0xe9d2b8,rough:1.1,nose:1.05,cheek:.82,jaw:.92,density:.85,hard:.85,big:.1,white:.09,mm:0,sss:.16,grime:.35,stubble:.15,sag:-.4,pore:.9,glow:0},
- {id:'gnm-narrow',series:'gnm',base:'handsome',plugs:280,icon:'🐭',name:'新世代-窄臉小弟',desc:'新世代・窄臉小鼻，免費活動臉',unlock:0,tint:0xf0d8c0,rough:1.15,nose:.8,cheek:.78,jaw:.88,density:.8,hard:.8,big:.07,white:.1,mm:-.2,sss:.15,grime:.25,stubble:0,sag:-.6,pore:.75,glow:1}];
+ {id:'gnm-uncle',series:'gnm',gnm:0,base:'uncle',plugs:420,icon:'🧔',name:'新世代-油垢大叔',desc:'新世代・東亞臉型油光黑頭，鼻翼密集',unlock:0,tint:0xe8c8a8,rough:.7,nose:1.22,cheek:1.2,jaw:1.12,density:1.15,hard:1.05,big:.2,white:.07,mm:.5,sss:.26,grime:.95,stubble:.9,sag:1.1,pore:1.3,glow:0},
+ {id:'gnm-young',series:'gnm',gnm:1,base:'handsome',plugs:260,icon:'✨',name:'新世代-乾扁小哥',desc:'新世代・瘦臉窄鼻小粉刺',unlock:0,tint:0xdfe6f2,rough:1.3,nose:.88,cheek:.9,jaw:.98,density:.75,hard:.78,big:.05,white:.1,mm:-.4,sss:.14,grime:.1,stubble:0,sag:-.8,pore:.65,glow:1},
+ {id:'gnm-berry',series:'gnm',gnm:2,base:'uncle',plugs:520,icon:'🍓',name:'新世代-草莓鼻',desc:'新世代・鼻頭泛紅毛孔粗大，520顆密密麻麻',unlock:0,coin:1200,tint:0xf0bfa8,rough:.8,nose:1.42,cheek:1.14,jaw:1.06,density:1.35,hard:.95,big:.27,white:.08,mm:.8,sss:.42,grime:.75,stubble:.25,sag:.5,pore:1.8,glow:0},
+ {id:'gnm-wide',series:'gnm',gnm:3,base:'uncle',plugs:340,icon:'🦁',name:'新世代-寬顎大哥',desc:'新世代・寬顎方臉，黑頭大顆',unlock:0,coin:1200,tint:0xe6c39c,rough:.75,nose:1.18,cheek:1.32,jaw:1.3,density:.95,hard:1.1,big:.24,white:.06,mm:.6,sss:.22,grime:.8,stubble:.7,sag:.7,pore:1.2,glow:0},
+ {id:'gnm-long',series:'gnm',gnm:4,base:'handsome',plugs:300,icon:'🦒',name:'新世代-長臉青年',desc:'新世代・長臉窄頰，粉刺集中鼻翼',unlock:0,coin:1200,tint:0xe9d2b8,rough:1.1,nose:1.05,cheek:.82,jaw:.92,density:.85,hard:.85,big:.1,white:.09,mm:0,sss:.16,grime:.35,stubble:.15,sag:-.4,pore:.9,glow:0},
+ {id:'gnm-narrow',series:'gnm',gnm:5,base:'handsome',plugs:280,icon:'🐭',name:'新世代-窄臉小弟',desc:'新世代・窄臉小鼻，免費活動臉',unlock:0,tint:0xf0d8c0,rough:1.15,nose:.8,cheek:.78,jaw:.88,density:.8,hard:.8,big:.07,white:.1,mm:-.2,sss:.15,grime:.25,stubble:0,sag:-.6,pore:.75,glow:1}];
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
 function berryOwned(){ return localStorage.getItem('shuyaBerryOwned')==='1'||!!(typeof coinShop!=='undefined'&&coinShop.owned&&coinShop.owned.berryFace); }
@@ -8969,7 +8969,91 @@ function buildNose3D(){
   function fallbackPlugs(){ if(glbDone||plugs.length)return; glbDone=true; makePlugs(); }
   setTimeout(fallbackPlugs,20000);
   window.__propsLoaded=0; /* v6.61 刪器械托盤/棉花棒道具GLB:左下黑白團塊根因,與收集盤重複 */
-  if(THREE.GLTFLoader){
+
+  /* v8.02 GNM真網格嫁接:新世代6臉用faces.bin真網格(不同臉型/膚色/髮眉),介面與粉刺系統照原本 */
+  function loadGNM(){
+    var STY=[{sx:1.07,sy:.95,tint:[1.03,.93,.84],hair:[34,28,22],browOp:.85,hairSY:.94},
+             {sx:.91,sy:1.03,tint:[1.02,.96,.92],hair:[18,15,13],browOp:.8,hairSY:1.08},
+             {sx:1.04,sy:.98,tint:[.92,.98,.98],hair:[40,26,18],browOp:.82,hairSY:1.0},
+             {sx:1.16,sy:.93,tint:[1.0,.91,.82],hair:[24,18,14],browOp:.88,hairSY:.92},
+             {sx:.87,sy:1.14,tint:[1.0,.98,.93],hair:[30,22,16],browOp:.75,hairSY:1.12},
+             {sx:.94,sy:1.0,tint:[1.04,.99,.95],hair:[20,16,12],browOp:.8,hairSY:1.04}];
+    var st=STY[CH.gnm||0];
+    function b64buf(s){ var bin=atob(s.replace(/\s/g,'')); var u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i); return u.buffer; }
+    function fetchFacesBin(){ return fetch('assets/faces.bin').then(function(r){ if(r.ok)return r.arrayBuffer(); throw 0; })
+      .catch(function(){ var ps=[]; for(var i=0;i<8;i++)ps.push(fetch('assets/faces.bin.'+i+'.b64').then(function(r){return r.text();}));
+        return Promise.all(ps).then(function(parts){ return b64buf(parts.join('')); }); }); }
+    Promise.all([fetch('assets/faces.json').then(function(r){return r.json();}),
+                 fetchFacesBin()]).then(function(res){
+      if(myGen!==gen)return;
+      var man=res[0],buf=res[1];
+      function slice(d){ var T=d.type==='float32'?Float32Array:(d.type==='uint32'?Uint32Array:Uint8Array);
+        return new T(buf.slice(d.off,d.off+d.len*T.BYTES_PER_ELEMENT)); }
+      var f=man.faces[CH.gnm||0];
+      var head=new THREE.Group();
+      var geo=new THREE.BufferGeometry();
+      var pos=slice(f.pos).slice();
+      geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      geo.setAttribute('uv',new THREE.BufferAttribute(slice(man.uv).slice(),2));
+      var cls=slice(man.cls),clsF=new Float32Array(cls.length);
+      for(var i=0;i<cls.length;i++)clsF[i]=cls[i];
+      geo.setAttribute('cls',new THREE.BufferAttribute(clsF,1));
+      geo.setIndex(new THREE.BufferAttribute(slice(man.indices).slice(),1));
+      geo.computeVertexNormals();
+      var skinMat=new THREE.ShaderMaterial({uniforms:{map:{value:null},tint:{value:new THREE.Vector3(st.tint[0],st.tint[1],st.tint[2])}},
+        vertexShader:'attribute float cls;varying float vCls;varying vec2 vUv;varying vec3 vN;varying vec3 vWp;varying float vLy;void main(){vCls=cls;vUv=uv;vLy=position.y;vN=normalize(mat3(modelMatrix)*normal);vec4 wp=modelMatrix*vec4(position,1.0);vWp=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
+        fragmentShader:'uniform sampler2D map;uniform vec3 tint;varying float vCls;varying vec2 vUv;varying vec3 vN;varying vec3 vWp;varying float vLy;void main(){vec3 alb;if(vCls<0.5){alb=texture2D(map,vUv).rgb*tint;}else if(vCls<1.5){alb=vec3(0.96,0.95,0.93);}else if(vCls<2.5){alb=vec3(0.23,0.13,0.08);}else if(vCls<3.5){alb=vec3(0.02,0.02,0.02);}else if(vCls<4.5){alb=mix(texture2D(map,vUv).rgb*tint,vec3(0.48,0.20,0.17),0.42);}else if(vCls<5.5){alb=vec3(0.16,0.12,0.10);}else if(vCls<6.5){alb=vec3(0.30,0.15,0.15);}else{alb=texture2D(map,vec2(0.5,0.78)).rgb*tint;}vec3 N=normalize(vN);vec3 L1=normalize(vec3(0.35,0.55,0.75));vec3 L2=normalize(vec3(-0.6,0.1,0.7));float d1=max(dot(N,L1),0.0),d2=max(dot(N,L2),0.0);vec3 V=normalize(cameraPosition-vWp);float spec=pow(max(dot(reflect(-L1,N),V),0.0),42.0)*0.07;vec3 col=alb*(0.46+0.62*d1+0.20*d2)+spec;float scalp=smoothstep(0.365,0.405,vLy);col=mix(col,vec3(0.10,0.07,0.05)*(0.5+0.6*d1),scalp*0.92);gl_FragColor=vec4(col,1.0);}'});
+      (function(){ var tl=new THREE.TextureLoader(); var done=function(t){t.encoding=THREE.sRGBEncoding;skinMat.uniforms.map.value=t;};
+        tl.load('assets/tex-'+f.tex+'.jpg',done,undefined,function(){
+          fetch('assets/tex-'+f.tex+'.jpg.b64').then(function(r){return r.text();}).then(function(s){
+            var url=URL.createObjectURL(new Blob([b64buf(s)],{type:'image/jpeg'})); tl.load(url,done); }); }); })();
+      var skinMesh=new THREE.Mesh(geo,skinMat); head.add(skinMesh);
+      var hc=new THREE.Color(st.hair[0]/255,st.hair[1]/255,st.hair[2]/255);
+      function lineObj(arr,color,op){ var g=new THREE.BufferGeometry();
+        g.setAttribute('position',new THREE.BufferAttribute(arr.slice(),3));
+        return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:op})); }
+      var brow=lineObj(slice(f.brow),new THREE.Color(.08,.05,.03),1); head.add(brow);
+      var hairLines=lineObj(slice(f.hairSegs),hc,.9);
+       head.add(hairLines);
+      var capGeo=new THREE.BufferGeometry();
+      capGeo.setAttribute('position',new THREE.BufferAttribute(slice(f.hairPos).slice(),3));
+      capGeo.setIndex(new THREE.BufferAttribute(slice(f.hairCapIdx).slice(),1));
+      capGeo.computeVertexNormals();
+      var cap=new THREE.Mesh(capGeo,new THREE.MeshLambertMaterial({color:hc.clone().multiplyScalar(.38)}));
+       head.add(cap);
+      var S=7.0;
+      head.scale.set(S*st.sx,S*st.sy,S);
+      head.position.set(0,-.25-.271*S*st.sy,2.0-.146*S);
+      noseGroup.add(head); procGroup.visible=false;
+      head.updateMatrixWorld(true);
+      window.__gnmFace={id:CH.id,idx:CH.gnm,sx:st.sx,sy:st.sy,verts:pos.length/3};
+      var norA=geo.attributes.normal, nm=new THREE.Matrix3().getNormalMatrix(skinMesh.matrixWorld);
+      var noseIdx=slice(man.noseIdx), verts=[];
+      for(var vi=0;vi<noseIdx.length;vi++){ var ii=noseIdx[vi];
+        var v=new THREE.Vector3(pos[ii*3],pos[ii*3+1],pos[ii*3+2]).applyMatrix4(skinMesh.matrixWorld);
+        var n=new THREE.Vector3(norA.getX(ii),norA.getY(ii),norA.getZ(ii)).applyMatrix3(nm).normalize();
+        if(n.z>.30)verts.push({pos:v,dir:n}); }
+      var tip=null; verts.forEach(function(v){ if(!tip||v.pos.z>tip.pos.z)tip=v; });
+      sampledTip=tip; sampledCenter=new THREE.Vector3(0,tip.pos.y,tip.pos.z);
+      var bk={},pool=[];
+      verts.forEach(function(v){ var k=Math.round(v.pos.x/.012)+','+Math.round(v.pos.y/.012);
+        bk[k]=(bk[k]||0)+1; if(bk[k]<=6)pool.push(v); });
+      sampled=pool;
+      window.__samplePool={n:sampled.length,left:sampled.filter(function(v){return v.pos.x<-.03;}).length,
+        right:sampled.filter(function(v){return v.pos.x>.03;}).length,tipY:+tip.pos.y.toFixed(3)};
+      glbDone=true;
+      if(plugs.length){ extracted=0;cleared=0;longestMm=0;collected={tray:0,tube:0,wipe:0,strip:0,scraper:0};
+        plugs.forEach(function(pl){noseGroup.remove(pl.strand);});
+        if(headInst){noseGroup.remove(headInst);headInst=null;}
+        if(whiteInst){noseGroup.remove(whiteInst);whiteInst=null;}
+        if(craterInst){noseGroup.remove(craterInst);craterInst=null;}
+        plugs=[];beforeShot=null; }
+      if(!plugs.length)makePlugs();
+      showToast(CH.icon+' '+CH.name+'：先♨️熱敷，工具環對準粉刺按住逐根擠！共 '+total+' 根');
+    }).catch(function(e){ window.__gnmError=String(e); fallbackPlugs(); });
+  }
+  if(CH.series==='gnm'){ loadGNM(); }
+  else if(THREE.GLTFLoader){
     var _hv=CH.base||(CH.id==='handsome'?'handsome':'uncle');
     new THREE.GLTFLoader().load('head-'+_hv+'.glb',function(g){ /* v6.41 MPFB式參數產線兩顆頭(model-mpfb/build_heads.py):大叔老/重/寬顎退髮際,帥哥年輕/瘦/窄顎高顴骨濃髮,非同臉微調 */
       if(myGen!==gen)return;
