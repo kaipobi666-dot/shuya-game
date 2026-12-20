@@ -2347,7 +2347,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v8.02 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v8.03 · <button id="privacyBtn">隱私權政策</button> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -3071,8 +3071,8 @@ function cloudRestore(){
 var AUTH_CONFIG={
   googleWebClientId:'125267755432-bqfvnd5sg5j550ee8lq7lml93lg6frb2.apps.googleusercontent.com',   /* Firebase Google provider 的 Web client ID（Android/網頁用） */
   googleIosClientId:'125267755432-nc36facf3692mm298vigp4ptk2vd1k4e.apps.googleusercontent.com',   /* GoogleService-Info.plist 的 CLIENT_ID（iOS 用） */
-  appleServicesId:'',     /* Apple Services ID（網頁/Android Apple 登入用；iOS 原生不用） */
-  appleRedirectUri:''     /* Apple 網頁登入 Return URL，須與 Apple 後台登記一致 */
+  appleServicesId:'org.eu.daizuo.shuya.signin',     /* Apple Services ID（網頁/Android Apple 登入用；iOS 原生不用） */
+  appleRedirectUri:'https://kaipobi666-dot.github.io/shuya-game/'     /* Apple 網頁登入 Return URL，須與 Apple 後台登記一致 */
 };
 var _authBusy=false,_authEls=null,_nativeAuthInit=null;
 function authCached(){ try{ return JSON.parse(localStorage.getItem('lbAuth')||'null'); }catch(e){ return null; } }
