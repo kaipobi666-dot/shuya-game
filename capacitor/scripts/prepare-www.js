@@ -79,6 +79,15 @@ fs.copyFileSync(threeSrc, path.join(wwwDir, 'three.min.js'));
 ['GLTFLoader.js','head-uncle.glb','head-handsome.glb','roots-mpfb.json','skin-uncle-diffuse.jpg','skin-handsome-diffuse.jpg'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(!fs.existsSync(s2))fail('必備資產缺失：'+f+'（repo 根目錄找不到，先上傳該檔再打包）');fs.copyFileSync(s2,path.join(wwwDir,f));});
 ['head-cc0.glb','skin-face-diffuse.jpg','skin-face-normal.jpg','skin-face-rough.jpg','skin-uncle-normal.jpg','skin-uncle-rough.jpg','skin-handsome-normal.jpg','skin-handsome-rough.jpg','skin-mouth.jpg','face.jpg','face-blink.jpg','face-pain.jpg','face2.jpg','face2-blink.jpg','face2-pain.jpg','ear-canal.jpg','teeth.jpg','nails-long.jpg','paste-tube.jpg','soap.jpg','cry1.mp3','cry2.mp3','cry3.mp3','icon-180.png','icon-192.png','manifest.json'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(fs.existsSync(s2))fs.copyFileSync(s2,path.join(wwwDir,f));});
 ['props','sfx'].forEach(d=>{const s2=path.join(path.dirname(srcIndex),d);if(fs.existsSync(s2))fs.cpSync(s2,path.join(wwwDir,d),{recursive:true});});
+// v8.05.2 assets/(12臉faces.bin/json/tex/台灣腔voice)必備:缺檔fail指名
+const assetsSrc=path.join(path.dirname(srcIndex),'assets');
+if(!fs.existsSync(assetsSrc))fail('必備資產缺失：assets/（repo 根目錄找不到）');
+fs.cpSync(assetsSrc,path.join(wwwDir,'assets'),{recursive:true});
+['assets/faces.json','assets/voice/classic-clear.mp3','assets/voice/classic-switch.mp3','assets/voice/classic-tutorial.mp3','assets/voice/gnm-clear.mp3','assets/voice/gnm-switch.mp3','assets/voice/gnm-tutorial.mp3'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(!fs.existsSync(s2)||!fs.statSync(s2).size)fail('必備資產缺失：'+f);});
+// 遠端 repo 以 .b64 分片存 faces.bin/tex（index 有 fallback 解碼）；本機 raw 亦可，二擇一必備
+[['assets/faces.bin','assets/faces.bin.0.b64'],['assets/tex-uncle.jpg','assets/tex-uncle.jpg.b64'],['assets/tex-young.jpg','assets/tex-young.jpg.b64'],['assets/tex-mid.jpg','assets/tex-mid.jpg.b64'],['assets/tex-strawberry.jpg','assets/tex-strawberry.jpg.b64']].forEach(function(pair){var ok=pair.some(function(f){var s2=path.join(path.dirname(srcIndex),f);return fs.existsSync(s2)&&fs.statSync(s2).size>0;});if(!ok)fail('必備資產缺失：'+pair.join(' 或 '));});
+// v8.05.2 新版頁面與圖示必備
+['about.html','contact.html','privacy.html','terms.html','icon-512.png','sw.js'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(!fs.existsSync(s2))fail('必備資產缺失：'+f);fs.copyFileSync(s2,path.join(wwwDir,f));});
 const out = fs.statSync(path.join(wwwDir, 'index.html'));
 console.log('[prepare-www] 完成：www/index.html ' + out.size + ' bytes（來源 ' + srcIndex + '）');
 console.log('[prepare-www] 已複製 admob-plugin.js / purchase-marker.js / purchase-plugin.js / admob-bridge.js / store-bridge.js，已注入 bridge script。');

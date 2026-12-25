@@ -34,8 +34,8 @@ workflows:
           cd capacitor
           node scripts/prepare-www.js ../index.html
           cp ../privacy.html www/ 2>/dev/null || true
-          for f in www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg; do test -s "$f" || { echo "必備資產缺失：$f"; exit 1; }; done
-          grep -o 'v7.34' www/index.html | head -1
+          for f in www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg www/assets/faces.json www/assets/voice/classic-clear.mp3 www/assets/voice/gnm-clear.mp3 www/privacy.html www/about.html www/terms.html www/contact.html www/three.min.js www/GLTFLoader.js; do test -s "$f" || { echo "必備資產缺失：$f"; exit 1; }; done
+          grep -o 'v8.05.2' www/index.html | head -1
       - name: Capacitor sync iOS
         script: |
           cd capacitor
@@ -51,7 +51,8 @@ workflows:
       - name: Set build number
         script: |
           cd capacitor/ios/App
-          agvtool new-marketing-version 1.9
+          agvtool new-marketing-version 1.10
+          # BUILD_NUMBER+100 保留:下次 Codemagic #68 -> build 168 (>167 已送審);若 BUILD_NUMBER<=67 會 <=167 被拒,勿觸發
           agvtool new-version -all $((BUILD_NUMBER + 100))
       - name: Set up code signing
         script: |

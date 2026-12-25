@@ -2348,7 +2348,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
   </div>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v8.05.1 · <button id="privacyBtn">隱私權政策</button> · <a href="about.html" style="color:inherit">關於</a> · <a href="privacy.html" style="color:inherit">隱私權</a> · <a href="terms.html" style="color:inherit">服務條款</a> · <a href="contact.html" style="color:inherit">聯絡我們</a> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v8.05.2 · <button id="privacyBtn">隱私權政策</button> · <a href="about.html" style="color:inherit">關於</a> · <a href="privacy.html" style="color:inherit">隱私權</a> · <a href="terms.html" style="color:inherit">服務條款</a> · <a href="contact.html" style="color:inherit">聯絡我們</a> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
@@ -2439,7 +2439,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
       <h3 style="margin:12px 0 6px">🌍 全球排行榜（累計根數）</h3>
       <div id="rankList"></div>
       <p id="rankStatus" style="margin-top:8px;font-size:12.5px;font-weight:800;color:var(--muted)"></p>
-      <input class="code-input" id="leaderName" maxlength="12" placeholder="排行榜暱稱（最多 12 字）" autocomplete="off"/>
+      <!-- v8.05.2 UGC停用公開暱稱:不提供暱稱輸入,排行榜一律匿名玩家只顯示分數 -->
       <button class="btn gold" id="leaderSubmitBtn" style="width:100%">📤 上傳我的累計根數到排行榜</button>
     </div>
     <div class="best-box">
@@ -2469,10 +2469,9 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
     </div>
     <div id="cashShopPanel" style="display:none">
     <div class="shop-noads">
-      <span class="tag">🎉 首週特價</span>
       <b>🚫 永久去廣告</b>
-      <span class="price">NT$90</span><span class="was">原價 NT$150</span>
-      <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$90</button>
+      <span class="price">NT$150</span>
+      <button class="btn gold" id="buyNoAdsBtn" style="width:100%">永久去廣告 — NT$150</button>
     </div>
     <div class="first-topup" id="firstTopupBanner">🎉 首儲雙倍 x2（全帳號一次）</div>
     <div class="shop-coins">
@@ -2581,7 +2580,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
         <h3>遊戲進度與雲端存檔</h3>
         <p>遊戲分數、收藏、成就、個人最佳、金幣與每日任務狀態，儲存在你裝置本機的 localStorage，並會以匿名帳號自動備份到 Google Firebase（Firestore）雲端存檔，方便換裝置還原；匿名帳號不含姓名、Email 或電話。</p>
         <h3>排行榜</h3>
-        <p>當你主動輸入暱稱並上傳排行榜時，你的暱稱（最多 12 字）、累計根數與最高連擊會上傳到 Google Firebase 並公開顯示在排行榜上。請勿在暱稱中填寫個人資訊。</p>
+        <p>排行榜不提供暱稱輸入：當你主動上傳排行榜時，僅以固定名稱「匿名玩家」上傳累計根數與最高連擊到 Google Firebase 並公開顯示分數，不蒐集、不顯示任何公開暱稱或其他使用者產生內容。</p>
         <h3>廣告（網頁版 AdSense／App 版 AdMob）</h3>
         <p>網頁版使用 Google AdSense 顯示廣告；Google 及其合作夥伴可能使用 Cookie，依據你先前造訪本遊戲或其他網站的紀錄投放個人化廣告。</p>
         <p>App 版（iOS / Android）將使用 Google AdMob 顯示廣告，包含自願獎勵廣告與換臉空檔插頁廣告，無固定橫幅。Google / AdMob 可能蒐集裝置識別碼、廣告 ID、概略位置等資訊，用於投放與衡量廣告。</p>
@@ -2938,7 +2937,6 @@ function renderLeaderboard(){
   var box=$('realLeaderBox');
   if(box)box.style.display=leaderboardReady()?'':'none';
   if(leaderboardReady()){
-    var inp=$('leaderName'); if(inp&&!inp.value)inp.value=localStorage.getItem('leaderName')||'';
     fetchRealLeaderboard();
   }
 }
@@ -2979,7 +2977,7 @@ function fetchRealLeaderboard(){
     (rows||[]).forEach(function(row){
       if(!row.document)return; n++;
       var f=row.document.fields||{};
-      var name=(f.name&&f.name.stringValue)||'匿名玩家';
+      var name='匿名玩家'; /* v8.05.2 不顯示任何公開暱稱(舊資料暱稱亦不顯示) */
       var sc=parseInt((f.score&&f.score.integerValue)||'0',10);
       var div=document.createElement('div'); div.className='rank-row'+(n===1?' first':'');
       div.innerHTML='<span class="rank-medal">'+(n===1?'🥇':n===2?'🥈':n===3?'🥉':n)+'</span>'+
@@ -2992,10 +2990,8 @@ function fetchRealLeaderboard(){
   }).catch(function(){ if(st)st.textContent='排行榜載入失敗，稍後再試。'; });
 }
 function submitRealLeaderboard(){
-  var inp=$('leaderName'), st=$('rankStatus');
-  var name=((inp&&inp.value)||'').trim().slice(0,12);
-  if(!name){ showToast('先輸入排行榜暱稱'); if(inp)inp.focus(); return; }
-  try{ localStorage.setItem('leaderName',name); }catch(e){}
+  var st=$('rankStatus');
+  var name='匿名玩家'; /* v8.05.2 UGC停用:上傳名稱固定匿名,不蒐集不公開暱稱 */
   if(st)st.textContent='上傳中…';
   lbAuth().then(function(a){
     return fetch(lbDocUrl(a.uid)+'?updateMask.fieldPaths=name&updateMask.fieldPaths=score&updateMask.fieldPaths=stars&updateMask.fieldPaths=combo&updateMask.fieldPaths=updated',{
@@ -6220,14 +6216,14 @@ var SHOP_CATS=[
 function shopCatOf(item){ return 'look'; } /* v6.86 外觀+道具合併一區 */
 function shopCatCount(id){
   if(id==='noads')return 1;
-  if(id==='content')return 4; /* v8.05 經典+新世代4張可買臉 */
+  if(id==='content')return 10; /* v8.05.2 新內容10張可買臉(經典2+新世代8) */
   if(id==='coins')return 4;
-  if(id==='all')return 1+4+4+COIN_SHOP_ITEMS.length;
+  if(id==='all')return 1+10+4+COIN_SHOP_ITEMS.length; /* v8.05.2 總覽20 */
   return COIN_SHOP_ITEMS.length;
 }
 function shopCatPriceRange(id){
   var ps=[];
-  if(id==='noads')return 'NT$90 起';
+  if(id==='noads')return 'NT$150';
   if(id==='content')return '🪙1,200';
   if(id==='coins')return 'NT$30 起';
   else ps=COIN_SHOP_ITEMS.filter(function(x){return shopCatOf(x)===id}).map(function(x){return itemPrice(x)});
@@ -6510,7 +6506,7 @@ function renderShopState(){
   var owned=false;
   try{ owned=localStorage.getItem('noAdsOwned')==='1'; }catch(e){}
   var b=$('buyNoAdsBtn');
-  if(b){ b.disabled=owned; b.textContent=owned?'✅ 已購買永久去廣告':'永久去廣告 — NT$90'; }
+  if(b){ b.disabled=owned; b.textContent=owned?'✅ 已購買永久去廣告':'永久去廣告 — NT$150'; }
 }
 function shareText(){
   return '我在「啵啵舒壓館」已清完 '+stats.levelsCleared+' 張臉，累計擠出 '+stats.blackheads+' 根粉刺，連擊 '+stats.comboMax+' 次！擠粉刺超舒壓 👆';
@@ -7558,6 +7554,8 @@ function requestInterstitialAd(){
   var qSound=qbtn('quickSound',(typeof soundOn!=='undefined'&&soundOn)?'🔊':'🔇','音效開關');
   var wrap=document.getElementById('stageWrap'); if(wrap)wrap.appendChild(bar); /* v6.59 wrap定義(並行草稿漏定義致pageerror) */
   /* v8.05.1 邀請鈕上首頁:舊版只藏選客人overlay用戶找不到。右欄換臉/視角/特寫下方常駐珊瑚鈕 */
+  window.__roomShareUrl=function(code){ var native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||/^(capacitor|ionic):/.test(location.protocol)||location.hostname==='localhost';
+    return native?('https://kaipobi666-dot.github.io/shuya-game/?room='+code):(location.origin+location.pathname+'?room='+code); }; /* v8.05.2 原生App用可分享https連結 */
   var qInvite=document.createElement('button'); qInvite.id='homeInviteBtn';
   var _rc=(new URLSearchParams(location.search)).get('room')||'';
   qInvite.textContent=_rc?('👥 房間 '+_rc+'・邀朋友'):'👥 邀朋友一起擠';
@@ -7566,7 +7564,7 @@ function requestInterstitialAd(){
   qInvite.addEventListener('click',function(){
     if(window.__roomInvite){ window.__roomInvite(); return; }
     var code=_rc||Math.random().toString(36).slice(2,8).toUpperCase();
-    var url=location.origin+location.pathname+'?room='+code;
+    var url=window.__roomShareUrl?window.__roomShareUrl(code):(location.origin+location.pathname+'?room='+code);
     if(navigator.share)navigator.share({title:'啵啵舒壓館',text:'來跟我一起清同一張臉！房間 '+code,url:url}).catch(function(){});
     else if(navigator.clipboard)navigator.clipboard.writeText(url);
     qInvite.textContent='👥 房間 '+code+'・邀朋友'; });
@@ -8025,6 +8023,7 @@ function bakedSkinMaps(){
   return {bump:bump,rough:rough};
 }
 function buildNose3D(){
+  if(window.__roomTimer){clearInterval(window.__roomTimer);window.__roomTimer=null;} /* v8.05.2 重建前清舊房間輪詢防疊加 */
   stop(); var myGen=gen;
   stage.className='stage nose3d-stage'; stage.innerHTML=''; if(typeof fitStage==='function')fitStage(); /* v5.68 class設定後重算全幅高度,renderer才拿到正確H */
   stage.style.background='radial-gradient(120% 90% at 65% 35%,#3a2a22 0%,#1d1512 55%,#120d0b 100%)';
@@ -10378,20 +10377,27 @@ function buildNose3D(){
   if(_roomCode){_roomSeed=0;for(var _ri=0;_ri<_roomCode.length;_ri++)_roomSeed=(_roomSeed*31+_roomCode.charCodeAt(_ri))>>>0;}
   window.__room={code:_roomCode,seed:_roomSeed,status:_roomCode?'joining':'solo',remoteCleared:0,error:''};
   function roomUrl(){return 'https://firestore.googleapis.com/v1/projects/'+LEADERBOARD_CONFIG.projectId+'/databases/(default)/documents/rooms/'+encodeURIComponent(_roomCode);}
-  function roomPush(){ if(!_roomCode||extracted===_roomLastPush)return; _roomLastPush=extracted;
-    lbAuth().then(function(a){return fetch(roomUrl()+'?updateMask.fieldPaths=face&updateMask.fieldPaths=seed&updateMask.fieldPaths=cleared&updateMask.fieldPaths=updated',{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+a.idToken},body:JSON.stringify({fields:{face:{stringValue:CH.id},seed:{integerValue:String(_roomSeed)},cleared:{integerValue:String(extracted)},updated:{timestampValue:new Date().toISOString()}}})});})
+  function roomPush(){ if(!_roomCode)return; var merged=Math.max(extracted,(window.__room&&window.__room.remoteCleared)||0); /* v8.05.2 cleared合併取max不倒退 */
+    if(merged===_roomLastPush&&extracted>=merged)return; _roomLastPush=merged;
+    lbAuth().then(function(a){return fetch(roomUrl()+'?updateMask.fieldPaths=face&updateMask.fieldPaths=seed&updateMask.fieldPaths=cleared&updateMask.fieldPaths=updated',{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+a.idToken},body:JSON.stringify({fields:{face:{stringValue:CH.id},seed:{integerValue:String(_roomSeed)},cleared:{integerValue:String(merged)},updated:{timestampValue:new Date().toISOString()}}})});})
     .then(function(r){window.__room.status=r.ok?'synced':'push-'+r.status; if(!r.ok)window.__room.error='rooms寫入被拒 '+r.status;})
     .catch(function(e){window.__room.error=String(e&&e.message||e);}); }
   function roomPull(){ if(!_roomCode)return;
     lbAuth().then(function(a){return fetch(roomUrl(),{headers:{'Authorization':'Bearer '+a.idToken}});})
     .then(function(r){ if(r.status===404){window.__room.status='new-room';roomPush();return null;} if(!r.ok){window.__room.error='rooms讀取被拒 '+r.status;return null;} return r.json(); })
     .then(function(d){ if(!d||!d.fields)return; var rc=parseInt((d.fields.cleared&&d.fields.cleared.integerValue)||'0',10);
+      rc=Math.max(rc,(window.__room.remoteCleared||0)); /* v8.05.2 cleared取max不倒退 */
       window.__room.remoteCleared=rc; window.__room.status='synced';
+      var rf=(d.fields.face&&d.fields.face.stringValue)||''; window.__room.remoteFace=rf;
+      if(rf&&rf!==CH.id&&!window.__roomFaceApplied){ window.__roomFaceApplied=rf;
+        var _fc=NOSE_CHARS.filter(function(c){return c.id===rf})[0];
+        if(_fc&&faceOwned(_fc)){ localStorage.setItem('shuyaNoseChar',rf); showToast('👥 房間客人是'+_fc.name+'，已切換同一張臉'); buildNose3D(); return; }
+        showToast('👥 房間客人是'+(_fc?_fc.name:rf)+'（你尚未解鎖此臉，先以目前客人同步已清數）'); }
       if(rc>extracted&&plugs.length){ var need=rc-extracted; plugs.forEach(function(pl){ if(need>0&&!pl.done){pl.done=true;pl.prog=1;if(pl.strand)pl.strand.visible=false;need--;extracted++;cleared++;} }); updateProgress(); } })
     .catch(function(e){window.__room.error=String(e&&e.message||e);}); }
-  if(_roomCode){ roomPull(); _roomTimer=setInterval(function(){roomPush();roomPull();},4000); }
+  if(_roomCode){ roomPull(); if(window.__roomTimer)clearInterval(window.__roomTimer); _roomTimer=setInterval(function(){roomPush();roomPull();},4000); window.__roomTimer=_roomTimer; } /* v8.05.2 輪詢單例 */
   window.__adDiag=function(){return window.__shuyaAdDiag||{native:!!window.Capacitor,bridge:typeof window.showRewardedAd,note:'web版無原生廣告;App版看bridge診斷'};};window.__roomInvite=function(){ var code=_roomCode||Math.random().toString(36).slice(2,8).toUpperCase();
-    var url=location.origin+location.pathname+'?room='+code;
+    var url=window.__roomShareUrl?window.__roomShareUrl(code):('https://kaipobi666-dot.github.io/shuya-game/?room='+code);
     if(navigator.share)navigator.share({title:'啵啵舒壓館',text:'來跟我一起清同一張臉！房間 '+code,url:url}).catch(function(){});
     else if(navigator.clipboard)navigator.clipboard.writeText(url);
     showToast('👥 邀請連結已複製，房間 '+code); return url; };
