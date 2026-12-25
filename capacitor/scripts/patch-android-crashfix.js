@@ -65,16 +65,16 @@ if (fs.existsSync(manifestPath)) {
 }
 // 3) minify 必須 false,否則直接失敗不產出會閃退的包
 if (fs.readFileSync(gradlePath,'utf8').includes('minifyEnabled true')) fail('minifyEnabled 仍為 true');
-// 4) 修復包 versionCode 13:12 已送審,同號 Play 退件。
+// 4) v8.05.2 versionCode 14:13 已上封測,同號 Play 退件。
 //    workflow 檔無法經 connector 改,其 sed 寫 11/12 且在本 script 之前跑,
-//    故在此覆寫為 13(versionName 維持 1.9)。
+//    故在此覆寫為 14(versionName 1.10 與 iOS 一致)。
 // 5) targetSdkVersion 必須寫進 app/build.gradle 的 defaultConfig:
 //    只改 variables.gradle 無效(2026-12-18 v12 實證:defaultConfig 無此行,
 //    AGP 預設 target=compileSdk=37,送審包 target 仍 37)。
 {
   let g2 = fs.readFileSync(gradlePath,'utf8');
-  g2 = g2.replace(/versionCode \d+/,'versionCode 13')
-         .replace(/versionName "[^"]*"/,'versionName "1.9"');
+  g2 = g2.replace(/versionCode \d+/,'versionCode 14')
+         .replace(/versionName "[^"]*"/,'versionName "1.10"');
   if (/targetSdkVersion/.test(g2)) {
     g2 = g2.replace(/targetSdkVersion\s+.*/, 'targetSdkVersion rootProject.ext.targetSdkVersion');
   } else if (/minSdkVersion.*\n/.test(g2)) {
@@ -82,7 +82,7 @@ if (fs.readFileSync(gradlePath,'utf8').includes('minifyEnabled true')) fail('min
   } else fail('app/build.gradle 找不到 minSdkVersion 行,無法插入 targetSdkVersion');
   if (!/targetSdkVersion rootProject\.ext\.targetSdkVersion/.test(g2)) fail('targetSdkVersion 插入失敗');
   fs.writeFileSync(gradlePath,g2,'utf8');
-  console.log('[crashfix] versionCode -> 13, versionName -> 1.9, targetSdkVersion 已寫入 defaultConfig');
+  console.log('[crashfix] versionCode -> 14, versionName -> 1.10, targetSdkVersion 已寫入 defaultConfig');
 }
 
 console.log('[crashfix] 完成');
