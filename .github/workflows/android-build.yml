@@ -32,7 +32,6 @@ jobs:
       run:
         working-directory: capacitor
     steps:
-    
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -123,7 +122,7 @@ jobs:
 
       - name: Sync Capacitor
         run: npx cap sync android
-    
+
     - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
 
@@ -167,6 +166,3 @@ jobs:
       - name: Note release AAB skipped (no keystore secrets)
         if: env.HAS_KEYSTORE != 'true'
         run: echo "Release AAB 已跳過：尚未設定 ANDROID_KEYSTORE_BASE64 等 secrets。設定後重新執行即可編出已簽名的 AAB（不上傳 Play、不送審）。"
-  
-
-
