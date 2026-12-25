@@ -76,7 +76,9 @@ jobs:
 
       # 產生 android/ 原生專案（雲端重新產生，不進 repo）
       - name: Add Android platform
-        run: npx cap add android
+        run: |
+            rm -rf android
+            npx cap add android
 
       # 統一封面+名稱：與 iOS/網頁一致（啵啵舒壓館-擠粉刺痘痘）
       - name: Patch icon + app name
@@ -101,8 +103,8 @@ jobs:
       - name: Copy google-services.json + bump version
         run: |
           cp google-services.json android/app/google-services.json
-          sed -i 's/versionCode [0-9]*/versionCode 11/' android/app/build.gradle
-          sed -i 's/versionName "[^"]*"/versionName "1.9"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 14/' android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "1.10"/' android/app/build.gradle
           grep -E 'versionCode|versionName' android/app/build.gradle
 
       # 啟動閃退防線：缺 google-services 或 www 資產就直接失敗，不產出會閃退的包
@@ -122,6 +124,8 @@ jobs:
 
       - name: Sync Capacitor
         run: npx cap sync android
+    - name: Patch mediation adapters
+        run: node scripts/patch-mediation.js android    
 
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
