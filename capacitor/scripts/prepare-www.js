@@ -83,7 +83,9 @@ fs.copyFileSync(threeSrc, path.join(wwwDir, 'three.min.js'));
 const assetsSrc=path.join(path.dirname(srcIndex),'assets');
 if(!fs.existsSync(assetsSrc))fail('必備資產缺失：assets/（repo 根目錄找不到）');
 fs.cpSync(assetsSrc,path.join(wwwDir,'assets'),{recursive:true});
-['assets/faces.json','assets/voice/classic-clear.mp3','assets/voice/classic-switch.mp3','assets/voice/classic-tutorial.mp3','assets/voice/gnm-clear.mp3','assets/voice/gnm-switch.mp3','assets/voice/gnm-tutorial.mp3'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(!fs.existsSync(s2)||!fs.statSync(s2).size)fail('必備資產缺失：'+f);});
+// 語音 mp3 二進位無法 snapshot push，repo 以 .mp3.b64 存；缺 mp3 時由 b64 還原進 www（build #68 根源修復）
+['classic-clear','classic-switch','classic-tutorial','gnm-clear','gnm-switch','gnm-tutorial'].forEach(function(n){var rel='assets/voice/'+n+'.mp3';var dst=path.join(wwwDir,rel);var b64=path.join(path.dirname(srcIndex),rel+'.b64');if((!fs.existsSync(dst)||!fs.statSync(dst).size)&&fs.existsSync(b64)){fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,Buffer.from(fs.readFileSync(b64,'utf8').replace(/\s/g,''),'base64'));}if(!fs.existsSync(dst)||!fs.statSync(dst).size)fail('必備資產缺失：'+rel+'（mp3 與 .b64 皆無）');});
+['assets/faces.json'].forEach(f=>{const s2=path.join(path.dirname(srcIndex),f);if(!fs.existsSync(s2)||!fs.statSync(s2).size)fail('必備資產缺失：'+f);});
 // 遠端 repo 以 .b64 分片存 faces.bin/tex（index 有 fallback 解碼）；本機 raw 亦可，二擇一必備
 [['assets/faces.bin','assets/faces.bin.0.b64'],['assets/tex-uncle.jpg','assets/tex-uncle.jpg.b64'],['assets/tex-young.jpg','assets/tex-young.jpg.b64'],['assets/tex-mid.jpg','assets/tex-mid.jpg.b64'],['assets/tex-strawberry.jpg','assets/tex-strawberry.jpg.b64']].forEach(function(pair){var ok=pair.some(function(f){var s2=path.join(path.dirname(srcIndex),f);return fs.existsSync(s2)&&fs.statSync(s2).size>0;});if(!ok)fail('必備資產缺失：'+pair.join(' 或 '));});
 // v8.05.2 新版頁面與圖示必備
