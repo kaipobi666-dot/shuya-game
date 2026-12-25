@@ -1,0 +1,78 @@
+name: Android build2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android APK / AAB
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    defaults:
+      run:
+        working-directory: capacitor
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: capacitor/package-lock.json
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: npm ci
+      - name: Prepare web assets
+        run: npm run prepare
+      - name: Add Android platform
+        run: rm -rf android && npx cap add android
+      - name: Copy google-services + bump version
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i -E 's/versionCode [0-9]+/versionCode 14/' android/app/build.gradle
+          sed -i -E 's/versionName "[^"]*"/versionName "1.10"/' android/app/build.gradle
+          grep -nE 'versionCode|versionName' android/app/build.gradle
+      - name: Crash fix
+        run: node scripts/patch-android-crash.js android
+      - name: Patch manifest
+        run: node scripts/patch-android-manifest.js android
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Patch mediation adapters
+        run: node scripts/patch-mediation.js android
+      - name: Build debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shuya-debug-apk
+          path: capacitor/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Decode keystore
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+      - name: Patch signing
+        if: env.HAS_KEYSTORE == 'true'
+        run: node scripts/patch-android-signing.js android
+      - name: Build release AAB
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: cd android && ./gradlew bundleRelease --stacktrace
+      - name: Upload release AAB
+        if: env.HAS_KEYSTORE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: shuya-release-aab
+          path: capacitor/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
