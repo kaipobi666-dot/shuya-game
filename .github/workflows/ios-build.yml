@@ -1,0 +1,146 @@
+# GitHub Actions 免費打包 iOS（公開 repo 標準 macOS runner 免費無上限）
+# 取代 Codemagic（免費分鐘用完）。手動觸發 only。
+# 需要 repo Secrets（Settings > Secrets and variables > Actions）：
+#   ASC_KEY_ID        App Store Connect API Key ID（10 碼）
+#   ASC_ISSUER_ID     Issuer ID（UUID）
+#   ASC_PRIVATE_KEY   .p8 檔案完整內容（含 BEGIN/END PRIVATE KEY 行）
+#   APPLE_TEAM_ID     Apple Developer Team ID（10 碼）
+# API key 在 ASC 網頁建立：使用者和存取權限 > 整合 > App Store Connect API，角色 App Manager 以上。
+name: iOS Build (GitHub Actions free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "Build number（須 >167，遞增）"
+        required: true
+        default: "169"
+      upload:
+        description: "上傳 TestFlight/App Store Connect"
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      BUNDLE_ID: org.eu.daizuo.shuya
+      XCODE_PROJECT: capacitor/ios/App/App.xcodeproj
+      XCODE_SCHEME: App
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: capacitor/package-lock.json
+
+      - name: Install dependencies
+        working-directory: capacitor
+        run: npm ci || npm install
+
+      - name: Prepare www assets
+        working-directory: capacitor
+        run: |
+          node scripts/prepare-www.js ../index.html
+          cp ../privacy.html www/ 2>/dev/null || true
+          for f in www/index.html www/head-uncle.glb www/head-handsome.glb www/roots-mpfb.json www/skin-uncle-diffuse.jpg www/skin-handsome-diffuse.jpg www/assets/faces.json www/assets/voice/classic-clear.mp3 www/assets/voice/gnm-clear.mp3 www/privacy.html www/about.html www/terms.html www/contact.html www/three.min.js www/GLTFLoader.js; do test -s "$f" || { echo "必備資產缺失：$f"; exit 1; }; done
+          grep -o 'v8.05.2' www/index.html | head -1
+
+      - name: Capacitor sync iOS
+        working-directory: capacitor
+        run: |
+          npx cap sync ios
+          node scripts/patch-mediation.js ios
+
+      - name: Install CocoaPods (if Podfile exists)
+        run: |
+          if [ -f capacitor/ios/App/Podfile ]; then
+            cd capacitor/ios/App && pod install
+          else
+            echo "No Podfile (Capacitor SPM), skipping pod install"
+          fi
+
+      - name: Set version and build number
+        working-directory: capacitor/ios/App
+        run: |
+          agvtool new-marketing-version 1.10
+          agvtool new-version -all "${{ inputs.build_number }}"
+
+      - name: Write ASC API key
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archive (automatic signing via ASC API key)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild archive \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic
+
+      - name: Export IPA
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>uploadSymbols</key><true/>
+            <key>stripSwiftSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          ls -lh "$RUNNER_TEMP/export"
+
+      - name: Upload to App Store Connect
+        if: ${{ inputs.upload }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          IPA=$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)
+          mkdir -p ~/.appstoreconnect/private_keys
+          cp "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" ~/.appstoreconnect/private_keys/
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: App-ipa-${{ inputs.build_number }}
+          path: ${{ runner.temp }}/export/*.ipa
+          retention-days: 14
