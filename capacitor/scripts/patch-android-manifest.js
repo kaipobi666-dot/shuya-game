@@ -9,7 +9,17 @@ const fs = require('fs');
 const path = require('path');
 
 const projectDir = path.resolve(__dirname, '..');
-const manifestPath = path.resolve(process.argv[2] || path.join(projectDir, 'android', 'app', 'src', 'main', 'AndroidManifest.xml'));
+let manifestArg = process.argv[2];
+let manifestPath;
+if (!manifestArg) {
+  manifestPath = path.join(projectDir, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
+} else {
+  const resolved = path.resolve(projectDir, manifestArg);
+  // workflow passes the android/ directory; accept a directory or a file path
+  manifestPath = (manifestArg === 'android' || (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()))
+    ? path.join(resolved, 'app', 'src', 'main', 'AndroidManifest.xml')
+    : resolved;
+}
 
 /* Android 正式 App ID。絕對不要編造 ca-app-pub ID。 */
 const ANDROID_APP_ID = 'ca-app-pub-6187255672771396~9372570789';
