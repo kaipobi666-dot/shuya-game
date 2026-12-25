@@ -26,8 +26,6 @@ jobs:
   build-android:
     name: Build Android APK / AAB
     runs-on: ubuntu-latest
-    env:
-      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     defaults:
       run:
         working-directory: capacitor
@@ -140,7 +138,7 @@ jobs:
 
       # ---- 以下 release AAB 步驟：只有設定好金鑰 secrets 才跑 ----
       - name: Decode release keystore
-        if: env.HAS_KEYSTORE == 'true'
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
@@ -148,7 +146,7 @@ jobs:
           ls -la android/app/shuya-release.keystore
 
       - name: Build release AAB
-        if: env.HAS_KEYSTORE == 'true'
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_FILE: ${{ github.workspace }}/capacitor/android/app/shuya-release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -159,7 +157,7 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew bundleRelease --stacktrace
 
       - name: Upload release AAB
-        if: env.HAS_KEYSTORE == 'true'
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: shuya-release-aab
@@ -168,5 +166,5 @@ jobs:
           retention-days: 30
 
       - name: Note release AAB skipped (no keystore secrets)
-        if: env.HAS_KEYSTORE != 'true'
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 == '' }}
         run: echo "Release AAB 已跳過：尚未設定 ANDROID_KEYSTORE_BASE64 等 secrets。設定後重新執行即可編出已簽名的 AAB（不上傳 Play、不送審）。"
