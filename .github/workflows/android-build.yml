@@ -14,7 +14,7 @@ concurrency:
   group: android-build-${{ github.ref }}
   cancel-in-progress: true
 
-on:
+"on":
   push:
     branches: [main]
     paths:
