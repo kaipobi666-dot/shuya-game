@@ -22,7 +22,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 60
     env:
       BUNDLE_ID: org.eu.daizuo.shuya
