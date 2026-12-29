@@ -8031,7 +8031,7 @@ function buildNose3D(){
   stage.className='stage nose3d-stage'; stage.innerHTML=''; if(typeof fitStage==='function')fitStage(); /* v5.68 class設定後重算全幅高度,renderer才拿到正確H */
   stage.style.background='radial-gradient(120% 90% at 65% 35%,#3a2a22 0%,#1d1512 55%,#120d0b 100%)';
   cleared=0; levelGain=0; revived=false; extracted=0; coinTick=0; tool='loop'; longestMm=0; collected={tray:0,tube:0,wipe:0,strip:0,scraper:0}; vacLevel=1; hotUntil=0; stripState=0; beforeShot=null; album=[];
-  var CH=curChar(); /* v5.72 目前角色(油垢大叔預設) */ if(CH.series==='q')stage.style.background='radial-gradient(120% 90% at 50% 30%,#fff0f6 0%,#ffe3ef 55%,#e3f2ff 100%)'; /* Q版舒服粉彩 */
+  var CH=curChar(); /* v5.72 目前角色(油垢大叔預設) */ if(CH.series==='q')stage.style.background='radial-gradient(120% 90% at 65% 35%,#6b4a38 0%,#3a2a22 55%,#1d1512 100%)'; /* Q版原遊戲暖棕質感 */
   total=dailyOverride?Math.round(dailyOverride.total*CH.density):(CH.plugs||Math.round((Math.min(280,190+level*10)+bossBonus()*4)*CH.density)); /* v6.67 P0密度360:大叔360/小哥220(參考標準360),exactRoots224/136先用+採樣補滿 */
   var perfectN=0,rhythm=0,rhythmBest=0,lastFinishT=0,perfectFlash=0,rhythmTierMax=0; /* v5.71 完美擠出/連續節奏(不加UI,進HUD細條) */
   var pressTicks=0,toolSndN=0,slipN=0,pointerVel={x:0,y:0},prevPS=null,frameSpeed=0,effSpeed=0,frameVel={x:0,y:0}; /* v5.84 幀位移速度:慢機事件速度失真,刮板方向改用幀位移 */ /* v5.74 細膩度量測:壓力分段/工具聲/打滑/工具傾斜 */
@@ -9098,7 +9098,8 @@ function buildNose3D(){
       if(myGen!==gen)return;
       var head=g.scene, S=2.05;
       head.scale.setScalar(S); head.position.set(0,-.71,.70);
-      head.traverse(function(o){ if(o.isMesh){ o.frustumCulled=false; var ms=Array.isArray(o.material)?o.material:[o.material]; ms.forEach(function(m){ m.metalness=0; if('roughness' in m)m.roughness=Math.max(m.roughness||0,.55); }); } });
+      var _sm=bakedSkinMaps(); head.traverse(function(o){ if(o.isMesh){ o.frustumCulled=false; var ms=Array.isArray(o.material)?o.material:[o.material]; ms.forEach(function(m){ m.metalness=0; m.roughness=1; m.roughnessMap=_sm.rough; m.bumpMap=_sm.bump; m.bumpScale=.018; m.envMapIntensity=.08; if(m.color)m.color.multiply(new THREE.Color(1.02,.96,.90)); m.onBeforeCompile=function(sh){ sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.68,1.0,roughnessFactor);').replace('#include <dithering_fragment>','gl_FragColor.rgb*=vec3(1.015,1.0,.97);float _lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(_lum),.18*(1.18-.55*_lum));vec2 _gp=vUv*1600.0;vec2 _gi=floor(_gp);float _gr=fract(sin(dot(_gi,vec2(12.9898,78.233)))*43758.5453);gl_FragColor.rgb*=0.97+0.06*_gr;\n#include <dithering_fragment>'); }; m.needsUpdate=true; }); } });
+      new THREE.TextureLoader().load('../skin-uncle-normal.jpg',function(t){t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());head.traverse(function(o){if(o.isMesh){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){m.normalMap=t;m.normalScale=new THREE.Vector2(.035,.035);m.needsUpdate=true;});}});},undefined,function(){});
       noseGroup.add(head); procGroup.visible=false; head.updateMatrixWorld(true);
       var mesh=null; head.traverse(function(o){ if(o.isMesh)mesh=o; });
       var posA=mesh.geometry.attributes.position, norA=mesh.geometry.attributes.normal;
