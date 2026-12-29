@@ -7984,6 +7984,7 @@ var NOSE_CHARS=[
  {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.08,plugs:30,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，30顆真實痘痘埋在真實鼻子，戴墨鏡帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
  {id:'q-uncle',series:'q',base:'uncle',qUncle:1,plugs:30,icon:'🧸',name:'Q版-油垢大叔',desc:'NEW 反向Q版・大叔原模型大頭圓臉小下巴大眼腮紅，真實鼻子30顆痘痘質感保留，戴墨鏡帽子在美容院慢慢擠',unlock:0,tint:0xffd9c2,rough:.68,nose:1.28,cheek:1.35,jaw:.85,density:1,hard:.8,big:.22,white:.07,mm:.2,sss:.4,grime:.6,stubble:.4,sag:-1,pore:1.38,glow:1},
  {id:'q-gnm',series:'q',gnm:6,qGnm:1,base:'uncle',plugs:30,icon:'🍡',name:'Q版-GNM圓圓',desc:'NEW GNM可愛版試作・Apache2.0可商用真網格大頭圓臉短下巴，30顆真實痘痘在真實鼻子，戴墨鏡帽子在美容院慢慢擠',unlock:0,tint:0xffe0d6,rough:1.2,nose:1.05,cheek:1.4,jaw:.8,density:1,hard:.55,big:.18,white:.08,mm:-.6,sss:.5,grime:.25,stubble:0,sag:-1.2,pore:.9,glow:1}];
+window.__semiChars=NOSE_CHARS;window.__semiBuild=function(){buildNose3D();};window.__semiFaceOwned=function(c){return faceOwned(c);}; /* q-test半寫實:店面overlay橋接 */
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
 function berryOwned(){ return localStorage.getItem('shuyaBerryOwned')==='1'||!!(typeof coinShop!=='undefined'&&coinShop.owned&&coinShop.owned.berryFace); }
@@ -12189,6 +12190,128 @@ b.onclick=function(){/* v7.04 原地切換不reload:reload+SW在iPhone白屏卡�
 setInterval(function(){if(document.hidden)return;var side=document.getElementById('noseSideBtns'),off=document.getElementById('noseOffsetRow');if(side){var b=btn();if(b.parentElement!==side)side.appendChild(b);b.style.display=(off&&off.style.display!=='none')?'':'none'}if(window.__lang==='en')apply()},1500);
 document.documentElement.lang=window.__lang==='en'?'en':'zh-Hant';
 if(window.__lang==='en')setTimeout(apply,300);
+})();
+</script>
+<!-- q-test 半寫實版 2026-12-29:店面選客人開場/30-60顆/溫和預設/付費解鎖寫實(測試模擬)/年齡12+;正式版不動 -->
+<style>
+#semiStore{position:fixed;inset:0;z-index:200;overflow-y:auto;background:linear-gradient(180deg,#175e5c 0,#1d716d 34%,#f3e7d3 34.2%,#f7ecd9 100%);font-family:inherit;color:#24312e;-webkit-overflow-scrolling:touch}
+#semiStore .sign{margin:18px auto 4px;max-width:430px;background:linear-gradient(180deg,#9a683c,#7d522c);border:4px solid #5d3c1f;border-radius:18px;color:#ffe9bd;text-align:center;padding:12px 8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.35);position:relative}
+#semiStore .sign h1{margin:0;font-size:38px;letter-spacing:6px;text-shadow:0 2px 0 #5d3c1f}
+#semiStore .sign small{display:block;margin-top:2px;font-size:13px;letter-spacing:3px;color:#ffedc9}
+#semiStore .age12{position:absolute;top:8px;right:10px;background:#fff;color:#175e5c;border:2px solid #175e5c;border-radius:8px;font-weight:900;font-size:13px;padding:1px 6px}
+#semiStore .modeRow{display:flex;justify-content:center;gap:0;margin:14px auto 6px;width:max-content;background:#fff8ec;border:2px solid #175e5c;border-radius:999px;overflow:hidden}
+#semiStore .modeRow button,#semiToggle button{border:0;background:transparent;padding:9px 22px;font-size:16px;font-weight:900;color:#175e5c;cursor:pointer}
+#semiStore .modeRow button.on,#semiToggle button.on{background:#1d716d;color:#fff;border-radius:999px}
+#semiStore .hint{text-align:center;color:#eafff8;font-size:13px;font-weight:700;margin:2px 16px 10px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#semiStore .sec{max-width:560px;margin:8px auto 0;padding:0 14px}
+#semiStore .sec h2{font-size:16px;margin:14px 2px 8px;color:#175e5c}
+#semiStore .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+#semiStore .guest{background:#fffdf6;border:2px solid #e3d3b4;border-radius:16px;padding:10px 6px 8px;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(90,60,20,.12)}
+#semiStore .guest.sel{border-color:#1d716d;box-shadow:0 0 0 3px rgba(29,113,109,.35)}
+#semiStore .guest .ava{font-size:40px;line-height:1.15;background:radial-gradient(circle at 50% 38%,#fff3df,#f3ddba);border-radius:50%;width:64px;height:64px;margin:0 auto;display:grid;place-items:center}
+#semiStore .guest b{display:block;font-size:13px;margin-top:5px}
+#semiStore .guest .stars{color:#f0a81c;font-size:11px;letter-spacing:1px}
+#semiStore .guest small{display:block;color:#7a6a52;font-size:11px;margin-top:1px}
+#semiStore .start{display:block;margin:20px auto 34px;background:linear-gradient(180deg,#2a8a84,#175e5c);color:#fff;border:3px solid #0f4542;border-radius:18px;font-size:24px;font-weight:900;letter-spacing:6px;padding:14px 54px;cursor:pointer;box-shadow:0 6px 0 #0f4542}
+#semiToggle{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));right:10px;z-index:150;display:none;background:rgba(255,248,236,.94);border:2px solid #175e5c;border-radius:999px;overflow:hidden}
+#semiToggle button{padding:6px 14px;font-size:13px}
+#semiHome{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:150;display:none;background:rgba(255,248,236,.94);border:2px solid #175e5c;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900;color:#175e5c;cursor:pointer}
+#semiPay{position:fixed;inset:0;z-index:210;display:none;place-items:center;background:rgba(20,30,28,.55)}
+#semiPay .box{background:#fffdf6;border-radius:20px;max-width:340px;width:88vw;padding:22px 20px;text-align:center;border:3px solid #175e5c}
+#semiPay h3{margin:0 0 6px;font-size:20px;color:#175e5c}
+#semiPay p{font-size:14px;line-height:1.6;color:#4a4234;margin:6px 0}
+#semiPay label{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin:12px 0}
+#semiPay .buy{background:linear-gradient(180deg,#ffb03a,#f08c1c);border:2px solid #b96a08;color:#fff;font-size:17px;font-weight:900;border-radius:14px;padding:11px 30px;cursor:pointer}
+#semiPay .buy:disabled{opacity:.45}
+#semiPay .cancel{display:block;margin:10px auto 0;background:none;border:0;color:#7a6a52;font-weight:700;cursor:pointer}
+body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) contrast(.94)}
+</style>
+<div id="semiStore" role="dialog" aria-label="店面選客人">
+  <div class="sign"><span class="age12">12+</span><h1>啵啵舒壓館</h1><small>🌿 放鬆・保養・舒壓 🌿</small></div>
+  <div class="modeRow"><button id="semiModeGentle">溫和</button><button id="semiModeReal">寫實 🔒</button></div>
+  <p class="hint" id="semiHint">溫和模式預設開啟：半寫實 3D 動畫感、痘痘 30～60 顆慢慢擠。寫實模型付費解鎖（12+）。</p>
+  <div class="sec"><h2>🛋️ 半寫實客人（12 位）</h2><div class="grid" id="semiGridMain"></div></div>
+  <div class="sec"><h2>🎀 Q 版客人</h2><div class="grid" id="semiGridQ"></div></div>
+  <button class="start" id="semiStart">開始營業</button>
+</div>
+<button id="semiHome">🏠 店面</button>
+<div id="semiToggle"><button id="semiTglGentle">溫和</button><button id="semiTglReal">寫實 🔒</button></div>
+<div id="semiPay"><div class="box">
+  <h3>🔓 解鎖寫實模型</h3>
+  <p>寫實模式：原版高密度痘痘與真實皮膚質感。<br>年齡分級 <b>12+</b>，未滿 12 歲請用溫和模式。</p>
+  <p style="font-size:12px;color:#8a7a5c">測試專區為模擬解鎖、不收費；正式版走 App 內購，商店截圖與圖示只用溫和模式。</p>
+  <label><input type="checkbox" id="semiAgeOk"> 我已滿 12 歲</label>
+  <button class="buy" id="semiBuy" disabled>解鎖寫實（測試）</button>
+  <button class="cancel" id="semiPayCancel">先用溫和模式</button>
+</div></div>
+<script>
+(function(){
+  var mode=localStorage.getItem('shuyaSemiMode')==='real'&&localStorage.getItem('shuyaRealisticOwned')==='1'?'real':'gentle';
+  var selId=localStorage.getItem('shuyaNoseChar')||'uncle';
+  function gentlePlugs(o){return Math.max(30,Math.min(60,Math.round(o/8)));}
+  function applyMode(){
+    document.body.classList.toggle('semi-gentle',mode==='gentle');
+    if(window.__semiChars)window.__semiChars.forEach(function(c){
+      if(c._origPlugs==null){c._origPlugs=c.plugs;c._origGrime=c.grime;c._origPore=c.pore;c._origStubble=c.stubble;c._origBig=c.big;}
+      if(mode==='gentle'){c.plugs=gentlePlugs(c._origPlugs);c.grime=c._origGrime*.35;c.pore=c._origPore*.55;c.stubble=c._origStubble*.4;c.big=Math.min(.45,c._origBig*1.8);}
+      else{c.plugs=c._origPlugs;c.grime=c._origGrime;c.pore=c._origPore;c.stubble=c._origStubble;c.big=c._origBig;}
+    });
+    var owned=localStorage.getItem('shuyaRealisticOwned')==='1';
+    [['semiModeGentle','semiModeReal'],['semiTglGentle','semiTglReal']].forEach(function(p){
+      var g=document.getElementById(p[0]),r=document.getElementById(p[1]);if(!g||!r)return;
+      g.classList.toggle('on',mode==='gentle');r.classList.toggle('on',mode==='real');
+      r.textContent=owned?'寫實':'寫實 🔒';
+    });
+    window.__semi={mode:mode,owned:owned,sel:selId,gentlePlugs:gentlePlugs};
+  }
+  function rebuild(){applyMode();if(window.__semiBuild)window.__semiBuild();}
+  function setMode(m){
+    if(m==='real'&&localStorage.getItem('shuyaRealisticOwned')!=='1'){
+      document.getElementById('semiPay').style.display='grid';return;
+    }
+    mode=m;localStorage.setItem('shuyaSemiMode',m);rebuild();renderGrids();
+    if(typeof showToast==='function')showToast(m==='gentle'?'🌿 溫和模式：30～60 顆慢慢擠':'🔓 寫實模式：原版高密度');
+  }
+  function stars(c){var n=c._origPlugs||c.plugs;var s=n>=400?5:n>=320?4:n>=260?3:2;return '★★★★★'.slice(0,s)+'☆☆☆☆☆'.slice(0,5-s);}
+  function card(c){
+    var locked=c.coin&&window.__semiFaceOwned&&!window.__semiFaceOwned(c);
+    var d=document.createElement('div');d.className='guest'+(c.id===selId?' sel':'');d.dataset.id=c.id;
+    d.innerHTML='<div class="ava">'+c.icon+'</div><b>'+c.name.replace(/^(經典|新世代|Q版)-/,'')+'</b><span class="stars">'+stars(c)+'</span><small>'+(locked?'🔒 🪙'+c.coin+' 解鎖':(mode==='gentle'?gentlePlugs(c._origPlugs||c.plugs):(c._origPlugs||c.plugs))+' 顆')+'</small>';
+    d.onclick=function(){
+      if(locked){if(typeof showToast==='function')showToast('🔒 '+c.name+' 需 🪙'+c.coin+'，到商城新臉解鎖');return;}
+      selId=c.id;localStorage.setItem('shuyaNoseChar',c.id);renderGrids();
+    };
+    return d;
+  }
+  function renderGrids(){
+    if(!window.__semiChars)return;
+    var gm=document.getElementById('semiGridMain'),gq=document.getElementById('semiGridQ');
+    gm.innerHTML='';gq.innerHTML='';
+    window.__semiChars.forEach(function(c){(c.series==='q'?gq:gm).appendChild(card(c));});
+  }
+  document.getElementById('semiModeGentle').onclick=function(){setMode('gentle');};
+  document.getElementById('semiModeReal').onclick=function(){setMode('real');};
+  document.getElementById('semiTglGentle').onclick=function(){setMode('gentle');};
+  document.getElementById('semiTglReal').onclick=function(){setMode('real');};
+  document.getElementById('semiAgeOk').onchange=function(e){document.getElementById('semiBuy').disabled=!e.target.checked;};
+  document.getElementById('semiPayCancel').onclick=function(){document.getElementById('semiPay').style.display='none';};
+  document.getElementById('semiBuy').onclick=function(){
+    localStorage.setItem('shuyaRealisticOwned','1');localStorage.setItem('shuyaAge12Confirmed','1');
+    document.getElementById('semiPay').style.display='none';setMode('real');
+  };
+  document.getElementById('semiStart').onclick=function(){
+    localStorage.setItem('shuyaNoseChar',selId);
+    document.getElementById('semiStore').style.display='none';
+    document.getElementById('semiToggle').style.display='flex';
+    document.getElementById('semiHome').style.display='block';
+    rebuild();
+  };
+  document.getElementById('semiHome').onclick=function(){
+    renderGrids();document.getElementById('semiStore').style.display='block';
+  };
+  applyMode();renderGrids();
+  /* 開場先店面:背後先以溫和參數重建,選客人後再正式進場拉近鼻子 */
+  setTimeout(rebuild,600);
 })();
 </script>
 </body>
