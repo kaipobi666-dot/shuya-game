@@ -13,3 +13,14 @@
 ## GNM 可愛版（2026-12-29 試作）
 Google GNM 程式碼與 v4.0 模型權重 Apache License 2.0，可商用。來源：https://github.com/google/gnm ；授權頁 https://mint.gg/3d-model-licenses 為 Mint 說明（GLB 本身無授權欄位，故模型頁連結與檔案一起留存）。
 Q版-GNM圓圓使用既有新世代 GNM 真網格（assets/faces.bin，faces 0/3 blend）加可愛參數（大頭圓臉短下巴），未新增模型檔。只用於 q-test 測試專案，正式版未使用。
+
+## Mint 擴客人（2026-12-29）
+同上 CC0 1.0 Universal，可商用、免標名；模型頁連結與檔案一起留存。
+
+| 檔案 | 來源頁 | 下載 | 大小 bytes |
+|---|---|---|---|
+| cute-chibi-boy-character.glb | https://mint.gg/free-3d-models/cute-chibi-boy-character | https://mint.gg/free-3d-models/download/cute-chibi-boy-character.glb | 1,391,864 |
+| chibi-girl-in-hoodie.glb | https://mint.gg/free-3d-models/chibi-girl-in-hoodie | https://mint.gg/free-3d-models/download/chibi-girl-in-hoodie.glb | 1,339,780 |
+| cute-cartoon-character.glb | https://mint.gg/free-3d-models/cute-cartoon-character | https://mint.gg/free-3d-models/download/cute-cartoon-character.glb | 1,440,768 |
+
+三檔皆 glTF binary v2、貼圖內嵌、無骨骼動畫。只用於 q-test 測試專案，正式版未使用。
