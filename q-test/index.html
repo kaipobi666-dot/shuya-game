@@ -10643,10 +10643,10 @@ function buildNose3D(){
     var ov=document.createElement('div'); ov.id='noseChars';
     ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(18,12,10,.96);color:#FFF7EC;padding:56px 18px 18px;overflow:auto';
     var html='<div style="font-weight:900;font-size:17px;margin-bottom:4px">🧑 選客人</div>'
-      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・經典3臉＋新世代9臉＋Q版8臉</div>'
+      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・'+((window.__semi&&window.__semi.mode)==='real'?'🛋️ 寫實・真實客人（12 位）':'🎀 溫和・全部可愛版客人（8 位）')+'</div>'
       +'<button id="roomInviteBtn" style="display:block;width:100%;margin:0 0 12px;padding:13px 14px;border-radius:999px;border:1.5px solid rgba(255,247,236,.85);background:#FF7453;color:#fff;font-weight:900;font-size:15px">👥 邀朋友一起擠（分享連結同房清臉）</button>'
       +'<button id="twVoiceBtn" style="margin-bottom:12px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,183,126,.6);background:rgba(255,247,236,.08);color:#FFF7EC;font-weight:900">台灣腔語音：'+(localStorage.getItem('shuyaTwVoice')==='0'?'關':'開')+'</button>';
-    var _lastSeries=''; NOSE_CHARS.forEach(function(c){ if(c.series!==_lastSeries){ _lastSeries=c.series; html+='<div style="font-weight:900;margin:10px 0 8px;color:#D9B77E">'+(c.series==='classic'?'經典角色':c.series==='q'?'🎀 Q版新角色 NEW':'新世代角色')+'</div>'; } var un=life>=c.unlock&&faceOwned(c), cur=c.id===CH.id;
+    var _lastSeries=''; NOSE_CHARS.filter(function(c){return (window.__semi&&window.__semi.mode)==='real'?c.series!=='q':c.series==='q';}).forEach(function(c){ if(c.series!==_lastSeries){ _lastSeries=c.series; html+='<div style="font-weight:900;margin:10px 0 8px;color:#D9B77E">'+(c.series==='classic'?'經典角色':c.series==='q'?'🎀 Q版新角色 NEW':'新世代角色')+'</div>'; } var un=life>=c.unlock&&faceOwned(c), cur=c.id===CH.id;
       html+='<div style="display:flex;gap:10px;align-items:center;background:rgba(255,247,236,'+(cur?'.14':'.06')+');border:1px solid rgba(217,183,126,'+(cur?'.9':'.35')+');border-radius:16px;padding:12px;margin-bottom:10px">'
         +'<div style="font-size:30px">'+c.icon+'</div><div style="flex:1"><div style="font-weight:900">'+c.name+(cur?'（使用中）':'')+'</div>'
         +'<div style="font-size:12.5px;opacity:.85">'+c.desc+'</div>'
@@ -12228,29 +12228,36 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
 </style>
 <div id="semiStore" role="dialog" aria-label="店面選客人">
   <div class="sign"><span class="age12">12+</span><h1>啵啵舒壓館</h1><small>🌿 放鬆・保養・舒壓 🌿</small></div>
-  <div class="modeRow"><button id="semiModeGentle">溫和</button><button id="semiModeReal">寫實 🔒</button></div>
-  <p class="hint" id="semiHint">溫和模式預設開啟：半寫實 3D 動畫感、痘痘 30～60 顆慢慢擠。寫實模型付費解鎖（12+）。</p>
-  <div class="sec"><h2>🛋️ 半寫實客人（12 位）</h2><div class="grid" id="semiGridMain"></div></div>
-  <div class="sec"><h2>🎀 Q 版客人</h2><div class="grid" id="semiGridQ"></div></div>
+  <div class="modeRow"><button id="semiModeGentle">🎀 溫和・可愛</button><button id="semiModeReal">寫實・真實 🔒</button></div>
+  <p class="hint" id="semiHint">🎀 溫和＝全部可愛 Q 版客人（8 位）・30 顆慢慢擠。寫實＝真實臉客人（12 位），付費解鎖（12+）。兩邊分清楚，不混在一起。</p>
+  <div class="sec" id="semiSecReal"><h2>🛋️ 寫實・真實客人（12 位）</h2><div class="grid" id="semiGridMain"></div></div>
+  <div class="sec" id="semiSecQ"><h2>🎀 溫和・全部可愛版客人（8 位）</h2><div class="grid" id="semiGridQ"></div></div>
   <button class="start" id="semiStart">開始營業</button>
 </div>
 <button id="semiHome">🏠 店面</button>
-<div id="semiToggle"><button id="semiTglGentle">溫和</button><button id="semiTglReal">寫實 🔒</button></div>
+<div id="semiToggle"><button id="semiTglGentle">🎀 可愛</button><button id="semiTglReal">真實 🔒</button></div>
 <div id="semiPay"><div class="box">
   <h3>🔓 解鎖寫實模型</h3>
-  <p>寫實模式：原版高密度痘痘與真實皮膚質感。<br>年齡分級 <b>12+</b>，未滿 12 歲請用溫和模式。</p>
+  <p>寫實模式：真實臉客人（12 位）、原版高密度痘痘與真實皮膚質感，跟溫和可愛版完全分開。<br>年齡分級 <b>12+</b>，未滿 12 歲請用溫和模式。</p>
   <p style="font-size:12px;color:#8a7a5c">測試專區為模擬解鎖、不收費；正式版走 App 內購，商店截圖與圖示只用溫和模式。</p>
   <label><input type="checkbox" id="semiAgeOk"> 我已滿 12 歲</label>
   <button class="buy" id="semiBuy" disabled>解鎖寫實（測試）</button>
-  <button class="cancel" id="semiPayCancel">先用溫和模式</button>
+  <button class="cancel" id="semiPayCancel">先用溫和可愛版</button>
 </div></div>
 <script>
 (function(){
   var mode=localStorage.getItem('shuyaSemiMode')==='real'&&localStorage.getItem('shuyaRealisticOwned')==='1'?'real':'gentle';
-  var selId=localStorage.getItem('shuyaNoseChar')||'uncle';
+  var selId=localStorage.getItem('shuyaNoseChar')||(mode==='gentle'?'q-berry':'uncle');
+  function isQ(id){return !!(window.__semiChars&&window.__semiChars.some(function(c){return c.id===id&&c.series==='q';}))||/^q-/.test(id||'');}
+  function fixSel(){ if(mode==='gentle'&&!isQ(selId))selId='q-berry'; if(mode==='real'&&isQ(selId))selId='uncle'; localStorage.setItem('shuyaNoseChar',selId); }
   function gentlePlugs(o){return Math.max(30,Math.min(60,Math.round(o/8)));}
   function applyMode(){
+    fixSel();
     document.body.classList.toggle('semi-gentle',mode==='gentle');
+    var sr=document.getElementById('semiSecReal'),sq=document.getElementById('semiSecQ'),hint=document.getElementById('semiHint');
+    if(sr)sr.style.display=mode==='real'?'block':'none';
+    if(sq)sq.style.display=mode==='gentle'?'block':'none';
+    if(hint)hint.textContent=mode==='gentle'?'🎀 溫和＝全部可愛 Q 版客人（8 位）・30 顆慢慢擠・明亮美容院。真實臉不在這邊。':'🛋️ 寫實＝真實臉客人（12 位）・原版高密度與真實質感。可愛 Q 版不在這邊。';
     if(window.__semiChars)window.__semiChars.forEach(function(c){
       if(c._origPlugs==null){c._origPlugs=c.plugs;c._origGrime=c.grime;c._origPore=c.pore;c._origStubble=c.stubble;c._origBig=c.big;}
       if(mode==='gentle'){c.plugs=gentlePlugs(c._origPlugs);c.grime=c._origGrime*.35;c.pore=c._origPore*.55;c.stubble=c._origStubble*.4;c.big=Math.min(.45,c._origBig*1.8);}
@@ -12260,7 +12267,7 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     [['semiModeGentle','semiModeReal'],['semiTglGentle','semiTglReal']].forEach(function(p){
       var g=document.getElementById(p[0]),r=document.getElementById(p[1]);if(!g||!r)return;
       g.classList.toggle('on',mode==='gentle');r.classList.toggle('on',mode==='real');
-      r.textContent=owned?'寫實':'寫實 🔒';
+      r.textContent=owned?(r.id.indexOf('Tgl')>=0?'真實':'寫實・真實'):(r.id.indexOf('Tgl')>=0?'真實 🔒':'寫實・真實 🔒');
     });
     window.__semi={mode:mode,owned:owned,sel:selId,gentlePlugs:gentlePlugs};
   }
@@ -12270,13 +12277,13 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
       document.getElementById('semiPay').style.display='grid';return;
     }
     mode=m;localStorage.setItem('shuyaSemiMode',m);rebuild();renderGrids();
-    if(typeof showToast==='function')showToast(m==='gentle'?'🌿 溫和模式：30～60 顆慢慢擠':'🔓 寫實模式：原版高密度');
+    if(typeof showToast==='function')showToast(m==='gentle'?'🎀 溫和・全部可愛版：Q 版客人 30 顆慢慢擠':'🔓 寫實・真實版：真實臉原版高密度');
   }
   function stars(c){var n=c._origPlugs||c.plugs;var s=n>=400?5:n>=320?4:n>=260?3:2;return '★★★★★'.slice(0,s)+'☆☆☆☆☆'.slice(0,5-s);}
   function card(c){
     var locked=c.coin&&window.__semiFaceOwned&&!window.__semiFaceOwned(c);
     var d=document.createElement('div');d.className='guest'+(c.id===selId?' sel':'');d.dataset.id=c.id;
-    d.innerHTML='<div class="ava">'+c.icon+'</div><b>'+c.name.replace(/^(經典|新世代|Q版)-/,'')+'</b><span class="stars">'+stars(c)+'</span><small>'+(locked?'🔒 🪙'+c.coin+' 解鎖':(mode==='gentle'?gentlePlugs(c._origPlugs||c.plugs):(c._origPlugs||c.plugs))+' 顆')+'</small>';
+    d.innerHTML='<div class="ava">'+c.icon+'</div><b>'+c.name.replace(/^(經典|新世代|Q版)-/,'')+'</b><span class="stars">'+stars(c)+'</span><small>'+(locked?'🔒 🪙'+c.coin+' 解鎖':(mode==='gentle'?30:(c._origPlugs||c.plugs))+' 顆')+'</small>';
     d.onclick=function(){
       if(locked){if(typeof showToast==='function')showToast('🔒 '+c.name+' 需 🪙'+c.coin+'，到商城新臉解鎖');return;}
       selId=c.id;localStorage.setItem('shuyaNoseChar',c.id);renderGrids();
