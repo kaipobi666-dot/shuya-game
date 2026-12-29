@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>啵啵舒壓館-擠粉刺痘痘 Q版樣板</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#fff8ec,#ffe9f0 55%,#e3f6ff);color:#5b3a29;overflow:hidden}
+#app{max-width:430px;height:100dvh;margin:auto;position:relative;background:radial-gradient(circle at 50% 28%,#fffdf4,#ffe9c9 58%,#ffd3e2)}
+header{position:absolute;z-index:5;top:0;left:0;right:0;padding:14px 16px;background:rgba(255,251,240,.94);border-bottom:3px solid #ffb3c8;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:19px;margin:0}.sub{font-size:12px;color:#9a6a52}.pill{background:#fff;border:2px solid #ffb3c8;border-radius:999px;padding:6px 11px;font-weight:800}
+#stage{position:absolute;inset:64px 0 92px}#gl{width:100%;height:100%;display:block}
+.bubble{position:absolute;z-index:4;width:44px;height:44px;margin:-22px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 32% 26%,#fff 0 12%,#ffe98a 28%,#ffb84d 68%,#ff8a5c);box-shadow:inset -5px -7px 10px rgba(180,80,20,.35),inset 5px 6px 10px rgba(255,255,255,.8),0 5px 10px rgba(150,80,40,.25);transition:transform .15s}
+.bubble::after{content:"";position:absolute;left:24%;top:16%;width:28%;height:18%;border-radius:50%;background:rgba(255,255,255,.95)}
+.bubble.press{transform:scale(1.25,.72)}.bubble.done{transform:scale(0);opacity:0;pointer-events:none}
+.blush{position:absolute;z-index:3;width:74px;height:34px;border-radius:50%;background:rgba(255,130,160,.45);filter:blur(3px);pointer-events:none}
+.eye{position:absolute;z-index:3;top:36%;width:34px;height:44px;margin-left:-17px;background:#fff;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(255,180,200,.6);pointer-events:none}
+.eye i{position:absolute;left:50%;top:52%;width:20px;height:26px;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff 0 18%,#5b3a29 20% 55%,#241209 100%);border-radius:50%}
+.eye::before{content:"";position:absolute;left:-4px;right:-4px;top:-7px;height:16px;border-top:6px solid #3a2418;border-radius:50%}
+.brow{position:absolute;z-index:3;top:31%;width:44px;height:14px;margin-left:-22px;border-top:7px solid #6b4429;border-radius:50%;pointer-events:none}
+.mouth{position:absolute;z-index:3;left:50%;top:68%;width:46px;height:24px;transform:translateX(-50%);border-bottom:6px solid #c65b6b;border-radius:50%;pointer-events:none}
+footer{position:absolute;z-index:5;left:0;right:0;bottom:0;padding:10px 14px 16px;background:rgba(255,251,240,.96);border-top:3px solid #ffb3c8}
+#tray{height:42px;background:#fff;border:2px dashed #ffb3c8;border-radius:16px;display:flex;align-items:center;gap:3px;padding:5px 10px;overflow:hidden;font-size:20px}
+#hint{text-align:center;font-weight:700;margin-top:7px;font-size:14px}
+#toast{position:absolute;z-index:9;left:50%;top:86px;transform:translateX(-50%);background:#5b3a29;color:#fff;padding:8px 14px;border-radius:999px;opacity:0;transition:.25s;font-weight:700}
+</style></head><body><div id="app">
+<header><div><h1>啵啵舒壓館-擠粉刺痘痘</h1><div class="sub">Q版草稿・1位客人・確認後再全換12位</div></div><div class="pill">🫧 <span id="left">12</span></div></header>
+<div id="stage"><canvas id="gl"></canvas><div class="blush" style="left:10%;top:54%"></div><div class="blush" style="right:12%;top:52%"></div></div>
+<div id="toast"></div>
+<footer><div id="tray">🧺 收集盤</div><div id="hint">按住果凍泡泡慢慢擠，啵出來就收集！</div></footer></div>
+<script src="three.min.js"></script><script src="GLTFLoader.js"></script>
+<script>
+var stage=document.getElementById('stage'),canvas=document.getElementById('gl');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+var scene=new THREE.Scene();var camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,.1,6.4);
+scene.add(new THREE.HemisphereLight(0xfff2e0,0xffc9d6,.45));
+var key=new THREE.DirectionalLight(0xffe8cc,.45);key.position.set(2,3,4);scene.add(key);
+var fill=new THREE.DirectionalLight(0xbfeaff,.55);fill.position.set(-3,1,3);scene.add(fill);
+var head=null,t=0;
+new THREE.GLTFLoader().load('head-uncle.glb',function(g){
+ head=g.scene;
+ head.traverse(function(o){if(o.isMesh&&o.geometry){var pa=o.geometry.attributes.position;if(pa&&pa.array instanceof Int16Array){var ps=(o.geometry.userData&&o.geometry.userData.posScale)||2;var pf=new Float32Array(pa.array.length);for(var i=0;i<pf.length;i++)pf[i]=pa.array[i]/32767*ps;o.geometry.setAttribute('position',new THREE.BufferAttribute(pf,3));o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere();}
+ var na=o.geometry.attributes.normal;if(na&&na.array instanceof Int8Array){var nf=new Float32Array(na.array.length);for(var j=0;j<nf.length;j++)nf[j]=na.array[j]/127;o.geometry.setAttribute('normal',new THREE.BufferAttribute(nf,3));}}});
+ var box=new THREE.Box3().setFromObject(head),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+ var k=1.95/Math.max(s.x,s.y,s.z);head.scale.set(k*1.28,k*1.08,k*1.15);head.position.set(-c.x*k,-c.y*k*1.08+.25,-c.z*k);
+ head.traverse(function(o){if(o.isMesh){var n=(o.material&&o.material.name)||'';var col=0xf2b183;if(n.indexOf('Hair')>=0)col=0x6b4429;else if(n.indexOf('Eyebrow')>=0||n.indexOf('Eyelash')>=0)col=0x5b3a29;else if(n.indexOf('Eye')>=0)col=0xffffff;else if(n.indexOf('Iris')>=0)col=0x3a2418;o.material=new THREE.MeshStandardMaterial({color:col,roughness:1,metalness:0});}});
+ scene.add(head);
+  document.body.dataset.ready='1';
+},undefined,function(e){document.getElementById('hint').textContent='模型載入失敗，請重新整理';});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+(function loop(){requestAnimationFrame(loop);t+=.016;if(head){head.rotation.y=Math.sin(t*.55)*.06;head.position.y+=Math.sin(t*1.4)*.0007;}renderer.render(scene,camera);})();
+// 18顆大果凍泡泡：鼻頭+臉頰，數量適中不密集
+var spots=[[50,42],[42,46],[58,46],[35,52],[65,52],[45,53],[55,53],[50,58],[38,60],[62,60],[46,64],[54,64]];
+var left=spots.length,tray=document.getElementById('tray'),toast=document.getElementById('toast');
+spots.forEach(function(p,i){
+ var b=document.createElement('button');b.className='bubble';b.style.left=p[0]+'%';b.style.top=p[1]+'%';
+ var sz=27+(i%3)*5;b.style.width=sz+'px';b.style.height=sz+'px';b.style.margin=(-sz/2)+'px';
+ b.setAttribute('aria-label','果凍泡泡');var cols=['radial-gradient(circle at 32% 26%,#fff 0 12%,#ffe98a 28%,#ffb84d 68%,#ff8a5c)','radial-gradient(circle at 32% 26%,#fff 0 12%,#ffd1e8 28%,#ff9ec7 68%,#ff6fa5)','radial-gradient(circle at 32% 26%,#fff 0 12%,#c8ffe8 28%,#7fe3c0 68%,#3fbf9a)'];b.style.background=cols[i%3];
+ var timer=null;
+ function start(e){e.preventDefault();b.classList.add('press');timer=setTimeout(function(){
+   b.classList.add('done');left--;document.getElementById('left').textContent=left;
+   tray.textContent+= ' 🟠';toast.textContent=left?'啵！收集成功，還剩 '+left+' 顆':'🎉 全部清完，客人開心啦！';toast.style.opacity=1;
+   setTimeout(function(){toast.style.opacity=0},1400);
+   if(navigator.vibrate)navigator.vibrate(15);
+ },900);}
+ function end(){b.classList.remove('press');if(timer)clearTimeout(timer);}
+ b.addEventListener('pointerdown',start);b.addEventListener('pointerup',end);b.addEventListener('pointerleave',end);
+ stage.appendChild(b);
+});
+</script></body></html>
