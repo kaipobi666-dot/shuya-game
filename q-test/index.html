@@ -1,3 +1,79 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>啵啵舒壓館</title><meta http-equiv="refresh" content="0;url=../">
-<script>location.replace('../');</script></head><body></body></html>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>啵啵舒壓館 測試專案</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"PingFang TC",sans-serif;background:linear-gradient(#ffeef6,#e8f7ff);overflow:hidden}
+#top{position:fixed;top:0;left:0;right:0;padding:10px;display:flex;gap:8px;justify-content:center;z-index:5}
+button{border:0;border-radius:999px;padding:9px 10px;background:#fff;box-shadow:0 3px 12px #0002;font-size:14px;font-weight:700}
+button.on{background:#ff8fb8;color:#fff}#hud{position:fixed;top:58px;left:0;right:0;text-align:center;font-weight:800;color:#7a4a63;z-index:5}
+#tools{position:fixed;bottom:14px;left:8px;right:8px;display:flex;justify-content:space-around;z-index:5}
+#tools span{background:#fff;border-radius:18px;padding:10px 8px;box-shadow:0 3px 12px #0002;font-size:22px}
+#tray{position:fixed;bottom:76px;right:14px;background:#ffffffcc;border-radius:18px;padding:8px 12px;z-index:5;font-weight:700}
+canvas{display:block}
+#guests{position:fixed;inset:0;background:linear-gradient(#ffeef6,#e8f7ff);z-index:20;padding:22px 16px;overflow:auto}
+#guests h1{margin:6px 0 2px;font-size:26px;color:#7a4a63}#guests p{margin:0 0 16px;color:#9a7286;font-weight:700}
+.card{display:flex;gap:14px;align-items:center;background:#fff;border-radius:24px;padding:16px;margin:12px 0;box-shadow:0 6px 20px #d98bb022;cursor:pointer}
+.card .face{font-size:52px}.card b{font-size:20px;color:#5b3a4a}.card small{display:block;color:#9a7286;margin-top:3px;font-weight:700}
+.new{background:#ff5f9e;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;vertical-align:2px}
+#back{position:fixed;top:10px;left:10px;z-index:6}#coin{position:fixed;top:10px;right:10px;z-index:6;background:#fff;border-radius:999px;padding:9px 13px;font-weight:900;color:#b7791f;box-shadow:0 3px 12px #0002}
+</style></head><body>
+<div id="guests"><h1>🧑 選客人</h1><p>啵啵舒壓館・測試專案｜新角色上架</p>
+<div class="card" data-i="0"><div class="face">🎀</div><div><b>莓果小妹</b> <span class="new">NEW Q版</span><small>粉髮蝴蝶結・粉紅果凍・舒服紓壓</small></div></div>
+<div class="card" data-i="1"><div class="face">🐱</div><div><b>貓貓小哥</b> <span class="new">NEW Q版</span><small>貓耳・薄荷果凍・舒服紓壓</small></div></div>
+<div class="card" data-i="2"><div class="face">🧢</div><div><b>圓圓大叔</b> <span class="new">NEW Q版</span><small>藍帽鬍子・蜂蜜果凍・舒服紓壓</small></div></div></div>
+<button id="back">👥 客人列表</button><div id="coin">🪙 <span id="coinN">0</span></div>
+<div id="hud">按住果凍泡泡，慢慢擠・舒服紓壓 <span id="cnt"></span></div><div id="tray">收集盤 <span id="trayN">0</span></div>
+<div id="tools"><span>👆</span><span>🥢</span><span>🌀</span><span>🧽</span><span>🩹</span><span>🧻</span></div>
+<script src="three.min.js"></script>
+<script>
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xffeef6);
+const cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);cam.position.set(0,.1,9.6);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(ren.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,.95));const dl=new THREE.DirectionalLight(0xfff2df,1.4);dl.position.set(2,4,5);scene.add(dl);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+function sph(c,x,y,z,sx,sy,sz,parent){const m=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),M(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m}
+const chars=[
+ {skin:0xffc4a3,hair:0xff8fb8,accent:0xff5f9e,bubble:0xff6fa5,style:'bow'},
+ {skin:0xffd2b0,hair:0x4a3b47,accent:0x62c9b8,bubble:0x2fc4a8,style:'cat'},
+ {skin:0xe8a97e,hair:0x6b4a2f,accent:0x5b8def,bubble:0xff9f2e,style:'cap'}];
+let group,bubbles=[],tray=0,cur=0;
+function build(i){cur=i;if(group)scene.remove(group);group=new THREE.Group();scene.add(group);bubbles=[];const c=chars[i];
+ // big round head + small body
+ sph(c.skin,0,.25,0,1.55,1.45,1.25,group);
+ sph(c.accent,0,-1.75,-.2,.85,.75,.6,group); // body
+ // hair cap
+ const hair=sph(c.hair,0,.95,-.18,1.58,1.0,1.28,group);hair.scale.y=.95;
+ sph(c.skin,0,.05,.55,1.35,1.25,.95,group); // face front over hair bottom
+ // ears
+ sph(c.skin,-1.5,.15,0,.32,.42,.25,group);sph(c.skin,1.5,.15,0,.32,.42,.25,group);
+ // big eyes
+ [-.55,.55].forEach(x=>{sph(0x2b1d24,x,.35,1.42,.24,.34,.12,group);sph(0xffffff,x-.07,.48,1.53,.08,.11,.04,group);sph(0xffffff,x+.08,.22,1.53,.045,.06,.03,group);
+  // lashes
+  for(let k=-1;k<=1;k++){const l=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.18,8),M(0x2b1d24));l.position.set(x+k*.16,.68,1.45);l.rotation.z=k*.5;group.add(l)}});
+ // brows, nose, mouth, blush
+ [-.55,.55].forEach(x=>{const b=new THREE.Mesh(new THREE.TorusGeometry(.22,.035,10,24,Math.PI),M(c.hair));b.position.set(x,.78,1.46);group.add(b)});
+ sph(0xf2a58c,0,-.02,1.52,.13,.1,.08,group);
+ const mouth=new THREE.Mesh(new THREE.TorusGeometry(.22,.045,10,24,Math.PI),M(0xd95f7e));mouth.position.set(0,-.38,1.48);mouth.rotation.z=Math.PI;group.add(mouth);
+ sph(0xffaebf,-1.0,-.25,1.32,.34,.2,.08,group);sph(0xffaebf,1.0,-.25,1.32,.34,.2,.08,group);
+ if(c.style==='bow'){sph(0xff5f9e,-.85,1.55,.7,.42,.28,.18,group);sph(0xff5f9e,-.25,1.55,.7,.42,.28,.18,group);sph(0xffd166,-.55,1.55,.85,.18,.18,.14,group);
+   sph(c.hair,-1.45,-.5,.2,.35,.85,.35,group);sph(c.hair,1.45,-.5,.2,.35,.85,.35,group)}
+ if(c.style==='cat'){[-.95,.95].forEach(x=>{const e=new THREE.Mesh(new THREE.ConeGeometry(.42,.75,32),M(c.hair));e.position.set(x,1.55,0);e.rotation.z=x<0?.25:-.25;group.add(e);const inn=new THREE.Mesh(new THREE.ConeGeometry(.22,.4,32),M(0xffb6c9));inn.position.set(x,1.5,.25);inn.rotation.z=e.rotation.z;group.add(inn)})}
+ if(c.style==='cap'){const cap=sph(c.accent,0,1.25,.15,1.45,.65,1.25,group);sph(c.accent,0,.95,1.25,.95,.12,.55,group);
+   sph(0x8a6a4a,0,-.95,.95,.75,.45,.35,group)} // beard
+ // jelly bubbles 12
+ const pos=[[-.25,.75],[.3,.8],[-.9,.45],[.95,.5],[-.35,.05],[.38,-.12],[-1.05,-.55],[1.05,-.6],[-.55,-.75],[.6,-.8],[0,-.95],[-.15,-.55]];
+ pos.forEach((p,j)=>{const b=sph(c.bubble,p[0],p[1],1.48,.17,.17,.12,group);b.material=new THREE.MeshPhysicalMaterial({color:c.bubble,roughness:.15,transmission:.25,transparent:true,opacity:.96});b.userData.j=j;
+   sph(0xffffff,p[0]-.05,p[1]+.06,1.62,.05,.05,.02,group);bubbles.push(b)});
+ update()}
+function update(){document.getElementById('cnt').textContent='・剩 '+bubbles.length+' 顆';document.getElementById('trayN').textContent=tray}
+let coins=+localStorage.getItem('qtestCoins')||300;const coinEl=document.getElementById('coinN');coinEl.textContent=coins;
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{document.getElementById('guests').style.display='none';build(+b.dataset.i)});
+document.getElementById('back').onclick=()=>{document.getElementById('guests').style.display='block'};
+// hold to pop 0.9s
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let hold=null,t0=0;
+function pick(e){ptr.x=(e.clientX/innerWidth)*2-1;ptr.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(bubbles)[0];return hit?hit.object:null}
+addEventListener('pointerdown',e=>{hold=pick(e);t0=performance.now()});
+addEventListener('pointerup',()=>{if(hold&&performance.now()-t0>=350){group.remove(hold);bubbles=bubbles.filter(b=>b!==hold);tray++;coins+=5;localStorage.setItem('qtestCoins',coins);coinEl.textContent=coins;navigator.vibrate&&navigator.vibrate(15);update();if(!bubbles.length){coins+=60;localStorage.setItem('qtestCoins',coins);coinEl.textContent=coins;document.getElementById('hud').firstChild.textContent='🎉 清完啦 +60金幣，點客人列表換下一位 '}}hold=null});
+let t=0;function loop(){requestAnimationFrame(loop);t+=.016;if(group){group.position.y=Math.sin(t*1.4)*.05;group.rotation.y=Math.sin(t*.6)*.06}ren.render(scene,cam)}
+build(0);loop();
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
+window.__q3d={get bubbles(){return bubbles.length},get tray(){return tray},build};
+</script></body></html>
