@@ -12298,7 +12298,7 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     var d=document.createElement('div');d.className='guest'+(c.id===selId?' sel':'');d.dataset.id=c.id;
     d.innerHTML='<div class="ava">'+(thumbCache[c.id]?'<img data-thumb="'+c.id+'" src="'+thumbCache[c.id]+'" alt="'+c.name+' 3D人偶">':'<span data-thumbwait="'+c.id+'">'+c.icon+'</span>')+'</div><b>'+c.name.replace(/^(經典|新世代|Q版)-/,'')+'</b><span class="stars">'+stars(c)+'</span><small>'+(locked?'🔒 🪙'+c.coin+' 解鎖':(mode==='gentle'?15:(c._origPlugs||c.plugs))+' 顆')+'</small>';
     d.onclick=function(){
-      if(locked){if(typeof showToast==='function')showToast('🔒 '+c.name+' 需 🪙'+c.coin+'，到商城新臉解鎖');return;}
+      if(locked){dollSelect(c.id);if(typeof showToast==='function')showToast('🔒 '+c.name+' 需 🪙'+c.coin+' 解鎖，先看 3D 人偶');return;}
       selId=c.id;localStorage.setItem('shuyaNoseChar',c.id);renderGrids();
     };
     return d;
@@ -12335,26 +12335,55 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
   var thumbCache={},thumbQueue=[],thumbBusy=false,dollId='',dollToken=0,dollDragY=0;
   window.__semiThumb=function(id){return thumbCache[id]||'';};
   function dollURL(c){return c.mint||('head-'+(c.base||'uncle')+'.glb');}
-  function dollPrep(obj){
+  var dollTexCache={};
+  function dollSkinTex(base){
+    if(dollTexCache[base])return dollTexCache[base];
+    dollTexCache[base]=new Promise(function(res){
+      new THREE.TextureLoader().load('skin-'+base+'-diffuse.jpg',function(t){
+        t.flipY=false; if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;
+        t.anisotropy=4; res(t);
+      },undefined,function(){res(null);});
+    });
+    return dollTexCache[base];
+  }
+  function dollPrep(obj,c){
+    var waits=[];
     obj.traverse(function(o){ if(!o.isMesh)return; o.frustumCulled=false;
       var pa=o.geometry&&o.geometry.attributes.position;
       if(pa&&pa.array instanceof Int16Array){ var ps=(o.geometry.userData&&o.geometry.userData.posScale)||2;
         var pf=new Float32Array(pa.array.length); for(var i=0;i<pf.length;i++)pf[i]=pa.array[i]/32767*ps;
-        o.geometry.setAttribute('position',new THREE.BufferAttribute(pf,3)); }
+        o.geometry.setAttribute('position',new THREE.BufferAttribute(pf,3));
+        /* 反量化後必須重算包圍盒:舊盒是量化座標,寫實頭會被 dollFit 放到鏡頭外(舞台空/縮圖白根因) */
+        o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); }
       var ms=Array.isArray(o.material)?o.material:[o.material];
-      ms.forEach(function(m){ if(m){m.metalness=0; if(m.roughness!=null)m.roughness=Math.max(m.roughness,.72);} });
+      ms.forEach(function(m){ if(!m)return; m.metalness=0; if(m.roughness!=null)m.roughness=Math.max(m.roughness,.72);
+        /* 寫實頭皮膚:遊戲內另外載 skin 貼圖,人偶也要載,不然是灰白模 */
+        if(c&&!c.mint&&m.name==='VitSkin'){
+          m.roughness=.82;
+          if(c.tint&&m.color)m.color=new THREE.Color(c.tint).lerp(new THREE.Color(0xffffff),.78);
+          waits.push(dollSkinTex(c.base||'uncle').then(function(t){ if(t){m.map=t;
+            /* 皮膚貼圖本身偏暗,人偶燈光下加自發光補亮,不然寫實臉黑成一團 */
+            m.emissive=new THREE.Color(0xffffff); m.emissiveMap=t; m.emissiveIntensity=.68;
+            m.needsUpdate=true;} }));
+        }
+      });
     });
+    return Promise.all(waits);
   }
-  function dollFit(obj,targetH){
-    dollPrep(obj);
+  function dollFit(obj,targetH,c){
+    var texReady=dollPrep(obj,c);
     var box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
     var sc=targetH/Math.max(size.y,.001);
     if(size.x*sc>2.7)sc=2.7/Math.max(size.x,.001);
     obj.scale.setScalar(sc);
     obj.position.set(-ctr.x*sc,-box.min.y*sc-targetH/2,-ctr.z*sc);
-    var g=new THREE.Group(); g.add(obj); return g;
+    var g=new THREE.Group(); g.add(obj);
+    /* 寫實 12 位共用大叔/小哥兩顆頭:以臉寬參數微調人偶寬窄,客人之間看得出差別 */
+    if(c&&!c.mint&&c.cheek)g.scale.x=Math.max(.82,Math.min(1.18,1+(c.cheek-1.1)*.45));
+    g.userData.texReady=texReady;
+    return g;
   }
-  var dollR=null,dollScene=null,dollCam=null,dollGroup=null;
+  var dollR=null,dollScene=null,dollCam=null,dollGroup=null,dollLift=0;
   function dollInit(){
     if(dollR||typeof THREE==='undefined'||!THREE.GLTFLoader)return !!dollR;
     var cv=document.getElementById('semiDoll'); if(!cv)return false;
@@ -12383,7 +12412,7 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
       var w=cv.clientWidth,h=cv.clientHeight; if(!w||!h)return;
       if(cv.width!==Math.round(w*dollR.getPixelRatio())){dollR.setSize(w,h,false);dollCam.aspect=w/h;dollCam.updateProjectionMatrix();}
       if(dollGroup){dollGroup.rotation.y=dollDragY+Math.sin(t*.0011)*.38;
-        dollGroup.position.y=Math.sin(t*.0021)*.035;}
+        dollGroup.position.y=dollLift+Math.sin(t*.0021)*.035;}
       dollR.render(dollScene,dollCam);
     })(0);
     return true;
@@ -12392,13 +12421,13 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     if(id===dollId&&dollGroup)return;
     var c=null; (window.__semiChars||[]).forEach(function(x){if(x.id===id)c=x;});
     if(!c||!dollInit())return;
-    dollId=id; var tk=++dollToken;
+    dollId=id; dollLift=c.mint?0:.22; var tk=++dollToken; /* 寫實頭抬高,不被展示台遮下巴 */
     var nm=document.getElementById('semiDollName');
     if(nm)nm.textContent='🧸 '+c.name.replace(/^(經典|新世代|Q版)-/,'')+' 載入中…';
     new THREE.GLTFLoader().load(dollURL(c),function(g){
       if(tk!==dollToken)return;
       if(dollGroup)dollScene.remove(dollGroup);
-      dollGroup=dollFit(g.scene,2.28); dollScene.add(dollGroup);
+      dollGroup=dollFit(g.scene,c.mint?2.28:1.92,c); dollScene.add(dollGroup); /* 寫實只有頭,縮小一點不裁下巴 */
       if(nm)nm.textContent='🧸 '+c.name.replace(/^(經典|新世代|Q版)-/,'')+(c.series==='q'?'・15 顆':'・'+(c._origPlugs||c.plugs)+' 顆');
       window.__semiDoll={id:id,loaded:true};
     },undefined,function(){ if(nm&&tk===dollToken)nm.textContent=c.icon+' '+c.name; });
@@ -12428,16 +12457,20 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
       var dl2=new THREE.DirectionalLight(0xffffff,.95); dl2.position.set(2.2,3.2,4); thumbScene.add(dl2);
     }
     new THREE.GLTFLoader().load(dollURL(c),function(g){
-      var grp=dollFit(g.scene,2.28); grp.rotation.y=-.3; thumbScene.add(grp);
-      thumbR.render(thumbScene,thumbCam);
-      try{ thumbCache[id]=thumbR.domElement.toDataURL('image/png'); }catch(e){}
-      thumbScene.remove(grp);
-      var wait=document.querySelector('[data-thumbwait="'+id+'"]');
-      if(wait&&thumbCache[id]){ var img=document.createElement('img');
-        img.setAttribute('data-thumb',id); img.alt=c.name+' 3D人偶'; img.src=thumbCache[id];
-        wait.parentNode.replaceChild(img,wait); }
-      window.__semiThumbs=Object.keys(thumbCache).length;
-      setTimeout(nextThumb,60);
+      var grp=dollFit(g.scene,c.mint?2.28:1.92,c); grp.rotation.y=-.3; thumbScene.add(grp);
+      var shot=function(){
+        thumbR.render(thumbScene,thumbCam);
+        try{ thumbCache[id]=thumbR.domElement.toDataURL('image/png'); }catch(e){}
+        thumbScene.remove(grp);
+        var wait=document.querySelector('[data-thumbwait="'+id+'"]');
+        if(wait&&thumbCache[id]){ var img=document.createElement('img');
+          img.setAttribute('data-thumb',id); img.alt=c.name+' 3D人偶'; img.src=thumbCache[id];
+          wait.parentNode.replaceChild(img,wait); }
+        window.__semiThumbs=Object.keys(thumbCache).length;
+        setTimeout(nextThumb,60);
+      };
+      /* 等皮膚貼圖載完再截縮圖,不然寫實縮圖是灰白模 */
+      Promise.race([grp.userData.texReady,new Promise(function(r){setTimeout(r,2500);})]).then(shot);
     },undefined,function(){ setTimeout(nextThumb,60); });
   }
   applyMode();renderGrids();
