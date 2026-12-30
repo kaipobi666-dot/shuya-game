@@ -465,6 +465,13 @@ if(!window.IS_NATIVE){
   .foot-note button{border:none;background:none;color:var(--accent);font-weight:800;font-size:12px;cursor:pointer;padding:2px 4px;min-height:0}
   .store-card{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.7}
   .store-card b{font-size:14px}
+  /* Android 封閉測試下載區(2026-12-30):頁尾卡片,遊戲頁不顯示、不遮臉不遮遊戲 */
+  .android-dl{margin:22px 14px 0;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:16px 20px;font-size:13.5px;color:var(--ink2);line-height:1.75;text-align:center}
+  .android-dl b{font-size:15px;color:var(--ink)}
+  .android-dl .dl-badge{display:inline-block;background:#2e7d32;color:#fff;font-weight:900;font-size:11px;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+  .android-dl img{width:148px;height:148px;border-radius:12px;background:#fff;padding:6px;margin:10px auto 4px;display:block}
+  .android-dl .dl-btn{display:inline-block;margin-top:8px;background:#2e7d32;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:10px 22px;font-size:14px}
+  body[data-view="game"] .android-dl,body.in-game .android-dl{display:none!important}
   /* modal / interstitial */
   .overlay{position:fixed;inset:0;background:rgba(20,10,5,.62);z-index:80;display:none;place-items:center;padding:18px;overflow-y:auto}
   .overlay.show{display:grid}
@@ -2357,13 +2364,17 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
 
 
 
-  <div class="store-card" id="storeCard">
-    <b>📱 手機 App 版籌備中</b><br/>
-    iOS App Store 與 Google Play 雙平台版本正在準備上架，永久去廣告與金幣包將在 App 版開放購買。遊戲進度會保存在這台裝置上，重新整理不會消失。現在先把本頁「加入主畫面」（iPhone：分享 → 加入主畫面；Android：選單 → 新增至主畫面），就能像 App 一樣全螢幕開啟。
-  </div>
+  <!-- Android 封閉測試下載區(2026-12-30):誠實標示封測中,QR 內容即 opt-in 連結 -->
+  <section class="android-dl" id="storeCard" aria-label="Android 封閉測試下載">
+    <b>📱 Android App</b><span class="dl-badge">封閉測試中</span><br/>
+    《啵啵舒壓館-擠粉刺痘痘》Android 版正在 Google Play 封閉測試，點下方按鈕或掃 QR 加入測試，就能從 Google Play 安裝。封測期間持續更新，玩到問題歡迎回報。
+    <img src="data:image/png;base64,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" alt="Android 封閉測試 QR code" width="148" height="148"/>
+    <a class="dl-btn" href="https://play.google.com/apps/testing/org.eu.daizuo.shuya" target="_blank" rel="noopener">▶ 加入 Android 封閉測試</a><br/>
+    <small>網頁版進度保存在這台裝置上；把本頁「加入主畫面」也能像 App 一樣全螢幕開啟。</small>
+  </section>
 
   <p class="foot-note">🧖 打開直接玩：清乾淨一張臉就換下一張；六種工具全開放不用買；金幣買外觀，金幣不夠<span id="footRewardWord">看贊助訊息</span>賺。<br/>
-  啵啵舒壓館 v8.05.2 · <button id="privacyBtn">隱私權政策</button> · <a href="about.html" style="color:inherit">關於</a> · <a href="privacy.html" style="color:inherit">隱私權</a> · <a href="terms.html" style="color:inherit">服務條款</a> · <a href="contact.html" style="color:inherit">聯絡我們</a> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
+  啵啵舒壓館 v8.05.2 · <button id="privacyBtn">隱私權政策</button> · <a href="about.html" style="color:inherit">關於</a> · <a href="privacy.html" style="color:inherit">隱私權</a> · <a href="terms.html" style="color:inherit">服務條款</a> · <a href="contact.html" style="color:inherit">聯絡我們</a> · <a href="https://play.google.com/apps/testing/org.eu.daizuo.shuya" target="_blank" rel="noopener" style="color:inherit">Android 封閉測試</a> · <span id="footAdNote">廣告：自願獎勵廣告 · 換臉插頁 · 商城/紀錄底部固定廣告（遊戲畫面無）</span></p>
 </div>
 
 <!-- Fixed bottom stack: tool switcher dock above the AdSense anchor banner -->
