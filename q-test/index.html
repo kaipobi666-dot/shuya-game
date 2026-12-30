@@ -8132,8 +8132,8 @@ function buildNose3D(){
   function heatMultNow(h){ return 1+.95*h*(.75+.25*CH.grime); }
   if(typeof THREE==='undefined'){ stage.innerHTML='<div style="color:#FFF7EC;padding:40px;text-align:center">3D 引擎載入失敗，請重新整理</div>'; updateProgress(); return; }
   var W=stage.clientWidth||390,H=stage.clientHeight||507;
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(3,window.devicePixelRatio||1)); /* v5.65 清晰:封頂2在DPR3手機被放大模糊 */
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); /* q-test優化:關preserveDrawingBuffer,snap有先render */
+  renderer.setPixelRatio(Math.min(2.5,window.devicePixelRatio||1)); /* q-test優化:DPR封頂2.5,像素量-31% */ /* v5.65 清晰:封頂2在DPR3手機被放大模糊 */
   renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.99-.05*CH.grime /* v6.94 暖膚提曝光去灰褐 */; /* v5.90 去橘:降曝光+中性光 */ /* v5.75 大叔再降曝光:額頭/鼻樑高光不過曝爆白,帥哥維持 */
   renderer.setSize(W,H); renderer.domElement.id='nose3dCanvas';
   renderer.domElement.style.cssText='position:absolute;inset:0;touch-action:none;z-index:2';
@@ -10529,7 +10529,7 @@ function buildNose3D(){
     paintOff();
     ov.querySelector('#baQuality').addEventListener('click',function(){ qualityHi=!qualityHi;
       localStorage.setItem('shuyaQuality',qualityHi?'hi':'eco');
-      renderer.setPixelRatio(Math.min(qualityHi?3:2,window.devicePixelRatio||1));
+      renderer.setPixelRatio(Math.min(qualityHi?2.5:1.75,window.devicePixelRatio||1));
       renderer.setSize(stage.clientWidth,stage.clientHeight); showToast('畫質 '+(qualityHi?'高':'省電')); });
   }
   paintHud();
@@ -10851,7 +10851,7 @@ function buildNose3D(){
   var dentDepth=0,dentRed=0,dentDepthMax=0,dentReleaseT=null,dentSettleMs=null; /* v6.69 指南單一depth驅動凹陷/隆起/泛紅,target輸入/depth逐幀指數衰減 */
   var DENT_CFG={loop:{cap:1,kUp:6,sign:1},tweezer:{cap:.7,kUp:8,sign:1},vacuum:{cap:.5,kUp:5,sign:-1},scraper:{cap:.8,kUp:6,sign:1},strip:{cap:.6,kUp:5,sign:1},wipe:{cap:.55,kUp:5,sign:1}}; /* v6.69 指南工具參數表:吸引器反向微凸幅度減半 */
   var qualityHi=localStorage.getItem('shuyaQuality')!=='eco';
-  if(!qualityHi)renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  if(!qualityHi)renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1));
   var redness=0,_fpsEma=.016,_fpsN=0,_slowN=0; var pointerNDC=null;
   function rayAt(nx,ny,z){ /* 手指射線在深度z的點:投影回螢幕必與觸點重合 */
     var v=new THREE.Vector3(nx,ny,.5).unproject(camera);
@@ -11148,6 +11148,8 @@ function buildNose3D(){
   function frame(){
     if(myGen!==gen||!renderer||!document.body.contains(cv)){ return; }
     raf=requestAnimationFrame(frame);
+    var _st=document.getElementById('semiStore'); /* q-test優化:店面全屏覆蓋時停主渲染,只跑人偶,不雙渲染耗電 */
+    if(_st&&_st.style.display!=='none'){ clock.getDelta(); return; }
     var _rawDt=clock.getDelta(), dt=Math.min(.25,_rawDt), t=clock.elapsedTime; frameNo++; /* v7.24 根因:dt封頂.25使慢幀(低階機/swiftshader幀~1s)按壓進度只剩牆鐘1/4,靜壓擠不出;視覺dt維持.25,按壓進度改牆鐘pressDt封頂.85(切分頁回來不跳爆) */ var pressDt=pressing?Math.min(.85,_rawDt):dt; if(pressing&&pressDt>pressDtMax)pressDtMax=+pressDt.toFixed(3);
     heatLevel=heatNow(); /* v5.82 冷卻曲線每幀更新 */
     /* v5.85 熱敷毛孔張開時效:毛孔開合有熱慣性,不是跟溫度同步——敷上後
@@ -11196,8 +11198,8 @@ function buildNose3D(){
     lastFrameT=_nowMs;
     _fpsEma=_fpsEma*.95+dt*.05; _fpsN++;
     if(_fpsN>150&&_fpsEma>.04)_slowN=(_slowN||0)+1; else _slowN=0; /* v5.67 持續慢180幀才降級,短暫卡頓不誤觸 */
-    if(_slowN>180&&qualityHi){ qualityHi=false;
-      renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); renderer.setSize(stage.clientWidth,stage.clientHeight); _slowN=0; }
+    if(_slowN>90&&qualityHi){ qualityHi=false; /* q-test優化:慢機90幀就降級,不等180幀 */
+      renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1)); renderer.setSize(stage.clientWidth,stage.clientHeight); _slowN=0; }
     var w=stage.clientWidth,h=stage.clientHeight;
     if(w&&h&&(Math.abs(w-renderer.domElement.clientWidth)>2||Math.abs(h-renderer.domElement.clientHeight)>2)){
       renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); placeCollectors(); }
@@ -11883,8 +11885,8 @@ function setup(kind){
   dbg={mode:kind,total:0,cleared:0,maxProg:0,pile:0,drawCalls:0,canvas:false};
   if(typeof THREE==='undefined'){ stage.innerHTML='<div style="color:#FFF7EC;padding:40px;text-align:center">3D 引擎載入失敗，請重新整理</div>'; updateProgress(); return null; }
   var W=stage.clientWidth||390,H=stage.clientHeight||560;
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(3,window.devicePixelRatio||1));
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); /* q-test優化:關preserveDrawingBuffer,snap有先render */
+  renderer.setPixelRatio(Math.min(2.5,window.devicePixelRatio||1)); /* q-test優化:DPR封頂2.5,像素量-31% */
   renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
   renderer.setSize(W,H); renderer.domElement.id=kind+'3dCanvas';
   renderer.domElement.style.cssText='position:absolute;inset:0;touch-action:none;z-index:2';
@@ -12421,7 +12423,7 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
     if(dollR||typeof THREE==='undefined'||!THREE.GLTFLoader)return !!dollR;
     var cv=document.getElementById('semiDoll'); if(!cv)return false;
     try{ dollR=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}); }catch(e){ return false; }
-    dollR.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    dollR.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5)); /* q-test優化:人偶小舞台DPR1.5夠 */
     dollScene=new THREE.Scene();
     dollCam=new THREE.PerspectiveCamera(32,2,.1,50); dollCam.position.set(0,.15,4.35); dollCam.lookAt(0,-.02,0);
     dollScene.add(new THREE.HemisphereLight(0xfff6e8,0x9a7a55,1.05));
@@ -12438,8 +12440,10 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
     cv.addEventListener('pointermove',function(e){if(drag)dollDragY=drag.y+(e.clientX-drag.x)*.012;});
     cv.addEventListener('pointerup',function(){drag=null;});
     cv.addEventListener('pointercancel',function(){drag=null;});
+    var _dollLast=0;
     (function loop(t){
       requestAnimationFrame(loop);
+      if(t-_dollLast<33)return; _dollLast=t; /* q-test優化:人偶慢轉30fps夠,省一半渲染 */
       var st=document.getElementById('semiStore');
       if(!st||st.style.display==='none')return;
       var w=cv.clientWidth,h=cv.clientHeight; if(!w||!h)return;
