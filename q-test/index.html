@@ -10852,7 +10852,7 @@ function buildNose3D(){
   var DENT_CFG={loop:{cap:1,kUp:6,sign:1},tweezer:{cap:.7,kUp:8,sign:1},vacuum:{cap:.5,kUp:5,sign:-1},scraper:{cap:.8,kUp:6,sign:1},strip:{cap:.6,kUp:5,sign:1},wipe:{cap:.55,kUp:5,sign:1}}; /* v6.69 指南工具參數表:吸引器反向微凸幅度減半 */
   var qualityHi=localStorage.getItem('shuyaQuality')!=='eco';
   if(!qualityHi)renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1));
-  var redness=0,_fpsEma=.016,_fpsN=0,_slowN=0; var pointerNDC=null;
+  var redness=0,_fpsEma=.016,_fpsN=0,_slowN=0,_slowT=0,_degStage=0; var pointerNDC=null;
   function rayAt(nx,ny,z){ /* 手指射線在深度z的點:投影回螢幕必與觸點重合 */
     var v=new THREE.Vector3(nx,ny,.5).unproject(camera);
     var dir=v.sub(camera.position).normalize();
@@ -11196,10 +11196,13 @@ function buildNose3D(){
     if(lastFrameT){ var _fms=_nowMs-lastFrameT; frameMsEma=frameMsEma*.92+_fms*.08;
       frameMsBuf.push(_fms); if(frameMsBuf.length>120)frameMsBuf.shift(); }
     lastFrameT=_nowMs;
-    _fpsEma=_fpsEma*.95+dt*.05; _fpsN++;
-    if(_fpsN>150&&_fpsEma>.04)_slowN=(_slowN||0)+1; else _slowN=0; /* v5.67 持續慢180幀才降級,短暫卡頓不誤觸 */
-    if(_slowN>90&&qualityHi){ qualityHi=false; /* q-test優化:慢機90幀就降級,不等180幀 */
-      renderer.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1)); renderer.setSize(stage.clientWidth,stage.clientHeight); _slowN=0; }
+    _fpsEma=_fpsEma*.95+Math.min(_rawDt,1)*.05; _fpsN++;
+    /* 試玩機器人2026-12-30實測:舊降級等150+90幀,2fps慢機要等2分鐘才降=等於沒降。
+       改時間制兩段:進場2秒後幀時EMA>40ms持續3秒降一段(1.5→1.15/DPR*.75),快機不觸發。 */
+    if(t>2&&_fpsEma>.04)_slowT+=Math.min(_rawDt,1); else _slowT=0;
+    if(_slowT>3&&_degStage<2){ _degStage++; window.__qDegStage=_degStage; qualityHi=false;
+      renderer.setPixelRatio(_degStage===1?Math.min(1.5,window.devicePixelRatio||1):Math.min(1.15,(window.devicePixelRatio||1)*.75));
+      renderer.setSize(stage.clientWidth,stage.clientHeight); _slowT=0; }
     var w=stage.clientWidth,h=stage.clientHeight;
     if(w&&h&&(Math.abs(w-renderer.domElement.clientWidth)>2||Math.abs(h-renderer.domElement.clientHeight)>2)){
       renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); placeCollectors(); }
