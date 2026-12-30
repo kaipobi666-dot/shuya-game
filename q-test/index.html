@@ -6216,9 +6216,9 @@ var SHOP_CATS=[
 function shopCatOf(item){ return 'look'; } /* v6.86 外觀+道具合併一區 */
 function shopCatCount(id){
   if(id==='noads')return 1;
-  if(id==='content')return 8; /* q-test 刪重複臉:新內容8張可買臉(經典2+新世代6) */
+  if(id==='content')return 1; /* q-test 寫實刪重複臉:只留不同人2位,可買臉1張(乾扁小哥) */
   if(id==='coins')return 4;
-  if(id==='all')return 1+8+4+COIN_SHOP_ITEMS.length; /* q-test 刪重複臉後總覽 */
+  if(id==='all')return 1+1+4+COIN_SHOP_ITEMS.length; /* q-test 刪重複臉後總覽 */
   return COIN_SHOP_ITEMS.length;
 }
 function shopCatPriceRange(id){
@@ -6312,15 +6312,8 @@ function renderCoinShop(){
       });
       return;
     }
-    if(catId==='content'){ /* v8.05 新臉區:經典草莓鼻+新世代3臉,原商城版面不變 */
-      var FACES=[{id:'berry',name:'經典-草莓鼻特輯',icon:'🍓',desc:'經典角色・鼻頭泛紅、毛孔粗大，420顆黑頭。買斷永久，買完到換臉選用。',key:'shuyaBerryOwned'},
-        {id:'handsome',name:'經典-乾扁小哥',icon:'✨',desc:'經典角色・乾扁瘦臉窄鼻，220顆小粉刺。買斷永久。',key:'shuyaFaceOwned_handsome'},
-        {id:'gnm-narrow',name:'新世代-窄臉小弟',icon:'🐭',desc:'新世代角色・窄臉小鼻，280顆。買斷永久。',key:'shuyaFaceOwned_gnm-narrow'},
-        {id:'gnm-wide',name:'新世代-寬顎大哥',icon:'🦁',desc:'新世代角色・寬顎方臉，340顆大顆黑頭。買斷永久。',key:'shuyaFaceOwned_gnm-wide'},
-        {id:'gnm-long',name:'新世代-長臉青年',icon:'🦒',desc:'新世代角色・長臉窄頰，300顆集中鼻翼。買斷永久。',key:'shuyaFaceOwned_gnm-long'},
-        {id:'gnm-round',name:'新世代-圓臉阿伯',icon:'🌕',desc:'新世代角色・圓臉厚鼻翼，380顆。買斷永久。',key:'shuyaFaceOwned_gnm-round'},
-        {id:'gnm-slim',name:'新世代-清瘦青年',icon:'🎋',desc:'新世代角色・清瘦長臉，270顆。買斷永久。',key:'shuyaFaceOwned_gnm-slim'},
-        {id:'gnm-rosy',name:'新世代-酒糟鼻哥',icon:'🌹',desc:'新世代角色・酒紅鼻頭，460顆。買斷永久。',key:'shuyaFaceOwned_gnm-rosy'}];
+    if(catId==='content'){ /* q-test 寫實刪重複臉:新臉區只賣不同人乾扁小哥1張 */
+      var FACES=[{id:'handsome',name:'經典-乾扁小哥',icon:'✨',desc:'經典角色・乾扁瘦臉窄鼻，220顆小粉刺。買斷永久。',key:'shuyaFaceOwned_handsome'}];
       FACES.forEach(function(f){
         var owned=localStorage.getItem(f.key)==='1'||(f.id==='berry'&&!!coinShop.owned.berryFace);
         var cc=document.createElement('div'); cc.className='coin-item'+(owned?' owned':''); cc.dataset.item=f.id; cc.dataset.price=1200;
@@ -7964,19 +7957,12 @@ window.__nose3dStop=stop;
 var NOSE_CHARS=[
  {id:'uncle',series:'classic',base:'uncle',plugs:360,icon:'🧔',name:'經典-油垢大叔',desc:'主角・油光滿面鬍渣未刮，黑頭又大又深，擠起來最過癮',unlock:0,tint:0xeacdb4 /* v5.91 大叔再去橘:暖米偏粉(R-G 37->29/G-B 41->25),仍比帥哥深 */,rough:.68,nose:1.28,cheek:1.27,jaw:1.16,density:1.12,hard:1.08,big:.22,white:.07,mm:.5,sss:.26,grime:1,stubble:1,sag:1.25,pore:1.38,glow:0} /* v5.86 大叔更油垢:膚色更黃暗/更油亮/鼻翼臉頰更寬/下垂粗毛孔再拉開,不准漂帥 */,
  {id:'handsome',series:'classic',base:'handsome',plugs:220,icon:'✨',name:'經典-乾扁小哥',desc:'乾扁瘦臉窄鼻小粉刺，和大叔完全相反的療癒',unlock:0,coin:1200,tint:0xdee8f8 /* v6.27 帥哥底色再冷移(R-B -22->-26)去橘,大叔不動 */ /* v6.25 帥哥底色再冷移(R-B -14->-18)去橘,大叔不動 */ /* v6.24 帥哥底色再冷移(R-B -8->-14)去橘,大叔不動 */ /* v6.23 帥哥底色再冷移(R-B -2->-8)去橘,大叔不動 */ /* v6.22 帥哥底色再冷移(R-B 4->-2)去橘,大叔不動 */ /* v6.21 帥哥皮膚底色再冷移去橘(R-B 7->4),仍粉白乾淨與大叔反差 */ /* v6.20 帥哥皮膚底色冷移去橘(R-B 17->7,orange皮膚底色主導非只crater),仍粉白乾淨與大叔反差 */ /* v5.91 */,rough:1.38,nose:.84,cheek:.88,jaw:.99,density:.68,hard:.74,big:.03,white:.10,mm:-.6,sss:.12,grime:0,stubble:0,sag:-.95,pore:.58,glow:1} /* v5.86 帥哥更帥:膚色更白淨/更霧面/窄鼻收臉頰/下顎線立體/上提細毛孔,與大叔反差拉滿 */,
- {id:'berry',series:'classic',base:'uncle',plugs:420,icon:'🍓',name:'經典-草莓鼻特輯',desc:'新臉・鼻頭泛紅毛孔粗大，黑頭密密麻麻又大顆，清完一排排坑洞最療癒',unlock:0,coin:1200,tint:0xf2c4b2,rough:.82,nose:1.38,cheek:1.12,jaw:1.05,density:1.28,hard:.94,big:.26,white:.08,mm:.8,sss:.42,grime:.72,stubble:.25,sag:.5,pore:1.72,glow:0} /* v6.88 新臉草莓鼻:商城新內容真賣真玩,泛紅粗毛孔大黑頭420根 */,
- {id:'gnm-wide',series:'gnm',gnm:3,base:'uncle',plugs:340,icon:'🦁',name:'新世代-寬顎大哥',desc:'新世代・寬顎方臉，黑頭大顆',unlock:0,coin:1200,tint:0xe6c39c,rough:.75,nose:1.18,cheek:1.32,jaw:1.3,density:.95,hard:1.1,big:.24,white:.06,mm:.6,sss:.22,grime:.8,stubble:.7,sag:.7,pore:1.2,glow:0},
- {id:'gnm-long',series:'gnm',gnm:4,base:'handsome',plugs:300,icon:'🦒',name:'新世代-長臉青年',desc:'新世代・長臉窄頰，粉刺集中鼻翼',unlock:0,coin:1200,tint:0xe9d2b8,rough:1.1,nose:1.05,cheek:.82,jaw:.92,density:.85,hard:.85,big:.1,white:.09,mm:0,sss:.16,grime:.35,stubble:.15,sag:-.4,pore:.9,glow:0},
- {id:'gnm-narrow',series:'gnm',gnm:5,base:'handsome',plugs:280,icon:'🐭',name:'新世代-窄臉小弟',desc:'新世代・窄臉小鼻小粉刺',unlock:0,coin:1200,tint:0xf0d8c0,rough:1.15,nose:.8,cheek:.78,jaw:.88,density:.8,hard:.8,big:.07,white:.1,mm:-.2,sss:.15,grime:.25,stubble:0,sag:-.6,pore:.75,glow:1},
- {id:'gnm-round',series:'gnm',gnm:6,base:'uncle',plugs:380,icon:'🌕',name:'新世代-圓臉阿伯',desc:'新世代・圓臉厚鼻翼，粉刺擠滿鼻溝',unlock:0,coin:1200,tint:0xecc9a4,rough:.8,nose:1.25,cheek:1.25,jaw:1.05,density:1.1,hard:1.0,big:.2,white:.07,mm:.5,sss:.28,grime:.85,stubble:.6,sag:.9,pore:1.25,glow:0},
- {id:'gnm-slim',series:'gnm',gnm:7,base:'handsome',plugs:270,icon:'🎋',name:'新世代-清瘦青年',desc:'新世代・清瘦長臉，細粉刺集中鼻頭',unlock:0,coin:1200,tint:0xe8d4bc,rough:1.2,nose:.95,cheek:.85,jaw:.9,density:.8,hard:.82,big:.08,white:.1,mm:-.1,sss:.15,grime:.3,stubble:.05,sag:-.5,pore:.8,glow:1},
- {id:'gnm-rosy',series:'gnm',gnm:8,base:'uncle',plugs:460,icon:'🌹',name:'新世代-酒糟鼻哥',desc:'新世代・鼻頭酒紅毛孔粗，460顆挑戰臉',unlock:0,coin:1200,tint:0xf0bfa8,rough:.85,nose:1.35,cheek:1.05,jaw:1.0,density:1.25,hard:.98,big:.24,white:.08,mm:.7,sss:.45,grime:.7,stubble:.3,sag:.4,pore:1.6,glow:0},
  {id:'q-berry',series:'q',mint:'q-test/models/chibi-girl-character.glb',mintY:[.15,.27],noseSkin:0xd8a488,noseDY:-.05,plugs:15,icon:'🎀',name:'Q版-莓果小妹',desc:'NEW Mint CC0真Q版模型・粉髮大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffd9e8,rough:1.6,nose:.92,cheek:1.35,jaw:.9,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.5,grime:.6,stubble:0,sag:-1.2,pore:1.1,glow:1},
  {id:'q-cat',series:'q',mint:'q-test/models/chibi-anime-catgirl.glb',mintY:[.16,.27],noseSkin:0xdbac90,noseDY:-.05,noseDX:.065,plugs:15,icon:'🐱',name:'Q版-貓耳小妹',desc:'NEW Mint CC0真Q版模型・貓耳帽綠眼，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xe6f4ff,rough:1.6,nose:.9,cheek:1.3,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.45,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
  {id:'q-boy',series:'q',mint:'q-test/models/chibi-boy-character.glb',mintY:[.14,.25],noseSkin:0xd3a07e,noseDY:-.02,plugs:15,icon:'🧢',name:'Q版-奶油小哥',desc:'NEW Mint CC0真Q版模型・紅帽T大眼，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffe3c2,rough:1.5,nose:1.0,cheek:1.35,jaw:.95,density:1,hard:.55,big:.18,white:.08,mm:-.6,sss:.5,grime:.6,stubble:0,sag:-1.0,pore:1.1,glow:1},
  {id:'q-cuteboy',series:'q',mint:'q-test/models/cute-chibi-boy-character.glb',mintY:[.15,.27],noseSkin:0xe6bd97,noseDY:-.05,plugs:15,icon:'🫧',name:'Q版-泡泡小哥',desc:'NEW Mint CC0真Q版模型・大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffe3ec,rough:1.6,nose:.92,cheek:1.35,jaw:.9,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.5,grime:.6,stubble:0,sag:-1.2,pore:1.1,glow:1},
  {id:'q-hoodie',series:'q',mint:'q-test/models/chibi-girl-in-hoodie.glb',mintY:[.15,.27],noseSkin:0xe8c09a,noseDY:-.05,plugs:15,icon:'🧥',name:'Q版-帽T小妹',desc:'NEW Mint CC0真Q版模型・帽T大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xe6f4ff,rough:1.6,nose:.9,cheek:1.3,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.45,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
- {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.03,plugs:15,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1}]; /* q-test 刪重複臉:可愛6 Mint唯一/寫實9唯一 */
+ {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.03,plugs:15,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1}]; /* q-test 刪重複臉:可愛6 Mint唯一/寫實只留不同人2位(大叔/小哥) */
 window.__semiChars=NOSE_CHARS;window.__semiBuild=function(){buildNose3D();};window.__semiFaceOwned=function(c){return faceOwned(c);}; /* q-test半寫實:店面overlay橋接 */
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
@@ -10626,7 +10612,7 @@ function buildNose3D(){
     var ov=document.createElement('div'); ov.id='noseChars';
     ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(18,12,10,.96);color:#FFF7EC;padding:56px 18px 18px;overflow:auto';
     var html='<div style="font-weight:900;font-size:17px;margin-bottom:4px">🧑 選客人</div>'
-      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・'+((window.__semi&&window.__semi.mode)==='real'?'🛋️ 寫實・真實客人（9 位）':'🎀 溫和・全部可愛版客人（6 位）')+'</div>'
+      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・'+((window.__semi&&window.__semi.mode)==='real'?'🛋️ 寫實・真實客人（2 位）':'🎀 溫和・全部可愛版客人（6 位）')+'</div>'
       +'<button id="roomInviteBtn" style="display:block;width:100%;margin:0 0 12px;padding:13px 14px;border-radius:999px;border:1.5px solid rgba(255,247,236,.85);background:#FF7453;color:#fff;font-weight:900;font-size:15px">👥 邀朋友一起擠（分享連結同房清臉）</button>'
       +'<button id="twVoiceBtn" style="margin-bottom:12px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,183,126,.6);background:rgba(255,247,236,.08);color:#FFF7EC;font-weight:900">台灣腔語音：'+(localStorage.getItem('shuyaTwVoice')==='0'?'關':'開')+'</button>';
     var _lastSeries=''; NOSE_CHARS.filter(function(c){return (window.__semi&&window.__semi.mode)==='real'?c.series!=='q':c.series==='q';}).forEach(function(c){ if(c.series!==_lastSeries){ _lastSeries=c.series; html+='<div style="font-weight:900;margin:10px 0 8px;color:#D9B77E">'+(c.series==='classic'?'經典角色':c.series==='q'?'🎀 Q版新角色 NEW':'新世代角色')+'</div>'; } var un=life>=c.unlock&&faceOwned(c), cur=c.id===CH.id;
@@ -12219,8 +12205,8 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
   <div class="sign"><span class="age12">12+</span><h1>啵啵舒壓館</h1><small>🌿 放鬆・保養・舒壓 🌿</small></div>
   <div class="modeRow"><button id="semiModeGentle">🎀 溫和・可愛</button><button id="semiModeReal">寫實・真實 🔒</button></div>
   <div class="dollStage"><canvas id="semiDoll" aria-label="3D 人偶展示"></canvas><span class="dollName" id="semiDollName">3D 人偶載入中…</span><span class="dollHint">↔ 拖曳旋轉人偶</span></div>
-  <p class="hint" id="semiHint">🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠。寫實＝真實臉客人（9 位），付費解鎖（12+）。兩邊分清楚，不混在一起。</p>
-  <div class="sec" id="semiSecReal"><h2>🛋️ 寫實・真實客人（9 位）</h2><div class="grid" id="semiGridMain"></div></div>
+  <p class="hint" id="semiHint">🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠。寫實＝真實臉客人（2 位），付費解鎖（12+）。兩邊分清楚，不混在一起。</p>
+  <div class="sec" id="semiSecReal"><h2>🛋️ 寫實・真實客人（2 位）</h2><div class="grid" id="semiGridMain"></div></div>
   <div class="sec" id="semiSecQ"><h2>🎀 溫和・全部可愛版客人（6 位）</h2><div class="grid" id="semiGridQ"></div></div>
   <button class="start" id="semiStart">開始營業</button>
 </div>
@@ -12228,7 +12214,7 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
 <div id="semiToggle"><button id="semiTglGentle">🎀 可愛</button><button id="semiTglReal">真實 🔒</button></div>
 <div id="semiPay"><div class="box">
   <h3>🔓 解鎖寫實模型</h3>
-  <p>寫實模式：真實臉客人（9 位）、原版高密度痘痘與真實皮膚質感，跟溫和可愛版完全分開。<br>年齡分級 <b>12+</b>，未滿 12 歲請用溫和模式。</p>
+  <p>寫實模式：真實臉客人（2 位）、原版高密度痘痘與真實皮膚質感，跟溫和可愛版完全分開。<br>年齡分級 <b>12+</b>，未滿 12 歲請用溫和模式。</p>
   <p style="font-size:12px;color:#8a7a5c">測試專區為模擬解鎖、不收費；正式版走 App 內購，商店截圖與圖示只用溫和模式。</p>
   <label><input type="checkbox" id="semiAgeOk"> 我已滿 12 歲</label>
   <button class="buy" id="semiBuy" disabled>解鎖寫實（測試）</button>
@@ -12247,7 +12233,7 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     var sr=document.getElementById('semiSecReal'),sq=document.getElementById('semiSecQ'),hint=document.getElementById('semiHint');
     if(sr)sr.style.display=mode==='real'?'block':'none';
     if(sq)sq.style.display=mode==='gentle'?'block':'none';
-    if(hint)hint.textContent=mode==='gentle'?'🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠・點客人看 3D 人偶。真實臉不在這邊。':'🛋️ 寫實＝真實臉客人（9 位）・原版高密度・點客人看 3D 人偶。可愛 Q 版不在這邊。';
+    if(hint)hint.textContent=mode==='gentle'?'🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠・點客人看 3D 人偶。真實臉不在這邊。':'🛋️ 寫實＝真實臉客人（2 位）・原版高密度・點客人看 3D 人偶。可愛 Q 版不在這邊。';
     if(window.__semiChars)window.__semiChars.forEach(function(c){
       if(c._origPlugs==null){c._origPlugs=c.plugs;c._origGrime=c.grime;c._origPore=c.pore;c._origStubble=c.stubble;c._origBig=c.big;}
       if(mode==='gentle'){c.plugs=c.series==='q'?15:gentlePlugs(c._origPlugs);c.grime=c._origGrime*.35;c.pore=c._origPore*.55;c.stubble=c._origStubble*.4;c.big=Math.min(.45,c._origBig*1.8);}
@@ -12355,7 +12341,7 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     obj.scale.setScalar(sc);
     obj.position.set(-ctr.x*sc,-box.min.y*sc-targetH/2,-ctr.z*sc);
     var g=new THREE.Group(); g.add(obj);
-    /* 寫實 9 位共用大叔/小哥兩顆頭:以臉寬參數微調人偶寬窄,客人之間看得出差別 */
+    /* 寫實只留不同人2位:油垢大叔/乾扁小哥兩顆頭,重複參數臉已刪 */
     if(c&&!c.mint&&c.cheek)g.scale.x=Math.max(.82,Math.min(1.18,1+(c.cheek-1.1)*.45));
     g.userData.texReady=texReady;
     return g;
