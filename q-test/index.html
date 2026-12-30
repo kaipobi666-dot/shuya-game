@@ -6214,11 +6214,12 @@ var SHOP_CATS=[
   {id:'look',icon:'✨',name:'外觀道具'}
 ]; /* v6.86 商城四區(比照top舒壓遊戲):去廣告/新內容/金幣包/外觀道具;刪永久+10%表情包ASMR音效包;新內容未做完不賣 */
 function shopCatOf(item){ return 'look'; } /* v6.86 外觀+道具合併一區 */
+function shopFaces(){ return (window.__semiChars||[]).filter(function(c){return c.coin>0;}); } /* q-test 商城同步:新臉只讀客人清單NOSE_CHARS,刪臉商城自動跟著刪,不再寫死第二份清單 */
 function shopCatCount(id){
   if(id==='noads')return 1;
-  if(id==='content')return 1; /* q-test 寫實刪重複臉:只留不同人2位,可買臉1張(乾扁小哥) */
+  if(id==='content')return shopFaces().length;
   if(id==='coins')return 4;
-  if(id==='all')return 1+1+4+COIN_SHOP_ITEMS.length; /* q-test 刪重複臉後總覽 */
+  if(id==='all')return 1+shopFaces().length+4+COIN_SHOP_ITEMS.length;
   return COIN_SHOP_ITEMS.length;
 }
 function shopCatPriceRange(id){
@@ -6312,21 +6313,21 @@ function renderCoinShop(){
       });
       return;
     }
-    if(catId==='content'){ /* q-test 寫實刪重複臉:新臉區只賣不同人乾扁小哥1張 */
-      var FACES=[{id:'handsome',name:'經典-乾扁小哥',icon:'✨',desc:'經典角色・乾扁瘦臉窄鼻，220顆小粉刺。買斷永久。',key:'shuyaFaceOwned_handsome'}];
-      FACES.forEach(function(f){
-        var owned=localStorage.getItem(f.key)==='1'||(f.id==='berry'&&!!coinShop.owned.berryFace);
-        var cc=document.createElement('div'); cc.className='coin-item'+(owned?' owned':''); cc.dataset.item=f.id; cc.dataset.price=1200;
-        cc.innerHTML='<span class="coin-tag">新臉</span><span class="coin-icon">'+f.icon+'</span><b>'+f.name+'</b><p class="coin-desc">'+f.desc+'</p><span class="coin-state">'+(owned?'✅ 已擁有，去換臉選用':'永久解鎖新臉')+'</span>';
-        var cb=document.createElement('button'); cb.className='coin-buy'+(owned?' equip':coins>=1200?'':' cant');
-        cb.textContent=owned?'去換臉選用':'🪙 1,200 金幣 購買';
+    if(catId==='content'){ /* q-test 商城同步刪重複臉:只賣客人清單裡還存在的臉(目前乾扁小哥1張) */
+      shopFaces().forEach(function(f){
+        var owned=window.__semiFaceOwned?window.__semiFaceOwned(f):localStorage.getItem('shuyaFaceOwned_'+f.id)==='1', price=f.coin;
+        var nm=f.name.replace(/^(經典|新世代|Q版)-/,'');
+        var where=f.series==='q'?'🎀 溫和・可愛模式':'🛋️ 寫實・真實模式';
+        var cc=document.createElement('div'); cc.className='coin-item'+(owned?' owned':''); cc.dataset.item=f.id; cc.dataset.price=price;
+        cc.innerHTML='<span class="coin-tag">新臉</span><span class="coin-icon">'+f.icon+'</span><b>'+nm+'</b><p class="coin-desc">'+f.desc+'・'+(f._origPlugs||f.plugs)+'顆。買斷永久，'+where+'選用。</p><span class="coin-state">'+(owned?'✅ 已擁有，去'+where+'選用':'永久解鎖新臉')+'</span>';
+        var cb=document.createElement('button'); cb.className='coin-buy'+(owned?' equip':coins>=price?'':' cant');
+        cb.textContent=owned?'去'+where+'選用':'🪙 '+price.toLocaleString()+' 金幣 購買';
         cb.addEventListener('click',function(){
-          if(owned){ showToast(f.icon+' 在遊戲右上換臉選'+f.name); return; }
-          if(coins<1200){ showToast('🪙 金幣不夠，還差 '+(1200-coins)+' — 玩遊戲賺、看獎勵廣告換，或買金幣包'); return; }
-          spendCurrency(1200); localStorage.setItem(f.key,'1'); if(f.id==='berry')coinShop.owned.berryFace=true;
-          localStorage.setItem('shuyaNoseChar',f.id); sndCoin(); renderCoinShop(); refreshStats(); saveGame();
-          showToast(f.icon+' '+f.name+'已解鎖！回遊戲就是新臉');
-          if(typeof buildNose3D==='function')buildNose3D();
+          if(owned){ showToast(f.icon+' '+nm+'在'+where+'選用'); return; }
+          if(coins<price){ showToast('🪙 金幣不夠，還差 '+(price-coins)+' — 玩遊戲賺、看獎勵廣告換，或買金幣包'); return; }
+          spendCurrency(price); localStorage.setItem('shuyaFaceOwned_'+f.id,'1');
+          sndCoin(); renderCoinShop(); refreshStats(); saveGame();
+          showToast(f.icon+' '+nm+'已解鎖！切到'+where+'選用');
         });
         cc.appendChild(cb); sec.appendChild(cc);
       });
@@ -7963,7 +7964,7 @@ var NOSE_CHARS=[
  {id:'q-cuteboy',series:'q',mint:'q-test/models/cute-chibi-boy-character.glb',mintY:[.15,.27],noseSkin:0xe6bd97,noseDY:-.05,plugs:15,icon:'🫧',name:'Q版-泡泡小哥',desc:'NEW Mint CC0真Q版模型・大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffe3ec,rough:1.6,nose:.92,cheek:1.35,jaw:.9,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.5,grime:.6,stubble:0,sag:-1.2,pore:1.1,glow:1},
  {id:'q-hoodie',series:'q',mint:'q-test/models/chibi-girl-in-hoodie.glb',mintY:[.15,.27],noseSkin:0xe8c09a,noseDY:-.05,plugs:15,icon:'🧥',name:'Q版-帽T小妹',desc:'NEW Mint CC0真Q版模型・帽T大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xe6f4ff,rough:1.6,nose:.9,cheek:1.3,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.45,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
  {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.03,plugs:15,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1}]; /* q-test 刪重複臉:可愛6 Mint唯一/寫實只留不同人2位(大叔/小哥) */
-window.__semiChars=NOSE_CHARS;window.__semiBuild=function(){buildNose3D();};window.__semiFaceOwned=function(c){return faceOwned(c);}; /* q-test半寫實:店面overlay橋接 */
+window.__semiChars=NOSE_CHARS;if(typeof renderShopCats==='function')renderShopCats(); /* q-test商城同步:客人清單就緒後刷新商城計數 */window.__semiBuild=function(){buildNose3D();};window.__semiFaceOwned=function(c){return faceOwned(c);}; /* q-test半寫實:店面overlay橋接 */
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
 function berryOwned(){ return localStorage.getItem('shuyaBerryOwned')==='1'||!!(typeof coinShop!=='undefined'&&coinShop.owned&&coinShop.owned.berryFace); }
@@ -12145,7 +12146,7 @@ if(typeof _prevLoad==='function'){
 
 <script>
 /* v6.96 中英文手動切換:設定內🌐鈕,localStorage記住,預設中文;字典+數字句型翻譯可見UI */
-(function(){var D={'遊戲':'Game','獎勵':'Rewards','商城':'Shop','紀錄':'Account','帳號':'Account','粉刺棒':'Loop Tool','鑷子':'Tweezers','吸引器':'Vacuum','刮板':'Scraper','粉刺貼':'Pore Strip','濕紙巾':'Wet Wipe','熱敷':'Warm Compress','設定':'Settings','收起':'Close','換臉':'Change Face','視角':'View','特寫':'Close-up','收集盤':'Collector','清屏':'Clear','相簿/對照':'Album / Compare','吸力：一般':'Suction: Med','吸力：弱':'Suction: Low','吸力：強':'Suction: High','偏移':'Offset','自動':'Auto','去廣告':'No Ads','新內容':'New Content','金幣包':'Coin Packs','外觀道具':'Cosmetics & Items','總覽':'All','永久去廣告':'Remove Ads Forever','草莓鼻特輯':'Strawberry Nose','清屏炸彈':'Clear-Screen Bomb','雙倍金幣卡':'Double Coins Card','香檳金工具外觀':'Champagne Gold Tools','玫瑰金工具外觀':'Rose Gold Tools','舒壓館頭巾':'Spa Headband','綁定 Google':'Link Google','綁定 Apple':'Link Apple','還原登入':'Restore Login','刪除帳號與所有資料':'Delete Account & Data','每日任務':'Daily Quests','幸運轉盤':'Lucky Wheel','看廣告':'Watch Ad','免費':'Free','已擁有':'Owned','尚未上架':'Coming Soon','製作中':'In Progress','購買':'Buy','裝備':'Equip','已裝備':'Equipped','關閉，繼續擠':'Close & Keep Squeezing','油垢大叔':'Greasy Uncle','乾扁小哥':'Skinny Guy','廣告':'Ad','金幣':'Coins','剩餘':'Left','最長':'Longest','擠出':'Extracted','剩下':'Left','節奏':'Combo','清潔前':'Before','現在':'Now','判定範圍':'Hit Range','畫質高/省電':'Quality / Battery','工具位置':'Tool Position','戰利品相簿・清潔前後對照':'Album · Before / After','隱私權政策':'Privacy Policy'};
+(function(){var D={'遊戲':'Game','獎勵':'Rewards','商城':'Shop','紀錄':'Account','帳號':'Account','粉刺棒':'Loop Tool','鑷子':'Tweezers','吸引器':'Vacuum','刮板':'Scraper','粉刺貼':'Pore Strip','濕紙巾':'Wet Wipe','熱敷':'Warm Compress','設定':'Settings','收起':'Close','換臉':'Change Face','視角':'View','特寫':'Close-up','收集盤':'Collector','清屏':'Clear','相簿/對照':'Album / Compare','吸力：一般':'Suction: Med','吸力：弱':'Suction: Low','吸力：強':'Suction: High','偏移':'Offset','自動':'Auto','去廣告':'No Ads','新內容':'New Content','金幣包':'Coin Packs','外觀道具':'Cosmetics & Items','總覽':'All','永久去廣告':'Remove Ads Forever','清屏炸彈':'Clear-Screen Bomb','雙倍金幣卡':'Double Coins Card','香檳金工具外觀':'Champagne Gold Tools','玫瑰金工具外觀':'Rose Gold Tools','舒壓館頭巾':'Spa Headband','綁定 Google':'Link Google','綁定 Apple':'Link Apple','還原登入':'Restore Login','刪除帳號與所有資料':'Delete Account & Data','每日任務':'Daily Quests','幸運轉盤':'Lucky Wheel','看廣告':'Watch Ad','免費':'Free','已擁有':'Owned','尚未上架':'Coming Soon','製作中':'In Progress','購買':'Buy','裝備':'Equip','已裝備':'Equipped','關閉，繼續擠':'Close & Keep Squeezing','油垢大叔':'Greasy Uncle','乾扁小哥':'Skinny Guy','廣告':'Ad','金幣':'Coins','剩餘':'Left','最長':'Longest','擠出':'Extracted','剩下':'Left','節奏':'Combo','清潔前':'Before','現在':'Now','判定範圍':'Hit Range','畫質高/省電':'Quality / Battery','工具位置':'Tool Position','戰利品相簿・清潔前後對照':'Album · Before / After','隱私權政策':'Privacy Policy'};
 var R=Object.keys(D).sort(function(a,b){return b.length-a.length});
 try{window.__lang=localStorage.getItem('shuyaLang')==='en'?'en':'zh'}catch(e){window.__lang='zh'}
 var _orig=new WeakMap(),_last=new WeakMap();
