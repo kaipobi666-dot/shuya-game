@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /q-test/
-Sitemap: https://kaipobi666-dot.github.io/shuya-game/sitemap.xml
+Sitemap: https://popo-shuya.pages.dev/sitemap.xml
