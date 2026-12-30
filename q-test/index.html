@@ -3916,7 +3916,7 @@ function renderTimer(){
   $('timerFill').style.width=(timeTotal?timeLeft/timeTotal*100:0)+'%';
   $('timerBar').classList.toggle('danger',timeLeft<=10);
   var tl=$('timeLabel');
-  tl.textContent='⏱ '+Math.ceil(timeLeft);
+  tl.textContent='⏱ 剩 '+Math.ceil(timeLeft)+' 秒'; tl.title='剩餘時間，清完這張臉就換下一張'; /* q-test 計時不再是無說明數字 */
   tl.classList.toggle('danger',timeLeft<=10);
 }
 function hideTimer(){ stopTimer(); $('timerBar').classList.remove('show'); $('timeLabel').textContent=''; }
@@ -6319,7 +6319,7 @@ function renderCoinShop(){
         var nm=f.name.replace(/^(經典|新世代|Q版)-/,'');
         var where=f.series==='q'?'🎀 溫和・可愛模式':'🛋️ 寫實・真實模式';
         var cc=document.createElement('div'); cc.className='coin-item'+(owned?' owned':''); cc.dataset.item=f.id; cc.dataset.price=price;
-        cc.innerHTML='<span class="coin-tag">新臉</span><span class="coin-icon">'+f.icon+'</span><b>'+nm+'</b><p class="coin-desc">'+f.desc+'・'+(f._origPlugs||f.plugs)+'顆。買斷永久，'+where+'選用。</p><span class="coin-state">'+(owned?'✅ 已擁有，去'+where+'選用':'永久解鎖新臉')+'</span>';
+        cc.innerHTML='<span class="coin-tag">新臉</span><span class="coin-icon"><img src="q-test/thumbs/'+f.id+'.jpg" alt="'+nm+' 3D人偶"></span><b>'+nm+'</b><p class="coin-desc">'+f.desc+'・'+(f._origPlugs||f.plugs)+'顆。買斷永久，'+where+'選用。</p><span class="coin-state">'+(owned?'✅ 已擁有，去'+where+'選用':'永久解鎖新臉')+'</span>';
         var cb=document.createElement('button'); cb.className='coin-buy'+(owned?' equip':coins>=price?'':' cant');
         cb.textContent=owned?'去'+where+'選用':'🪙 '+price.toLocaleString()+' 金幣 購買';
         cb.addEventListener('click',function(){
@@ -9537,7 +9537,7 @@ function buildNose3D(){
   /* v5.70 收集器場景化+簡約:舊版托盤寬138px/濾杯高143px浮在下巴兩側像UI貼圖。
      縮小(托盤r.20/濾杯r.125 h.40)、坐上深色檯面擱板+接觸陰影+內盤/玻璃高光,
      像診所檯面小器皿,不擋鼻翼嘴唇;計數牌保留可讀。深度視錐算法(v5.69)不變。 */
-  var steelMat=new THREE.MeshPhysicalMaterial({color:0x1f1710,roughness:.68,metalness:.14 /* v7.12 盤身深陶再壓暗 */ /* v7.11 盤身深陶壓暗邊緣不受光洗淺 */ /* v7.00 盤身深鋼接地 */,clearcoat:.12,clearcoatRoughness:.55}); /* v7.12 盤身清漆再降 */ /* v7.11 盤身清漆降去邊緣亮 */
+  var steelMat=new THREE.MeshPhysicalMaterial({color:CH.mint?0xf3dfc2:0x1f1710,roughness:CH.mint?.5:.68,metalness:CH.mint?.02:.14 /* q-test 可愛版收集盤奶油陶瓷,不再深色碗浮空 */ /* v7.12 盤身深陶再壓暗 */ /* v7.11 盤身深陶壓暗邊緣不受光洗淺 */ /* v7.00 盤身深鋼接地 */,clearcoat:.12,clearcoatRoughness:.55}); /* v7.12 盤身清漆再降 */ /* v7.11 盤身清漆降去邊緣亮 */
   var goldMat=new THREE.MeshStandardMaterial({color:0x7d6540,roughness:.55,metalness:.55}); /* v7.12 盤緣暗金壓暗不亮 */ /* v6.94 盤緣暗金收亮 */
   var ledgeMat=new THREE.MeshStandardMaterial({color:0x3a2a20,roughness:.72,metalness:.05});
   var shadowMat=new THREE.MeshBasicMaterial({color:0x140a06,transparent:true,opacity:.48,depthWrite:false}); /* v7.02 接觸影加深接地 */ /* v7.00 接觸影加深去浮貼紙 */ /* v6.93 盤影.46->.22去陰影塊 */ /* v6.06 托盤/濾杯接觸影加深:像放在前方檯面非貼紙浮唇下 */
@@ -9548,7 +9548,7 @@ function buildNose3D(){
   var trayGroup=new THREE.Group(); scene.add(trayGroup);
   var tray=new THREE.Mesh(new THREE.CylinderGeometry(.19,.10,.07,36) /* v7.09 淺碗盤非煙灰缸 */,steelMat); trayGroup.add(tray); /* v6.94 盤身加厚收底有厚度 */
   var trayInner=new THREE.Mesh(new THREE.CircleGeometry(.165,28),
-    new THREE.MeshStandardMaterial({color:0x1d140e,roughness:.66,metalness:.10 /* v7.11 盤面再壓深 */ /* v7.06 盤面壓深降亮 */ /* v7.02 盤面暖深襯條 */ /* v6.94 盤面受光暖灰凹面,Basic被sRGB洗白成白盤根因 */ /* v6.92 盤面基本材質不被燈洗白 */ /* v6.92 盤面暖灰襯黃條,白盤上淡黃條看不見 */,metalness:.05})); /* v6.87 白盤襯黃條 */
+    new THREE.MeshStandardMaterial({color:CH.mint?0x9fc8bd:0x1d140e,roughness:.66,metalness:.10 /* q-test 可愛版盤面薄荷綠襯黃條 */ /* v7.11 盤面再壓深 */ /* v7.06 盤面壓深降亮 */ /* v7.02 盤面暖深襯條 */ /* v6.94 盤面受光暖灰凹面,Basic被sRGB洗白成白盤根因 */ /* v6.92 盤面基本材質不被燈洗白 */ /* v6.92 盤面暖灰襯黃條,白盤上淡黃條看不見 */,metalness:.05})); /* v6.87 白盤襯黃條 */
   trayInner.rotation.x=-Math.PI/2; trayInner.position.y=.038; trayInner.scale.setScalar(.92); trayGroup.add(trayInner);
   var trayRim=new THREE.Mesh(new THREE.TorusGeometry(.19,.0055,8,24) /* v7.17 盤緣再降面 */ /* v7.15 盤緣降面 */ /* v7.14 盤緣段降效能 */ /* v7.12 盤緣環收細壓暗+效能 */ /* v7.09 細暖金盤緣 */,goldMat); /* v6.94 盤緣細環 */
   trayRim.rotation.x=Math.PI/2; trayRim.position.y=.043; trayGroup.add(trayRim);
@@ -9626,7 +9626,7 @@ function buildNose3D(){
     lip.position.set(0,.026,.255); g.add(lip);
     var front=new THREE.Mesh(new THREE.BoxGeometry(w,.13,.028),_standFrontMat); front.position.set(0,-.10,.21); /* v6.60 櫃面收矮 */ g.add(front); /* v6.10 前立面+2draw */ /* 前緣受光唇邊:檯面厚度/透視可讀 */
     g.rotation.x=-.18; scene.add(g); return g; }
-  var trayStand=(function(){var g=new THREE.Group();var base=new THREE.Mesh(new THREE.CylinderGeometry(.088,.110,.042,20) /* v7.15 盤座降面 */ /* v7.14 盤座段降效能 */,new THREE.MeshStandardMaterial({color:0x0f0a07,roughness:.97 /* v7.11 盤座再壓深邊緣不淺 */ /* v7.09b 盤座壓深 */ /* v7.06 圓座縮小壓深降視覺重+效能 */,roughness:.85,metalness:.05}) /* v7.03b 圓座縮小壓深 */);g.add(base);var lip2=new THREE.Mesh(new THREE.TorusGeometry(.090,.006,8,28) /* v7.11 盤唇環收細壓受光邊+效能 */,_standLipMat);lip2.rotation.x=Math.PI/2;lip2.position.y=.028;g.add(lip2);var sh2=new THREE.Mesh(new THREE.CircleGeometry(.15,32),shadowMat);sh2.rotation.x=-Math.PI/2;sh2.scale.y=.42;sh2.position.set(-.01,-.032,-.02);g.add(sh2);scene.add(g);return g;})() /* v7.03 圓潤低矮圓座取代方盒檯座 */,glassStand=_stand(.38); trayStand.visible=true; glassStand.visible=false; /* v7.02 盤下檯座接地非浮下巴前 */ /* v6.87 glassGroup改收集倉顯示 */ /* v6.61 托盤濾杯合併單一收集盤:濾杯/檯座隱藏,堆積全進同一盤 */
+  var trayStand=(function(){var g=new THREE.Group();var base=new THREE.Mesh(new THREE.CylinderGeometry(.088,.110,.042,20) /* v7.15 盤座降面 */ /* v7.14 盤座段降效能 */,new THREE.MeshStandardMaterial({color:CH.mint?0xe8d3ae:0x0f0a07,roughness:.97 /* q-test 可愛版盤座奶油色 */ /* v7.11 盤座再壓深邊緣不淺 */ /* v7.09b 盤座壓深 */ /* v7.06 圓座縮小壓深降視覺重+效能 */,roughness:.85,metalness:.05}) /* v7.03b 圓座縮小壓深 */);g.add(base);var lip2=new THREE.Mesh(new THREE.TorusGeometry(.090,.006,8,28) /* v7.11 盤唇環收細壓受光邊+效能 */,_standLipMat);lip2.rotation.x=Math.PI/2;lip2.position.y=.028;g.add(lip2);var sh2=new THREE.Mesh(new THREE.CircleGeometry(.15,32),shadowMat);sh2.rotation.x=-Math.PI/2;sh2.scale.y=.42;sh2.position.set(-.01,-.032,-.02);g.add(sh2);scene.add(g);return g;})() /* v7.03 圓潤低矮圓座取代方盒檯座 */,glassStand=_stand(.38); trayStand.visible=true; glassStand.visible=false; /* v7.02 盤下檯座接地非浮下巴前 */ /* v6.87 glassGroup改收集倉顯示 */ /* v6.61 托盤濾杯合併單一收集盤:濾杯/檯座隱藏,堆積全進同一盤 */
   function placeCollectors(){ var W=stage.clientWidth||390,H=stage.clientHeight||836;
     /* v6.61 單一收集盤鎖定左下工具列上方:目標座標依舞台實際高度H算(舊寫死y700,
        Safari瀏覽器列使dvh變小,盤被推出舞台/工具列切掉,用戶截圖實證)。
@@ -12203,6 +12203,36 @@ if(window.__lang==='en')setTimeout(apply,300);
 #semiPay .buy:disabled{opacity:.45}
 #semiPay .cancel{display:block;margin:10px auto 0;background:none;border:0;color:#7a6a52;font-weight:700;cursor:pointer}
 body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) contrast(.94)}
+/* q-test 繼續修:解鎖窗勾選字對比+未勾按鈕灰色不可按感 */
+#semiPay label{color:#175e5c;background:#eef7f2;border:2px solid #175e5c;border-radius:12px;padding:10px 14px}
+#semiPay label input{width:20px;height:20px;accent-color:#175e5c}
+#semiPay .buy:disabled{background:linear-gradient(180deg,#cfc8bb,#b8b0a0);border-color:#8a8272;color:#5c5546;opacity:1;cursor:not-allowed}
+/* q-test 商城/獎勵/紀錄跟店面同一明亮美容院世界,不再深棕黑底 */
+body[data-view]:not([data-view="game"]){background:linear-gradient(180deg,#fff8ec,#f7e8cf 55%,#ecd9b8)!important;color:#3a2c1e;--ink:#3a2c1e;--muted:#7a6a52;--card:#fffdf6;--card2:#fff0d9;--line:#e3d3b4}
+body[data-view]:not([data-view="game"]) .cat-section{background:#fff8ec!important;color:#3a2c1e}
+body[data-view]:not([data-view="game"]) .cat-head h3{color:#175e5c}
+body[data-view]:not([data-view="game"]) .act,body[data-view]:not([data-view="game"]) .fun,body[data-view]:not([data-view="game"]) .coin-item,body[data-view]:not([data-view="game"]) .stat,body[data-view]:not([data-view="game"]) .record-cell,body[data-view]:not([data-view="game"]) .setting-row,body[data-view]:not([data-view="game"]) .account-card{background:#fffdf6!important;color:#3a2c1e!important;border:2px solid #e3d3b4!important;box-shadow:0 3px 8px rgba(90,60,20,.10)!important}
+body[data-view]:not([data-view="game"]) .shop-cat,body[data-view]:not([data-view="game"]) .shop-ov,body[data-view]:not([data-view="game"]) .shop-sort button{background:#fffdf6!important;color:#175e5c!important;border:2px solid #e3d3b4!important}
+body[data-view]:not([data-view="game"]) .shop-cat.on,body[data-view]:not([data-view="game"]) .shop-sort button.on{background:#1d716d!important;color:#fff!important;border-color:#175e5c!important}
+body[data-view]:not([data-view="game"]) .shop-sec-head{color:#175e5c}
+body[data-view]:not([data-view="game"]) .hud-bar{background:linear-gradient(180deg,rgba(255,248,236,.97),rgba(255,248,236,.75) 78%,transparent)}
+body[data-view]:not([data-view="game"]) .hud-pill{background:rgba(255,253,246,.95);border:1.5px solid #e3d3b4;color:#3a2c1e}
+body[data-view]:not([data-view="game"]) .cat-nav{background:transparent!important}
+body[data-view]:not([data-view="game"]) .cat-nav-inner{background:rgba(255,253,246,.97)!important;border:2px solid #e3d3b4!important;box-shadow:0 8px 20px rgba(90,60,20,.18)}
+body[data-view]:not([data-view="game"]) .cat-nav button{background:transparent!important;color:#7a6a52!important}
+body[data-view]:not([data-view="game"]) .cat-nav button.on{background:#1d716d!important;color:#fff!important}
+.coin-icon img{width:52px;height:52px;object-fit:contain;border-radius:14px;background:radial-gradient(circle at 50% 38%,#fff8ec,#f3ddba)}
+.page-bottom-ad{display:none!important} /* q-test 測試專區不放空廣告黑帶壓導覽(ISSUES#7) */
+body[data-view]:not([data-view="game"]) .cat-section{background:transparent!important}
+body[data-view]:not([data-view="game"]) #proOverlay .modal,body[data-view]:not([data-view="game"]) .overlay .modal{background:#fff8ec!important;color:#3a2c1e!important}
+body[data-view]:not([data-view="game"]) .shop-fold{background:#fff0d9!important;color:#7a6a52!important;border-color:#e3d3b4!important}
+body[data-view]:not([data-view="game"]) .shop-sort{color:#7a6a52}
+body[data-view]:not([data-view="game"]) .hud-bar{background:linear-gradient(180deg,rgba(255,248,236,.98),rgba(255,248,236,.85))!important}
+body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;color:#3a2c1e!important;border-color:#e3d3b4!important}
+.semiRewardFill{margin:14px 2px 0;background:#fffdf6;border:2px solid #e3d3b4;border-radius:18px;padding:16px;color:#3a2c1e;box-shadow:0 3px 8px rgba(90,60,20,.10)}
+.semiRewardFill b{color:#175e5c;font-size:16px}
+.semiRewardFill p{font-size:13px;line-height:1.7;color:#7a6a52;margin:6px 0 12px}
+.semiRewardFill button{background:linear-gradient(180deg,#2a8a84,#175e5c);color:#fff;border:2px solid #0f4542;border-radius:14px;font-size:15px;font-weight:900;padding:10px 22px;cursor:pointer}
 </style>
 <div id="semiStore" role="dialog" aria-label="店面選客人">
   <div class="sign"><span class="age12">12+</span><h1>啵啵舒壓館</h1><small>🌿 放鬆・保養・舒壓 🌿</small></div>
@@ -12238,7 +12268,8 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     if(sq)sq.style.display=mode==='gentle'?'block':'none';
     if(hint)hint.textContent=mode==='gentle'?'🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠・點客人看 3D 人偶。真實臉不在這邊。':'🛋️ 寫實＝真實臉客人（2 位）・原版高密度・點客人看 3D 人偶。可愛 Q 版不在這邊。';
     if(window.__semiChars)window.__semiChars.forEach(function(c){
-      if(c._origPlugs==null){c._origPlugs=c.plugs;c._origGrime=c.grime;c._origPore=c.pore;c._origStubble=c.stubble;c._origBig=c.big;}
+      if(c._origPlugs==null){c._origPlugs=c.plugs;c._origGrime=c.grime;c._origPore=c.pore;c._origStubble=c.stubble;c._origBig=c.big;c._origHard=c.hard;}
+      if(TRAITS[c.id])c.hard=TRAITS[c.id][1];
       if(mode==='gentle'){c.plugs=c.series==='q'?15:gentlePlugs(c._origPlugs);c.grime=c._origGrime*.35;c.pore=c._origPore*.55;c.stubble=c._origStubble*.4;c.big=Math.min(.45,c._origBig*1.8);}
       else{c.plugs=c._origPlugs;c.grime=c._origGrime;c.pore=c._origPore;c.stubble=c._origStubble;c.big=c._origBig;}
     });
@@ -12258,11 +12289,12 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     mode=m;localStorage.setItem('shuyaSemiMode',m);rebuild();renderGrids();
     if(typeof showToast==='function')showToast(m==='gentle'?'🎀 溫和・全部可愛版：Q 版客人 15 顆慢慢擠':'🔓 寫實・真實版：真實臉原版高密度');
   }
-  function stars(c){var n=c._origPlugs||c.plugs;var s=n>=400?5:n>=320?4:n>=260?3:2;return '★★★★★'.slice(0,s)+'☆☆☆☆☆'.slice(0,5-s);}
+  var TRAITS={'q-berry':[1,.45,'新手友善'],'q-cuteboy':[1,.50,'皮膚敏感'],'q-cat':[2,.55,'鼻翼集中'],'q-hoodie':[2,.60,'粉刺偏乾'],'q-boy':[3,.64,'粉刺偏深'],'q-cartoon':[3,.68,'挑戰款']}; /* q-test 可愛客人差別:星級/難度/特性真不同,顆數維持15 */
+  function stars(c){var t=TRAITS[c.id];if(t)return '★★★★★'.slice(0,t[0])+'☆☆☆☆☆'.slice(0,5-t[0]);var n=c._origPlugs||c.plugs;var s=n>=400?5:n>=320?4:n>=260?3:2;return '★★★★★'.slice(0,s)+'☆☆☆☆☆'.slice(0,5-s);}
   function card(c){
     var locked=c.coin&&window.__semiFaceOwned&&!window.__semiFaceOwned(c);
     var d=document.createElement('div');d.className='guest'+(c.id===selId?' sel':'');d.dataset.id=c.id;
-    d.innerHTML='<div class="ava"></div><b>'+c.name.replace(/^(經典|新世代|Q版)-/,'')+'</b><span class="stars">'+stars(c)+'</span><small>'+(locked?'🔒 🪙'+c.coin+' 解鎖':(mode==='gentle'?15:(c._origPlugs||c.plugs))+' 顆')+'</small>';
+    d.innerHTML='<div class="ava"></div><b>'+c.name.replace(/^(經典|新世代|Q版)-/,'')+'</b><span class="stars">'+stars(c)+'</span><small>'+(locked?'🔒 🪙'+c.coin+' 解鎖':(mode==='gentle'?('15 顆・'+(TRAITS[c.id]?TRAITS[c.id][2]:'')):(c._origPlugs||c.plugs)+' 顆'))+'</small>';
     (function(){var ava=d.querySelector('.ava');var img=document.createElement('img');
       img.setAttribute('data-thumb',c.id);img.alt=c.name+' 3D人偶';
       img.src=thumbCache[c.id]||('q-test/thumbs/'+c.id+'.jpg'); /* q-test 真模型預渲染縮圖直接載,不再串行渲染等8秒/emoji充數 */
@@ -12355,6 +12387,30 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
     obj.scale.setScalar(sc);
     obj.position.set(-ctr.x*sc,-box.min.y*sc-targetH/2,-ctr.z*sc);
     var g=new THREE.Group(); g.add(obj);
+    if(c&&c.mint){ /* q-test 人偶跟遊戲內一致:戴帽客人人偶也戴帽+鼻子15顆小點,選人看到=進去玩的樣子 */
+      if(c.id!=='q-cat'&&c.id!=='q-hoodie'){
+        var hatMat=new THREE.MeshStandardMaterial({color:0xf3dfc2,roughness:.92,side:THREE.DoubleSide,emissive:0x8a6f45,emissiveIntensity:.16});
+        var hat=new THREE.Group();
+        var brim=new THREE.Mesh(new THREE.CylinderGeometry(.52,.64,.07,40),hatMat); brim.scale.set(1,1,.82); hat.add(brim);
+        var crown=new THREE.Mesh(new THREE.SphereGeometry(.45,32,18,0,Math.PI*2,0,Math.PI/2),hatMat);
+        crown.scale.set(1,.9,.84); crown.position.y=.02; hat.add(crown);
+        var band=new THREE.Mesh(new THREE.CylinderGeometry(.46,.47,.10,40,1,true),
+          new THREE.MeshStandardMaterial({color:0xf2a7c3,roughness:.8,side:THREE.DoubleSide}));
+        band.scale.set(1,1,.84); band.position.y=.04; hat.add(band);
+        hat.position.set(0,targetH/2-.04,.16); hat.rotation.x=-.08; g.add(hat);
+      }
+      try{ g.updateMatrixWorld(true);
+        var rc=new THREE.Raycaster(),dotMat=new THREE.MeshStandardMaterial({color:0x8a6242,roughness:.9});
+        var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+        for(var di=0;di<15;di++){
+          var dx=(rnd()*2-1)*.07+(c.noseDX||0),dy=targetH*.10+(rnd()*2-1)*.06;
+          rc.set(new THREE.Vector3(dx,dy,5),new THREE.Vector3(0,0,-1));
+          var hits=rc.intersectObject(obj,true);
+          if(hits.length){var dot=new THREE.Mesh(new THREE.SphereGeometry(.010+rnd()*.005,10,8),dotMat);
+            dot.position.copy(hits[0].point); dot.position.z+=.004; dot.scale.z=.45; g.add(dot);}
+        }
+      }catch(e){}
+    }
     /* 寫實只留不同人2位:油垢大叔/乾扁小哥兩顆頭,重複參數臉已刪 */
     if(c&&!c.mint&&c.cheek)g.scale.x=Math.max(.82,Math.min(1.18,1+(c.cheek-1.1)*.45));
     g.userData.texReady=texReady;
@@ -12397,14 +12453,15 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
   function dollSelect(id){
     if(id===dollId&&dollGroup)return;
     var c=null; (window.__semiChars||[]).forEach(function(x){if(x.id===id)c=x;});
-    if(!c||!dollInit())return;
-    dollId=id; dollLift=c.mint?0:.22; var tk=++dollToken; /* 寫實頭抬高,不被展示台遮下巴 */
+    if(!c)return;
+    if(!dollInit()){ setTimeout(function(){if(dollId!==id||!dollGroup)dollSelect(id);},600); return; } /* q-test GLTFLoader未就緒時重試,人偶舞台不再空著載入中 */
+    dollId=id; dollLift=c.mint?.14:.22; /* q-test 人偶抬高,腳不被名牌擋 */ var tk=++dollToken; /* 寫實頭抬高,不被展示台遮下巴 */
     var nm=document.getElementById('semiDollName');
     if(nm)nm.textContent='🧸 '+c.name.replace(/^(經典|新世代|Q版)-/,'')+' 載入中…';
     new THREE.GLTFLoader().load(dollURL(c),function(g){
       if(tk!==dollToken)return;
       if(dollGroup)dollScene.remove(dollGroup);
-      dollGroup=dollFit(g.scene,c.mint?2.28:1.92,c); dollScene.add(dollGroup); /* 寫實只有頭,縮小一點不裁下巴 */
+      dollGroup=dollFit(g.scene,c.mint?2.02:1.92,c); /* q-test 人偶縮小整身入鏡 */ dollScene.add(dollGroup); /* 寫實只有頭,縮小一點不裁下巴 */
       if(nm)nm.textContent='🧸 '+c.name.replace(/^(經典|新世代|Q版)-/,'')+(c.series==='q'?'・15 顆':'・'+(c._origPlugs||c.plugs)+' 顆');
       window.__semiDoll={id:id,loaded:true};
     },undefined,function(){ if(nm&&tk===dollToken)nm.textContent=c.icon+' '+c.name; });
@@ -12452,6 +12509,12 @@ body.semi-gentle .nose3d-stage canvas{filter:brightness(1.16) saturate(.92) cont
   }
   if(window.THREE&&THREE.Cache)THREE.Cache.enabled=true; /* 人偶/遊戲共用GLB下載快取,進場不重抓1.4MB */
   setTimeout(function(){try{fetch('head-uncle.glb');}catch(e){}},1200); /* 預熱移植鼻模型,進場鼻子不遲到 */
+  (function(){ var sec=document.querySelectorAll('.cat-section')[0]; if(!sec||document.getElementById('semiRewardFill'))return;
+    var d=document.createElement('div'); d.className='semiRewardFill'; d.id='semiRewardFill';
+    d.innerHTML='<b>🌿 今日舒壓小提醒</b><p>每日任務領登入獎勵與任務金幣，幸運轉盤每天免費轉一次，好友挑戰比累計根數。金幣買新臉與外觀，工具全部開放不用買。</p><button id="semiRewardGo">🏠 回遊戲擠痘痘</button>';
+    sec.appendChild(d);
+    d.querySelector('#semiRewardGo').onclick=function(){var b=document.querySelector('.cat-nav button');if(b)b.click();};
+  })();
   applyMode();renderGrids();
   /* 開場先店面:背後先以溫和參數重建,選客人後再正式進場拉近鼻子 */
   setTimeout(rebuild,600);
