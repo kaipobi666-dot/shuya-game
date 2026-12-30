@@ -7964,7 +7964,7 @@ var NOSE_CHARS=[
  {id:'q-cuteboy',series:'q',mint:'q-test/models/cute-chibi-boy-character.glb',mintY:[.15,.27],noseSkin:0xe6bd97,noseDY:-.05,plugs:15,icon:'🫧',name:'Q版-泡泡小哥',desc:'NEW Mint CC0真Q版模型・大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffe3ec,rough:1.6,nose:.92,cheek:1.35,jaw:.9,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.5,grime:.6,stubble:0,sag:-1.2,pore:1.1,glow:1},
  {id:'q-hoodie',series:'q',mint:'q-test/models/chibi-girl-in-hoodie.glb',mintY:[.15,.27],noseSkin:0xe8c09a,noseDY:-.05,plugs:15,icon:'🧥',name:'Q版-帽T小妹',desc:'NEW Mint CC0真Q版模型・帽T大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xe6f4ff,rough:1.6,nose:.9,cheek:1.3,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.45,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
  {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.03,plugs:15,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
- {id:'q-knight',series:'q',mint:'q-test/models/opengame-knight.glb',mintY:[.38,.48],mintPosY:-1.08,mintPosZ:1.24,dotY:.30,noseSkin:0xe8b48c,noseDY:-.10,plugs:15,icon:'🛡️',name:'Q版-騎士小哥',desc:'NEW OpenGame真3D模型・Q版騎士盔甲，15顆真實痘痘埋在真實鼻子，明亮美容院慢慢擠（免費試玩）',unlock:0,tint:0xe8f0ff,rough:1.5,nose:.95,cheek:1.3,jaw:.92,density:1,hard:.58,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
+ {id:'q-knight',series:'q',mint:'q-test/models/opengame-knight.glb',mintY:[.38,.48],mintPosY:-1.08,mintPosZ:1.24,dotY:.30,noseSkin:0xf0a58e,noseDY:-.16,noseMul:.62,noseLerp:.15,noseScaleX:.36,noseScaleY:.30,noseFeather:.25,plugs:15,icon:'🛡️',name:'Q版-騎士小哥',desc:'NEW OpenGame真3D模型・Q版騎士盔甲，15顆真實痘痘埋在真實鼻子，明亮美容院慢慢擠（免費試玩）',unlock:0,tint:0xe8f0ff,rough:1.5,nose:.95,cheek:1.3,jaw:.92,density:1,hard:.58,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
  {id:'q-mage',series:'q',mint:'q-test/models/opengame-mage.glb',mintY:[.40,.50],mintScale:2.35,mintPosY:-1.30,mintPosZ:1.28,dotY:.28,noseSkin:0xeec39f,noseDY:-.04,plugs:15,icon:'🪄',name:'Q版-法師小哥',desc:'NEW OpenGame真3D模型・法師尖帽，15顆真實痘痘埋在真實鼻子，明亮美容院慢慢擠（免費試玩）',unlock:0,tint:0xefe6ff,rough:1.5,nose:.95,cheek:1.3,jaw:.92,density:1,hard:.62,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1}]; /* q-test 可愛8位(Mint6+OpenGame騎士法師免費試玩)/寫實只留不同人2位 */
 window.__semiChars=NOSE_CHARS;if(typeof renderShopCats==='function')renderShopCats(); /* q-test商城同步:客人清單就緒後刷新商城計數 */window.__semiBuild=function(){buildNose3D();};window.__semiFaceOwned=function(c){return faceOwned(c);}; /* q-test半寫實:店面overlay橋接 */
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
@@ -9200,7 +9200,7 @@ function buildNose3D(){
          痘痘15顆改埋在移植鼻子的鼻頭/鼻翼/鼻樑,不再散在臉頰 */
       var _tip0=null; verts.forEach(function(v){ if(Math.abs(v.pos.x)<.1&&(!_tip0||v.pos.z>_tip0.pos.z))_tip0=v; });
       var noseC=new THREE.Vector3(CH.noseDX||0,(_tip0?_tip0.pos.y:-.17) /* q-test 鼻子對齊臉中心(貓耳臉中心右偏.065,鼻子跟臉中心同軸不歪) */+(CH.noseDY||-.08),(_tip0?_tip0.pos.z:1.66)-.025);
-      var noseMat=new THREE.MeshStandardMaterial({color:new THREE.Color(CH.noseSkin||0xd8a488).lerp(new THREE.Color(0xe8a87c),.65).multiplyScalar(.60),roughness:.85,metalness:0,vertexColors:true,transparent:true /* 邊緣alpha羽化融臉,RGB不乘陰影避免描邊 */ /* 燈光總和~1.5倍,不壓暗膚色爆白成白團 */ /* q-test 鼻貼片修:不透明Standard真膚色+光影讀形,舊Basic+alpha羽化在白口鼻面上成白團貼片 */ /* q-test 鼻色壓深貼粉膚不爆白,邊緣alpha羽化融臉 */}); /* 鼻色壓暗貼臉不爆白 */ /* q-test 特寫鼻膚色同臉:Standard材質在此光照下爆白,改Lambert壓暗 */ /* 同色靠頂點陰影讀鼻形 */
+      var noseMat=new THREE.MeshStandardMaterial({color:new THREE.Color(CH.noseSkin||0xd8a488).lerp(new THREE.Color(0xe8a87c),CH.noseLerp!==undefined?CH.noseLerp:.65).multiplyScalar(CH.noseMul||.60),roughness:.85,metalness:0,vertexColors:true,transparent:true /* 邊緣alpha羽化融臉,RGB不乘陰影避免描邊 */ /* 燈光總和~1.5倍,不壓暗膚色爆白成白團 */ /* q-test 鼻貼片修:不透明Standard真膚色+光影讀形,舊Basic+alpha羽化在白口鼻面上成白團貼片 */ /* q-test 鼻色壓深貼粉膚不爆白,邊緣alpha羽化融臉 */}); /* 鼻色壓暗貼臉不爆白 */ /* q-test 特寫鼻膚色同臉:Standard材質在此光照下爆白,改Lambert壓暗 */ /* 同色靠頂點陰影讀鼻形 */
       /* q-test 鼻毛孔質感:裁切幾何無UV,掛normalMap會採樣爆白成白塊,故不掛,靠頂點陰影+粗糙度讀鼻形膚色 */
       /* 融合:鼻體後緣深埋入臉,同色相交無縫,不另加墊避免白邊 */
       [-1,1].forEach(function(sd){ var no=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),
@@ -9234,11 +9234,11 @@ function buildNose3D(){
         var _na2=geo.attributes.normal,_pa2=geo.attributes.position,_vc=[]; for(var _vi2=0;_vi2<_na2.count;_vi2++){ var _nz=_na2.getZ(_vi2),_ny=_na2.getY(_vi2);
           var _sh=.92+.08*Math.max(0,_ny)-.45*Math.max(0,-_ny); /* q-test 鼻翼下緣壓暗不白,側緣微暗融臉 */ /* q-test 特寫鼻不過曝白塊,膚色同臉 */
           var _e2=Math.pow(_pa2.getX(_vi2)/.312,2)+Math.pow(_pa2.getY(_vi2)/.384,2);
-          var _al=1-Math.pow(Math.max(0,Math.min(1,(_e2-.62)/.38)),1.5); /* 邊緣alpha羽化 */
+          var _ff=CH.noseFeather!==undefined?CH.noseFeather:.62; var _al=1-Math.pow(Math.max(0,Math.min(1,(_e2-_ff)/(1-_ff))),1.5); /* 邊緣alpha羽化 */
           _vc.push(_sh,_sh*.97,_sh*.94,_al); }
         geo.setAttribute('color',new THREE.Float32BufferAttribute(_vc,4));
         var nose=new THREE.Mesh(geo,noseMat);
-        nose.scale.set(.28,.23,.28); nose.position.set(noseC.x,noseC.y+.035,noseC.z+.135) /* q-test 鼻縮小抬高不蓋嘴、前移浮出白口鼻面 */ /* q-test 特寫:鼻前移浮出Mint白口鼻面,否則被埋住只剩白塊 */; /* 鼻形讀得出:放大+微突出,同色靠陰影分界 */
+        nose.scale.set(CH.noseScaleX||.28,CH.noseScaleY||.23,.28); nose.position.set(noseC.x,noseC.y+.035,noseC.z+.135) /* q-test 鼻縮小抬高不蓋嘴、前移浮出白口鼻面 */ /* q-test 特寫:鼻前移浮出Mint白口鼻面,否則被埋住只剩白塊 */; /* 鼻形讀得出:放大+微突出,同色靠陰影分界 */
         noseGroup.add(nose); window.__qNose.tris=P.length/9;
       },undefined,function(e){ window.__qNose.error=String(e); });
       exactRoots=(function(){ var pts=[],_sd=20261229; function rnd(){_sd=(_sd*1103515245+12345)%2147483648;return _sd/2147483648;}
