@@ -7963,7 +7963,9 @@ var NOSE_CHARS=[
  {id:'q-boy',series:'q',mint:'q-test/models/chibi-boy-character.glb',mintY:[.14,.25],noseSkin:0xd3a07e,noseDY:-.02,plugs:15,icon:'🧢',name:'Q版-奶油小哥',desc:'NEW Mint CC0真Q版模型・紅帽T大眼，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffe3c2,rough:1.5,nose:1.0,cheek:1.35,jaw:.95,density:1,hard:.55,big:.18,white:.08,mm:-.6,sss:.5,grime:.6,stubble:0,sag:-1.0,pore:1.1,glow:1},
  {id:'q-cuteboy',series:'q',mint:'q-test/models/cute-chibi-boy-character.glb',mintY:[.15,.27],noseSkin:0xe6bd97,noseDY:-.05,plugs:15,icon:'🫧',name:'Q版-泡泡小哥',desc:'NEW Mint CC0真Q版模型・大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xffe3ec,rough:1.6,nose:.92,cheek:1.35,jaw:.9,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.5,grime:.6,stubble:0,sag:-1.2,pore:1.1,glow:1},
  {id:'q-hoodie',series:'q',mint:'q-test/models/chibi-girl-in-hoodie.glb',mintY:[.15,.27],noseSkin:0xe8c09a,noseDY:-.05,plugs:15,icon:'🧥',name:'Q版-帽T小妹',desc:'NEW Mint CC0真Q版模型・帽T大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xe6f4ff,rough:1.6,nose:.9,cheek:1.3,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.8,sss:.45,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
- {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.03,plugs:15,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1}]; /* q-test 刪重複臉:可愛6 Mint唯一/寫實只留不同人2位(大叔/小哥) */
+ {id:'q-cartoon',series:'q',mint:'q-test/models/cute-cartoon-character.glb',mintY:[.15,.27],noseSkin:0xeac39d,noseDY:-.03,plugs:15,icon:'🌈',name:'Q版-彩虹客人',desc:'NEW Mint CC0真Q版模型・卡通大眼大頭，15顆真實痘痘埋在真實鼻子，戴帽子在美容院慢慢擠',unlock:0,tint:0xfff0d6,rough:1.5,nose:.95,cheek:1.35,jaw:.92,density:1,hard:.55,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
+ {id:'q-knight',series:'q',mint:'q-test/models/opengame-knight.glb',mintY:[.38,.48],mintPosY:-1.08,mintPosZ:1.24,dotY:.30,noseSkin:0xe8b48c,noseDY:-.10,plugs:15,icon:'🛡️',name:'Q版-騎士小哥',desc:'NEW OpenGame真3D模型・Q版騎士盔甲，15顆真實痘痘埋在真實鼻子，明亮美容院慢慢擠（免費試玩）',unlock:0,tint:0xe8f0ff,rough:1.5,nose:.95,cheek:1.3,jaw:.92,density:1,hard:.58,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1},
+ {id:'q-mage',series:'q',mint:'q-test/models/opengame-mage.glb',mintY:[.40,.50],mintScale:2.35,mintPosY:-1.30,mintPosZ:1.28,dotY:.28,noseSkin:0xeec39f,noseDY:-.04,plugs:15,icon:'🪄',name:'Q版-法師小哥',desc:'NEW OpenGame真3D模型・法師尖帽，15顆真實痘痘埋在真實鼻子，明亮美容院慢慢擠（免費試玩）',unlock:0,tint:0xefe6ff,rough:1.5,nose:.95,cheek:1.3,jaw:.92,density:1,hard:.62,big:.18,white:.08,mm:-.7,sss:.5,grime:.6,stubble:0,sag:-1.1,pore:1.1,glow:1}]; /* q-test 可愛8位(Mint6+OpenGame騎士法師免費試玩)/寫實只留不同人2位 */
 window.__semiChars=NOSE_CHARS;if(typeof renderShopCats==='function')renderShopCats(); /* q-test商城同步:客人清單就緒後刷新商城計數 */window.__semiBuild=function(){buildNose3D();};window.__semiFaceOwned=function(c){return faceOwned(c);}; /* q-test半寫實:店面overlay橋接 */
 function noseLife(){ var v=parseInt(localStorage.getItem('shuyaNoseLife')||'0',10)||0;
   if(typeof stats!=='undefined'&&stats.blackheads>v)v=stats.blackheads; return v; } /* 舊玩家以既有清粉刺數起算,不歸零 */
@@ -9179,8 +9181,8 @@ function buildNose3D(){
   function loadMint(){
     new THREE.GLTFLoader().load(CH.mint,function(g){
       if(myGen!==gen)return;
-      var head=g.scene, S=2.05;
-      head.scale.setScalar(S); head.position.set(0,-.71,.70);
+      var head=g.scene, S=CH.mintScale||2.05;
+      head.scale.setScalar(S); head.position.set(0,CH.mintPosY!==undefined?CH.mintPosY:-.71,CH.mintPosZ!==undefined?CH.mintPosZ:.70); /* OpenGame客人臉位較高,per-char對位 */
       var _sm=bakedSkinMaps(); head.traverse(function(o){ if(o.isMesh){ o.frustumCulled=false; var ms=Array.isArray(o.material)?o.material:[o.material]; ms.forEach(function(m){ m.metalness=0; m.roughness=1; m.roughnessMap=_sm.rough; m.bumpMap=_sm.bump; m.bumpScale=.006; /* 鼻移植版:皮膚細膩去噪點 */ m.envMapIntensity=.08; if(m.color)m.color.multiply(new THREE.Color(1.02,.96,.90)); m.onBeforeCompile=function(sh){ sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.52,1.0,roughnessFactor);').replace('#include <dithering_fragment>','gl_FragColor.rgb*=vec3(1.015,1.0,.97);float _lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(_lum),.18*(1.18-.55*_lum));\n#include <dithering_fragment>'); }; m.needsUpdate=true; }); } });
       new THREE.TextureLoader().load('skin-uncle-normal.jpg',function(t){t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());head.traverse(function(o){if(o.isMesh){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){m.normalMap=t;m.normalScale=new THREE.Vector2(.02,.02);m.needsUpdate=true;});}});},undefined,function(){});
       noseGroup.add(head); procGroup.visible=false; head.updateMatrixWorld(true);
@@ -10614,7 +10616,7 @@ function buildNose3D(){
     var ov=document.createElement('div'); ov.id='noseChars';
     ov.style.cssText='position:absolute;inset:0;z-index:40;background:rgba(18,12,10,.96);color:#FFF7EC;padding:56px 18px 18px;overflow:auto';
     var html='<div style="font-weight:900;font-size:17px;margin-bottom:4px">🧑 選客人</div>'
-      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・'+((window.__semi&&window.__semi.mode)==='real'?'🛋️ 寫實・真實客人（2 位）':'🎀 溫和・全部可愛版客人（6 位）')+'</div>'
+      +'<div style="font-size:13px;opacity:.85;margin-bottom:12px">累計擠出 '+life+' 根・'+((window.__semi&&window.__semi.mode)==='real'?'🛋️ 寫實・真實客人（2 位）':'🎀 溫和・全部可愛版客人（8 位）')+'</div>'
       +'<button id="roomInviteBtn" style="display:block;width:100%;margin:0 0 12px;padding:13px 14px;border-radius:999px;border:1.5px solid rgba(255,247,236,.85);background:#FF7453;color:#fff;font-weight:900;font-size:15px">👥 邀朋友一起擠（分享連結同房清臉）</button>'
       +'<button id="twVoiceBtn" style="margin-bottom:12px;padding:8px 14px;border-radius:999px;border:1px solid rgba(217,183,126,.6);background:rgba(255,247,236,.08);color:#FFF7EC;font-weight:900">台灣腔語音：'+(localStorage.getItem('shuyaTwVoice')==='0'?'關':'開')+'</button>';
     var _lastSeries=''; NOSE_CHARS.filter(function(c){return (window.__semi&&window.__semi.mode)==='real'?c.series!=='q':c.series==='q';}).forEach(function(c){ if(c.series!==_lastSeries){ _lastSeries=c.series; html+='<div style="font-weight:900;margin:10px 0 8px;color:#D9B77E">'+(c.series==='classic'?'經典角色':c.series==='q'?'🎀 Q版新角色 NEW':'新世代角色')+'</div>'; } var un=life>=c.unlock&&faceOwned(c), cur=c.id===CH.id;
@@ -12179,7 +12181,7 @@ if(window.__lang==='en')setTimeout(apply,300);
 #semiStore .modeRow button,#semiToggle button{border:0;background:transparent;padding:9px 22px;font-size:16px;font-weight:900;color:#175e5c;cursor:pointer}
 #semiStore .modeRow button.on,#semiToggle button.on{background:#1d716d;color:#fff;border-radius:999px}
 #semiStore .hint{text-align:center;color:#175e5c;font-size:12px;font-weight:800;margin:6px 16px 2px}
-#semiStore .sec{max-width:560px;margin:8px auto 0;padding:0 14px}
+#semiStore .sec{max-width:560px;margin:8px auto 0;padding:0 14px 96px} /* 8位客人最後一排捲得上來,不被開始鈕遮 */
 #semiStore .sec h2{font-size:15px;margin:8px 2px 6px;color:#175e5c}
 #semiStore .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #semiStore .guest{background:#fffdf6;border:2px solid #e3d3b4;border-radius:14px;padding:6px 4px 6px;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(90,60,20,.12)}
@@ -12243,9 +12245,9 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
   <div class="sign"><span class="age12">12+</span><h1>啵啵舒壓館</h1><small>🌿 放鬆・保養・舒壓 🌿</small></div>
   <div class="modeRow"><button id="semiModeGentle">🎀 溫和・可愛</button><button id="semiModeReal">寫實・真實 🔒</button></div>
   <div class="dollStage"><canvas id="semiDoll" aria-label="3D 人偶展示"></canvas><span class="dollName" id="semiDollName">3D 人偶載入中…</span><span class="dollHint">↔ 拖曳旋轉人偶</span></div>
-  <p class="hint" id="semiHint">🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠。寫實＝真實臉客人（2 位），付費解鎖（12+）。兩邊分清楚，不混在一起。</p>
+  <p class="hint" id="semiHint">🎀 溫和＝全部可愛 Q 版客人（8 位）・15 顆慢慢擠。寫實＝真實臉客人（2 位），付費解鎖（12+）。兩邊分清楚，不混在一起。</p>
   <div class="sec" id="semiSecReal"><h2>🛋️ 寫實・真實客人（2 位）</h2><div class="grid" id="semiGridMain"></div></div>
-  <div class="sec" id="semiSecQ"><h2>🎀 溫和・全部可愛版客人（6 位）</h2><div class="grid" id="semiGridQ"></div></div>
+  <div class="sec" id="semiSecQ"><h2>🎀 溫和・全部可愛版客人（8 位）</h2><div class="grid" id="semiGridQ"></div></div>
   <button class="start" id="semiStart">開始營業</button>
 </div>
 <button id="semiHome">🏠 店面</button>
@@ -12271,7 +12273,7 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
     var sr=document.getElementById('semiSecReal'),sq=document.getElementById('semiSecQ'),hint=document.getElementById('semiHint');
     if(sr)sr.style.display=mode==='real'?'block':'none';
     if(sq)sq.style.display=mode==='gentle'?'block':'none';
-    if(hint)hint.textContent=mode==='gentle'?'🎀 溫和＝全部可愛 Q 版客人（6 位）・15 顆慢慢擠・點客人看 3D 人偶。真實臉不在這邊。':'🛋️ 寫實＝真實臉客人（2 位）・原版高密度・點客人看 3D 人偶。可愛 Q 版不在這邊。';
+    if(hint)hint.textContent=mode==='gentle'?'🎀 溫和＝全部可愛 Q 版客人（8 位）・15 顆慢慢擠・點客人看 3D 人偶。真實臉不在這邊。':'🛋️ 寫實＝真實臉客人（2 位）・原版高密度・點客人看 3D 人偶。可愛 Q 版不在這邊。';
     if(window.__semiChars)window.__semiChars.forEach(function(c){
       if(c._origPlugs==null){c._origPlugs=c.plugs;c._origGrime=c.grime;c._origPore=c.pore;c._origStubble=c.stubble;c._origBig=c.big;c._origHard=c.hard;}
       if(TRAITS[c.id])c.hard=TRAITS[c.id][1];
@@ -12294,7 +12296,7 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
     mode=m;localStorage.setItem('shuyaSemiMode',m);rebuild();renderGrids();
     if(typeof showToast==='function')showToast(m==='gentle'?'🎀 溫和・全部可愛版：Q 版客人 15 顆慢慢擠':'🔓 寫實・真實版：真實臉原版高密度');
   }
-  var TRAITS={'q-berry':[1,.45,'新手友善'],'q-cuteboy':[1,.50,'皮膚敏感'],'q-cat':[2,.55,'鼻翼集中'],'q-hoodie':[2,.60,'粉刺偏乾'],'q-boy':[3,.64,'粉刺偏深'],'q-cartoon':[3,.68,'挑戰款']}; /* q-test 可愛客人差別:星級/難度/特性真不同,顆數維持15 */
+  var TRAITS={'q-berry':[1,.45,'新手友善'],'q-cuteboy':[1,.50,'皮膚敏感'],'q-cat':[2,.55,'鼻翼集中'],'q-hoodie':[2,.60,'粉刺偏乾'],'q-boy':[3,.64,'粉刺偏深'],'q-cartoon':[3,.68,'挑戰款'],'q-knight':[2,.58,'盔甲客人'],'q-mage':[3,.62,'魔法客人']}; /* q-test 可愛客人差別:星級/難度/特性真不同,顆數維持15 */
   function stars(c){var t=TRAITS[c.id];if(t)return '★★★★★'.slice(0,t[0])+'☆☆☆☆☆'.slice(0,5-t[0]);var n=c._origPlugs||c.plugs;var s=n>=400?5:n>=320?4:n>=260?3:2;return '★★★★★'.slice(0,s)+'☆☆☆☆☆'.slice(0,5-s);}
   function card(c){
     var locked=c.coin&&window.__semiFaceOwned&&!window.__semiFaceOwned(c);
@@ -12393,7 +12395,7 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
     obj.position.set(-ctr.x*sc,-box.min.y*sc-targetH/2,-ctr.z*sc);
     var g=new THREE.Group(); g.add(obj);
     if(c&&c.mint){ /* q-test 人偶跟遊戲內一致:戴帽客人人偶也戴帽+鼻子15顆小點,選人看到=進去玩的樣子 */
-      if(c.id!=='q-cat'&&c.id!=='q-hoodie'){
+      if(c.id!=='q-cat'&&c.id!=='q-hoodie'&&c.id!=='q-knight'&&c.id!=='q-mage'){ /* 騎士盔/法師帽自帶,不疊美容院帽 */
         var hatMat=new THREE.MeshStandardMaterial({color:0xf3dfc2,roughness:.92,side:THREE.DoubleSide,emissive:0x8a6f45,emissiveIntensity:.16});
         var hat=new THREE.Group();
         var brim=new THREE.Mesh(new THREE.CylinderGeometry(.52,.64,.07,40),hatMat); brim.scale.set(1,1,.82); hat.add(brim);
@@ -12408,7 +12410,7 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
         var rc=new THREE.Raycaster(),dotMat=new THREE.MeshStandardMaterial({color:0x8a6242,roughness:.9});
         var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
         for(var di=0;di<15;di++){
-          var dx=(rnd()*2-1)*.07+(c.noseDX||0),dy=targetH*.10+(rnd()*2-1)*.06;
+          var dx=(rnd()*2-1)*.07+(c.noseDX||0),dy=targetH*(c.dotY!==undefined?c.dotY:.10)+(rnd()*2-1)*.06;
           rc.set(new THREE.Vector3(dx,dy,5),new THREE.Vector3(0,0,-1));
           var hits=rc.intersectObject(obj,true);
           if(hits.length){var dot=new THREE.Mesh(new THREE.SphereGeometry(.010+rnd()*.005,10,8),dotMat);
