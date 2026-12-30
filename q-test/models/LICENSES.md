@@ -30,3 +30,6 @@ Q版-GNM圓圓使用既有新世代 GNM 真網格（assets/faces.bin，faces 0/3
 - opengame-knight.glb：Tobias Pennywhistle（https://opengame.io/gcd/tobias-pennywhistle），原始 191,050 三角面/11.13MB，減面後 32,623 面/1,516,532 bytes。
 - opengame-mage.glb：Tockley Chimewell（https://opengame.io/gcd/anime-magical-clock-apprentice-tock），原始 200,809 三角面/13.08MB，減面後 56,626 面/2,995,892 bytes。
 減面方法：meshoptimizer weld+simplify（ratio 0.08/error 0.02，UV 接縫為下限；simplifySloppy 會碎面已棄用、quantization 會壞鼻子採樣已棄用），剝骨骼權重（靜態客人）、只留 baseColor 貼圖 WebP（騎士 1024、法師 512）。只用於 q-test，正式版未使用。
+
+### 移除記錄（2026-12-30）
+使用者判定騎士/法師風格不適合擠痘痘溫和美容院版，已自 q-test 移除：opengame-knight.glb、opengame-mage.glb 與縮圖 q-knight.jpg、q-mage.jpg 不再隨 q-test 出貨，溫和客人回到 Mint CC0 6 位。本節授權記錄保留備查。稻草人專案的 OpenGame 騎士/法師敵人保留，不受此移除影響。
