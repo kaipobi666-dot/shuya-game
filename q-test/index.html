@@ -12541,5 +12541,156 @@ body[data-view]:not([data-view="game"]) .hud-pill{background:#fffdf6!important;c
   setTimeout(rebuild,600);
 })();
 </script>
+<style>
+#semiBattleBtn{display:none;position:sticky;bottom:74px;margin:0 auto 8px;z-index:5;background:linear-gradient(180deg,#ff8fb3,#e91e63);color:#fff;border:3px solid #ad1457;border-radius:18px;font-size:17px;font-weight:900;letter-spacing:4px;padding:9px 36px;cursor:pointer;box-shadow:0 6px 0 #ad1457}
+body.semi-gentle #semiBattleBtn{display:block}
+#battlePanel{position:fixed;inset:0;z-index:220;display:none;place-items:center;background:rgba(20,30,28,.55);font-family:inherit}
+#battlePanel .box{background:#fffdf6;border-radius:20px;max-width:340px;width:88vw;padding:20px;text-align:center;border:3px solid #175e5c;color:#3a2c1e}
+#battlePanel h3{margin:0 0 4px;font-size:22px;color:#175e5c}
+#battlePanel p{font-size:13px;line-height:1.6;color:#7a6a52;margin:6px 0}
+#battlePanel button{background:linear-gradient(180deg,#ff8fb3,#e91e63);color:#fff;border:2px solid #ad1457;border-radius:14px;font-size:16px;font-weight:900;padding:11px 22px;cursor:pointer;margin:4px}
+#battlePanel button.alt{background:linear-gradient(180deg,#2a8a84,#175e5c);border-color:#0f4542}
+#battlePanel button.ghost{background:#fff;color:#175e5c;border-color:#e3d3b4}
+#battlePanel input{width:110px;text-transform:uppercase;text-align:center;font-weight:900;font-size:16px;border:2px solid #e3d3b4;border-radius:12px;padding:10px}
+#battleCode{font-size:26px;font-weight:900;letter-spacing:6px;color:#e91e63}
+#battleHud{position:fixed;top:calc(208px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:160;display:none;background:rgba(255,253,246,.96);border:2px solid #e91e63;border-radius:999px;padding:7px 18px;font-weight:900;color:#3a2c1e;font-size:16px;box-shadow:0 4px 14px rgba(90,60,20,.25);white-space:nowrap}
+#battleHud .me{color:#e91e63}#battleHud .foe{color:#1976d2}
+</style>
+<div id="battleHud">⚔️ <span class="me">你 <span id="battleMy">0</span></span> · ⏱ <span id="battleTime">60</span> · <span class="foe"><span id="battleFoe">0</span> 對手</span></div>
+<div id="battlePanel" role="dialog" aria-label="雙人對擠">
+  <div class="box">
+    <h3>⚔️ 雙人對擠</h3>
+    <p id="battleMsg">60 秒，同一位客人 15 顆，擠得多就贏</p>
+    <div id="battleCode"></div>
+    <div id="battleBtns">
+      <button id="battleHost">開房</button>
+      <button id="battleCopy" class="alt" style="display:none">複製邀請連結</button><br>
+      <input id="battleJoinCode" placeholder="房碼" maxlength="6">
+      <button id="battleJoin" class="alt">加入</button><br>
+      <button id="battleSolo" class="ghost">單人練習</button>
+      <button id="battleAgain" style="display:none">再來一局</button>
+      <button id="battleClose" class="ghost">回店面</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){ /* q-test 對擠模式:整合在擠痘痘內,溫和客人15顆,免費,不進商城 */
+  var $=function(id){return document.getElementById(id)};
+  var BROKERS=new URLSearchParams(location.search).get('broker')?[new URLSearchParams(location.search).get('broker')]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];var brokerIdx=0;
+  function mqttClient(subTopic,onMsg,onReady){
+    var ws=new WebSocket(BROKERS[brokerIdx%BROKERS.length],'mqtt');var connTimer=setTimeout(function(){if(!ready){brokerIdx++;try{ws.close()}catch(e){} var n=mqttClient(subTopic,onMsg,onReady);api.publish=n.publish;api.close=n.close;}},6000); ws.binaryType='arraybuffer';
+    var enc=new TextEncoder(),dec=new TextDecoder();
+    var str=function(t){var b=enc.encode(t);return [b.length>>8,b.length&255].concat([].slice.call(b))};
+    var rl=function(n){var o=[];do{var d=n%128;n>>=7;if(n)d|=128;o.push(d)}while(n);return o};
+    var pkt=function(h,body){return new Uint8Array([h].concat(rl(body.length),body))};
+    var buf=new Uint8Array(0),ready=false;
+    var api={open:false,publish:function(topic,obj){if(ws.readyState===1)ws.send(pkt(0x30,str(topic).concat([].slice.call(enc.encode(JSON.stringify(obj))))))},
+      close:function(){try{ws.close()}catch(e){}}};
+    ws.onopen=function(){var cid='popoq-'+Math.random().toString(36).slice(2,12);
+      ws.send(pkt(0x10,str('MQTT').concat([4,2,0,60],str(cid))))};
+    ws.onmessage=function(ev){var d=new Uint8Array(ev.data);
+      buf=new Uint8Array([].concat([].slice.call(buf),[].slice.call(d)));
+      while(buf.length>=2){var mult=1,len=0,i=1;
+        while(i<buf.length){var b=buf[i++];len+=(b&127)*mult;mult*=128;if(!(b&128))break}
+        if(buf.length<i+len)break;
+        var head=buf[0],body=buf.slice(i,i+len);buf=buf.slice(i+len);
+        if((head>>4)===2){ws.send(pkt(0x82,[0,1].concat(str(subTopic),[0])));
+          if(!ready){ready=true;api.open=true;clearTimeout(connTimer);if(onReady)onReady();
+            setInterval(function(){if(ws.readyState===1)ws.send(new Uint8Array([0xC0,0]))},30000)}}
+        else if((head>>4)===3){var tl=(body[0]<<8)|body[1];
+          try{onMsg(JSON.parse(dec.decode(body.slice(2+tl))))}catch(e){}}
+      }};
+    ws.onerror=function(){$('battleMsg').textContent='連線錯誤，換個網路或稍後再試'};
+    return api;
+  }
+  var conn=null,myTopic='',isHost=false,playing=false,solo=false,my=0,foe=0,foeDone=false,time=60,timer=null,poll=null,joinTimer=null,base=0,code='',guestId='q-berry';
+  function send(m){if(conn)conn.publish(myTopic,m)}
+  function extracted(){try{return window.__nose3dDebug().extracted||0}catch(e){return 0}}
+  function enterGame(gid){
+    guestId=gid||guestId;
+    var g=$('semiModeGentle'); if(g)g.click();
+    var card=document.querySelector('#semiGridQ .guest[data-id="'+guestId+'"]');
+    if(card)card.click();
+    $('battlePanel').style.display='none';
+    $('battleHud').style.display='block';
+    var s=$('semiStart'); if(s)s.click();
+    base=extracted(); my=0;foe=0;foeDone=false;time=60;playing=true;
+    $('battleMy').textContent=0;$('battleFoe').textContent=0;$('battleTime').textContent=60;
+    clearInterval(timer);clearInterval(poll);
+    poll=setInterval(function(){
+      var ex=extracted(); if(ex<base)base=0; /* 重建新臉 extracted 歸零 */
+      var v=Math.min(15,Math.max(0,ex-base));
+      if(v!==my){my=v;$('battleMy').textContent=my;send({t:'score',v:my});
+        if(my>=15){send({t:'done',v:my});if(solo||foeDone)end();}}
+    },300);
+    timer=setInterval(function(){time--;$('battleTime').textContent=Math.max(0,time);
+      if(time<=0)end()},1000);
+  }
+  function end(){
+    if(!playing)return; playing=false;clearInterval(timer);clearInterval(poll);
+    send({t:'end',v:my});
+    $('battleHud').style.display='none';
+    $('battlePanel').style.display='grid';
+    $('battleCode').textContent='';
+    $('battleMsg').textContent=solo?('練習完成 '+my+' 顆'):((my>foe?'🏆 你贏了！':my<foe?'😭 對手贏了':'🤝 平手')+' '+my+' : '+foe);
+    $('battleAgain').style.display=solo?'none':'inline-block';
+    $('battleCopy').style.display='none';
+  }
+  function onData(m){
+    if(m.t==='join'&&isHost&&!playing){send({t:'start',guest:guestId});enterGame(guestId)}
+    else if(m.t==='start'&&!isHost&&!playing){clearInterval(joinTimer);enterGame(m.guest)}
+    else if(m.t==='score'){foe=m.v;$('battleFoe').textContent=foe}
+    else if(m.t==='done'){foe=m.v;foeDone=true;$('battleFoe').textContent=foe;if(my>=15)end()}
+    else if(m.t==='end'){foe=m.v;$('battleFoe').textContent=foe;if(playing)end()}
+    else if(m.t==='again'&&isHost&&!playing){send({t:'start',guest:guestId});enterGame(guestId)}
+  }
+  function connectRoom(c,host){
+    code=c;isHost=host;solo=false;
+    guestId=localStorage.getItem('shuyaNoseChar')||'q-berry';
+    if(!/^q-/.test(guestId))guestId='q-berry';
+    myTopic='qtestbattle/'+c+(host?'/host':'/guest');
+    var sub='qtestbattle/'+c+(host?'/guest':'/host');
+    if(conn)conn.close();
+    conn=mqttClient(sub,onData,function(){
+      if(host){$('battleMsg').textContent='房間好了，等朋友加入';$('battleCode').textContent=c;
+        $('battleCopy').style.display='inline-block'}
+      else{$('battleMsg').textContent='加入中…等房主開始';
+        var join=function(){send({t:'join'})};join();joinTimer=setInterval(join,2000)}
+    });
+  }
+  function openPanel(){$('battlePanel').style.display='grid';
+    $('battleAgain').style.display='none'}
+  var btn=document.createElement('button');btn.id='semiBattleBtn';btn.textContent='⚔️ 對擠';
+  var startBtn=$('semiStart'); startBtn.parentNode.insertBefore(btn,startBtn);
+  btn.onclick=openPanel;
+  $('battleHost').onclick=function(){var c=Math.random().toString(36).slice(2,8).toUpperCase();
+    $('battleMsg').textContent='開房中…';connectRoom(c,true)};
+  $('battleCopy').onclick=function(){
+    var link=location.origin+location.pathname+'?battle='+code;
+    if(navigator.clipboard)navigator.clipboard.writeText(link);
+    $('battleMsg').textContent='邀請連結已複製，傳給朋友';};
+  $('battleJoin').onclick=function(){var c=$('battleJoinCode').value.trim().toUpperCase();
+    if(c.length<4){$('battleMsg').textContent='先輸入房碼';return}
+    $('battleMsg').textContent='加入中…';connectRoom(c,false)};
+  $('battleSolo').onclick=function(){solo=true;isHost=false;
+    guestId=localStorage.getItem('shuyaNoseChar')||'q-berry';
+    if(!/^q-/.test(guestId))guestId='q-berry';enterGame(guestId)};
+  $('battleAgain').onclick=function(){
+    if(isHost){send({t:'start',guest:guestId});enterGame(guestId)}
+    else{$('battleMsg').textContent='等房主再開一局';send({t:'again'})}};
+  $('battleClose').onclick=function(){
+    playing=false;clearInterval(timer);clearInterval(poll);clearInterval(joinTimer);
+    if(conn)conn.close();conn=null;
+    $('battleHud').style.display='none';$('battlePanel').style.display='none';
+    var h=$('semiHome'); if(h&&$('semiStore').style.display==='none')h.click();
+    else $('semiStore').style.display='block';};
+  var q=new URLSearchParams(location.search).get('battle');
+  if(q){openPanel();$('battleJoinCode').value=q.toUpperCase();
+    $('battleMsg').textContent='朋友邀你對擠，按加入開始';}
+  window.__battleQ={state:function(){return{my:my,foe:foe,playing:playing,time:time,code:code,isHost:isHost,solo:solo,connOpen:!!(conn&&conn.open),guest:guestId}},
+    host:function(){$('battleHost').click()},join:function(c){$('battleJoinCode').value=c;$('battleJoin').click()},
+    solo:function(){$('battleSolo').click()},open:openPanel};
+})();
+</script>
 </body>
 </html>
