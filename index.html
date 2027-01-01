@@ -2626,7 +2626,7 @@ body[data-view="game"] .wrap{height:100dvh;height:100svh;overflow:hidden}
         <button class="btn gold" id="privacyCopyBtn2">📋 複製隱私權連結</button>
         <button class="btn ghost" id="privacyBackBtn2">← 返回遊戲</button>
       </div>
-      <div class="privacy-url" id="privacyUrlText">https://kaipobi666-dot.github.io/shuya-game/#privacy</div>
+      <div class="privacy-url" id="privacyUrlText">https://popo-shuya.pages.dev/#privacy</div>
     </div>
   </div>
 </section>
@@ -6550,7 +6550,7 @@ $('shareBtn').addEventListener('click',function(){
     openOverlay('shareOverlay');
   }
 });
-var PRIVACY_URL='https://kaipobi666-dot.github.io/shuya-game/#privacy';
+var PRIVACY_URL='https://popo-shuya.pages.dev/#privacy';
 function openPrivacy(){ var pg=$('privacyPage'); pg.classList.add('show'); pg.scrollTop=0; }
 function closePrivacy(){ $('privacyPage').classList.remove('show'); }
 function syncPrivacyRoute(){ if(location.hash==='#privacy')openPrivacy(); else closePrivacy(); }
@@ -7581,7 +7581,7 @@ function requestInterstitialAd(){
   var wrap=document.getElementById('stageWrap'); if(wrap)wrap.appendChild(bar); /* v6.59 wrap定義(並行草稿漏定義致pageerror) */
   /* v8.05.1 邀請鈕上首頁:舊版只藏選客人overlay用戶找不到。右欄換臉/視角/特寫下方常駐珊瑚鈕 */
   window.__roomShareUrl=function(code){ var native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||/^(capacitor|ionic):/.test(location.protocol)||location.hostname==='localhost';
-    return native?('https://kaipobi666-dot.github.io/shuya-game/?room='+code):(location.origin+location.pathname+'?room='+code); }; /* v8.05.2 原生App用可分享https連結 */
+    return native?('https://popo-shuya.pages.dev/?room='+code):(location.origin+location.pathname+'?room='+code); }; /* v8.05.2 原生App用可分享https連結 */
   var qInvite=document.createElement('button'); qInvite.id='homeInviteBtn';
   var _rc=(new URLSearchParams(location.search)).get('room')||'';
   qInvite.textContent=_rc?('👥 房間 '+_rc+'・邀朋友'):'👥 邀朋友一起擠';
@@ -10423,7 +10423,7 @@ function buildNose3D(){
     .catch(function(e){window.__room.error=String(e&&e.message||e);}); }
   if(_roomCode){ roomPull(); if(window.__roomTimer)clearInterval(window.__roomTimer); _roomTimer=setInterval(function(){roomPush();roomPull();},4000); window.__roomTimer=_roomTimer; } /* v8.05.2 輪詢單例 */
   window.__adDiag=function(){return window.__shuyaAdDiag||{native:!!window.Capacitor,bridge:typeof window.showRewardedAd,note:'web版無原生廣告;App版看bridge診斷'};};window.__roomInvite=function(){ var code=_roomCode||Math.random().toString(36).slice(2,8).toUpperCase();
-    var url=window.__roomShareUrl?window.__roomShareUrl(code):('https://kaipobi666-dot.github.io/shuya-game/?room='+code);
+    var url=window.__roomShareUrl?window.__roomShareUrl(code):('https://popo-shuya.pages.dev/?room='+code);
     if(navigator.share)navigator.share({title:'啵啵舒壓館',text:'來跟我一起清同一張臉！房間 '+code,url:url}).catch(function(){});
     else if(navigator.clipboard)navigator.clipboard.writeText(url);
     showToast('👥 邀請連結已複製，房間 '+code); return url; };
