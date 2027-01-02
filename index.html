@@ -3207,7 +3207,7 @@ function webAppleCred(){
   return loadScriptOnce('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js')
   .then(function(){
     AppleID.auth.init({clientId:AUTH_CONFIG.appleServicesId,scope:'name email',
-      redirectURI:AUTH_CONFIG.appleRedirectUri||(location.origin+location.pathname),usePopup:true});
+      redirectURI:(location.protocol==='https:'?(location.origin+location.pathname):AUTH_CONFIG.appleRedirectUri),usePopup:true});
     return AppleID.auth.signIn();
   }).then(function(res){
     var t=res&&res.authorization&&res.authorization.id_token;
@@ -3252,7 +3252,7 @@ function bindProvider(provider){
       throw e;
     });
   }).catch(function(e){
-    alert(e.code?authErr(e.code,name):(e.message||'綁定失敗，請稍後再試。'));
+    alert(e.code?authErr(e.code,name):((e.message||e.error||'綁定失敗，請稍後再試。')+(e.error?'（'+e.error+'）':'')));
   }).then(function(){ _authBusy=false; renderAuthState(); });
 }
 function restoreWithCred(provider,cred){
@@ -7094,7 +7094,7 @@ function requestInterstitialAd(){
       try{ if(sessionStorage.getItem('swReload675'))return; sessionStorage.setItem('swReload675','1'); }catch(e){}
       location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=7.34',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('sw.js?v=7.35',{updateViaCache:'none'}).then(function(reg){
       reg.update();
       document.addEventListener('visibilitychange',function(){ if(!document.hidden)reg.update(); });
     }).catch(function(){});
